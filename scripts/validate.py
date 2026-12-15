@@ -208,7 +208,23 @@ if pack_dir.exists():
             assert path.suffix in {'.md','.txt'},name
             check_text(base,data)
 
-    def pack_program(name, data, third=False, fourth=False, fifth=False, sixth=False, seventh=False):
+    block8_methods=set('Button DictReader Draw Error Frame Label Tk add append axhline bar bar_label close configure cos count discard geometry get grid index join legend line mainloop minsize new pack parent radians resolve save savefig scatter set_title set_xlabel set_ylabel set_ylim sin sort split strip subplots tight_layout title update use values write_text writer writerow writerows'.split())
+    block8_calls=set('Path ValueError abs all any input int isinstance len list max min open print range round set sorted str sum'.split())
+    def pack8_member(name,data):
+        path=PurePosixPath(name)
+        assert not path.is_absolute() and '..' not in path.parts and chr(92) not in name
+        basename=path.name
+        if basename in {'main.py','start.py'}:
+            pack_program(basename,data,eighth=True)
+        elif basename=='requirements.txt':
+            assert set(data.decode('utf-8-sig').split()) in ({'Pillow>=10'},{'matplotlib>=3.7'}),name
+        elif path.suffix=='.png':
+            pack_media_valid(basename,data)
+        else:
+            assert path.suffix in {'.csv','.md','.txt'},name
+            check_text(name,data)
+
+    def pack_program(name, data, third=False, fourth=False, fifth=False, sixth=False, seventh=False, eighth=False):
         check_text(name,data)
         tree=ast.parse(data.decode('utf-8-sig'))
         allowed_turtle={'Turtle','goto','pencolor','penup','pendown','pensize','setup',
@@ -225,6 +241,27 @@ if pack_dir.exists():
                      'Spinbox','StringVar','grid_propagate','place','rowconfigure','strip'}
         instance_calls={'goto','color','penup','pendown','hideturtle'}
         for node in ast.walk(tree):
+            if eighth:
+                if isinstance(node,ast.ImportFrom):
+                    allow={'PIL':{'Image','ImageDraw'},'pathlib':{'Path'}}
+                    assert node.level==0 and set(x.name for x in node.names)<=allow.get(node.module,set()) and all(x.asname is None for x in node.names),name
+                elif isinstance(node,ast.Import):
+                    assert all((m.name,m.asname) in {('csv',None),('math',None),('matplotlib',None),('matplotlib.pyplot','plt'),('tkinter','tk')} for m in node.names),name
+                elif isinstance(node,ast.Attribute):
+                    assert node.attr in block8_methods,node.attr
+                elif isinstance(node,ast.Call):
+                    if isinstance(node.func,ast.Name):
+                        assert node.func.id in definitions|block8_calls,node.func.id
+                        if node.func.id=='open':
+                            assert ast.unparse(node) in {"open(BASE / name, encoding='utf-8', newline='')","open(path, 'w', encoding='utf-8-sig', newline='')"},name
+                        if node.func.id=='Path':
+                            assert ast.unparse(node)=="Path(__file__)",name
+                    else:
+                        assert isinstance(node.func,ast.Attribute),name
+                        if node.func.attr=='use': assert ast.unparse(node)=="matplotlib.use('Agg')",name
+                        if node.func.attr in {'save','savefig','write_text'}:
+                            assert ast.unparse(node) in {"im.save(path)","img.save(path)","fig.savefig(BASE / 'weather.png', dpi=130)","fig.savefig(path, dpi=130)","(BASE / 'report.txt').write_text(str(result), encoding='utf-8')"},name
+                continue
             if seventh:
                 if isinstance(node,ast.ImportFrom):
                     assert node.level==0 and set(x.name for x in node.names)<=block7_from.get(node.module,set()) and all(x.asname is None for x in node.names),name
@@ -297,6 +334,7 @@ if pack_dir.exists():
         fifth=manifest.name=='block-05.json'
         sixth=manifest.name=='block-06.json'
         seventh=manifest.name=='block-07.json'
+        eighth=manifest.name=='block-08.json'
         public.add(manifest)
         document=json.loads(manifest.read_text('utf-8'))
         assert set(document)=={'lessons'} and document['lessons']
@@ -320,7 +358,20 @@ if pack_dir.exists():
                             unique(z.namelist())
                             assert z.testzip() is None and set(z.namelist())==set(captures)
                             assert all(z.read(path)==data for path,data in captures.items())
-                optional={'intro','assetsPath','assetsLabel'} if fourth or sixth or seventh else set()
+                optional={'intro','assetsPath','assetsLabel'} if fourth or sixth or seventh or eighth else set()
+                if eighth:
+                    assert ('assetsPath' in group)==('assetsLabel' in group)
+                    if 'assetsPath' in group:
+                        assert group['assetsLabel']=='Скачать учебные данные'
+                        g=pack_file(group['assetsPath'],'.zip')
+                        pack_archives.add(g)
+                        with ZipFile(g) as z:
+                            unique(z.namelist())
+                            assert z.testzip() is None
+                            for name in z.namelist():
+                                path=PurePosixPath(name)
+                                assert len(path.parts)==2 and path.parts[0] in {x['title'] for x in group['exercises']},name
+                                pack8_member(name,z.read(name))
                 if seventh:
                     assert group['assetsLabel']=='Скачать стартовый комплект'
                     g=pack_file(group['assetsPath'],'.zip')
@@ -362,7 +413,7 @@ if pack_dir.exists():
                         fixtures={f:z.read(f'Учебные HTML/{f}') for f in HTML_FIXTURES}
                         for filename,data in fixtures.items(): plain_fixture(filename,data)
                 task=pack_file(group['taskPath'],'.md')
-                if web or fifth or sixth or seventh: assert group['intro']==task.read_text('utf-8-sig').split('\n## 01. ',1)[0].partition('\n')[2].strip()
+                if web or fifth or sixth or seventh or eighth: assert group['intro']==task.read_text('utf-8-sig').split('\n## 01. ',1)[0].partition('\n')[2].strip()
                 assert group['taskTitle'] in {'Практические задания','Дополнительные задания'}
                 assert group['exercises'] and [{k:v for k,v in x.items() if k in ('title','body')} for x in group['exercises']]==md_parts(task.read_text('utf-8-sig'))
                 for exercise in group['exercises']:
@@ -377,14 +428,19 @@ if pack_dir.exists():
                         ids=[e['title'].split('.',1)[0] for e in group['exercises']]
                         if git_lesson:
                             expected={f'{cid}/{file}' for cid in ids for file in ('Решение.sh','README.md')}
-                        elif sixth or seventh:
+                        elif sixth or seventh or eighth:
                             titles={e['title'] for e in group['exercises']}
-                            expected={f'{cid}/{file}' for cid in titles for file in ('main.py','Условие и запуск.md' if seventh else 'Запуск.md')}
+                            expected={f'{cid}/{file}' for cid in titles for file in ('main.py','Условие и запуск.md' if seventh else 'Условие.md' if eighth else 'Запуск.md')}
                         else:
                             expected={f'{cid}.py' for cid in ids}
                         extra=set(z.namelist())-expected
                         assert z.testzip() is None and expected<=set(z.namelist())
-                        if seventh:
+                        if eighth:
+                            for name in z.namelist():
+                                path=PurePosixPath(name)
+                                assert len(path.parts)==2 and path.parts[0] in titles
+                                pack8_member(name,z.read(name))
+                        elif seventh:
                             for name in z.namelist():
                                 path=PurePosixPath(name)
                                 assert len(path.parts)==2 and path.parts[0] in titles
@@ -402,29 +458,29 @@ if pack_dir.exists():
                             if 'Запуск.txt' in extra: check_text('Запуск.txt',z.read('Запуск.txt'))
                         for i,exercise in enumerate(group['exercises'],1):
                             cid=ids[i-1]
-                            name=f'{cid}/Решение.sh' if git_lesson else exercise['title']+'/main.py' if sixth or seventh else f'{cid}.py'
+                            name=f'{cid}/Решение.sh' if git_lesson else exercise['title']+'/main.py' if sixth or seventh or eighth else f'{cid}.py'
                             code=z.read(name)
                             if git_lesson:
                                 assert exercise.get('solutionLanguage')=='bash'
                                 pack_shell(name,code)
                                 check_text('README.md',z.read(f'{cid}/README.md'))
                             else:
-                                pack_program(name,code,third,fourth,fifth,sixth,seventh)
-                                if seventh and 'previewPath' in exercise:
+                                pack_program(name,code,third,fourth,fifth,sixth,seventh,eighth)
+                                if (seventh or eighth) and 'previewPath' in exercise:
                                     result=sorted(x for x in z.namelist() if x.startswith(exercise['title']+'/') and x.endswith('.png'))
                                     assert result and z.read(result[0])==pack_file(exercise['previewPath'],'.png').read_bytes()
                             assert exercise.get('solution')==code.decode('utf-8-sig'), name
                 else:
                     assert not any('solution' in x for x in group['exercises'])
             for project in lesson_pack.get('projects',[]):
-                assert set(project)-{'previewPath'}-({'starterPath'} if seventh else set())-({'solutionLanguage'} if git_lesson else set())=={'title','body','taskPath','projectPath','solution'}
+                assert set(project)-{'previewPath'}-({'starterPath'} if seventh or eighth else set())-({'solutionLanguage'} if git_lesson else set())=={'title','body','taskPath','projectPath','solution'}
                 preview=pack_preview(project)
                 task=pack_file(project['taskPath'],'.md')
                 assert (project['title'],project['body'])==strip_title(task.read_text('utf-8-sig'))
                 f=pack_file(project['projectPath'],'.zip')
                 pack_archives.add(f)
                 pack_counts['projects']+=1
-                if seventh:
+                if seventh or eighth and 'starterPath' in project:
                     starter=pack_file(project['starterPath'],'.zip')
                     pack_archives.add(starter)
                     with ZipFile(starter) as z:
@@ -433,10 +489,10 @@ if pack_dir.exists():
                         assert z.read('Задание.md')==task.read_bytes()
                         for name in z.namelist():
                             assert PurePosixPath(name).name==name
-                            pack7_member(name,z.read(name))
+                            (pack8_member if eighth else pack7_member)(name,z.read(name))
                 with ZipFile(f) as z:
                     unique(z.namelist())
-                    entry_script='Решение.sh' if git_lesson else 'main.py' if third or fourth or fifth or sixth or seventh else 'solution.py'
+                    entry_script='Решение.sh' if git_lesson else 'main.py' if third or fourth or fifth or sixth or seventh or eighth else 'solution.py'
                     members={'Задание.md',entry_script,'README.md'}
                     if third and lesson_id=='python-lesson-11':
                         members.update({'festival.html','requirements.txt'})
@@ -445,6 +501,11 @@ if pack_dir.exists():
                     if fourth and 'Зависимости.md' in z.namelist():
                         members.add('Зависимости.md')
                         check_text('Зависимости.md',z.read('Зависимости.md'))
+                    if eighth:
+                        extras=set(z.namelist())-members
+                        assert extras<= {'data.csv','weather.csv','requirements.txt','Результат.png','Пример_report.csv','Пример_report.txt'}
+                        for name in extras: pack8_member(name,z.read(name))
+                        members.update(extras)
                     if seventh:
                         extras=set(z.namelist())-members
                         assert extras<= {'webapp.py','gui.py','bot_adapter.py','settings.example.txt','Диалог.md','production.xlsx','report.xlsx','report.docx','report.pdf','Результат.png','report_предпросмотр.png','requirements.txt','Вывод.txt'}
@@ -455,9 +516,9 @@ if pack_dir.exists():
                         assert extras<={'Результат.gif','requirements.txt','sessions.txt','readings.txt'},extras
                         for filename in extras: pack6_attachment(filename,z.read(filename))
                         members.update(extras)
-                    if preview: members.add(preview.name if sixth or seventh else 'Результат.png')
+                    if preview: members.add(preview.name if sixth or seventh or eighth else 'Результат.png')
                     assert z.testzip() is None and set(z.namelist())==members
-                    if preview: assert z.read(preview.name if sixth or seventh else 'Результат.png')==preview.read_bytes()
+                    if preview: assert z.read(preview.name if sixth or seventh or eighth else 'Результат.png')==preview.read_bytes()
                     assert z.read('Задание.md')==task.read_bytes()
                     check_text('README.md',z.read('README.md'))
                     code=z.read(entry_script)
@@ -465,7 +526,7 @@ if pack_dir.exists():
                         assert project.get('solutionLanguage')=='bash'
                         pack_shell(entry_script,code)
                     else:
-                        pack_program(entry_script,code,third,fourth,fifth,sixth,seventh)
+                        pack_program(entry_script,code,third,fourth,fifth,sixth,seventh,eighth)
                     assert project['solution']==code.decode('utf-8-sig')
             if 'check' in lesson_pack:
                 check=lesson_pack['check']

@@ -77,7 +77,7 @@ npm test
 продолжают открывать соответствующий раздел.
 
 Девять уроков первых двух блоков Python читают карточки из
-`public-content/lesson-packs/block-01.json`, `block-02.json`, `block-03.json`, `block-04.json`, `block-05.json`, `block-06.json` и `block-07.json`. Условия и решения
+`public-content/lesson-packs/block-01.json`, `block-02.json`, `block-03.json`, `block-04.json`, `block-05.json`, `block-06.json`, `block-07.json` и `block-08.json`. Условия и решения
 берутся только из утверждённых комплектов. Код показывается по нажатию,
 не запускается сам и остаётся доступен в исходных ZIP. Изображения и GIF отображаются только
 из проверенных локальных файлов.
