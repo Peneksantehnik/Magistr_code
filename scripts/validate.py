@@ -61,7 +61,9 @@ for l in lessons:
     assert l['status'] in ('confirmed','provisional','enrichment')
 valid_demo={'external':{'prior-practical-check','prior-practical-route'},
             'pyodide':{'verified-pyodide-console','requires-integration-test'},'local':{'verified-cpython'}}
-archives, demos, public = set(), {}, set()
+archives, demos = set(), {}
+public={p/'data'/(n+'.json') for n in ('courses','categories','lessons','materials')}
+public.update(local(c['icon']) for c in courses if c.get('icon'))
 for a in materials:
     cid,k=a['courseId'],a['id']
     assert cid in C and re.fullmatch(r'[a-z][a-z0-9-]*-[0-9]{4}',k) and re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',a['slug']), k
@@ -73,13 +75,14 @@ for a in materials:
     assert a['duration']['bucket'] in ('up-to-5','5-15','15-30','30-60','one-lesson','multi-lesson')
     link(a['source']['url'])
     for path in a.get('solutionPaths',[])+a.get('downloadFiles',[]):
-        local(path)
+        public.add(local(path))
         if path.endswith('.zip'): archives.add(p/path)
     for field in ('path','mediaLicensePath'):
-        if field in a['license']: local(a['license'][field])
+        if field in a['license']: public.add(local(a['license'][field]))
     pr=a['preview']
     if pr['type']=='text': assert pr['text'].strip()
     else: assert pr['type'] in ('image','audio','video') and local(pr['path']) and pr['alt']
+    if 'path' in pr: public.add(local(pr['path']))
     d=a['demo']
     assert d['status'] in valid_demo[d['type']],k
     if d['type']=='external':
@@ -94,6 +97,7 @@ for a in materials:
     assert task.startswith('# '+a['title']) and a['taskPath'] not in a['solutionPaths']
     assert all(local(path).parent==root for path in a['solutionPaths']+a['downloadFiles'])
     source=local(d['path'])
+    public.update((local(a['taskPath']),local(a['instructionsPath']),source))
     assert source.parent==root
     if d['type']=='pyodide':
         assert d['entryPolicy']=='trusted-catalog-only' and source.name=='demo.py'
@@ -123,6 +127,7 @@ for f in p.rglob('*'):
                 assert not forbidden(name) and PurePosixPath(name).name==name and '\\' not in name
                 assert name.endswith(('.py','.json','.md','.txt','.xml','.csv'))
                 check_text(name,z.read(name))
+                if name!='README.md': public.add(f.with_name(name))
                 assert z.read(name)==f.with_name('instructions.md' if name=='README.md' else name).read_bytes(),(f,name)
             for item in f.parent.glob('*'):
                 if item.suffix in ('.txt','.csv','.json','.xml'): assert item.name in z.namelist()
@@ -132,6 +137,8 @@ for f in p.rglob('*'):
             for url in re.findall(r'\]\(([^)]+)\)',f.read_text('utf8')):
                 if not url.startswith(('https://','#')):
                     local(str(f.parent.relative_to(p)/url.split('#')[0]))
+unlisted={f for f in p.rglob('*') if f.is_file()}-public
+assert not unlisted, f'Files not in public catalog or project downloads: {unlisted}'
 approved=json.loads(Path('src/runner/approved.json').read_text())
 assert all(demos[k]==v for k,v in approved.items()),'Changed demo requires a new browser test'
 py=[m for m in materials if m['courseId']=='python']
