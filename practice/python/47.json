@@ -1,0 +1,61 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-47",
+  "tasks": [
+    {
+      "id": "py-47-01",
+      "title": "Карточка книги",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "Классы",
+        "переменные",
+        "функции",
+        "классы",
+        "input",
+        "int"
+      ],
+      "statement": "Создайте класс Book с полями title и pages. По названию и числу страниц выведите через пробел поля экземпляра. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "class Book:\n\n    def __init__(self, title, pages):\n        self.title = title\n        self.pages = pages\nbook = Book(input(), int(input()))\nprint(book.title, book.pages)\n",
+      "cases": [
+        {
+          "input": "Мир\n140",
+          "output": "Мир 140"
+        },
+        {
+          "input": "А\n1",
+          "output": "А 1"
+        }
+      ]
+    },
+    {
+      "id": "py-47-02",
+      "title": "Два независимых счётчика",
+      "level": 4,
+      "minutes": 22,
+      "knowledge": [
+        "Классы",
+        "переменные",
+        "условия",
+        "цикл for",
+        "функции",
+        "классы",
+        "input"
+      ],
+      "statement": "Создайте класс Counter с методом add. Два экземпляра стартуют с нуля. Строка из A и B обозначает нажатия. Выведите счёт A и B. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "class Counter:\n\n    def __init__(self):\n        self.value = 0\n\n    def add(self):\n        self.value += 1\na = Counter()\nb = Counter()\nfor key in input():\n    if key == 'A':\n        a.add()\n    else:\n        b.add()\nprint(a.value, b.value)\n",
+      "cases": [
+        {
+          "input": "AABA",
+          "output": "3 1"
+        },
+        {
+          "input": "BBB",
+          "output": "0 3"
+        }
+      ]
+    }
+  ]
+}

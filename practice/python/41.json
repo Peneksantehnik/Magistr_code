@@ -1,0 +1,63 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-41",
+  "tasks": [
+    {
+      "id": "py-41-01",
+      "title": "Кнопки выбора",
+      "level": 2,
+      "minutes": 5,
+      "knowledge": [
+        "Telegram-bot",
+        "переменные",
+        "словари",
+        "input",
+        "get"
+      ],
+      "statement": "Локально обработайте нажатие кнопки бота по строке данных. Для topic:1 покажите «Ввод», для topic:2 «Условия», иначе «Нет темы». Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "buttons = {'topic:1': 'Ввод', 'topic:2': 'Условия'}\nprint(buttons.get(input(), 'Нет темы'))\n",
+      "cases": [
+        {
+          "input": "topic:2",
+          "output": "Условия"
+        },
+        {
+          "input": "topic:5",
+          "output": "Нет темы"
+        }
+      ]
+    },
+    {
+      "id": "py-41-02",
+      "title": "Память чатов",
+      "level": 4,
+      "minutes": 12,
+      "knowledge": [
+        "Telegram-bot",
+        "переменные",
+        "выражения",
+        "цикл for",
+        "словари",
+        "input",
+        "int",
+        "range",
+        "get",
+        "split"
+      ],
+      "statement": "Смоделируйте N сообщений. Каждая строка — вымышленный номер чата и команда + или reset через пробел. Для каждого чата отдельно считайте плюсы с нуля, reset обнуляет. Печатайте новый счёт после каждого сообщения. N ≥ 1. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "chats = {}\nfor i in range(int(input())):\n    chat, cmd = input().split()\n    chats[chat] = 0 if cmd == 'reset' else chats.get(chat, 0) + 1\n    print(chats[chat])\n",
+      "cases": [
+        {
+          "input": "4\n1 +\n2 +\n1 +\n1 reset",
+          "output": "1\n1\n2\n0"
+        },
+        {
+          "input": "1\n5 reset",
+          "output": "0"
+        }
+      ]
+    }
+  ]
+}

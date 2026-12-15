@@ -1,0 +1,44 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-22",
+  "tasks": [
+    {
+      "id": "py-22-01",
+      "title": "Мини-приложение «Длина»",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "Самостоятельный проект–приложение",
+        "переменные",
+        "функции",
+        "len",
+        "get"
+      ],
+      "statement": "В окне Tkinter по кнопке «Измерить» покажите длину текста из поля ввода вместе с пробелами.",
+      "mode": "local",
+      "solution": "import tkinter as tk\nroot = tk.Tk()\nfield = tk.Entry(root)\nfield.pack()\nout = tk.Label(root)\nout.pack()\n\ndef measure():\n    out.config(text=str(len(field.get())))\ntk.Button(root, text='Измерить', command=measure).pack()\nroot.mainloop()\n",
+      "expected": "Для строки «дом 1» метка показывает 5."
+    },
+    {
+      "id": "py-22-02",
+      "title": "Оконный конвертер",
+      "level": 4,
+      "minutes": 23,
+      "knowledge": [
+        "Самостоятельный проект–приложение",
+        "переменные",
+        "выражения",
+        "условия",
+        "логические операторы",
+        "функции",
+        "int",
+        "len",
+        "get"
+      ],
+      "statement": "В окне Tkinter по кнопке «Перевести» преобразуйте целые неотрицательные минуты в часы и остаток минут. При другом вводе покажите «Ошибка».",
+      "mode": "local",
+      "solution": "import tkinter as tk\nroot = tk.Tk()\ne = tk.Entry(root)\ne.pack()\nout = tk.Label(root)\nout.pack()\n\ndef convert():\n    s = e.get()\n    if s.isdecimal() and len(s) <= 9:\n        n = int(s)\n        out.config(text=f'{n // 60} ч {n % 60} мин')\n    else:\n        out.config(text='Ошибка')\ntk.Button(root, text='Перевести', command=convert).pack()\nroot.mainloop()\n",
+      "expected": "Ввод 125 даёт «2 ч 5 мин». Допускается от 1 до 9 десятичных цифр."
+    }
+  ]
+}

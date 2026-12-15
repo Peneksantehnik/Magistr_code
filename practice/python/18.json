@@ -1,0 +1,69 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-18",
+  "tasks": [
+    {
+      "id": "py-18-01",
+      "title": "Короткая история",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "Git: Cистема контроля версий",
+        "переменные",
+        "выражения",
+        "цикл for",
+        "списки",
+        "input",
+        "int",
+        "range",
+        "append",
+        "split"
+      ],
+      "statement": "Сымитируйте git log --oneline. Даны N записей от старых к новым, каждая содержит длинный хеш и сообщение через пробел. Напечатайте записи в обратном порядке, оставив 7 символов хеша. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "rows = []\nfor i in range(int(input())):\n    h, msg = input().split(' ', 1)\n    rows.append(h[:7] + ' ' + msg)\nfor row in reversed(rows):\n    print(row)\n",
+      "cases": [
+        {
+          "input": "2\n123456789 Начало\nabcdef123 Добавлен тест",
+          "output": "abcdef1 Добавлен тест\n1234567 Начало"
+        },
+        {
+          "input": "1\n01234567 Старт",
+          "output": "0123456 Старт"
+        }
+      ]
+    },
+    {
+      "id": "py-18-02",
+      "title": "План фиксации",
+      "level": 4,
+      "minutes": 11,
+      "knowledge": [
+        "Git: Cистема контроля версий",
+        "переменные",
+        "выражения",
+        "логические операторы",
+        "input",
+        "join",
+        "split"
+      ],
+      "statement": "Даны строки имён изменённых и подготовленных файлов через пробел. В первой строке ответа выведите отсортированные подготовленные имена, во второй — какие изменённые ещё нужно добавить. Пустую группу обозначьте «-». Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "changed = set(input().split())\nstaged = set(input().split())\nprint(' '.join(sorted(staged)) or '-')\nprint(' '.join(sorted(changed - staged)) or '-')\n",
+      "cases": [
+        {
+          "input": "b a c\nc a",
+          "output": "a c\nb"
+        },
+        {
+          "input": "a\na",
+          "output": "a\n-"
+        },
+        {
+          "input": "a\n",
+          "output": "-\na"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-31",
+  "tasks": [
+    {
+      "id": "py-31-01",
+      "title": "Границы расписания",
+      "level": 2,
+      "minutes": 6,
+      "knowledge": [
+        "Диапазоны",
+        "переменные",
+        "выражения",
+        "input",
+        "int",
+        "range"
+      ],
+      "statement": "Введите начало, конец и положительный шаг. Выведите все отметки от начала до конца включительно через пробел, начало не больше конца. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "a = int(input())\nb = int(input())\nstep = int(input())\nprint(*range(a, b + 1, step))\n",
+      "cases": [
+        {
+          "input": "2\n13\n4",
+          "output": "2 6 10"
+        },
+        {
+          "input": "1\n1\n2",
+          "output": "1"
+        }
+      ]
+    },
+    {
+      "id": "py-31-02",
+      "title": "Общий такт",
+      "level": 4,
+      "minutes": 12,
+      "knowledge": [
+        "Диапазоны",
+        "переменные",
+        "выражения",
+        "логические операторы",
+        "input",
+        "int",
+        "range",
+        "join"
+      ],
+      "statement": "В интервале от 1 до N два сигнала звучат с периодами a и b начиная на соответствующем периоде. Ввод N,a,b положительные. Покажите совпадения или «нет». Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "n = int(input())\na = int(input())\nb = int(input())\nhits = [str(i) for i in range(a, n + 1, a) if i in range(b, n + 1, b)]\nprint(' '.join(hits) or 'нет')\n",
+      "cases": [
+        {
+          "input": "24\n4\n6",
+          "output": "12 24"
+        },
+        {
+          "input": "5\n3\n4",
+          "output": "нет"
+        }
+      ]
+    }
+  ]
+}

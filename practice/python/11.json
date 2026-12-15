@@ -1,0 +1,690 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-11",
+  "tasks": [
+    {
+      "id": "py-11-01",
+      "title": "Заголовки новостей",
+      "level": 1,
+      "minutes": 3,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "input",
+        "count"
+      ],
+      "statement": "Примите строку HTML и посчитайте точные вхождения <h2>. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "h = input()\nprint(h.count('<h2>'))\n",
+      "cases": [
+        {
+          "input": "<h2>A</h2><h2>B</h2>",
+          "output": "2"
+        },
+        {
+          "input": "<h1>A</h1>",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-11-02",
+      "title": "Виджеты",
+      "level": 1,
+      "minutes": 3,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "input",
+        "len"
+      ],
+      "statement": "Выведите длину исходного фрагмента HTML в символах, включая пробелы и теги. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "html = input()\nsize = len(html)\nprint(size)\n",
+      "cases": [
+        {
+          "input": "<b>Да</b>",
+          "output": "9"
+        },
+        {
+          "input": "",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-11-03",
+      "title": "Иллюстрации статьи",
+      "level": 1,
+      "minutes": 3,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "input",
+        "count"
+      ],
+      "statement": "Сколько изображений начинается с фрагмента «<img » с пробелом? Тег без атрибутов не учитывайте. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "s = input()\nprint(s.count('<img '))\n",
+      "cases": [
+        {
+          "input": "<img src=\"a\"><img>",
+          "output": "1"
+        },
+        {
+          "input": "текст",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-11-04",
+      "title": "Рубрика",
+      "level": 1,
+      "minutes": 3,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "input",
+        "count"
+      ],
+      "statement": "Введите HTML и отдельной строкой непустое слово. Посчитайте его точные вхождения с учётом регистра во всём исходнике. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "page = input()\nkey = input()\nprint(page.count(key))\n",
+      "cases": [
+        {
+          "input": "<p>Код код код</p>\nкод",
+          "output": "2"
+        },
+        {
+          "input": "<br>\nabc",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-11-05",
+      "title": "Конец таблицы",
+      "level": 1,
+      "minutes": 4,
+      "knowledge": [
+        "теги HTML",
+        "условия",
+        "input",
+        "count"
+      ],
+      "statement": "Есть ли в строке хотя бы один закрывающий тег таблицы </table>? Ответьте «да» или «нет». Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "if input().count('</table>'):\n    print('да')\nelse:\n    print('нет')\n",
+      "cases": [
+        {
+          "input": "<table></table>",
+          "output": "да"
+        },
+        {
+          "input": "<table>",
+          "output": "нет"
+        }
+      ]
+    },
+    {
+      "id": "py-11-06",
+      "title": "Виды списков",
+      "level": 2,
+      "minutes": 5,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "input",
+        "count"
+      ],
+      "statement": "Выведите количества точных тегов <ul> и <ol> в одной строке. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "h = input()\nprint(h.count('<ul>'), h.count('<ol>'))\n",
+      "cases": [
+        {
+          "input": "<ul><ol></ol></ul>",
+          "output": "1 1"
+        },
+        {
+          "input": "<ul>",
+          "output": "1 0"
+        }
+      ]
+    },
+    {
+      "id": "py-11-07",
+      "title": "Глубина заголовков",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "условия",
+        "input",
+        "count"
+      ],
+      "statement": "Из тегов <h1>, <h2>, <h3> укажите наибольший встреченный номер или 0 при отсутствии. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "s = input()\nif s.count('<h3>'):\n    print(3)\nelif s.count('<h2>'):\n    print(2)\nelif s.count('<h1>'):\n    print(1)\nelse:\n    print(0)\n",
+      "cases": [
+        {
+          "input": "<h1><h3>",
+          "output": "3"
+        },
+        {
+          "input": "<h2>",
+          "output": "2"
+        },
+        {
+          "input": "x",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-11-08",
+      "title": "Два регистра",
+      "level": 2,
+      "minutes": 5,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "выражения",
+        "input",
+        "count"
+      ],
+      "statement": "Посчитайте суммарное число точных открывающих тегов <p> и <P>. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "h = input()\nprint(h.count('<p>') + h.count('<P>'))\n",
+      "cases": [
+        {
+          "input": "<P>Hi<p>",
+          "output": "2"
+        },
+        {
+          "input": "<p id=\"a\">",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-11-09",
+      "title": "Ссылки на разделы",
+      "level": 2,
+      "minutes": 5,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "input",
+        "count"
+      ],
+      "statement": "Посчитайте ссылки с точным началом «<a href=\"#». Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "s = input()\nprint(s.count('<a href=\"#'))\n",
+      "cases": [
+        {
+          "input": "<a href=\"#top\"><a href=\"x\">",
+          "output": "1"
+        },
+        {
+          "input": "#top",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-11-10",
+      "title": "Лента товаров",
+      "level": 2,
+      "minutes": 5,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "выражения",
+        "input",
+        "count"
+      ],
+      "statement": "В строке на товар приходится один class=\"item\", у распроданных дополнительно class=\"sold\". Сколько товаров есть в продаже? Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "h = input()\nprint(h.count('class=\"item\"') - h.count('class=\"sold\"'))\n",
+      "cases": [
+        {
+          "input": "<b class=\"item\"><i class=\"sold\">",
+          "output": "0"
+        },
+        {
+          "input": "<b class=\"item\">",
+          "output": "1"
+        }
+      ]
+    },
+    {
+      "id": "py-11-11",
+      "title": "Два источника",
+      "level": 3,
+      "minutes": 12,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "условия",
+        "input",
+        "count"
+      ],
+      "statement": "Вводятся два фрагмента. Где больше точных тегов <article>? Ответ 1, 2 или 0 при равенстве. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "a = input().count('<article>')\nb = input().count('<article>')\nif a > b:\n    print(1)\nelif b > a:\n    print(2)\nelse:\n    print(0)\n",
+      "cases": [
+        {
+          "input": "<article>\nтекст",
+          "output": "1"
+        },
+        {
+          "input": "x\ny",
+          "output": "0"
+        },
+        {
+          "input": "x\n<article>",
+          "output": "2"
+        }
+      ]
+    },
+    {
+      "id": "py-11-12",
+      "title": "Вычитаем разметку",
+      "level": 3,
+      "minutes": 7,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "выражения",
+        "input",
+        "len",
+        "count"
+      ],
+      "statement": "Строка состоит из текста и тегов <b>, </b>. Посчитайте длину текста без тегов. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "s = input()\nprint(len(s) - 3 * s.count('<b>') - 4 * s.count('</b>'))\n",
+      "cases": [
+        {
+          "input": "<b>Я</b> тут",
+          "output": "5"
+        },
+        {
+          "input": "abc",
+          "output": "3"
+        }
+      ]
+    },
+    {
+      "id": "py-11-13",
+      "title": "Проверка абзацев",
+      "level": 3,
+      "minutes": 7,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "выражения",
+        "input",
+        "count"
+      ],
+      "statement": "На сколько больше открытий <p>, чем закрытий </p>? Отрицательный ответ допустим. Порядок тегов не проверяйте. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "s = input()\nprint(s.count('<p>') - s.count('</p>'))\n",
+      "cases": [
+        {
+          "input": "<p>A<p>B</p>",
+          "output": "1"
+        },
+        {
+          "input": "</p>",
+          "output": "-1"
+        }
+      ]
+    },
+    {
+      "id": "py-11-14",
+      "title": "Элемент по имени",
+      "level": 3,
+      "minutes": 7,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "выражения",
+        "input",
+        "count"
+      ],
+      "statement": "Вводятся HTML и имя тега без скобок. Подсчитайте точные открытия без атрибутов и закрытия этого тега. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "s = input()\ntag = input()\nprint(s.count('<' + tag + '>'), s.count('</' + tag + '>'))\n",
+      "cases": [
+        {
+          "input": "<i>а</i><i>\ni",
+          "output": "2 1"
+        },
+        {
+          "input": "<br>\nb",
+          "output": "0 0"
+        }
+      ]
+    },
+    {
+      "id": "py-11-15",
+      "title": "Маркеры пагинации",
+      "level": 3,
+      "minutes": 11,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "условия",
+        "input",
+        "count"
+      ],
+      "statement": "Если есть rel=\"next\", выведите «дальше», если только rel=\"prev\" — «конец», при отсутствии обоих — «одна». Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "s = input()\nif s.count('rel=\"next\"'):\n    print('дальше')\nelif s.count('rel=\"prev\"'):\n    print('конец')\nelse:\n    print('одна')\n",
+      "cases": [
+        {
+          "input": "rel=\"prev\" rel=\"next\"",
+          "output": "дальше"
+        },
+        {
+          "input": "rel=\"prev\"",
+          "output": "конец"
+        },
+        {
+          "input": "<p>",
+          "output": "одна"
+        }
+      ]
+    },
+    {
+      "id": "py-11-16",
+      "title": "Пустые подписи",
+      "level": 4,
+      "minutes": 10,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "выражения",
+        "input",
+        "count"
+      ],
+      "statement": "Каждый <img с пробелом может иметь ровно один атрибут alt в двойных кавычках или ни одного. Иных alt нет. Посчитайте отдельно отсутствующие и пустые подписи. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "h = input()\nimages = h.count('<img ')\nprint(images - h.count(' alt=\"'), h.count(' alt=\"\"'))\n",
+      "cases": [
+        {
+          "input": "<img src=\"a\"><img alt=\"\">",
+          "output": "1 1"
+        },
+        {
+          "input": "<img alt=\"Лес\">",
+          "output": "0 0"
+        }
+      ]
+    },
+    {
+      "id": "py-11-17",
+      "title": "Один главный заголовок",
+      "level": 4,
+      "minutes": 12,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "условия",
+        "логические операторы",
+        "input",
+        "count"
+      ],
+      "statement": "Страница проходит проверку, если <h1> и </h1> встречаются ровно по разу и нет <h1></h1>. Проверяйте только эти признаки. Ответьте «годно» или «правка». Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "s = input()\nif s.count('<h1>') == 1 and s.count('</h1>') == 1 and (not s.count('<h1></h1>')):\n    print('годно')\nelse:\n    print('правка')\n",
+      "cases": [
+        {
+          "input": "<h1>А</h1>",
+          "output": "годно"
+        },
+        {
+          "input": "<h1></h1>",
+          "output": "правка"
+        },
+        {
+          "input": "<h1><h1>",
+          "output": "правка"
+        }
+      ]
+    },
+    {
+      "id": "py-11-18",
+      "title": "Доля локальных ссылок",
+      "level": 4,
+      "minutes": 14,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "выражения",
+        "условия",
+        "input",
+        "count"
+      ],
+      "statement": "Ссылки начинаются с href=\" и бывают только локальными или с https://. Выведите целый процент локальных с округлением вниз, без ссылок — 0. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "s = input()\nall_links = s.count('href=\"')\nremote = s.count('href=\"https://')\nif all_links:\n    print((all_links - remote) * 100 // all_links)\nelse:\n    print(0)\n",
+      "cases": [
+        {
+          "input": "href=\"a\" href=\"https://a\" href=\"b\"",
+          "output": "66"
+        },
+        {
+          "input": "нет",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-11-19",
+      "title": "Смена шаблона",
+      "level": 4,
+      "minutes": 13,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "выражения",
+        "условия",
+        "input",
+        "count"
+      ],
+      "statement": "По двум снимкам сравните количество элементов с class=\"card\". При падении более чем вдвое выведите «проверить», иначе изменение со знаком минус при убыли. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "a = input().count('class=\"card\"')\nb = input().count('class=\"card\"')\nif 2 * b < a:\n    print('проверить')\nelse:\n    print(b - a)\n",
+      "cases": [
+        {
+          "input": "class=\"card\" class=\"card\"\nclass=\"card\"",
+          "output": "-1"
+        },
+        {
+          "input": "class=\"card\"\nнет",
+          "output": "проверить"
+        }
+      ]
+    },
+    {
+      "id": "py-11-20",
+      "title": "Стоимость текста",
+      "level": 4,
+      "minutes": 10,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "выражения",
+        "input",
+        "len",
+        "count"
+      ],
+      "statement": "Есть только текст и сущности &amp; и &lt;, каждая занимает один видимый символ. Определите длину после отображения. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "s = input()\nprint(len(s) - 4 * s.count('&amp;') - 3 * s.count('&lt;'))\n",
+      "cases": [
+        {
+          "input": "A&amp;B&lt;C",
+          "output": "5"
+        },
+        {
+          "input": "&lt;&lt;",
+          "output": "2"
+        }
+      ]
+    },
+    {
+      "id": "py-11-21",
+      "title": "Загрузка галереи",
+      "level": 4,
+      "minutes": 11,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "выражения",
+        "input",
+        "int",
+        "max",
+        "count"
+      ],
+      "statement": "Точный тег <picture> означает одну картинку. Каждая весит 120 КБ, первая уже в кеше. По HTML и лимиту КБ выведите необходимый трафик и превышение (минимум 0). Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "n = input().count('<picture>')\nlimit = int(input())\nsize = max(n - 1, 0) * 120\nprint(size, max(size - limit, 0))\n",
+      "cases": [
+        {
+          "input": "<picture><picture><picture>\n200",
+          "output": "240 40"
+        },
+        {
+          "input": "пусто\n0",
+          "output": "0 0"
+        }
+      ]
+    },
+    {
+      "id": "py-11-22",
+      "title": "Слово в рубриках",
+      "level": 4,
+      "minutes": 11,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "выражения",
+        "input",
+        "min",
+        "count"
+      ],
+      "statement": "Вводятся заголовок, текст, непустой запрос. Вхождение в заголовок даёт 5 баллов за раз, в текст — 1, но за текст не больше 10. Выведите рейтинг. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "title = input()\nbody = input()\nq = input()\nprint(5 * title.count(q) + min(10, body.count(q)))\n",
+      "cases": [
+        {
+          "input": "Код\nКод и Код\nКод",
+          "output": "7"
+        },
+        {
+          "input": "а\nаааааааааааа\nа",
+          "output": "15"
+        }
+      ]
+    },
+    {
+      "id": "py-11-23",
+      "title": "Строки таблицы",
+      "level": 4,
+      "minutes": 16,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "выражения",
+        "условия",
+        "input",
+        "int",
+        "count"
+      ],
+      "statement": "По HTML и числу столбцов k>0 проверьте, соответствует ли общее число <td> количеству <tr> при k ячейках в строке. Напечатайте «ровно», «лишних» или «не хватает» с величиной отклонения для двух последних. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "s = input()\nk = int(input())\nd = s.count('<td>') - s.count('<tr>') * k\nif d == 0:\n    print('ровно')\nelif d > 0:\n    print('лишних', d)\nelse:\n    print('не хватает', -d)\n",
+      "cases": [
+        {
+          "input": "<tr><td>\n2",
+          "output": "не хватает 1"
+        },
+        {
+          "input": "<tr><td>\n1",
+          "output": "ровно"
+        },
+        {
+          "input": "<td>\n2",
+          "output": "лишних 1"
+        }
+      ]
+    },
+    {
+      "id": "py-11-24",
+      "title": "Метки языка",
+      "level": 4,
+      "minutes": 18,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "условия",
+        "логические операторы",
+        "input",
+        "count"
+      ],
+      "statement": "Посчитайте точные lang=\"ru\" и lang=\"en\". Выведите «оба», «ru», «en» или «нет» в зависимости от присутствия. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "h = input()\nr = h.count('lang=\"ru\"')\ne = h.count('lang=\"en\"')\nif r and e:\n    print('оба')\nelif r:\n    print('ru')\nelif e:\n    print('en')\nelse:\n    print('нет')\n",
+      "cases": [
+        {
+          "input": "lang=\"ru\" lang=\"en\"",
+          "output": "оба"
+        },
+        {
+          "input": "<p>",
+          "output": "нет"
+        },
+        {
+          "input": "lang=\"ru\"",
+          "output": "ru"
+        },
+        {
+          "input": "lang=\"en\"",
+          "output": "en"
+        }
+      ]
+    },
+    {
+      "id": "py-11-25",
+      "title": "Длина выдачи",
+      "level": 4,
+      "minutes": 13,
+      "knowledge": [
+        "теги HTML",
+        "переменные",
+        "выражения",
+        "условия",
+        "input",
+        "int",
+        "count"
+      ],
+      "statement": "На полной странице 10 карточек <item>. Введите номер последней страницы от 1 и её исходник. Выведите общее число карточек и номер следующей страницы, если последняя полная. Иначе вторым числом 0. Работайте с исходным текстом без загрузки страницы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "page = int(input())\nn = input().count('<item>')\nnext_page = 0\nif n == 10:\n    next_page = page + 1\nprint((page - 1) * 10 + n, next_page)\n",
+      "cases": [
+        {
+          "input": "3\n<item><item>",
+          "output": "22 0"
+        },
+        {
+          "input": "1\n<item><item><item><item><item><item><item><item><item><item>",
+          "output": "10 2"
+        }
+      ]
+    }
+  ]
+}

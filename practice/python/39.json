@@ -1,0 +1,39 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-39",
+  "tasks": [
+    {
+      "id": "py-39-01",
+      "title": "Игровая кнопка",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "Разработка приложений на Python. Создание простых игр",
+        "переменные",
+        "условия",
+        "функции"
+      ],
+      "statement": "Сделайте мини-игру Tkinter. На кнопке сначала 0. При каждом нажатии счёт увеличивается на один. После пяти кликов вместо числа покажите «Финиш» и отключите кнопку.",
+      "mode": "local",
+      "solution": "import tkinter as tk\nroot = tk.Tk()\nscore = 0\n\ndef click():\n    global score\n    score += 1\n    if score == 5:\n        button.config(text='Финиш', state='disabled')\n    else:\n        button.config(text=str(score))\nbutton = tk.Button(root, text='0', command=click)\nbutton.pack()\nroot.mainloop()\n",
+      "expected": "Пятый клик завершает игру."
+    },
+    {
+      "id": "py-39-02",
+      "title": "Ловля цели",
+      "level": 4,
+      "minutes": 25,
+      "knowledge": [
+        "Разработка приложений на Python. Создание простых игр",
+        "переменные",
+        "выражения",
+        "условия",
+        "функции"
+      ],
+      "statement": "Создайте в Tkinter окно с полем 200×200. Попадание щелчком в круг радиуса 15 с центром (40,40) переносит цель в (160,160), следующее возвращает её. Промах ничего не меняет. В заголовке показывайте число попаданий.",
+      "mode": "local",
+      "solution": "import tkinter as tk\nroot = tk.Tk()\ncanvas = tk.Canvas(root, width=200, height=200)\ncanvas.pack()\nscore = 0\n\ndef draw():\n    global center\n    center = 40 if score % 2 == 0 else 160\n    canvas.delete('all')\n    canvas.create_oval(center - 15, center - 15, center + 15, center + 15, fill='red')\n    root.title(str(score))\n\ndef hit(e):\n    global score\n    if (e.x - center) ** 2 + (e.y - center) ** 2 <= 225:\n        score += 1\n        draw()\ncanvas.bind('<Button-1>', hit)\ndraw()\nroot.mainloop()\n",
+      "expected": "Одна цель меняет положение строго после попадания."
+    }
+  ]
+}

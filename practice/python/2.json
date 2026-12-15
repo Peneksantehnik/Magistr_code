@@ -1,0 +1,556 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-2",
+  "tasks": [
+    {
+      "id": "py-2-01",
+      "title": "Личный привет",
+      "level": 1,
+      "minutes": 3,
+      "knowledge": [
+        "переменные",
+        "input"
+      ],
+      "statement": "Прочитайте имя, выведите «Привет,» и имя через пробел. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "name = input()\nprint('Привет,', name)\n",
+      "cases": [
+        {
+          "input": "Лена",
+          "output": "Привет, Лена"
+        },
+        {
+          "input": "Я",
+          "output": "Привет, Я"
+        }
+      ]
+    },
+    {
+      "id": "py-2-02",
+      "title": "Название команды",
+      "level": 1,
+      "minutes": 3,
+      "knowledge": [
+        "переменные",
+        "input"
+      ],
+      "statement": "Сохраните название в переменной team и выведите его дважды через пробел. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "team = input()\nprint(team, team)\n",
+      "cases": [
+        {
+          "input": "Пик",
+          "output": "Пик Пик"
+        },
+        {
+          "input": "X",
+          "output": "X X"
+        }
+      ]
+    },
+    {
+      "id": "py-2-03",
+      "title": "Длина позывного",
+      "level": 1,
+      "minutes": 3,
+      "knowledge": [
+        "input",
+        "len"
+      ],
+      "statement": "Введите позывной и выведите число символов, включая пробелы. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "print(len(input()))\n",
+      "cases": [
+        {
+          "input": "Кит 7",
+          "output": "5"
+        },
+        {
+          "input": "",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-2-04",
+      "title": "Новое значение",
+      "level": 1,
+      "minutes": 3,
+      "knowledge": [
+        "переменные",
+        "выражения"
+      ],
+      "statement": "В начале счёт равен 8. Прибавьте 3, сохранив результат в той же переменной, и выведите его.",
+      "mode": "console",
+      "solution": "score = 8\nscore = score + 3\nprint(score)\n",
+      "cases": [
+        {
+          "input": "",
+          "output": "11"
+        }
+      ]
+    },
+    {
+      "id": "py-2-05",
+      "title": "Что прочитал Python",
+      "level": 1,
+      "minutes": 3,
+      "knowledge": [
+        "переменные",
+        "input"
+      ],
+      "statement": "Покажите тип введённого значения, даже если пользователь набрал цифры. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "value = input()\nprint(type(value))\n",
+      "cases": [
+        {
+          "input": "123",
+          "output": "<class 'str'>"
+        },
+        {
+          "input": "да",
+          "output": "<class 'str'>"
+        }
+      ]
+    },
+    {
+      "id": "py-2-06",
+      "title": "Почтовый ящик",
+      "level": 2,
+      "minutes": 5,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "input"
+      ],
+      "statement": "Введите логин и домен на отдельных строках. Соберите адрес с символом @ без пробелов. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "user = input()\ndomain = input()\nprint(user + '@' + domain)\n",
+      "cases": [
+        {
+          "input": "max\nexample.org",
+          "output": "max@example.org"
+        },
+        {
+          "input": "u\na.ru",
+          "output": "u@a.ru"
+        }
+      ]
+    },
+    {
+      "id": "py-2-07",
+      "title": "Обратные титры",
+      "level": 2,
+      "minutes": 5,
+      "knowledge": [
+        "переменные",
+        "input"
+      ],
+      "statement": "Введите имя и фамилию отдельно. Выведите сначала фамилию, потом имя через пробел. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "first = input()\nlast = input()\nprint(last, first)\n",
+      "cases": [
+        {
+          "input": "Кира\nЛесная",
+          "output": "Лесная Кира"
+        },
+        {
+          "input": "А\nБ",
+          "output": "Б А"
+        }
+      ]
+    },
+    {
+      "id": "py-2-08",
+      "title": "Резервная копия",
+      "level": 2,
+      "minutes": 6,
+      "knowledge": [
+        "переменные",
+        "input"
+      ],
+      "statement": "Прочитайте старое имя файла, сохраните его копию и замените исходное имя новым из ввода. Напечатайте оба по порядку. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "name = input()\nbackup = name\nname = input()\nprint(backup, name)\n",
+      "cases": [
+        {
+          "input": "a.py\nb.py",
+          "output": "a.py b.py"
+        },
+        {
+          "input": "x\nx",
+          "output": "x x"
+        }
+      ]
+    },
+    {
+      "id": "py-2-09",
+      "title": "Исправьте склейку",
+      "level": 2,
+      "minutes": 5,
+      "knowledge": [
+        "переменные",
+        "выражения"
+      ],
+      "statement": "В записи price=\"15\" и print(price+price) получаются четыре цифры. Исправьте тип цены, чтобы получить стоимость двух предметов.",
+      "mode": "console",
+      "solution": "price = 15\nprint(price + price)\n",
+      "cases": [
+        {
+          "input": "",
+          "output": "30"
+        }
+      ]
+    },
+    {
+      "id": "py-2-10",
+      "title": "Площадь с полями",
+      "level": 2,
+      "minutes": 6,
+      "knowledge": [
+        "переменные",
+        "выражения"
+      ],
+      "statement": "Размер открытки 12 на 8 см. Задайте ширину, высоту и поле 1 см по каждому краю. Выведите доступную площадь.",
+      "mode": "console",
+      "solution": "w = 12\nh = 8\nborder = 1\nprint((w - 2 * border) * (h - 2 * border))\n",
+      "cases": [
+        {
+          "input": "",
+          "output": "60"
+        }
+      ]
+    },
+    {
+      "id": "py-2-11",
+      "title": "Строка состояния",
+      "level": 3,
+      "minutes": 7,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "input"
+      ],
+      "statement": "С двух строк прочитайте название песни и исполнителя. Выведите «исполнитель — песня». Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "song = input()\nartist = input()\nprint(artist + ' — ' + song)\n",
+      "cases": [
+        {
+          "input": "Парус\nВолна",
+          "output": "Волна — Парус"
+        },
+        {
+          "input": "X\nY",
+          "output": "Y — X"
+        }
+      ]
+    },
+    {
+      "id": "py-2-12",
+      "title": "Переезд",
+      "level": 3,
+      "minutes": 10,
+      "knowledge": [
+        "переменные",
+        "выражения"
+      ],
+      "statement": "Задайте запасы двух складов 30 и 8. Перенесите 7 со склада 1 на склад 2. Покажите оба остатка и общий запас.",
+      "mode": "console",
+      "solution": "a = 30\nb = 8\nn = 7\na = a - n\nb = b + n\nprint(a, b, a + b)\n",
+      "cases": [
+        {
+          "input": "",
+          "output": "23 15 38"
+        }
+      ]
+    },
+    {
+      "id": "py-2-13",
+      "title": "Код с нулями",
+      "level": 3,
+      "minutes": 7,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "input",
+        "len"
+      ],
+      "statement": "Прочитайте код и перед ним вплотную поставьте префикс ID-. Затем покажите длину готового кода. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "code = 'ID-' + input()\nprint(code)\nprint(len(code))\n",
+      "cases": [
+        {
+          "input": "007",
+          "output": "ID-007\n6"
+        },
+        {
+          "input": "0",
+          "output": "ID-0\n4"
+        }
+      ]
+    },
+    {
+      "id": "py-2-14",
+      "title": "Время заставки",
+      "level": 3,
+      "minutes": 8,
+      "knowledge": [
+        "переменные",
+        "выражения"
+      ],
+      "statement": "Клип длится 18 секунд. Трижды покажите его с паузой в 2 секунды только между повторами. Выведите общее время, задав параметры переменными.",
+      "mode": "console",
+      "solution": "clip = 18\nn = 3\ngap = 2\nprint(n * clip + (n - 1) * gap)\n",
+      "cases": [
+        {
+          "input": "",
+          "output": "58"
+        }
+      ]
+    },
+    {
+      "id": "py-2-15",
+      "title": "Бейдж",
+      "level": 3,
+      "minutes": 9,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "input"
+      ],
+      "statement": "Введите роль и имя. Соберите табличку «[роль] имя», выведите её и на новой строке тип таблички. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "role = input()\nname = input()\nlabel = '[' + role + '] ' + name\nprint(label)\nprint(type(label))\n",
+      "cases": [
+        {
+          "input": "Гид\nАня",
+          "output": "[Гид] Аня\n<class 'str'>"
+        },
+        {
+          "input": "DJ\nZ",
+          "output": "[DJ] Z\n<class 'str'>"
+        }
+      ]
+    },
+    {
+      "id": "py-2-16",
+      "title": "Обмен шкафчиками",
+      "level": 4,
+      "minutes": 13,
+      "knowledge": [
+        "переменные",
+        "input"
+      ],
+      "statement": "С двух строк прочитайте содержимое a и b. Поменяйте значения самих переменных местами и напечатайте a, b. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "a = input()\nb = input()\ntemp = a\na = b\nb = temp\nprint(a, b)\n",
+      "cases": [
+        {
+          "input": "мяч\nзонт",
+          "output": "зонт мяч"
+        },
+        {
+          "input": "k\nk",
+          "output": "k k"
+        }
+      ]
+    },
+    {
+      "id": "py-2-17",
+      "title": "Эстафета",
+      "level": 4,
+      "minutes": 15,
+      "knowledge": [
+        "переменные",
+        "input"
+      ],
+      "statement": "Прочитайте три имени в a, b, c. Передвиньте каждого на позицию вправо по кругу. Выведите обновлённые переменные. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "a = input()\nb = input()\nc = input()\nold = c\nc = b\nb = a\na = old\nprint(a, b, c)\n",
+      "cases": [
+        {
+          "input": "А\nБ\nВ",
+          "output": "В А Б"
+        },
+        {
+          "input": "1\n2\n1",
+          "output": "1 1 2"
+        }
+      ]
+    },
+    {
+      "id": "py-2-18",
+      "title": "Без разделителей",
+      "level": 4,
+      "minutes": 11,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "input",
+        "len"
+      ],
+      "statement": "Введите три слова. Вычислите длину фразы без двух пробелов между словами и с ними. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "a = input()\nb = input()\nc = input()\nprint(len(a + b + c), len(a + ' ' + b + ' ' + c))\n",
+      "cases": [
+        {
+          "input": "Я\nлюблю\nкод",
+          "output": "9 11"
+        },
+        {
+          "input": "a\nb\nc",
+          "output": "3 5"
+        }
+      ]
+    },
+    {
+      "id": "py-2-19",
+      "title": "Метка версии",
+      "level": 4,
+      "minutes": 11,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "input"
+      ],
+      "statement": "Введите основу имени и расширение. Покажите полное имя, а затем имя с суффиксом _v2 перед точкой. Не повторяйте ввод. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "base = input()\next = '.' + input()\nprint(base + ext)\nprint(base + '_v2' + ext)\n",
+      "cases": [
+        {
+          "input": "art\npng",
+          "output": "art.png\nart_v2.png"
+        },
+        {
+          "input": "a.b\npy",
+          "output": "a.b.py\na.b_v2.py"
+        }
+      ]
+    },
+    {
+      "id": "py-2-20",
+      "title": "Двойное отражение",
+      "level": 4,
+      "minutes": 11,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "input"
+      ],
+      "statement": "Введите две разные части узора. Постройте блок из них в прямом и обратном порядке без пробелов. Напечатайте два блока подряд. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "x = input()\ny = input()\nblock = x + y + y + x\nprint(block + block)\n",
+      "cases": [
+        {
+          "input": "<>\n-",
+          "output": "<>--<><>--<>"
+        },
+        {
+          "input": "a\nb",
+          "output": "abbaabba"
+        }
+      ]
+    },
+    {
+      "id": "py-2-21",
+      "title": "Снимок уровня",
+      "level": 4,
+      "minutes": 14,
+      "knowledge": [
+        "переменные",
+        "выражения"
+      ],
+      "statement": "Игрок начинает с 12 очками, удваивает их и сохраняется. Затем теряет 5. Выведите текущий счёт, восстановите сохранение и снова выведите счёт.",
+      "mode": "console",
+      "solution": "points = 12\npoints = points * 2\nsave = points\npoints = points - 5\nprint(points)\npoints = save\nprint(points)\n",
+      "cases": [
+        {
+          "input": "",
+          "output": "19\n24"
+        }
+      ]
+    },
+    {
+      "id": "py-2-22",
+      "title": "Обратная связь",
+      "level": 4,
+      "minutes": 11,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "input",
+        "len"
+      ],
+      "statement": "Введите тему и отзыв. Выведите «тема: отзыв» и сколько символов осталось до лимита 80, считая всю строку. Допустим отрицательный остаток. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "topic = input()\nmsg = topic + ': ' + input()\nprint(msg)\nprint(80 - len(msg))\n",
+      "cases": [
+        {
+          "input": "Звук\nТихо",
+          "output": "Звук: Тихо\n70"
+        },
+        {
+          "input": "Т\n",
+          "output": "Т: \n77"
+        }
+      ]
+    },
+    {
+      "id": "py-2-23",
+      "title": "Движение камеры",
+      "level": 4,
+      "minutes": 17,
+      "knowledge": [
+        "переменные",
+        "выражения"
+      ],
+      "statement": "Камера в точке (4, 7) смещается на 3 вправо и 5 вниз. Выведите новые x и y, затем верните камеру назад с помощью тех же смещений. Ось y направлена вверх.",
+      "mode": "console",
+      "solution": "x = 4\ny = 7\ndx = 3\ndy = -5\nx = x + dx\ny = y + dy\nprint(x, y)\nx = x - dx\ny = y - dy\nprint(x, y)\n",
+      "cases": [
+        {
+          "input": "",
+          "output": "7 2\n4 7"
+        }
+      ]
+    },
+    {
+      "id": "py-2-24",
+      "title": "Рост колонии",
+      "level": 4,
+      "minutes": 14,
+      "knowledge": [
+        "переменные",
+        "выражения"
+      ],
+      "statement": "У колонии три клетки. За ход каждая делится надвое, затем одна клетка покидает колонию. Выведите численность после каждого из трёх ходов.",
+      "mode": "console",
+      "solution": "n = 3\nn = n * 2 - 1\nprint(n)\nn = n * 2 - 1\nprint(n)\nn = n * 2 - 1\nprint(n)\n",
+      "cases": [
+        {
+          "input": "",
+          "output": "5\n9\n17"
+        }
+      ]
+    },
+    {
+      "id": "py-2-25",
+      "title": "Потерянная переменная",
+      "level": 4,
+      "minutes": 13,
+      "knowledge": [
+        "переменные",
+        "выражения"
+      ],
+      "statement": "В строках a=7, b=2, a=a+b, b=a-b потеряна последняя команда обмена. Допишите её без новых переменных и выведите a и b.",
+      "mode": "console",
+      "solution": "a = 7\nb = 2\na = a + b\nb = a - b\na = a - b\nprint(a, b)\n",
+      "cases": [
+        {
+          "input": "",
+          "output": "2 7"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-33",
+  "tasks": [
+    {
+      "id": "py-33-01",
+      "title": "Соседние разности",
+      "level": 2,
+      "minutes": 5,
+      "knowledge": [
+        "Самостоятельные задания. Тема \"Списки\"",
+        "переменные",
+        "выражения",
+        "input",
+        "int",
+        "len",
+        "range",
+        "split"
+      ],
+      "statement": "По строке из двух или более целых выведите разности каждой соседней пары, вычитая предыдущее из следующего. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "a = list(map(int, input().split()))\nprint(*(a[i] - a[i - 1] for i in range(1, len(a))))\n",
+      "cases": [
+        {
+          "input": "1 8 4 7",
+          "output": "7 -4 3"
+        },
+        {
+          "input": "0 0",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-33-02",
+      "title": "Слияние расписаний",
+      "level": 4,
+      "minutes": 21,
+      "knowledge": [
+        "Самостоятельные задания. Тема \"Списки\"",
+        "переменные",
+        "условия",
+        "логические операторы",
+        "цикл while",
+        "списки",
+        "input",
+        "int",
+        "len",
+        "append",
+        "split"
+      ],
+      "statement": "Даны две отсортированные по возрастанию строки целых с возможными повторами. Объедините в возрастающий ряд без повторов и без сортировки. Хотя бы одна строка непуста. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "a = list(map(int, input().split()))\nb = list(map(int, input().split()))\ni = j = 0\nout = []\nwhile i < len(a) or j < len(b):\n    if j == len(b) or (i < len(a) and a[i] <= b[j]):\n        x = a[i]\n        i += 1\n    else:\n        x = b[j]\n        j += 1\n    if not out or out[-1] != x:\n        out.append(x)\nprint(*out)\n",
+      "cases": [
+        {
+          "input": "1 3 3\n2 3 4",
+          "output": "1 2 3 4"
+        },
+        {
+          "input": "\n2 2",
+          "output": "2"
+        }
+      ]
+    }
+  ]
+}

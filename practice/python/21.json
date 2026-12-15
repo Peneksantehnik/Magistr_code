@@ -1,0 +1,40 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-21",
+  "tasks": [
+    {
+      "id": "py-21-01",
+      "title": "Сигнал готовности",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "Разработка приложений на Python. Кнопки",
+        "переменные",
+        "функции"
+      ],
+      "statement": "Сделайте окно Tkinter с надписью «Жду» и кнопкой «Готово», меняющей надпись на «Начинаем».",
+      "mode": "local",
+      "solution": "import tkinter as tk\nroot = tk.Tk()\nstatus = tk.Label(root, text='Жду')\nstatus.pack()\n\ndef ready():\n    status.config(text='Начинаем')\ntk.Button(root, text='Готово', command=ready).pack()\nroot.mainloop()\n",
+      "expected": "После нажатия метка показывает «Начинаем»."
+    },
+    {
+      "id": "py-21-02",
+      "title": "Счётчик мест",
+      "level": 4,
+      "minutes": 20,
+      "knowledge": [
+        "Разработка приложений на Python. Кнопки",
+        "переменные",
+        "выражения",
+        "функции",
+        "max",
+        "min",
+        "get"
+      ],
+      "statement": "Создайте счётчик Tkinter с кнопками + и −. Значение начинается с 0 и не выходит из диапазона 0–5.",
+      "mode": "local",
+      "solution": "import tkinter as tk\nroot = tk.Tk()\nn = tk.IntVar(master=root, value=0)\ntk.Label(root, textvariable=n).pack()\n\ndef more():\n    n.set(min(5, n.get() + 1))\n\ndef less():\n    n.set(max(0, n.get() - 1))\ntk.Button(root, text='+', command=more).pack()\ntk.Button(root, text='−', command=less).pack()\nroot.mainloop()\n",
+      "expected": "Кнопки меняют число в пределах шести допустимых значений."
+    }
+  ]
+}

@@ -1,0 +1,716 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-13",
+  "tasks": [
+    {
+      "id": "py-13-01",
+      "title": "От единицы до N",
+      "level": 1,
+      "minutes": 5,
+      "knowledge": [
+        "переменные",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "С помощью while напечатайте числа от 1 до положительного N по одному. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "n = int(input())\ni = 1\nwhile i <= n:\n    print(i)\n    i += 1\n",
+      "cases": [
+        {
+          "input": "4",
+          "output": "1\n2\n3\n4"
+        },
+        {
+          "input": "1",
+          "output": "1"
+        }
+      ]
+    },
+    {
+      "id": "py-13-02",
+      "title": "Сумма до нуля",
+      "level": 1,
+      "minutes": 5,
+      "knowledge": [
+        "переменные",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Складывайте целые до первого нуля. Покажите итог, ноль завершает ввод. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "total = 0\nn = int(input())\nwhile n != 0:\n    total += n\n    n = int(input())\nprint(total)\n",
+      "cases": [
+        {
+          "input": "4\n-1\n7\n0",
+          "output": "10"
+        },
+        {
+          "input": "0",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-13-03",
+      "title": "Допустимый уровень",
+      "level": 1,
+      "minutes": 4,
+      "knowledge": [
+        "переменные",
+        "логические операторы",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Читайте целые до первого уровня от 1 до 10. Выведите принятый уровень. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "level = int(input())\nwhile level < 1 or level > 10:\n    level = int(input())\nprint(level)\n",
+      "cases": [
+        {
+          "input": "-1\n11\n7",
+          "output": "7"
+        },
+        {
+          "input": "1",
+          "output": "1"
+        },
+        {
+          "input": "10",
+          "output": "10"
+        }
+      ]
+    },
+    {
+      "id": "py-13-04",
+      "title": "Половина запаса",
+      "level": 1,
+      "minutes": 5,
+      "knowledge": [
+        "переменные",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Сколько раз нужно делить целый запас N ≥ 1 пополам с округлением вниз, чтобы осталась единица? Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "n = int(input())\nsteps = 0\nwhile n > 1:\n    n //= 2\n    steps += 1\nprint(steps)\n",
+      "cases": [
+        {
+          "input": "9",
+          "output": "3"
+        },
+        {
+          "input": "1",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-13-05",
+      "title": "Команда выхода",
+      "level": 1,
+      "minutes": 4,
+      "knowledge": [
+        "переменные",
+        "цикл while",
+        "input"
+      ],
+      "statement": "Считайте непустые команды до «стоп». Выведите число команд до остановки. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "count = 0\nwhile input() != 'стоп':\n    count += 1\nprint(count)\n",
+      "cases": [
+        {
+          "input": "вверх\nвниз\nстоп",
+          "output": "2"
+        },
+        {
+          "input": "стоп",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-13-06",
+      "title": "Количество цифр",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "переменные",
+        "цикл while",
+        "input",
+        "int",
+        "abs"
+      ],
+      "statement": "Сколько цифр в записи целого числа без знака? У нуля одна цифра. Работайте с числом. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "n = abs(int(input()))\ndigits = 1\nwhile n >= 10:\n    digits += 1\n    n //= 10\nprint(digits)\n",
+      "cases": [
+        {
+          "input": "-100",
+          "output": "3"
+        },
+        {
+          "input": "0",
+          "output": "1"
+        },
+        {
+          "input": "9",
+          "output": "1"
+        }
+      ]
+    },
+    {
+      "id": "py-13-07",
+      "title": "Сумма разрядов",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Для неотрицательного N найдите сумму цифр без перевода числа в строку. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "n = int(input())\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10\nprint(s)\n",
+      "cases": [
+        {
+          "input": "3405",
+          "output": "12"
+        },
+        {
+          "input": "0",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-13-08",
+      "title": "Следующая степень двойки",
+      "level": 2,
+      "minutes": 7,
+      "knowledge": [
+        "переменные",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "По N ≥ 1 найдите наименьшую степень двойки, не меньшую N. Допускается нулевая степень. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "n = int(input())\np = 1\nwhile p < n:\n    p *= 2\nprint(p)\n",
+      "cases": [
+        {
+          "input": "17",
+          "output": "32"
+        },
+        {
+          "input": "16",
+          "output": "16"
+        },
+        {
+          "input": "1",
+          "output": "1"
+        }
+      ]
+    },
+    {
+      "id": "py-13-09",
+      "title": "Угадай число",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "переменные",
+        "условия",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Первый ввод задаёт секрет, затем идут догадки до верной. После каждой неверной подскажите «больше» или «меньше» про секрет. При победе выведите «угадано» и номер попытки. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "secret = int(input())\nguess = int(input())\ntries = 1\nwhile guess != secret:\n    if guess < secret:\n        print('больше')\n    else:\n        print('меньше')\n    guess = int(input())\n    tries += 1\nprint('угадано', tries)\n",
+      "cases": [
+        {
+          "input": "7\n4\n8\n7",
+          "output": "больше\nменьше\nугадано 3"
+        },
+        {
+          "input": "3\n3",
+          "output": "угадано 1"
+        }
+      ]
+    },
+    {
+      "id": "py-13-10",
+      "title": "Покупки до лимита",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "переменные",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "По бюджету и последовательности положительных цен покупайте товары по порядку. Остановитесь при первой нехватке. Выведите число покупок и остаток. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "money = int(input())\nprice = int(input())\ncount = 0\nwhile price <= money:\n    money -= price\n    count += 1\n    price = int(input())\nprint(count, money)\n",
+      "cases": [
+        {
+          "input": "10\n7\n3\n1",
+          "output": "2 0"
+        },
+        {
+          "input": "0\n5",
+          "output": "0 0"
+        }
+      ]
+    },
+    {
+      "id": "py-13-11",
+      "title": "Переворот числа",
+      "level": 3,
+      "minutes": 10,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Выведите неотрицательное число с обратным порядком цифр как целое, без ведущих нулей. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "n = int(input())\nrev = 0\nwhile n:\n    rev = rev * 10 + n % 10\n    n //= 10\nprint(rev)\n",
+      "cases": [
+        {
+          "input": "3210",
+          "output": "123"
+        },
+        {
+          "input": "0",
+          "output": "0"
+        },
+        {
+          "input": "9",
+          "output": "9"
+        }
+      ]
+    },
+    {
+      "id": "py-13-12",
+      "title": "Улитка",
+      "level": 3,
+      "minutes": 12,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "За день улитка поднимается на A, ночью сползает на B. Ввод H,A,B, где H > 0, A > B ≥ 0. На какой день улитка достигнет вершины H? Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "h = int(input())\na = int(input())\nb = int(input())\nday = 1\npos = a\nwhile pos < h:\n    pos += a - b\n    day += 1\nprint(day)\n",
+      "cases": [
+        {
+          "input": "10\n4\n1",
+          "output": "3"
+        },
+        {
+          "input": "4\n4\n3",
+          "output": "1"
+        }
+      ]
+    },
+    {
+      "id": "py-13-13",
+      "title": "Пропавшая остановка",
+      "level": 3,
+      "minutes": 9,
+      "knowledge": [
+        "переменные",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "В варианте while n != 0: n -= 2 нечётные числа не дают остановиться. Выведите положительные значения от N вниз с шагом 2, затем «готово». Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "n = int(input())\nwhile n > 0:\n    print(n)\n    n -= 2\nprint('готово')\n",
+      "cases": [
+        {
+          "input": "5",
+          "output": "5\n3\n1\nготово"
+        },
+        {
+          "input": "0",
+          "output": "готово"
+        },
+        {
+          "input": "2",
+          "output": "2\nготово"
+        }
+      ]
+    },
+    {
+      "id": "py-13-14",
+      "title": "Среднее до маркера",
+      "level": 3,
+      "minutes": 12,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "условия",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Поступают оценки 1–5 до -1. Выведите среднее или «нет оценок» при пустом вводе. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "total = 0\nk = 0\nx = int(input())\nwhile x != -1:\n    total += x\n    k += 1\n    x = int(input())\nif k:\n    print(total / k)\nelse:\n    print('нет оценок')\n",
+      "cases": [
+        {
+          "input": "5\n3\n4\n-1",
+          "output": "4.0"
+        },
+        {
+          "input": "-1",
+          "output": "нет оценок"
+        }
+      ]
+    },
+    {
+      "id": "py-13-15",
+      "title": "Первые две победы подряд",
+      "level": 3,
+      "minutes": 12,
+      "knowledge": [
+        "переменные",
+        "условия",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Результаты матчей 1 или 0 поступают до двух побед подряд. Выведите число сыгранных матчей. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "games = 0\nstreak = 0\nwhile streak < 2:\n    games += 1\n    if int(input()):\n        streak += 1\n    else:\n        streak = 0\nprint(games)\n",
+      "cases": [
+        {
+          "input": "1\n0\n1\n1",
+          "output": "4"
+        },
+        {
+          "input": "1\n1",
+          "output": "2"
+        }
+      ]
+    },
+    {
+      "id": "py-13-16",
+      "title": "Простые множители",
+      "level": 4,
+      "minutes": 15,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "условия",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Разложите целое от 2 до 100000 на простые множители. Выводите их по одному в порядке возрастания с повторами. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "n = int(input())\nd = 2\nwhile n > 1:\n    if n % d == 0:\n        print(d)\n        n //= d\n    else:\n        d += 1\n",
+      "cases": [
+        {
+          "input": "84",
+          "output": "2\n2\n3\n7"
+        },
+        {
+          "input": "2",
+          "output": "2"
+        },
+        {
+          "input": "97",
+          "output": "97"
+        }
+      ]
+    },
+    {
+      "id": "py-13-17",
+      "title": "Калькулятор с меню",
+      "level": 4,
+      "minutes": 25,
+      "knowledge": [
+        "переменные",
+        "условия",
+        "логические операторы",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Старт с 0. Читайте команды +, -, *, / и целый операнд с новой строки. Печатайте результат каждой операции. Деление на ноль даёт «ошибка» без изменения значения. Команда «стоп» завершает работу и выводит итог. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "value = 0\nop = input()\nwhile op != 'стоп':\n    n = int(input())\n    if op == '/' and n == 0:\n        print('ошибка')\n    else:\n        if op == '+':\n            value += n\n        elif op == '-':\n            value -= n\n        elif op == '*':\n            value *= n\n        elif op == '/':\n            value /= n\n        print(value)\n    op = input()\nprint('Итог', value)\n",
+      "cases": [
+        {
+          "input": "+\n5\n*\n3\n/\n0\nстоп",
+          "output": "5\n15\nошибка\nИтог 15"
+        },
+        {
+          "input": "стоп",
+          "output": "Итог 0"
+        },
+        {
+          "input": "-\n4\n/\n2\nстоп",
+          "output": "-4\n-2.0\nИтог -2.0"
+        }
+      ]
+    },
+    {
+      "id": "py-13-18",
+      "title": "Симулятор накоплений",
+      "level": 4,
+      "minutes": 15,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Введите начальную сумму, цель и положительный взнос. Каждый месяц прибавляйте 2% к балансу с округлением процентов вниз, затем взнос. Выведите число месяцев до цели и баланс. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "s = int(input())\ngoal = int(input())\nadd = int(input())\nmonths = 0\nwhile s < goal:\n    s += s * 2 // 100 + add\n    months += 1\nprint(months, s)\n",
+      "cases": [
+        {
+          "input": "100\n150\n20",
+          "output": "3 166"
+        },
+        {
+          "input": "100\n100\n10",
+          "output": "0 100"
+        },
+        {
+          "input": "0\n1\n1",
+          "output": "1 1"
+        }
+      ]
+    },
+    {
+      "id": "py-13-19",
+      "title": "Торговый автомат",
+      "level": 4,
+      "minutes": 21,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "условия",
+        "логические операторы",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Сначала задайте цену > 0. До оплаты принимайте монеты 1, 5 и 10. Остальные отклоняйте словом «возврат». Ноль отменяет заказ. Выведите «покупка» и сдачу либо «отмена» и возвращаемую сумму. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "price = int(input())\npaid = 0\nwhile paid < price:\n    coin = int(input())\n    if coin == 0:\n        break\n    if coin == 1 or coin == 5 or coin == 10:\n        paid += coin\n    else:\n        print('возврат')\nif paid >= price:\n    print('покупка', paid - price)\nelse:\n    print('отмена', paid)\n",
+      "cases": [
+        {
+          "input": "12\n10\n2\n5",
+          "output": "возврат\nпокупка 3"
+        },
+        {
+          "input": "8\n5\n0",
+          "output": "отмена 5"
+        },
+        {
+          "input": "1\n1",
+          "output": "покупка 0"
+        }
+      ]
+    },
+    {
+      "id": "py-13-20",
+      "title": "Симулятор банкомата",
+      "level": 4,
+      "minutes": 21,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "условия",
+        "логические операторы",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Сначала дан баланс. Команды «внести» и «снять» требуют сумму на следующей строке. Только положительные суммы, снятие кратно 100 и не больше баланса. Печатайте баланс после успеха или «отказ». «выход» печатает итог. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "b = int(input())\ncmd = input()\nwhile cmd != 'выход':\n    n = int(input())\n    if n > 0 and cmd == 'внести':\n        b += n\n        print(b)\n    elif cmd == 'снять' and 0 < n <= b and (n % 100 == 0):\n        b -= n\n        print(b)\n    else:\n        print('отказ')\n    cmd = input()\nprint('Итог', b)\n",
+      "cases": [
+        {
+          "input": "300\nснять\n150\nвнести\n50\nснять\n300\nвыход",
+          "output": "отказ\n350\n50\nИтог 50"
+        },
+        {
+          "input": "0\nснять\n100\nвнести\n-1\nвыход",
+          "output": "отказ\nотказ\nИтог 0"
+        },
+        {
+          "input": "100\nвыход",
+          "output": "Итог 100"
+        }
+      ]
+    },
+    {
+      "id": "py-13-21",
+      "title": "Общий размер плитки",
+      "level": 4,
+      "minutes": 15,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Прямоугольник a на b нужно без обрезков покрыть одинаковыми квадратами. Найдите наибольшую целую сторону и число квадратов. a,b положительные. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "a = int(input())\nb = int(input())\narea = a * b\nwhile b:\n    r = a % b\n    a = b\n    b = r\nprint(a, area // (a * a))\n",
+      "cases": [
+        {
+          "input": "24\n18",
+          "output": "6 12"
+        },
+        {
+          "input": "7\n7",
+          "output": "7 1"
+        },
+        {
+          "input": "3\n8",
+          "output": "1 24"
+        }
+      ]
+    },
+    {
+      "id": "py-13-22",
+      "title": "Двоичный дисплей",
+      "level": 4,
+      "minutes": 15,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "условия",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Преобразуйте целое N ≥ 0 в двоичную запись без bin и без ведущих нулей. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "n = int(input())\nbits = ''\nif n == 0:\n    bits = '0'\nwhile n:\n    bits = str(n % 2) + bits\n    n //= 2\nprint(bits)\n",
+      "cases": [
+        {
+          "input": "13",
+          "output": "1101"
+        },
+        {
+          "input": "0",
+          "output": "0"
+        },
+        {
+          "input": "1",
+          "output": "1"
+        }
+      ]
+    },
+    {
+      "id": "py-13-23",
+      "title": "Каскад цифр",
+      "level": 4,
+      "minutes": 17,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Пока число двузначное или длиннее, заменяйте его суммой цифр. Выведите финальную цифру и число замен для N ≥ 0. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "n = int(input())\nk = 0\nwhile n >= 10:\n    s = 0\n    while n:\n        s += n % 10\n        n //= 10\n    n = s\n    k += 1\nprint(n, k)\n",
+      "cases": [
+        {
+          "input": "9999",
+          "output": "9 2"
+        },
+        {
+          "input": "0",
+          "output": "0 0"
+        },
+        {
+          "input": "10",
+          "output": "1 1"
+        }
+      ]
+    },
+    {
+      "id": "py-13-24",
+      "title": "Скачки датчика",
+      "level": 4,
+      "minutes": 15,
+      "knowledge": [
+        "переменные",
+        "условия",
+        "логические операторы",
+        "цикл while",
+        "input",
+        "int"
+      ],
+      "statement": "Вводятся целые 0–100 до -1. Посчитайте переходы через порог 50 в обе стороны. Ровно 50 относится к верхней зоне. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "prev = int(input())\ncross = 0\nwhile prev != -1:\n    x = int(input())\n    if x != -1 and (prev < 50 and x >= 50 or (prev >= 50 and x < 50)):\n        cross += 1\n    prev = x\nprint(cross)\n",
+      "cases": [
+        {
+          "input": "10\n50\n60\n45\n-1",
+          "output": "2"
+        },
+        {
+          "input": "-1",
+          "output": "0"
+        },
+        {
+          "input": "50\n-1",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-13-25",
+      "title": "Игра до преимущества",
+      "level": 4,
+      "minutes": 18,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "условия",
+        "логические операторы",
+        "цикл while",
+        "input",
+        "max",
+        "abs"
+      ],
+      "statement": "За каждое очко приходит A или B. Матч заканчивается при счёте победителя не меньше 5 и перевесе не меньше двух. Напечатайте победителя и счёт A B. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "a = 0\nb = 0\nwhile max(a, b) < 5 or abs(a - b) < 2:\n    if input() == 'A':\n        a += 1\n    else:\n        b += 1\nif a > b:\n    print('A', a, b)\nelse:\n    print('B', a, b)\n",
+      "cases": [
+        {
+          "input": "A\nB\nA\nB\nA\nB\nA\nB\nA\nB\nB\nB",
+          "output": "B 5 7"
+        },
+        {
+          "input": "A\nA\nA\nA\nA",
+          "output": "A 5 0"
+        }
+      ]
+    }
+  ]
+}

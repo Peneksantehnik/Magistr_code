@@ -1,0 +1,496 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-16",
+  "tasks": [
+    {
+      "id": "py-16-01",
+      "title": "Первый шаг по клавише",
+      "level": 1,
+      "minutes": 5,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "функции",
+        "turtle",
+        "forward",
+        "onkey"
+      ],
+      "statement": "По пробелу перемещайте черепашку вперёд на 25.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef stamp():\n    t.forward(25)\nturtle.onkey(stamp, 'space')\nturtle.listen()\nturtle.done()\n",
+      "expected": "Каждое нажатие удлиняет след на 25."
+    },
+    {
+      "id": "py-16-02",
+      "title": "Поворот на месте",
+      "level": 1,
+      "minutes": 5,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "функции",
+        "turtle",
+        "onkey"
+      ],
+      "statement": "По стрелке влево поворачивайте черепашку на 45° влево без движения.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef turn_left():\n    t.left(45)\nturtle.onkey(turn_left, 'Left')\nturtle.listen()\nturtle.done()\n",
+      "expected": "После двух нажатий направление вверх."
+    },
+    {
+      "id": "py-16-03",
+      "title": "Ластик на клавише",
+      "level": 1,
+      "minutes": 5,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "функции",
+        "turtle",
+        "circle",
+        "onkey"
+      ],
+      "statement": "В начале нарисуйте круг радиуса 40. Клавиша c стирает рисунок.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\nt.circle(40)\n\ndef erase():\n    t.clear()\nturtle.onkey(erase, 'c')\nturtle.listen()\nturtle.done()\n",
+      "expected": "Круг исчезает по c."
+    },
+    {
+      "id": "py-16-04",
+      "title": "Координаты щелчка",
+      "level": 1,
+      "minutes": 5,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "функции",
+        "turtle",
+        "onscreenclick"
+      ],
+      "statement": "По щелчку в окне печатайте координаты x и y.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef click(x, y):\n    print(x, y)\nturtle.onscreenclick(click)\nturtle.listen()\nturtle.done()\n",
+      "expected": "Одна пара координат в консоли на каждый щелчок."
+    },
+    {
+      "id": "py-16-05",
+      "title": "Перо по клику",
+      "level": 1,
+      "minutes": 5,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "функции",
+        "turtle",
+        "goto",
+        "onscreenclick"
+      ],
+      "statement": "Каждый щелчок соединяйте с текущей позицией прямой линией.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef click(x, y):\n    t.goto(x, y)\nturtle.onscreenclick(click)\nturtle.listen()\nturtle.done()\n",
+      "expected": "Ломаная от центра через точки кликов."
+    },
+    {
+      "id": "py-16-06",
+      "title": "Назад и вперёд",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "функции",
+        "turtle",
+        "forward",
+        "onkey"
+      ],
+      "statement": "Настройте стрелки вверх и вниз на ход вперёд и назад по 20 без поворота.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef forward():\n    t.forward(20)\nturtle.onkey(forward, 'Up')\n\ndef backward():\n    t.backward(20)\nturtle.onkey(backward, 'Down')\nturtle.listen()\nturtle.done()\n",
+      "expected": "Противоположные команды возвращают в исходную точку."
+    },
+    {
+      "id": "py-16-07",
+      "title": "Палитра из двух красок",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "функции",
+        "turtle",
+        "color",
+        "goto",
+        "onkey",
+        "onscreenclick"
+      ],
+      "statement": "Клавиши r и b выбирают красный и синий цвет. Проводите линии к точке щелчка.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef key_r():\n    t.color('red')\nturtle.onkey(key_r, 'r')\n\ndef key_b():\n    t.color('blue')\nturtle.onkey(key_b, 'b')\n\ndef click(x, y):\n    t.goto(x, y)\nturtle.onscreenclick(click)\nturtle.listen()\nturtle.done()\n",
+      "expected": "Цвет меняется только для новых отрезков."
+    },
+    {
+      "id": "py-16-08",
+      "title": "Режим без следа",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "функции",
+        "turtle",
+        "goto",
+        "onkey",
+        "onscreenclick"
+      ],
+      "statement": "Клавиша u поднимает перо, d опускает. Щелчком меняйте позицию.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef lift():\n    t.penup()\nturtle.onkey(lift, 'u')\n\ndef lower():\n    t.pendown()\nturtle.onkey(lower, 'd')\n\ndef click(x, y):\n    t.goto(x, y)\nturtle.onscreenclick(click)\nturtle.listen()\nturtle.done()\n",
+      "expected": "После u можно переехать без линии, d возобновляет след."
+    },
+    {
+      "id": "py-16-09",
+      "title": "Треугольный штамп",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "цикл for",
+        "функции",
+        "turtle",
+        "range",
+        "forward",
+        "goto",
+        "onkey",
+        "onscreenclick"
+      ],
+      "statement": "Клавиша t рисует равносторонний треугольник со стороной 50 из текущей точки. Щелчки перемещают без следа.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef key_t():\n    for i in range(3):\n        t.forward(50)\n        t.left(120)\nturtle.onkey(key_t, 't')\n\ndef click(x, y):\n    t.penup()\n    t.goto(x, y)\n    t.pendown()\nturtle.onscreenclick(click)\nturtle.listen()\nturtle.done()\n",
+      "expected": "Каждое нажатие оставляет треугольник в выбранном месте."
+    },
+    {
+      "id": "py-16-10",
+      "title": "Перетаскивание кисти",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "функции",
+        "turtle",
+        "goto",
+        "ondrag",
+        "pensize"
+      ],
+      "statement": "Толщина пера 4. Следуйте за мышью при перетаскивании самой черепашки.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\nt.pensize(4)\n\ndef drag(x, y):\n    t.goto(x, y)\nt.ondrag(drag)\nturtle.listen()\nturtle.done()\n",
+      "expected": "Непрерывная толстая линия при перетаскивании."
+    },
+    {
+      "id": "py-16-11",
+      "title": "Навигатор",
+      "level": 3,
+      "minutes": 12,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "функции",
+        "turtle",
+        "forward",
+        "onkey"
+      ],
+      "statement": "Настройте ход вперёд на 30 по стрелке вверх и повороты влево и вправо на 90° по соответствующим стрелкам.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef forward():\n    t.forward(30)\nturtle.onkey(forward, 'Up')\n\ndef turn_left():\n    t.left(90)\nturtle.onkey(turn_left, 'Left')\n\ndef turn_right():\n    t.right(90)\nturtle.onkey(turn_right, 'Right')\nturtle.listen()\nturtle.done()\n",
+      "expected": "Можно пройти квадрат последовательностью клавиш."
+    },
+    {
+      "id": "py-16-12",
+      "title": "Точечная кисть",
+      "level": 3,
+      "minutes": 12,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "выражения",
+        "функции",
+        "turtle",
+        "begin_fill",
+        "circle",
+        "goto",
+        "onscreenclick"
+      ],
+      "statement": "Рисуйте по щелчку закрашенную точку радиуса 6 точно с центром в месте клика. Не оставляйте соединений.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef click(x, y):\n    t.penup()\n    t.goto(x, y - 6)\n    t.pendown()\n    t.begin_fill()\n    t.circle(6)\n    t.end_fill()\nturtle.onscreenclick(click)\nturtle.listen()\nturtle.done()\n",
+      "expected": "Отдельные точки под курсором."
+    },
+    {
+      "id": "py-16-13",
+      "title": "Крупный и мелкий след",
+      "level": 3,
+      "minutes": 12,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "функции",
+        "turtle",
+        "goto",
+        "ondrag",
+        "onkey",
+        "pensize"
+      ],
+      "statement": "Перетаскивание рисует. Клавиши 1 и 2 меняют толщину на 2 и 9, c очищает холст.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef key_1():\n    t.pensize(2)\nturtle.onkey(key_1, '1')\n\ndef key_2():\n    t.pensize(9)\nturtle.onkey(key_2, '2')\n\ndef drag(x, y):\n    t.goto(x, y)\nt.ondrag(drag)\n\ndef erase():\n    t.clear()\nturtle.onkey(erase, 'c')\nturtle.listen()\nturtle.done()\n",
+      "expected": "Можно чередовать толщину и стирать весь рисунок."
+    },
+    {
+      "id": "py-16-14",
+      "title": "Цвет стороны",
+      "level": 3,
+      "minutes": 12,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "условия",
+        "функции",
+        "turtle",
+        "color",
+        "goto",
+        "onscreenclick"
+      ],
+      "statement": "Соединяйте клики линией. Если новая точка левее центра, рисуйте синим, иначе красным.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef click(x, y):\n    if x < 0:\n        t.color('blue')\n    else:\n        t.color('red')\n    t.goto(x, y)\nturtle.onscreenclick(click)\nturtle.listen()\nturtle.done()\n",
+      "expected": "Цвет каждого отрезка определяется конечной точкой."
+    },
+    {
+      "id": "py-16-15",
+      "title": "Возврат домой",
+      "level": 3,
+      "minutes": 12,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "функции",
+        "turtle",
+        "goto",
+        "onkey",
+        "onscreenclick"
+      ],
+      "statement": "По щелчку идите с линией, по h возвращайтесь в начало без следа, по c очищайте без перемещения.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef click(x, y):\n    t.goto(x, y)\nturtle.onscreenclick(click)\n\ndef home():\n    t.penup()\n    t.goto(0, 0)\n    t.pendown()\nturtle.onkey(home, 'h')\n\ndef erase():\n    t.clear()\nturtle.onkey(erase, 'c')\nturtle.listen()\nturtle.done()\n",
+      "expected": "Возможны отдельные лучи из центра."
+    },
+    {
+      "id": "py-16-16",
+      "title": "Сетка привязки",
+      "level": 4,
+      "minutes": 18,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "выражения",
+        "функции",
+        "turtle",
+        "goto",
+        "onscreenclick"
+      ],
+      "statement": "Щелчок переносит перо в левый нижний угол клетки 20 на 20, содержащей курсор. Сетка начинается в центре и идёт во все стороны. Двигайтесь с линией.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef click(x, y):\n    t.goto(x // 20 * 20, y // 20 * 20)\nturtle.onscreenclick(click)\nturtle.listen()\nturtle.done()\n",
+      "expected": "Вершины ломаной кратны 20 даже слева и снизу."
+    },
+    {
+      "id": "py-16-17",
+      "title": "Ограниченный холст",
+      "level": 4,
+      "minutes": 22,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "функции",
+        "max",
+        "min",
+        "turtle",
+        "goto",
+        "ondrag",
+        "onkey"
+      ],
+      "statement": "Перетаскивайте черепашку, ограничивая координаты от -100 до 100 по каждой оси. По c очищайте рисунок.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef drag(x, y):\n    t.goto(max(-100, min(x, 100)), max(-100, min(y, 100)))\nt.ondrag(drag)\n\ndef erase():\n    t.clear()\nturtle.onkey(erase, 'c')\nturtle.listen()\nturtle.done()\n",
+      "expected": "При выходе за границу перо скользит вдоль края."
+    },
+    {
+      "id": "py-16-18",
+      "title": "Зеркальные отметки",
+      "level": 4,
+      "minutes": 25,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "выражения",
+        "функции",
+        "turtle",
+        "circle",
+        "goto",
+        "onscreenclick"
+      ],
+      "statement": "При каждом щелчке оставляйте две окружности радиуса 8 с центрами в точке щелчка и её отражении относительно вертикальной оси.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef click(x, y):\n    t.penup()\n    t.goto(x, y - 8)\n    t.pendown()\n    t.circle(8)\n    t.penup()\n    t.goto(-x, y - 8)\n    t.pendown()\n    t.circle(8)\nturtle.onscreenclick(click)\nturtle.listen()\nturtle.done()\n",
+      "expected": "Узор симметричен относительно оси y."
+    },
+    {
+      "id": "py-16-19",
+      "title": "Электронный компас",
+      "level": 4,
+      "minutes": 23,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "выражения",
+        "функции",
+        "turtle",
+        "goto",
+        "onscreenclick"
+      ],
+      "statement": "Щелчком задайте конец луча из начала координат. Старый луч должен исчезать. Выведите квадрат длины нового луча.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef click(x, y):\n    t.clear()\n    t.penup()\n    t.goto(0, 0)\n    t.pendown()\n    t.goto(x, y)\n    print(x * x + y * y)\nturtle.onscreenclick(click)\nturtle.listen()\nturtle.done()\n",
+      "expected": "На холсте только один луч, в консоли его длина в квадрате."
+    },
+    {
+      "id": "py-16-20",
+      "title": "Карта высот",
+      "level": 4,
+      "minutes": 25,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "условия",
+        "функции",
+        "turtle",
+        "color",
+        "goto",
+        "onscreenclick",
+        "pensize"
+      ],
+      "statement": "По щелчку рисуйте вертикальный столбик от оси x до точки. Для y ниже нуля используйте синий цвет, иначе зелёный. Толщина 8.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\nt.pensize(8)\n\ndef click(x, y):\n    t.penup()\n    t.goto(x, 0)\n    t.pendown()\n    if y < 0:\n        t.color('blue')\n    else:\n        t.color('green')\n    t.goto(x, y)\nturtle.onscreenclick(click)\nturtle.listen()\nturtle.done()\n",
+      "expected": "Получается диаграмма с двумя цветами."
+    },
+    {
+      "id": "py-16-21",
+      "title": "Метка цели",
+      "level": 4,
+      "minutes": 22,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "выражения",
+        "условия",
+        "функции",
+        "turtle",
+        "goto",
+        "onscreenclick"
+      ],
+      "statement": "Щелчок вне круга радиуса 100 не меняет рисунок и печатает «мимо». Внутри и на границе проведите линию к щелчку и напечатайте «точно».",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef click(x, y):\n    if x * x + y * y <= 10000:\n        t.goto(x, y)\n        print('точно')\n    else:\n        print('мимо')\nturtle.onscreenclick(click)\nturtle.listen()\nturtle.done()\n",
+      "expected": "Только попадания оставляют след."
+    },
+    {
+      "id": "py-16-22",
+      "title": "Поворотный штамп",
+      "level": 4,
+      "minutes": 25,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "цикл for",
+        "функции",
+        "turtle",
+        "range",
+        "forward",
+        "onkey"
+      ],
+      "statement": "Пробел рисует квадрат со стороной 35 от текущей точки, возвращаясь в исходное направление. Стрелки вправо и влево вращают будущий штамп на 15°.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef stamp():\n    for i in range(4):\n        t.forward(35)\n        t.left(90)\nturtle.onkey(stamp, 'space')\n\ndef turn_right():\n    t.right(15)\nturtle.onkey(turn_right, 'Right')\n\ndef turn_left():\n    t.left(15)\nturtle.onkey(turn_left, 'Left')\nturtle.listen()\nturtle.done()\n",
+      "expected": "Повторные повороты и печать образуют веер квадратов."
+    },
+    {
+      "id": "py-16-23",
+      "title": "Пунктир к курсору",
+      "level": 4,
+      "minutes": 22,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "выражения",
+        "цикл for",
+        "функции",
+        "turtle",
+        "range",
+        "goto",
+        "onscreenclick"
+      ],
+      "statement": "От начала координат до точки щелчка разместите пять штрихов одинаковой длины, чередуя их с такими же промежутками. Первый штрих начинается в центре, последний промежуток заканчивается в точке клика.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef click(x, y):\n    for i in range(5):\n        t.penup()\n        t.goto(x * 2 * i / 10, y * 2 * i / 10)\n        t.pendown()\n        t.goto(x * (2 * i + 1) / 10, y * (2 * i + 1) / 10)\nturtle.onscreenclick(click)\nturtle.listen()\nturtle.done()\n",
+      "expected": "Пять отдельных штрихов на каждом направлении."
+    },
+    {
+      "id": "py-16-24",
+      "title": "Связь с углами",
+      "level": 4,
+      "minutes": 25,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "цикл for",
+        "функции",
+        "turtle",
+        "range",
+        "goto",
+        "onkey",
+        "onscreenclick"
+      ],
+      "statement": "Щелчок задаёт центр узора. Соедините его с четырьмя углами квадрата с координатами ±80, без линий между углами. По n начните новый рисунок.",
+      "mode": "turtle",
+      "solution": "import turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef click(x, y):\n    t.penup()\n    t.goto(x, y)\n    t.pendown()\n    for a in range(-80, 81, 160):\n        for b in range(-80, 81, 160):\n            t.goto(a, b)\n            t.goto(x, y)\nturtle.onscreenclick(click)\n\ndef key_n():\n    t.clear()\nturtle.onkey(key_n, 'n')\nturtle.listen()\nturtle.done()\n",
+      "expected": "Четыре отрезка сходятся в выбранной точке."
+    },
+    {
+      "id": "py-16-25",
+      "title": "Размер по расстоянию",
+      "level": 4,
+      "minutes": 25,
+      "knowledge": [
+        "обработчики событий",
+        "переменные",
+        "выражения",
+        "условия",
+        "функции",
+        "math",
+        "turtle",
+        "circle",
+        "goto",
+        "onkey",
+        "onscreenclick",
+        "sqrt"
+      ],
+      "statement": "При щелчке рисуйте окружность с центром в начале и радиусом, равным расстоянию до курсора. Для центра не рисуйте ничего. По c очищайте экран.",
+      "mode": "turtle",
+      "solution": "import math\nimport turtle\nt = turtle.Turtle()\nt.speed(0)\n\ndef click(x, y):\n    r = math.sqrt(x * x + y * y)\n    if r > 0:\n        t.penup()\n        t.goto(0, -r)\n        t.pendown()\n        t.circle(r)\nturtle.onscreenclick(click)\n\ndef erase():\n    t.clear()\nturtle.onkey(erase, 'c')\nturtle.listen()\nturtle.done()\n",
+      "expected": "Щелчки оставляют концентрические окружности."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-53",
+  "tasks": [
+    {
+      "id": "py-53-01",
+      "title": "Лента беседы",
+      "level": 2,
+      "minutes": 5,
+      "knowledge": [
+        "Python. Приложение с чат-ботом",
+        "выражения",
+        "цикл for",
+        "input",
+        "int",
+        "range"
+      ],
+      "statement": "Компонент приложения получает N ≥ 1 непустых сообщений. Напечатайте их по порядку, добавляя попеременно «Вы:» и «Бот:» через пробел перед текстом. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "for i in range(int(input())):\n    print('Вы:' if i % 2 == 0 else 'Бот:', input())\n",
+      "cases": [
+        {
+          "input": "3\nПривет\nДа\nВопрос",
+          "output": "Вы: Привет\nБот: Да\nВы: Вопрос"
+        },
+        {
+          "input": "1\nЭй",
+          "output": "Вы: Эй"
+        }
+      ]
+    },
+    {
+      "id": "py-53-02",
+      "title": "Окно истории",
+      "level": 4,
+      "minutes": 15,
+      "knowledge": [
+        "Python. Приложение с чат-ботом",
+        "переменные",
+        "условия",
+        "логические операторы",
+        "цикл for",
+        "списки",
+        "input",
+        "int",
+        "range",
+        "append",
+        "join",
+        "strip"
+      ],
+      "statement": "В приложении отображаются последние 3 непустые реплики. Команда /clear очищает историю. Прочитайте N и N строк, выведите содержимое окна по строкам либо «пусто». Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "history = []\nfor i in range(int(input())):\n    line = input().strip()\n    if line == '/clear':\n        history.clear()\n    elif line:\n        history.append(line)\nprint('\\n'.join(history[-3:]) or 'пусто')\n",
+      "cases": [
+        {
+          "input": "5\nа\nб\nв\nг\nд",
+          "output": "в\nг\nд"
+        },
+        {
+          "input": "2\nок\n/clear",
+          "output": "пусто"
+        }
+      ]
+    }
+  ]
+}

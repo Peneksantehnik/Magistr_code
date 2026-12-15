@@ -1,0 +1,60 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-42",
+  "tasks": [
+    {
+      "id": "py-42-01",
+      "title": "Имена документов",
+      "level": 2,
+      "minutes": 5,
+      "knowledge": [
+        "Работа с файлами. Office, PDF",
+        "переменные",
+        "input",
+        "lower",
+        "split"
+      ],
+      "statement": "В строке имена файлов без пробелов. Сколько заканчиваются на .pdf или .docx без учёта регистра? Выведите два счётчика в таком порядке. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "files = input().lower().split()\nprint(sum((s.endswith('.pdf') for s in files)), sum((s.endswith('.docx') for s in files)))\n",
+      "cases": [
+        {
+          "input": "A.PDF d.docx x.txt",
+          "output": "1 1"
+        },
+        {
+          "input": ".pdfx",
+          "output": "0 0"
+        }
+      ]
+    },
+    {
+      "id": "py-42-02",
+      "title": "Оглавление экспорта",
+      "level": 4,
+      "minutes": 13,
+      "knowledge": [
+        "Работа с файлами. Office, PDF",
+        "переменные",
+        "выражения",
+        "цикл for",
+        "input",
+        "int",
+        "range"
+      ],
+      "statement": "Сформируйте план экспорта документов в PDF. После N ≥ 1 даны строки «название число_страниц», в названии возможны пробелы. Выведите для каждого название и диапазон страниц с единицы в общем файле через дефис. Числа положительны. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "page = 1\nfor i in range(int(input())):\n    name, count = input().rsplit(' ', 1)\n    end = page + int(count) - 1\n    print(name, str(page) + '-' + str(end))\n    page = end + 1\n",
+      "cases": [
+        {
+          "input": "2\nВводный урок 3\nТест 1",
+          "output": "Вводный урок 1-3\nТест 4-4"
+        },
+        {
+          "input": "1\nКонец 1",
+          "output": "Конец 1-1"
+        }
+      ]
+    }
+  ]
+}

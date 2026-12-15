@@ -1,0 +1,68 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-50",
+  "tasks": [
+    {
+      "id": "py-50-01",
+      "title": "Группа игроков",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "Самостоятельные задания. Тема \"ООП\"",
+        "переменные",
+        "функции",
+        "классы",
+        "input",
+        "split"
+      ],
+      "statement": "Класс Player хранит имя. По списку имён через пробел создайте объекты и покажите их имена в обратном порядке. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "class Player:\n\n    def __init__(self, name):\n        self.name = name\nplayers = [Player(s) for s in input().split()]\nprint(*(p.name for p in reversed(players)))\n",
+      "cases": [
+        {
+          "input": "Лея Тим",
+          "output": "Тим Лея"
+        },
+        {
+          "input": "Я",
+          "output": "Я"
+        }
+      ]
+    },
+    {
+      "id": "py-50-02",
+      "title": "Композиция заказа",
+      "level": 4,
+      "minutes": 23,
+      "knowledge": [
+        "Самостоятельные задания. Тема \"ООП\"",
+        "переменные",
+        "выражения",
+        "цикл for",
+        "функции",
+        "return",
+        "классы",
+        "списки",
+        "input",
+        "int",
+        "range",
+        "append",
+        "items",
+        "split"
+      ],
+      "statement": "Класс Order хранит позиции Item. Каждая позиция знает стоимость по цене и количеству. Введите N и N строк «цена количество». Метод total заказа возвращает сумму, которую нужно вывести. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "class Item:\n\n    def __init__(self, price, count):\n        self.cost = price * count\n\nclass Order:\n\n    def __init__(self):\n        self.items = []\n\n    def total(self):\n        return sum((i.cost for i in self.items))\norder = Order()\nfor i in range(int(input())):\n    order.items.append(Item(*map(int, input().split())))\nprint(order.total())\n",
+      "cases": [
+        {
+          "input": "2\n15 2\n5 4",
+          "output": "50"
+        },
+        {
+          "input": "0",
+          "output": "0"
+        }
+      ]
+    }
+  ]
+}

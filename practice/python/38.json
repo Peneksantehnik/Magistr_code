@@ -1,0 +1,38 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-38",
+  "tasks": [
+    {
+      "id": "py-38-01",
+      "title": "Отложенная смена",
+      "level": 2,
+      "minutes": 8,
+      "knowledge": [
+        "Разработка приложений на Python. Таймеры",
+        "переменные",
+        "функции"
+      ],
+      "statement": "В Tkinter покажите «Пауза», а через 1 секунду без блокировки окна смените текст на «Старт».",
+      "mode": "local",
+      "solution": "import tkinter as tk\nroot = tk.Tk()\nlabel = tk.Label(root, text='Пауза')\nlabel.pack()\n\ndef start():\n    label.config(text='Старт')\nroot.after(1000, start)\nroot.mainloop()\n",
+      "expected": "Через секунду метка меняется один раз."
+    },
+    {
+      "id": "py-38-02",
+      "title": "Управляемый таймер",
+      "level": 4,
+      "minutes": 25,
+      "knowledge": [
+        "Разработка приложений на Python. Таймеры",
+        "переменные",
+        "выражения",
+        "условия",
+        "функции"
+      ],
+      "statement": "В окне Tkinter запустите отсчёт 3, 2, 1, 0 с шагом 1 с. Кнопка «Снова» переустанавливает 3 и отменяет прежний отсчёт, даже если его не закончили.",
+      "mode": "local",
+      "solution": "import tkinter as tk\nroot = tk.Tk()\nlabel = tk.Label(root)\nlabel.pack()\njob = None\n\ndef tick(n):\n    global job\n    label.config(text=str(n))\n    job = root.after(1000, tick, n - 1) if n else None\n\ndef restart():\n    if job is not None:\n        root.after_cancel(job)\n    tick(3)\ntk.Button(root, text='Снова', command=restart).pack()\nrestart()\nroot.mainloop()\n",
+      "expected": "Значение останавливается на нуле. После перезапуска работает один таймер."
+    }
+  ]
+}

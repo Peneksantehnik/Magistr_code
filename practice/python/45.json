@@ -1,0 +1,66 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-45",
+  "tasks": [
+    {
+      "id": "py-45-01",
+      "title": "Очистка измерений",
+      "level": 2,
+      "minutes": 5,
+      "knowledge": [
+        "Мастер-Класс \"Работа с данными\"",
+        "переменные",
+        "выражения",
+        "input",
+        "int",
+        "len",
+        "split"
+      ],
+      "statement": "В строке показания через пробел. Пропуски обозначены NA. Выведите среднее целых показаний или «нет данных». Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "values = [int(x) for x in input().split() if x != 'NA']\nprint(sum(values) / len(values) if values else 'нет данных')\n",
+      "cases": [
+        {
+          "input": "4 NA 8",
+          "output": "6.0"
+        },
+        {
+          "input": "NA",
+          "output": "нет данных"
+        }
+      ]
+    },
+    {
+      "id": "py-45-02",
+      "title": "Медиана выборки",
+      "level": 4,
+      "minutes": 10,
+      "knowledge": [
+        "Мастер-Класс \"Работа с данными\"",
+        "переменные",
+        "выражения",
+        "input",
+        "int",
+        "len",
+        "split"
+      ],
+      "statement": "Для непустой строки целых через пробел выведите медиану как дробное число. При чётной длине берётся среднее двух центральных значений. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "a = sorted(map(int, input().split()))\nn = len(a)\nprint((a[(n - 1) // 2] + a[n // 2]) / 2)\n",
+      "cases": [
+        {
+          "input": "9 4 2",
+          "output": "4.0"
+        },
+        {
+          "input": "8 2",
+          "output": "5.0"
+        },
+        {
+          "input": "5",
+          "output": "5.0"
+        }
+      ]
+    }
+  ]
+}

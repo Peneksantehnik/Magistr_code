@@ -1,0 +1,716 @@
+{
+  "courseId": "python",
+  "lessonId": "python-lesson-14",
+  "tasks": [
+    {
+      "id": "py-14-01",
+      "title": "Удвоение",
+      "level": 1,
+      "minutes": 3,
+      "knowledge": [
+        "выражения",
+        "функции",
+        "return",
+        "input",
+        "int"
+      ],
+      "statement": "Напишите функцию double(x), возвращающую удвоенное число, и покажите результат для введённого целого. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def double(x):\n    return x * 2\nprint(double(int(input())))\n",
+      "cases": [
+        {
+          "input": "7",
+          "output": "14"
+        },
+        {
+          "input": "-1",
+          "output": "-2"
+        }
+      ]
+    },
+    {
+      "id": "py-14-02",
+      "title": "Печать приветствия",
+      "level": 1,
+      "minutes": 4,
+      "knowledge": [
+        "функции",
+        "input"
+      ],
+      "statement": "Создайте функцию greet(name), которая печатает «Привет,» и имя. Вызовите её для двух введённых имён. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def greet(name):\n    print('Привет,', name)\ngreet(input())\ngreet(input())\n",
+      "cases": [
+        {
+          "input": "Макс\nОля",
+          "output": "Привет, Макс\nПривет, Оля"
+        },
+        {
+          "input": "А\nБ",
+          "output": "Привет, А\nПривет, Б"
+        }
+      ]
+    },
+    {
+      "id": "py-14-03",
+      "title": "Куб",
+      "level": 1,
+      "minutes": 3,
+      "knowledge": [
+        "выражения",
+        "функции",
+        "return",
+        "input",
+        "int"
+      ],
+      "statement": "Создайте cube(n), возвращающую куб целого n. Выведите значение для введённого числа. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def cube(n):\n    return n ** 3\nprint(cube(int(input())))\n",
+      "cases": [
+        {
+          "input": "-2",
+          "output": "-8"
+        },
+        {
+          "input": "0",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-14-04",
+      "title": "Ширина поля",
+      "level": 1,
+      "minutes": 3,
+      "knowledge": [
+        "выражения",
+        "функции",
+        "return",
+        "input",
+        "len"
+      ],
+      "statement": "Функция width(text) должна вернуть длину подписи с двумя полями по одному знаку. Проверьте её на введённой строке. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def width(text):\n    return len(text) + 2\nprint(width(input()))\n",
+      "cases": [
+        {
+          "input": "Мир",
+          "output": "5"
+        },
+        {
+          "input": "",
+          "output": "2"
+        }
+      ]
+    },
+    {
+      "id": "py-14-05",
+      "title": "Строка-разделитель",
+      "level": 1,
+      "minutes": 5,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "функции",
+        "input",
+        "len"
+      ],
+      "statement": "Создайте line(n), печатающую n дефисов подряд. Отделите введённое слово сверху и снизу линиями по его длине. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def line(n):\n    print('-' * n)\nword = input()\nline(len(word))\nprint(word)\nline(len(word))\n",
+      "cases": [
+        {
+          "input": "Тест",
+          "output": "----\nТест\n----"
+        },
+        {
+          "input": "Я",
+          "output": "-\nЯ\n-"
+        }
+      ]
+    },
+    {
+      "id": "py-14-06",
+      "title": "Чек кафе",
+      "level": 2,
+      "minutes": 5,
+      "knowledge": [
+        "выражения",
+        "функции",
+        "return",
+        "input",
+        "int"
+      ],
+      "statement": "Напишите функцию стоимости позиции по цене и количеству. Прочитайте две пары и покажите сумму чека. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def cost(price, n):\n    return price * n\nprint(cost(int(input()), int(input())) + cost(int(input()), int(input())))\n",
+      "cases": [
+        {
+          "input": "20\n3\n15\n2",
+          "output": "90"
+        },
+        {
+          "input": "1\n0\n1\n1",
+          "output": "1"
+        }
+      ]
+    },
+    {
+      "id": "py-14-07",
+      "title": "Функция без ответа",
+      "level": 2,
+      "minutes": 5,
+      "knowledge": [
+        "выражения",
+        "функции",
+        "return",
+        "input",
+        "int"
+      ],
+      "statement": "Исправьте def half(n): print(n/2), чтобы результат можно было прибавить к 10. Выведите только сумму для введённого n. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def half(n):\n    return n / 2\nprint(half(int(input())) + 10)\n",
+      "cases": [
+        {
+          "input": "7",
+          "output": "13.5"
+        },
+        {
+          "input": "0",
+          "output": "10.0"
+        }
+      ]
+    },
+    {
+      "id": "py-14-08",
+      "title": "Температурная шкала",
+      "level": 2,
+      "minutes": 6,
+      "knowledge": [
+        "выражения",
+        "функции",
+        "return",
+        "input",
+        "int"
+      ],
+      "statement": "Создайте функцию перевода градусов Цельсия в Фаренгейты по соотношению F = 1,8C + 32. Покажите результаты для двух введённых целых на отдельных строках. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def fahrenheit(c):\n    return c * 9 / 5 + 32\nprint(fahrenheit(int(input())))\nprint(fahrenheit(int(input())))\n",
+      "cases": [
+        {
+          "input": "0\n100",
+          "output": "32.0\n212.0"
+        },
+        {
+          "input": "-40\n10",
+          "output": "-40.0\n50.0"
+        }
+      ]
+    },
+    {
+      "id": "py-14-09",
+      "title": "Проверка возраста",
+      "level": 2,
+      "minutes": 5,
+      "knowledge": [
+        "функции",
+        "return",
+        "input",
+        "int"
+      ],
+      "statement": "Напишите функцию, возвращающую True, если возраст в интервале 14–17, иначе False. Выведите ответ для введённого числа. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def teenager(age):\n    return 14 <= age <= 17\nprint(teenager(int(input())))\n",
+      "cases": [
+        {
+          "input": "17",
+          "output": "True"
+        },
+        {
+          "input": "18",
+          "output": "False"
+        },
+        {
+          "input": "13",
+          "output": "False"
+        }
+      ]
+    },
+    {
+      "id": "py-14-10",
+      "title": "Расстояние по городу",
+      "level": 2,
+      "minutes": 5,
+      "knowledge": [
+        "выражения",
+        "функции",
+        "return",
+        "input",
+        "int",
+        "abs"
+      ],
+      "statement": "Напишите distance(x,y,a,b) для длины кратчайшего пути между двумя перекрёстками по прямоугольной сетке без диагоналей. Выведите ответ по четырём координатам. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def distance(x, y, a, b):\n    return abs(x - a) + abs(y - b)\nprint(distance(int(input()), int(input()), int(input()), int(input())))\n",
+      "cases": [
+        {
+          "input": "1\n2\n5\n0",
+          "output": "6"
+        },
+        {
+          "input": "0\n0\n0\n0",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-14-11",
+      "title": "Снять комиссию",
+      "level": 3,
+      "minutes": 7,
+      "knowledge": [
+        "выражения",
+        "функции",
+        "return",
+        "input",
+        "int",
+        "max"
+      ],
+      "statement": "Напишите функцию перевода с комиссией 2% вниз до целого, минимум 1. Для двух положительных сумм выведите, сколько всего придёт после вычета комиссий. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def net(s):\n    return s - max(1, s * 2 // 100)\nprint(net(int(input())) + net(int(input())))\n",
+      "cases": [
+        {
+          "input": "120\n10",
+          "output": "127"
+        },
+        {
+          "input": "1\n1",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-14-12",
+      "title": "Делители числа",
+      "level": 3,
+      "minutes": 11,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "условия",
+        "цикл for",
+        "функции",
+        "return",
+        "input",
+        "int",
+        "range"
+      ],
+      "statement": "Сделайте функцию подсчёта положительных делителей. По двум положительным числам напечатайте оба количества. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def divisors(n):\n    k = 0\n    for i in range(1, n + 1):\n        if n % i == 0:\n            k += 1\n    return k\nprint(divisors(int(input())), divisors(int(input())))\n",
+      "cases": [
+        {
+          "input": "12\n7",
+          "output": "6 2"
+        },
+        {
+          "input": "1\n4",
+          "output": "1 3"
+        }
+      ]
+    },
+    {
+      "id": "py-14-13",
+      "title": "Именная табличка",
+      "level": 3,
+      "minutes": 7,
+      "knowledge": [
+        "выражения",
+        "функции",
+        "return",
+        "input",
+        "capitalize"
+      ],
+      "statement": "Функция label принимает имя и фамилию строчными буквами, возвращает фамилию и имя с заглавных букв через пробел. Напечатайте результат. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def label(name, surname):\n    return surname.capitalize() + ' ' + name.capitalize()\nprint(label(input(), input()))\n",
+      "cases": [
+        {
+          "input": "лев\nсоколов",
+          "output": "Соколов Лев"
+        },
+        {
+          "input": "я\nю",
+          "output": "Ю Я"
+        }
+      ]
+    },
+    {
+      "id": "py-14-14",
+      "title": "Ступеньки из символов",
+      "level": 3,
+      "minutes": 8,
+      "knowledge": [
+        "выражения",
+        "цикл for",
+        "функции",
+        "input",
+        "int",
+        "range"
+      ],
+      "statement": "Функция stairs получает символ и высоту от 1 до 20. Напечатайте лестницу с шириной от одного символа до высоты. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def stairs(char, h):\n    for i in range(1, h + 1):\n        print(char * i)\nstairs(input(), int(input()))\n",
+      "cases": [
+        {
+          "input": "+\n4",
+          "output": "+\n++\n+++\n++++"
+        },
+        {
+          "input": "#\n1",
+          "output": "#"
+        }
+      ]
+    },
+    {
+      "id": "py-14-15",
+      "title": "Число в границах",
+      "level": 3,
+      "minutes": 7,
+      "knowledge": [
+        "функции",
+        "return",
+        "input",
+        "int",
+        "max",
+        "min"
+      ],
+      "statement": "Функция clamp возвращает ближайшее допустимое число в отрезке. Введите x и две границы в любом порядке, напечатайте ответ. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def clamp(x, a, b):\n    return max(min(a, b), min(max(a, b), x))\nprint(clamp(int(input()), int(input()), int(input())))\n",
+      "cases": [
+        {
+          "input": "7\n5\n1",
+          "output": "5"
+        },
+        {
+          "input": "2\n0\n3",
+          "output": "2"
+        },
+        {
+          "input": "-1\n3\n3",
+          "output": "3"
+        }
+      ]
+    },
+    {
+      "id": "py-14-16",
+      "title": "Повторный ввод",
+      "level": 4,
+      "minutes": 13,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "цикл while",
+        "функции",
+        "return",
+        "input",
+        "int"
+      ],
+      "statement": "Напишите read_score(), которая читает до первой целой оценки 1–5. Вызовите её трижды и напечатайте сумму принятых оценок. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def read_score():\n    x = int(input())\n    while not 1 <= x <= 5:\n        x = int(input())\n    return x\nprint(read_score() + read_score() + read_score())\n",
+      "cases": [
+        {
+          "input": "0\n4\n6\n3\n5",
+          "output": "12"
+        },
+        {
+          "input": "1\n1\n1",
+          "output": "3"
+        }
+      ]
+    },
+    {
+      "id": "py-14-17",
+      "title": "Счастливый номер",
+      "level": 4,
+      "minutes": 15,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "цикл while",
+        "функции",
+        "return",
+        "input",
+        "int"
+      ],
+      "statement": "У билета шесть цифр. Одной функцией посчитайте суммы цифр каждой половины. Выведите True при равенстве, иначе False. Билет читайте числом. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def digit_total(n):\n    total = 0\n    while n:\n        total += n % 10\n        n //= 10\n    return total\nn = int(input())\nprint(digit_total(n // 1000) == digit_total(n % 1000))\n",
+      "cases": [
+        {
+          "input": "123321",
+          "output": "True"
+        },
+        {
+          "input": "001001",
+          "output": "True"
+        },
+        {
+          "input": "010099",
+          "output": "False"
+        }
+      ]
+    },
+    {
+      "id": "py-14-18",
+      "title": "Полёт с пересадкой",
+      "level": 4,
+      "minutes": 12,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "функции",
+        "return",
+        "input",
+        "int"
+      ],
+      "statement": "Функция переводит часы и минуты в минуты от полуночи. По двум моментам прилёта и вылета (часы, минуты каждого) определите, хватит ли 45 минут на пересадку до ближайшего вылета. При совпадении ожидание 0. Выведите True или False. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def minute(h, m):\n    return 60 * h + m\na = minute(int(input()), int(input()))\nb = minute(int(input()), int(input()))\nprint((b - a) % 1440 >= 45)\n",
+      "cases": [
+        {
+          "input": "23\n30\n0\n15",
+          "output": "True"
+        },
+        {
+          "input": "1\n0\n1\n0",
+          "output": "False"
+        }
+      ]
+    },
+    {
+      "id": "py-14-19",
+      "title": "Цена простоя",
+      "level": 4,
+      "minutes": 12,
+      "knowledge": [
+        "выражения",
+        "условия",
+        "функции",
+        "return",
+        "input",
+        "int",
+        "min"
+      ],
+      "statement": "Первый час парковки стоит 80, каждый последующий начатый 50, не более 300 за визит. За 0 минут плата 0. Функцией посчитайте сумму за два визита по их длительности в минутах. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def fee(m):\n    if m == 0:\n        return 0\n    return min(300, 80 + (m - 1) // 60 * 50)\nprint(fee(int(input())) + fee(int(input())))\n",
+      "cases": [
+        {
+          "input": "61\n60",
+          "output": "210"
+        },
+        {
+          "input": "0\n500",
+          "output": "300"
+        }
+      ]
+    },
+    {
+      "id": "py-14-20",
+      "title": "Дружественная пара",
+      "level": 4,
+      "minutes": 16,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "условия",
+        "логические операторы",
+        "цикл for",
+        "функции",
+        "return",
+        "input",
+        "int",
+        "range"
+      ],
+      "statement": "Два различных положительных числа дружественные, если сумма собственных делителей каждого равна другому. Единая функция считает сумму делителей меньше числа. Выведите True или False. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def proper(n):\n    total = 0\n    for d in range(1, n):\n        if n % d == 0:\n            total += d\n    return total\na = int(input())\nb = int(input())\nprint(a != b and proper(a) == b and (proper(b) == a))\n",
+      "cases": [
+        {
+          "input": "220\n284",
+          "output": "True"
+        },
+        {
+          "input": "6\n6",
+          "output": "False"
+        },
+        {
+          "input": "1\n2",
+          "output": "False"
+        }
+      ]
+    },
+    {
+      "id": "py-14-21",
+      "title": "Попадания по кольцам",
+      "level": 4,
+      "minutes": 18,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "условия",
+        "цикл for",
+        "функции",
+        "return",
+        "input",
+        "int",
+        "range"
+      ],
+      "statement": "Функция возвращает 3 очка в центре (радиус 1), 1 в остальном круге радиуса 4 и 0 вне. Границы включены. Введите N и N пар координат, напечатайте сумму. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def hit(x, y):\n    d = x * x + y * y\n    if d <= 1:\n        return 3\n    if d <= 16:\n        return 1\n    return 0\nscore = 0\nfor i in range(int(input())):\n    score += hit(int(input()), int(input()))\nprint(score)\n",
+      "cases": [
+        {
+          "input": "3\n0\n1\n4\n0\n5\n0",
+          "output": "4"
+        },
+        {
+          "input": "0",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "id": "py-14-22",
+      "title": "Отбор палиндромов",
+      "level": 4,
+      "minutes": 19,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "условия",
+        "цикл for",
+        "цикл while",
+        "функции",
+        "return",
+        "input",
+        "int",
+        "range"
+      ],
+      "statement": "Сделайте функцию проверки симметрии цифр без строк. По положительным a ≤ b выведите число палиндромов в отрезке. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def mirror(x):\n    n = x\n    r = 0\n    while n:\n        r = r * 10 + n % 10\n        n //= 10\n    return r == x\ncount = 0\nfor x in range(int(input()), int(input()) + 1):\n    if mirror(x):\n        count += 1\nprint(count)\n",
+      "cases": [
+        {
+          "input": "90\n111",
+          "output": "3"
+        },
+        {
+          "input": "10\n10",
+          "output": "0"
+        },
+        {
+          "input": "1\n1",
+          "output": "1"
+        }
+      ]
+    },
+    {
+      "id": "py-14-23",
+      "title": "Путь робота",
+      "level": 4,
+      "minutes": 13,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "цикл for",
+        "функции",
+        "return",
+        "input",
+        "int",
+        "max",
+        "min",
+        "range"
+      ],
+      "statement": "Напишите функцию перемещения на числовой оси 0–10. Выход за край останавливает робота на границе. Из позиции 5 примените N введённых смещений по одному, после каждого печатайте позицию. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def move(pos, delta):\n    return min(10, max(0, pos + delta))\nx = 5\nfor i in range(int(input())):\n    x = move(x, int(input()))\n    print(x)\n",
+      "cases": [
+        {
+          "input": "3\n8\n-2\n-20",
+          "output": "10\n8\n0"
+        },
+        {
+          "input": "1\n0",
+          "output": "5"
+        }
+      ]
+    },
+    {
+      "id": "py-14-24",
+      "title": "Две мастерские",
+      "level": 4,
+      "minutes": 17,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "условия",
+        "функции",
+        "return",
+        "input",
+        "int"
+      ],
+      "statement": "Первая делает заказ за 4 минуты на деталь плюс 10 на подготовку, вторая за 6 плюс 2. Напишите общую функцию времени. По числу деталей выведите номер более быстрой и выигрыш в минутах, при равенстве «0 0». Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def time(n, rate, start):\n    return rate * n + start\nn = int(input())\ndiff = time(n, 4, 10) - time(n, 6, 2)\nif diff < 0:\n    print(1, -diff)\nelif diff > 0:\n    print(2, diff)\nelse:\n    print(0, 0)\n",
+      "cases": [
+        {
+          "input": "2",
+          "output": "2 4"
+        },
+        {
+          "input": "4",
+          "output": "0 0"
+        },
+        {
+          "input": "10",
+          "output": "1 12"
+        }
+      ]
+    },
+    {
+      "id": "py-14-25",
+      "title": "Покупка в несколько ходов",
+      "level": 4,
+      "minutes": 19,
+      "knowledge": [
+        "переменные",
+        "выражения",
+        "условия",
+        "цикл for",
+        "функции",
+        "return",
+        "input",
+        "int",
+        "range"
+      ],
+      "statement": "Функция покупки получает баланс и цену, возвращает новый баланс или прежний при нехватке. Введите баланс, N и N положительных цен. Выведите число удачных покупок и баланс. Вводите каждое значение с новой строки.",
+      "mode": "console",
+      "solution": "def buy(money, price):\n    if price > money:\n        return money\n    return money - price\nbalance = int(input())\ncount = 0\nfor i in range(int(input())):\n    new = buy(balance, int(input()))\n    if new != balance:\n        count += 1\n    balance = new\nprint(count, balance)\n",
+      "cases": [
+        {
+          "input": "10\n3\n12\n3\n7",
+          "output": "2 0"
+        },
+        {
+          "input": "0\n0",
+          "output": "0 0"
+        }
+      ]
+    }
+  ]
+}
