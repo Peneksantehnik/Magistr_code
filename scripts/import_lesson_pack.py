@@ -30,6 +30,13 @@ BLOCK_03 = {
     '15. Кибербезопасность': ('15','15'),
     '16. Интерактивные программы': ('16','16'),
 }
+BLOCK_04 = {
+    '18. Git — система контроля версий': '18',
+    '19. Проекты по изученному материалу': '19',
+    '20. Управление компоновкой': '20',
+    '21. Кнопки': '21',
+    '22. Самостоятельный проект — приложение': '22',
+}
 HTML_FIXTURES = {'festival.html','broken.html','festival_new.html'}
 
 def md_parts(source):
@@ -44,7 +51,7 @@ def md_parts(source):
                 fence = seq
             elif seq[0] == fence[0] and len(seq) >= len(fence) and not tail.strip():
                 fence = None
-        match = re.fullmatch(r'## (\d{2}\. .+?)\s*',line) if fence is None else None
+        match = re.fullmatch(r'## ([PA]?\d{2}\. .+?)\s*',line) if fence is None else None
         if match:
             current = {'title':match.group(1), 'body':''}
             records.append(current)
@@ -54,7 +61,7 @@ def md_parts(source):
     for item in records:
         item['body'] = item['body'].strip()
         assert item['title'] and item['body']
-    assert [int(item['title'].split('.')[0]) for item in records] == list(range(1,len(records)+1))
+    assert [int(item['title'].split('.')[0].lstrip('PA')) for item in records] == list(range(1,len(records)+1))
     return records
 
 def get_text(blob):
@@ -169,7 +176,94 @@ def import_pack(source, block_number):
     print('SHA-256 source:',hashlib.sha256(source.read_bytes()).hexdigest())
     print('Imported',len(lessons),'lessons,',sum(len(l[g]['exercises']) for l in lessons.values() for g in ('tasks','extra')),'exercises')
 
+def import_block_four(source):
+    public=Path('public-content')
+    root=public/'lesson-packs'/'block-04'
+    manifest=root.with_suffix('.json')
+    assert not root.exists() and not manifest.exists()
+    def write(path,data):
+        dest=root/path
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        dest.write_bytes(data)
+        return dest.relative_to(public).as_posix()
+    def markdown_bytes(raw):
+        return ('\n'.join(re.sub(r'(?<! ) $','',line) for line in get_text(raw).split('\n'))).encode()
+    lesson_packs={}
+    with ZipFile(source) as z:
+        names=z.namelist()
+        assert len(names)==len(set(names)) and z.testzip() is None
+        assert all(not PurePosixPath(n).is_absolute() and '..' not in PurePosixPath(n).parts and chr(92) not in n for n in names)
+        for folder,num in BLOCK_04.items():
+            pack={}
+            git_lesson=num=='18'
+            guide=f'{folder}/Запуск.md'
+            for label,title,letter in [('tasks','Практические задания','P'),('extra','Дополнительные задания','A')]:
+                raw=markdown_bytes(z.read(f'{folder}/{title}.md'))
+                md=get_text(raw)
+                cards=md_parts(md)
+                assert [x['title'].split('.',1)[0] for x in cards]==[f'{letter}{i:02d}' for i in range(1,len(cards)+1)]
+                sol=z.read(f'{folder}/Решения {title.lower()}.zip')
+                item={'taskTitle':title,'taskPath':write(f'{num}/{label}.md',raw),
+                      'solutionPath':write(f'{num}/{label}-solutions.zip',sol),'exercises':cards}
+                item['intro']=get_text(z.read(guide)).strip() if guide in names else md.split(f'\n## {letter}01. ',1)[0].partition('\n')[2].strip()
+                graphics={}
+                with ZipFile(BytesIO(sol)) as answers:
+                    assert answers.testzip() is None
+                    expected=set()
+                    for i,card in enumerate(cards,1):
+                        cid=f'{letter}{i:02d}'
+                        code_name=f'{cid}/Решение.sh' if git_lesson else cid+'.py'
+                        expected.add(code_name)
+                        if git_lesson:
+                            expected.add(f'{cid}/README.md')
+                            card['solutionLanguage']='bash'
+                        card['solution']=get_text(answers.read(code_name))
+                        png=f'Изображения/{cid}.png'
+                        if f'{folder}/{png}' in names:
+                            graphics[png]=z.read(f'{folder}/{png}')
+                            card['previewPath']=write(f'{num}/{png}',graphics[png])
+                    assert len(answers.namelist())==len(expected) and set(answers.namelist())==expected
+                if graphics:
+                    item['assetsPath']=write(f'{num}/{label}-assets.zip',make_zip(graphics))
+                    item['assetsLabel']='Скачать изображения'
+                pack[label]=item
+            projects=[]
+            for n in names:
+                if not n.startswith(f'{folder}/Проекты/') or not n.endswith('/Условие.md'): continue
+                raw=markdown_bytes(z.read(n))
+                title,body=strip_title(get_text(raw))
+                project_root=n.rsplit('/',1)[0]
+                script='Решение.sh' if git_lesson else 'main.py'
+                program=z.read(f'{project_root}/{script}')
+                dest=f'{num}/project-{len(projects)+1}'
+                preview_name='Результат.png'
+                has_preview=f'{project_root}/{preview_name}' in names
+                project={'title':title,'body':body,'solution':get_text(program),
+                         'taskPath':write(dest+'/Задание.md',raw)}
+                if git_lesson:
+                    project['solutionLanguage']='bash'
+                    instruction='# Как запустить\n\nРаспакуйте архив и откройте Git Bash. Выполните `bash Решение.sh`. Скрипт работает в отдельном временном учебном репозитории и не подключается к сети.\n'
+                else:
+                    instruction='# Как запустить\n\nРаспакуйте архив, откройте «Задание.md» и выполните `python main.py` из этой папки. На Windows можно использовать `py main.py`.\n'
+                bundle={'Задание.md':raw,script:program,'README.md':instruction.encode()}
+                if has_preview:
+                    bundle[preview_name]=z.read(f'{project_root}/{preview_name}')
+                    project['previewPath']=write(dest+'/'+preview_name,bundle[preview_name])
+                if f'{project_root}/Зависимости.md' in names:
+                    bundle['Зависимости.md']=markdown_bytes(z.read(f'{project_root}/Зависимости.md'))
+                    bundle['README.md']+= '\nДля этого проекта нужна стандартная библиотека Tkinter: `python -m tkinter` проверит установку.\n'.encode()
+                project['projectPath']=write(dest+'.zip',make_zip(bundle))
+                projects.append(project)
+            pack['projects']=projects
+            lesson_packs[f'python-lesson-{num}']=pack
+    manifest.write_text(json.dumps({'lessons':lesson_packs},ensure_ascii=False,indent=2)+'\n','utf-8')
+    print('SHA-256 source:',hashlib.sha256(source.read_bytes()).hexdigest())
+    print('Imported',len(lesson_packs),'lessons,',sum(len(l[g]['exercises']) for l in lesson_packs.values() for g in ('tasks','extra')),'exercises')
+
 if __name__=='__main__':
     block=int(sys.argv[2]) if len(sys.argv)>2 else 1
-    assert block in (1,2,3), 'Choose an existing block'
-    import_pack(Path(sys.argv[1]),block)
+    assert block in (1,2,3,4), 'Choose an existing block'
+    if block==4:
+        import_block_four(Path(sys.argv[1]))
+    else:
+        import_pack(Path(sys.argv[1]),block)

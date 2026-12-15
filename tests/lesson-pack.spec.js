@@ -15,7 +15,8 @@ test('All blocks put all authored exercises and downloads in the intended lesson
   await mock(page)
   const second=JSON.parse(readFileSync('public-content/lesson-packs/block-02.json','utf8')).lessons
   const third=JSON.parse(readFileSync('public-content/lesson-packs/block-03.json','utf8')).lessons
-  for(const [lessonId,{tasks,extra,projects,check}] of Object.entries({...pack,...second,...third})){
+  const fourth=JSON.parse(readFileSync('public-content/lesson-packs/block-04.json','utf8')).lessons
+  for(const [lessonId,{tasks,extra,projects,check}] of Object.entries({...pack,...second,...third,...fourth})){
     await page.goto(lesson(encodeURIComponent(lessonId.slice('python-lesson-'.length))))
     const group=page.getByRole('region',{name:'Практические задания'})
     await expect(group.locator('.practice-card[data-lesson-disclosure]>summary')).toHaveCount(tasks.exercises.length+(check?1:0))
@@ -149,4 +150,22 @@ test('Web scraping lesson supplies downloads, local fixtures and exact code',asy
   await card.locator('.practice-answer>summary').click()
   await expect(group.locator('.practice-answer[open] code')).toContainText('BeautifulSoup')
   await expect(page.locator('.sheet-list').getByText('Учебные HTML',{exact:true})).toHaveCount(0)
+})
+
+test('Block 04 shows Git Bash solutions and original GUI previews',async({page,request})=>{
+  await mock(page)
+  await page.goto(lesson('18'))
+  let group=page.getByRole('region',{name:'Практические задания'})
+  let card=group.locator('.practice-card[data-lesson-disclosure]').first()
+  await card.locator(':scope>summary').click()
+  await card.locator('.practice-answer>summary').click()
+  await expect(card.locator('code.language-bash')).toContainText('git init')
+  await page.goto(lesson('21'))
+  group=page.getByRole('region',{name:'Практические задания'})
+  card=group.locator('.practice-card[data-lesson-disclosure]').first()
+  await card.locator(':scope>summary').click()
+  const img=card.getByRole('img',{name:/Пример результата/})
+  await expect.poll(()=>img.evaluate(image=>image.complete&&image.naturalWidth>0)).toBe(true)
+  const files=await group.getByRole('link',{name:'Скачать изображения'}).getAttribute('href')
+  expect((await request.get(files)).ok()).toBe(true)
 })
