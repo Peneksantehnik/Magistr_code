@@ -71,7 +71,7 @@ test('All sections, live refresh, existing catalog and mobile layout',async({pag
 test('Empty CSV, no empty tabs, network error and recovery',async({page})=>{
   let fail=true
   await page.route(config.csv,r=>fail?r.abort():r.fulfill({body:headers,headers:allow}))
-  await page.goto(lesson('1-2'))
+  await page.goto(lesson('11'))
   await expect(page.getByText('В этом уроке пока нет материалов.')).toBeVisible()
   await expect(page.getByRole('navigation',{name:'Материалы урока'})).toHaveCount(0)
   await expect(page.getByRole('link',{name:'Папка урока'})).toBeVisible()
@@ -79,8 +79,8 @@ test('Empty CSV, no empty tabs, network error and recovery',async({page})=>{
   fail=false
   await page.getByRole('button',{name:'Повторить'}).click()
   await expect(page.getByText('Не удалось загрузить')).toHaveCount(0)
-  await page.goto(lesson('2'))
-  await expect(page.locator('.sheet-list li').first()).toBeVisible()
+  await page.goto(lesson('2')+'?section=resources')
+  await expect(page.locator('.sheet-list li').first()).toContainText('В каком году исполнится сто?')
 })
 
 test('Malformed header leaves the existing catalog intact',async({page})=>{

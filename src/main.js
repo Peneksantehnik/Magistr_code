@@ -1,5 +1,6 @@
 import {db,load,refreshSheet} from './model.js'
 import {lessonPage} from './components/lesson.js'
+import {copyExercise} from './components/lesson-pack.js'
 import {home,course,listing,results,controls} from './components/browse.js'
 import {detail,bindDetail} from './components/detail.js'
 import {icon,catalog} from './components/ui.js'
@@ -11,6 +12,8 @@ history.scrollRestoration='manual'
 
 function route({preserve=false}={}){
   const y=window.scrollY
+  const expanded=preserve?main.querySelector('.practice-card[open]')?.dataset.practiceKey:null
+  const restoreFocus=expanded!=null&&main.querySelector('.practice-card[open] summary')===document.activeElement
   cleanup?.()
   cleanup=null
   clearTimeout(pending)
@@ -35,6 +38,10 @@ function route({preserve=false}={}){
   }else main.innerHTML='<h1>Страница не найдена</h1><a href="#/catalog">Открыть каталог</a>'
   autorun=null
   document.title=main.querySelector('h1').textContent+' · Магистр Кода'
+  if(expanded!=null){
+    const card=[...main.querySelectorAll('.practice-card')].find(item=>item.dataset.practiceKey===expanded)
+    if(card){card.open=true;if(restoreFocus)card.querySelector('summary').focus({preventScroll:true})}
+  }
   if(!preserve)main.focus({preventScroll:true})
   window.scrollTo(0,preserve?y:scrolls.get(hash)||0)
 }
@@ -81,6 +88,8 @@ main.addEventListener('change',e=>{
   update()
 })
 main.addEventListener('click',e=>{
+  const copy=e.target.closest('[data-copy-exercise]')
+  if(copy){void copyExercise(copy);return}
   if(e.target.closest('[data-retry-sheet]')){void syncSheet();return}
   const b=e.target.closest('#more')
   if(!b)return
@@ -104,8 +113,8 @@ async function syncSheet(){
 window.addEventListener('focus',()=>void syncSheet())
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void syncSheet()})
 load().then(async()=>{
-  await refreshSheet()
   route()
+  void syncSheet()
   setInterval(()=>{if(!document.hidden)void syncSheet()},60000)
 }).catch(error=>{
   console.error(error)

@@ -12,12 +12,21 @@ const norm = s=>s.toLowerCase().replaceAll('ё','е').trim()
 export const words = s=>norm(s).match(/[\p{L}\d+#]+/gu)||[]
 export const strong = m=>m.audience.includes('strong')
 export const lessonName = l=>[l.displayNumber,l.title].filter(Boolean).join(' · ')
+async function loadLessonPacks(){
+  try{
+    const response=await fetch('lesson-packs/block-01.json',{signal:AbortSignal.timeout(2500)})
+    if(!response.ok)return {}
+    const {lessons}=await response.json()
+    return lessons&&typeof lessons==='object'&&!Array.isArray(lessons)?lessons:{}
+  }catch{return {}}
+}
 export async function load(){
-  const [courses,lessons,categories,items]=await Promise.all(['courses','lessons','categories','materials'].map(async name=>{
+  const [[courses,lessons,categories,items],packs]=await Promise.all([Promise.all(['courses','lessons','categories','materials'].map(async name=>{
     const res=await fetch('data/'+name+'.json')
     if(!res.ok) throw new Error(name)
     return res.json()
-  }))
+  })),loadLessonPacks()])
+  db.lessonPacks=packs
   data={courses,lessons,categories,items}
   indexData([])
 }

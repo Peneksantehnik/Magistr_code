@@ -237,3 +237,17 @@ details[open] .closed,details:not([open]) .opened{display:none}
 .sheet-notice{margin:1rem 0}
 
 .sheet-tabs{flex-wrap:wrap}
+
+.practice-pack{margin:1rem 0;padding:0 1rem}
+.practice-downloads{padding:.8rem 0}
+.practice-card+.practice-card,.practice-downloads+.practice-card{border-top:1px solid var(--line)}
+.practice-card summary{justify-content:space-between;cursor:pointer;list-style:none;padding:.75rem .125rem;min-height:44px;font-weight:625;color:var(--ink);overflow-wrap:anywhere}
+.practice-card summary::-webkit-details-marker{display:none}
+.practice-card summary .ico{flex-shrink:0;color:var(--accent)}
+.practice-card[open] summary{color:var(--accent)}
+.practice-card[open] summary .ico{transform:rotate(180deg)}
+.practice-content{padding:0 .125rem .85rem;overflow-wrap:anywhere}
+.practice-content pre{overflow:auto}
+.practice-actions{margin-top:.65rem}
+.practice-feedback{color:var(--muted);font-size:.875rem}
+@media(max-width:480px){.practice-pack{padding:0 .75rem}.practice-downloads,.practice-actions{gap:.5rem}.practice-pack .btn{font-size:.875rem}}

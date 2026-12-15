@@ -1,5 +1,6 @@
 import {approved,db,lessonName,strong} from '../model.js'
 import {sections,editUrl,folderUrl,rootFolderUrl} from '../sheet.js'
+import {createLessonPack} from './lesson-pack.js'
 import {address,courseUrl,crumbs,download,esc,icon} from './ui.js'
 
 export const lessonUrl=(course,lesson,section='')=>
@@ -33,17 +34,21 @@ function entry(m){
 
 export function lessonPage(course,lesson,active){
   const items=db.items.filter(m=>m.lessonIds.includes(lesson.id))
-  const groups=Object.entries(sections).map(([k,name])=>[k,name,items.filter(m=>sectionOf(m)===k)])
-    .filter(([, ,rows])=>rows.length)
-  const current=groups.find(([k])=>k===active)||groups[0]
+  const groups=Object.entries(sections).map(([key,name])=>{
+    const pack=createLessonPack(db.lessonPacks,lesson.id,key)
+    const rows=items.filter(m=>sectionOf(m)===key&&!pack?.hides(m))
+    return {key,name,rows,pack}
+  }).filter(({rows,pack})=>rows.length||pack?.html)
+  const current=groups.find(({key})=>key===active)||groups[0]
   const folder=folderUrl(course,lesson)
   return `${crumbs([[course.title,courseUrl(course)],[lessonName(lesson)]])}
     <h1>${esc(lessonName(lesson))}</h1>
     ${folder?`<div class="actions sheet-tools">${link(editUrl,'Добавить материал','FileText')}${link(folder,'Папка урока','FolderOpen')}</div>`:
       course.id==='python'?`<div class="actions sheet-tools">${link(editUrl,'Добавить материал','FileText')}${link(rootFolderUrl,'Google Диск','FolderOpen')}</div>`:''}
     ${db.sheetError?`<p class="sheet-notice" role="status">Не удалось загрузить Google Таблицу. Материалы сайта по-прежнему доступны. <button class="link" data-retry-sheet>Повторить</button></p>`:''}
-    ${current?`<nav class="tabs sheet-tabs" aria-label="Материалы урока">${groups.map(([k,name])=>
-      `<a href="${esc(lessonUrl(course,lesson,k))}" ${k===current[0]?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
-      <ul class="panel sheet-list" aria-label="${current[1]}">${current[2].map(entry).join('')}</ul>`:
+    ${current?`<nav class="tabs sheet-tabs" aria-label="Материалы урока">${groups.map(({key,name})=>
+      `<a href="${esc(lessonUrl(course,lesson,key))}" ${key===current.key?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
+      ${current.pack?.html||''}
+      ${current.rows.length?`<ul class="panel sheet-list" aria-label="${esc(current.name)}">${current.rows.map(entry).join('')}</ul>`:''}`:
       '<p class="sheet-notice">В этом уроке пока нет материалов.</p>'}`
 }

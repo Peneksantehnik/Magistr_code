@@ -111,14 +111,73 @@ for a in materials:
     else:
         assert d['path'] in a['solutionPaths']+a['downloadFiles']
 assert set(K)=={x for a in materials for x in a['categoryIds']}
-assert archives==set(p.rglob('*.zip'))
+pack_dir=p/'lesson-packs'
+pack_archives=set()
+pack_counts=Counter()
+if pack_dir.exists():
+    from import_lesson_pack import md_parts, strip_title
+    def pack_file(path, suffix):
+        f=local(path)
+        assert f.is_relative_to(pack_dir) and f.suffix==suffix, path
+        public.add(f)
+        return f
+
+    def pack_program(name, data):
+        check_text(name,data)
+        tree=ast.parse(data.decode('utf-8-sig'))
+        for node in ast.walk(tree):
+            assert not isinstance(node,(ast.Import,ast.ImportFrom,ast.Attribute)),name
+            if isinstance(node,ast.Call):
+                assert isinstance(node.func,ast.Name) and node.func.id in {'int','float','type','input','print'},name
+
+    for manifest in sorted(pack_dir.glob('*.json')):
+        public.add(manifest)
+        document=json.loads(manifest.read_text('utf-8'))
+        assert set(document)=={'lessons'} and document['lessons']
+        for lesson_id, lesson_pack in document['lessons'].items():
+            assert lesson_id in L and set(lesson_pack)<={'tasks','extra','projects','check'}
+            pack_counts['lessons']+=1
+            for key in ('tasks','extra'):
+                if key not in lesson_pack: continue
+                group=lesson_pack[key]
+                assert set(group) in ({'taskTitle','taskPath','exercises'},{'taskTitle','taskPath','exercises','solutionPath'})
+                task=pack_file(group['taskPath'],'.md')
+                assert group['taskTitle'] in {'Практические задания','Дополнительные задания'}
+                assert group['exercises'] and group['exercises']==md_parts(task.read_text('utf-8-sig'))
+                pack_counts['exercises']+=len(group['exercises'])
+                if 'solutionPath' in group:
+                    f=pack_file(group['solutionPath'],'.zip')
+                    pack_archives.add(f)
+                    with ZipFile(f) as z:
+                        unique(z.namelist())
+                        assert z.testzip() is None and set(z.namelist())=={f'{i:02d}.py' for i in range(1,len(group['exercises'])+1)}
+                        for name in z.namelist(): pack_program(name,z.read(name))
+            for project in lesson_pack.get('projects',[]):
+                assert set(project)=={'title','body','taskPath','projectPath'}
+                task=pack_file(project['taskPath'],'.md')
+                assert (project['title'],project['body'])==strip_title(task.read_text('utf-8-sig'))
+                f=pack_file(project['projectPath'],'.zip')
+                pack_archives.add(f)
+                pack_counts['projects']+=1
+                with ZipFile(f) as z:
+                    unique(z.namelist())
+                    assert z.testzip() is None and set(z.namelist())=={'Задание.md','solution.py','README.md'}
+                    assert z.read('Задание.md')==task.read_bytes()
+                    check_text('README.md',z.read('README.md'))
+                    pack_program('solution.py',z.read('solution.py'))
+            if 'check' in lesson_pack:
+                check=lesson_pack['check']
+                assert set(check)=={'title','body','path'}
+                assert (check['title'],check['body'])==strip_title(pack_file(check['path'],'.md').read_text('utf-8-sig'))
+assert archives|pack_archives==set(p.rglob('*.zip'))
 assert set(p.rglob('demo.py'))=={local(a['demo']['path']) for a in materials if a['id'] in demos}
 for f in p.rglob('*'):
     assert not f.is_symlink() and not forbidden(f),f
     if not f.is_file(): continue
     assert f.suffix in ('.json','.md','.py','.png','.svg','.zip','.gif','.wav','.mp4','.xml','.csv','.txt'), f
-    assert f.relative_to(p).parts[0] in ('data','licenses','courses','assets')
+    assert f.relative_to(p).parts[0] in ('data','licenses','courses','assets','lesson-packs')
     if f.parent==p/'data': assert f.stem in ('courses','categories','lessons','materials')
+    if f in pack_archives: continue
     if f.suffix=='.zip':
         with ZipFile(f) as z:
             unique(z.namelist())
@@ -157,4 +216,6 @@ if '--dist' in sys.argv:
             check_text(f.name,f.read_bytes())
     for f in p.rglob('*'):
         if f.is_file(): assert (dist/f.relative_to(p)).is_file()
+if pack_counts:
+    print('Lesson packs:',dict(pack_counts))
 print(f'OK · {len(materials)} materials · {len(lessons)} lessons · {len(categories)} categories · {len(archives)} projects · {len(approved)}/{len(demos)} approved demos')

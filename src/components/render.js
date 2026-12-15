@@ -15,5 +15,11 @@ md.renderer.rules.link_open=(tokens,i,options,env,self)=>{
   return self.renderToken(tokens,i,options)
 }
 export function markdown(text){
-  return md.render(text.replace(/^(#{1,6}) /gm,(h,marks)=>'#'.repeat(Math.min(marks.length+2,6))+' '))
+  const env={}
+  const tokens=md.parse(text,env)
+  for(const token of tokens){
+    if(token.type==='heading_open'||token.type==='heading_close')
+      token.tag='h'+Math.min(Number(token.tag.slice(1))+2,6)
+  }
+  return md.renderer.render(tokens,md.options,env)
 }

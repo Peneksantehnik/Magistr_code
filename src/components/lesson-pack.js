@@ -1,0 +1,62 @@
+import {markdown} from './render.js'
+import {download,esc,icon} from './ui.js'
+
+const titleKey=value=>String(value??'').normalize('NFC').trim().toLowerCase().replace(/\.(?:md|zip)$/i,'')
+const localPath=value=>typeof value==='string'&&value.startsWith('lesson-packs/')&&
+  value.split('/').every(part=>/^[\p{L}\p{N}_-][\p{L}\p{N} ._-]*$/u.test(part))
+const file=(path,label)=>localPath(path)?download(path,label):''
+const entries=value=>Array.isArray(value)?value.filter(item=>item&&typeof item.title==='string'&&typeof item.body==='string'):[]
+const getPack=(packs,id)=>Object.hasOwn(packs,id)?packs[id]:null
+
+export function createLessonPack(packs,id,section){
+  const pack=getPack(packs,id)
+  if(!pack||typeof pack!=='object')return null
+  const group=section==='tasks'||section==='extra'?pack[section]:null
+  const exerciseItems=entries(group?.exercises)
+  const projects=section==='projects'?entries(pack.projects):[]
+  const selfCheck=pack.check&&typeof pack.check.title==='string'&&typeof pack.check.body==='string'?pack.check:null
+  const check=selfCheck&&(section==='tasks'||(section==='resources'&&!entries(pack.tasks?.exercises).length))?selfCheck:null
+  const titles=new Set([
+    ...(exerciseItems.length?[group.taskTitle??(section==='tasks'?'Практические задания':'Дополнительные задания')]:[]),
+    ...projects.map(project=>project.title),...((check||(section==='resources'&&selfCheck))?[selfCheck.title]:[])
+  ].map(titleKey))
+  const card=(item,key,controls,copy=false)=>`<details class="practice-card" name="lesson-pack-${esc(section)}" data-practice-key="${key}">
+    <summary><span>${esc(item.title)}</span>${icon('ChevronDown',17)}</summary>
+    <div class="practice-content">
+      <div class="markdown">${markdown(item.body)}</div>
+      ${controls||copy?`<div class="actions practice-actions">${controls}
+        ${copy?`<button class="btn" type="button" data-copy-exercise>${icon('Copy',16)}Скопировать условие</button><span class="practice-feedback" role="status"></span>`:''}</div>`:''}
+    </div>
+  </details>`
+
+  let html=''
+  if(exerciseItems.length){
+    const files=file(group.taskPath,'Скачать все задания')+file(group.solutionPath,'Скачать решения')
+    html=`<section class="practice-pack panel" aria-label="${section==='tasks'?'Практические задания':'Дополнительные задания'}">
+      ${files?`<div class="actions practice-downloads">${files}</div>`:''}
+      ${exerciseItems.map((item,index)=>card(item,index,'',true)).join('')}
+      ${check?card(check,'check',file(check.path,'Скачать самопроверку')):''}
+    </section>`
+  }else if(projects.length){
+    html=`<section class="practice-pack panel" aria-label="Мини-проекты">
+      ${projects.map((item,index)=>card(item,index,file(item.taskPath,'Скачать задание')+file(item.projectPath,'Скачать проект'))).join('')}
+    </section>`
+  }else if(check){
+    html=`<section class="practice-pack panel" aria-label="Самопроверка">
+      ${card(check,0,file(check.path,'Скачать самопроверку'))}
+    </section>`
+  }
+  return (html||titles.size)?{html,hides(item){return !!item.sheet&&titles.has(titleKey(item.title))}}:null
+}
+
+export async function copyExercise(button){
+  const content=button.closest('.practice-content')
+  const body=content.querySelector('.markdown')
+  const status=content.querySelector('.practice-feedback')
+  button.disabled=true
+  try{
+    await navigator.clipboard.writeText(body.innerText.trim())
+    status.textContent='Условие скопировано'
+  }catch{status.textContent='Не удалось скопировать. Выделите текст вручную.'}
+  finally{button.disabled=false}
+}
