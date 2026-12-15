@@ -1,3 +1,4 @@
+import {lessonUrl,sheetActions} from './lesson.js'
 import {db,filter,levels,times,types,statuses,approved} from '../model.js'
 import {esc,icon,badge,count,search,catalog,crumbs,address,courseUrl,topic} from './ui.js'
 
@@ -28,8 +29,8 @@ export function course(c,byCategory){
   const options={course:c.id}, strong={...options,strong:'1'}
   const url=courseUrl(c)
   function link(item,i){
-    const param=byCategory?'category':'lesson'
-    return `<a class="entry panel" href="${catalog({...options,[param]:item.id})}">
+    const href=byCategory?catalog({...options,category:item.id}):lessonUrl(c,item)
+    return `<a class="entry panel" href="${esc(href)}">
       <span class="tile">${byCategory?icon(symbols[i]||'Tags',20):esc(item.displayNumber)||icon('BookOpen')}</span>
       <span>${esc(item.title)}</span><small>${item.count}</small>${icon('ChevronRight',16)}</a>`
   }
@@ -49,11 +50,14 @@ export function course(c,byCategory){
     </nav>
     ${byCategory?group(db.categories.filter(r=>r.courseId===c.id)):
     Object.entries(statuses).map(([status,title])=>{
-      const rows=db.lessons.filter(r=>r.courseId===c.id&&r.status===status)
+      const rows=db.lessonPages.filter(r=>r.courseId===c.id&&r.status===status)
       return rows.length?`<section class="topic-group">${status!=='enrichment'?`<h2>${title}</h2>`:''}${group(rows)}</section>`:''
     }).join('')}`
 }
 function card(m){
+  if(m.sheet)return `<article class="panel item sheet-card"><div class="type">${esc(m.tags[0])}</div>
+    <h3>${esc(m.title)}</h3><div class="topic">${icon('BookOpen',16)}${topic(m)}</div>
+    <div class="actions sheet-actions">${sheetActions(m)}</div></article>`
   const pr=m.preview
   const label=approved[m.id]?'Запустить демо':m.taskPath?'Посмотреть результат':'Открыть материал'
   const img=pr.type==='image'&&(!pr.path.endsWith('.gif')||!matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -83,7 +87,7 @@ export function controls(p,expanded){
     ${select('lesson','Урок',related(db.lessons),p.lesson)}
     ${select('category','Категория',related(db.categories),p.category)}
     ${select('level','Сложность',levels.map((t,i)=>[i,t]).slice(1),p.level)}
-    ${select('time','Время',Object.entries(times).filter(([k])=>db.items.some(m=>m.duration.bucket===k)),p.time)}
+    ${select('time','Время',Object.entries(times).filter(([k])=>db.items.some(m=>m.duration?.bucket===k)),p.time)}
     </div><div class="checks">
       ${check('tasks','Задания с решениями')}${check('run','Запуск в браузере')}${check('strong','Для сильных учеников')}
       <button type="button" class="link" id="more" aria-expanded="${!!expanded}" aria-controls="extra">${icon('SlidersHorizontal',16)}Ещё фильтры</button>

@@ -1,4 +1,5 @@
-import {db,load} from './model.js'
+import {db,load,refreshSheet} from './model.js'
+import {lessonPage} from './components/lesson.js'
 import {home,course,listing,results,controls} from './components/browse.js'
 import {detail,bindDetail} from './components/detail.js'
 import {icon,catalog} from './components/ui.js'
@@ -8,13 +9,15 @@ let cleanup,params={},pending,autorun
 const scrolls=new Map()
 history.scrollRestoration='manual'
 
-function route(){
+function route({preserve=false}={}){
+  const y=window.scrollY
   cleanup?.()
   cleanup=null
   clearTimeout(pending)
   const hash=location.hash||'#/'
   const [path,query]=hash.slice(2).split('?')
-  const [page,slug,id]=path.split('/')
+  const [page,slug,id,lessonId]=path.split('/')
+  const l=id==='lesson'&&db.lessons&&db.lessonPages.find(row=>encodeURIComponent(row.id)===lessonId||row.id===lessonId)
   const c=db.courses.find(x=>x.slug===slug)
   params=Object.fromEntries(new URLSearchParams(query))
   nav.innerHTML=`<a href="#/" ${!page?'aria-current="page"':''}>${icon('House')}Главная</a>
@@ -23,7 +26,8 @@ function route(){
   main.style.setProperty('--accent',c?.accent||'#376BA5')
   const back=(history.state?.from?.startsWith('#/catalog')&&history.state.from)||catalog({course:c?.id})
   if(!page)main.innerHTML=home()
-  else if(page==='course'&&c)main.innerHTML=course(c,id==='categories')
+  else if(page==='course'&&c&&l?.courseId===c.id)main.innerHTML=lessonPage(c,l,params.section)
+  else if(page==='course'&&c&&!lessonId)main.innerHTML=course(c,id==='categories')
   else if(page==='catalog')main.innerHTML=listing(params)
   else if(m){
     main.innerHTML=detail(m,back)
@@ -31,8 +35,8 @@ function route(){
   }else main.innerHTML='<h1>Страница не найдена</h1><a href="#/catalog">Открыть каталог</a>'
   autorun=null
   document.title=main.querySelector('h1').textContent+' · Магистр Кода'
-  main.focus({preventScroll:true})
-  window.scrollTo(0,scrolls.get(hash)||0)
+  if(!preserve)main.focus({preventScroll:true})
+  window.scrollTo(0,preserve?y:scrolls.get(hash)||0)
 }
 document.addEventListener('click',e=>{
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
@@ -77,6 +81,7 @@ main.addEventListener('change',e=>{
   update()
 })
 main.addEventListener('click',e=>{
+  if(e.target.closest('[data-retry-sheet]')){void syncSheet();return}
   const b=e.target.closest('#more')
   if(!b)return
   const region=main.querySelector('#extra')
@@ -86,7 +91,23 @@ main.addEventListener('click',e=>{
 window.addEventListener('popstate',route)
 window.addEventListener('pagehide',()=>cleanup?.())
 window.addEventListener('pageshow',e=>{if(e.persisted)route()})
-load().then(route).catch(error=>{
+async function syncSheet(){
+  if(!await refreshSheet())return
+  const h=location.hash
+  if(h.startsWith('#/material/'))return
+  if(h.startsWith('#/catalog')&&main.querySelector('#results')){
+    main.querySelector('#results').innerHTML=results(params)
+    const form=main.querySelector('.filters')
+    if(!form.contains(document.activeElement))form.innerHTML=controls(params,!form.querySelector('#extra').hidden)
+  }else if(!main.querySelector('input:focus')) route({preserve:true})
+}
+window.addEventListener('focus',()=>void syncSheet())
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)void syncSheet()})
+load().then(async()=>{
+  await refreshSheet()
+  route()
+  setInterval(()=>{if(!document.hidden)void syncSheet()},60000)
+}).catch(error=>{
   console.error(error)
   main.innerHTML='<h1>Не удалось открыть библиотеку</h1><p>Проверьте подключение и обновите страницу.</p>'
 })

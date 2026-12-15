@@ -1,0 +1,90 @@
+import {test, expect} from '@playwright/test'
+import {readFileSync} from 'node:fs'
+import {sheetRows,parseCSV} from '../src/sheet.js'
+import config from '../src/sheet-config.json' with {type:'json'}
+
+const data=name=>JSON.parse(readFileSync('public-content/data/'+name+'.json'))
+const headers='Курс,Урок,Раздел,Название,Ссылка на материал,Ссылка на решение'
+const rows=[
+  'Python,9–10,Задания,"Игра, первая ""версия""",https://example.test/task,https://example.test/answer',
+  'python,09 - 10,Доп. задания,Дополнительный материал,https://example.test/extra,',
+  'Python,10,Проекты,Ночной проект,https://example.test/project,',
+  'Python,9,Ресурсы,"Строка\nвторая",https://example.test/resource,',
+  'Python,01.2,Задания,Составной номер,https://example.test/decimal,',
+  'Python,12,Ресурсы,Недопустимый URL,javascript:alert(1),',
+  'Python,12,Ресурсы,Недопустимое решение,https://example.test/safe,javascript:alert(1)',
+  'Python,999,Задания,Неизвестный урок,https://example.test/skip,',
+  'Python,9,Ошибочный,Неизвестный раздел,https://example.test/skip,',
+  'Other,9–10,Задания,Чужой курс,https://example.test/skip,',
+  'Python,9–10,Задания,<b>Текст без разметки</b>,https://example.test/html,',
+]
+const csv=[headers,...rows,'',rows[0]].join('\r\n')
+const allow={'access-control-allow-origin':'*'}
+const fill=(page,body)=>page.route(config.csv,r=>r.fulfill({contentType:'text/csv; charset=utf-8',headers:allow,body}))
+const lesson=id=>'./#/course/python/lesson/'+encodeURIComponent('python-lesson-'+id)
+
+test('Parse a real-style CSV: UTF-8 BOM, escaped quotes, CRLF, newlines and invalid rows',()=>{
+  expect(parseCSV('a,b\r\n"a""b","a\nb"')).toEqual([['a','b'],['a"b','a\nb']])
+  const entries=sheetRows('\uFEFF'+csv,data('courses'),data('lessons'))
+  expect(entries).toHaveLength(7)
+  expect(entries.map(x=>x.earliestLessonId)).toEqual([
+    ...Array(4).fill('python-lesson-9–10'),'python-lesson-1-2','python-lesson-12','python-lesson-9–10'
+  ])
+  expect(entries[5].sheet.solution).toBe('')
+  expect(sheetRows(headers,data('courses'),data('lessons'))).toEqual([])
+  expect(()=>sheetRows('<html>not CSV</html>',data('courses'),data('lessons'))).toThrow()
+})
+
+test('All sections, live refresh, existing catalog and mobile layout',async({page})=>{
+  await page.setViewportSize({width:360,height:800})
+  let body=csv
+  await page.route(config.csv,r=>r.fulfill({contentType:'text/csv; charset=utf-8',headers:allow,body}))
+  await page.goto(lesson('9–10'))
+  await expect(page.getByRole('heading',{level:1})).toContainText('9–10')
+  const tabs=page.getByRole('navigation',{name:'Материалы урока'})
+  await expect(tabs.getByRole('link')).toHaveCount(4)
+  await expect(tabs.getByRole('link',{name:'Задания',exact:true})).toHaveAttribute('aria-current','page')
+  const list=page.locator('.sheet-list')
+  const first=list.getByRole('listitem').filter({hasText:'Игра, первая "версия"'})
+  await expect(first.getByRole('link',{name:'Открыть материал'})).toHaveAttribute('href','https://example.test/task')
+  await expect(first.getByRole('link',{name:'Открыть решение'})).toHaveAttribute('href','https://example.test/answer')
+  await expect(list.getByText('<b>Текст без разметки</b>',{exact:true})).toBeVisible()
+  await expect(list.locator('b')).toHaveCount(0)
+  await expect(page.getByRole('link',{name:'Добавить материал'})).toHaveAttribute('href',config.edit)
+  await expect(page.getByRole('link',{name:'Папка урока'})).toHaveAttribute('href','https://drive.google.com/drive/folders/'+config.folders.python['9-10'])
+  for(const [tab,title] of [['Доп. задания','Дополнительный материал'],['Проекты','Ночной проект'],['Ресурсы','Строка вторая']]){
+    await tabs.getByRole('link',{name:tab,exact:true}).click()
+    await expect(list.getByText(title)).toBeVisible()
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+  }
+  await page.goto(lesson('1-2'))
+  await expect(list.getByText('Составной номер')).toBeVisible()
+  await page.goto('./#/catalog?q='+encodeURIComponent('ночной проект'))
+  await expect(page.locator('.sheet-card')).toHaveCount(1)
+  body=headers
+  await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
+  await expect(page.locator('.sheet-card')).toHaveCount(0)
+  await page.goto('./#/catalog')
+  await expect(page.locator('.item')).toHaveCount(data('materials').length)
+})
+
+test('Empty CSV, no empty tabs, network error and recovery',async({page})=>{
+  let fail=true
+  await page.route(config.csv,r=>fail?r.abort():r.fulfill({body:headers,headers:allow}))
+  await page.goto(lesson('1-2'))
+  await expect(page.getByText('В этом уроке пока нет материалов.')).toBeVisible()
+  await expect(page.getByRole('navigation',{name:'Материалы урока'})).toHaveCount(0)
+  await expect(page.getByRole('link',{name:'Папка урока'})).toBeVisible()
+  await expect(page.getByRole('status')).toContainText('Не удалось загрузить')
+  fail=false
+  await page.getByRole('button',{name:'Повторить'}).click()
+  await expect(page.getByText('Не удалось загрузить')).toHaveCount(0)
+  await page.goto(lesson('2'))
+  await expect(page.locator('.sheet-list li').first()).toBeVisible()
+})
+
+test('Malformed header leaves the existing catalog intact',async({page})=>{
+  await fill(page,'wrong,header')
+  await page.goto('./#/catalog')
+  await expect(page.locator('.item')).toHaveCount(data('materials').length)
+})

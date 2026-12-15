@@ -225,3 +225,15 @@ details[open] .closed,details:not([open]) .opened{display:none}
   main,#task{border:0;box-shadow:none;margin:0;padding:0}
   pre{max-height:none;white-space:pre-wrap}
 }
+
+.sheet-tools{margin:1rem 0;flex-wrap:wrap}
+.sheet-tabs{margin-top:1rem}
+.sheet-list{list-style:none;padding:.25rem 1rem;margin:1rem 0}
+.sheet-list li{display:flex;align-items:center;justify-content:space-between;gap:.65rem 1rem;flex-wrap:wrap;padding:.75rem 0}
+.sheet-list li+li{border-top:1px solid var(--line)}
+.sheet-list strong,.sheet-card h3{overflow-wrap:anywhere;min-width:0}
+.sheet-actions{gap:.4rem;flex-wrap:wrap}
+.sheet-actions .btn,.sheet-tools .btn{font-size:.875rem}
+.sheet-notice{margin:1rem 0}
+
+.sheet-tabs{flex-wrap:wrap}

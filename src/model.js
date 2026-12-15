@@ -1,3 +1,4 @@
+import {fetchSheet,folderUrl} from './sheet.js'
 export const approved = __DEMOS__
 export const types = {'educational-game':'Игра',exercise:'Задание',trainer:'Тренажёр',simulation:'Симулятор',
   interactive:'Интерактив',challenge:'Челлендж',experiment:'Эксперимент','mini-project':'Мини-проект','external-guide':'Руководство'}
@@ -17,8 +18,16 @@ export async function load(){
     if(!res.ok) throw new Error(name)
     return res.json()
   }))
-  Object.assign(db,{courses:courses.filter(c=>items.some(m=>m.courseId===c.id)),items,
+  data={courses,lessons,categories,items}
+  indexData([])
+}
+let data, previous='', inflight
+function indexData(sheetItems){
+  const {courses,lessons,categories}=data
+  const items=[...data.items,...sheetItems]
+  Object.assign(db,{courses:courses.filter(c=>items.some(m=>m.courseId===c.id)||lessons.some(l=>l.courseId===c.id&&folderUrl(c,l))),items,
     course:index(courses),lesson:index(lessons),category:index(categories)})
+  db.lessonPages=lessons.sort(byOrder).filter(l=>folderUrl(db.course.get(l.courseId),l)||items.some(m=>m.lessonIds.includes(l.id)))
   for(const [name,field,rows] of [['lessons','lessonIds',lessons],['categories','categoryIds',categories]]){
     db[name]=rows.sort(byOrder).filter(row=>{
       row.count=items.filter(m=>m[field].includes(row.id)).length
@@ -30,7 +39,7 @@ export async function load(){
     const cats=m.categoryIds.map(id=>db.category.get(id).title)
     m.search=norm([m.title,m.description,db.course.get(m.courseId).title,...topics,...cats,...m.tags,
       ...m.prerequisites,m.expectedResult,types[m.type],strong(m)?'для сильных учеников':'',
-      approved[m.id]?'запуск в браузере':'',m.taskPath?'задания с решениями':'',
+      approved[m.id]?'запуск в браузере':'',(m.taskPath||m.sheet?.solution)?'задания с решениями':'',
       topics.some(t=>t.includes('Цикл '))?'циклы':''].join(' '))
   }
 }
@@ -39,7 +48,24 @@ export function filter(p){
   return db.items.filter(m=>
     (!p.course||m.courseId===p.course)&&(!p.lesson||m.lessonIds.includes(p.lesson))&&
     (!p.category||m.categoryIds.includes(p.category))&&(!p.level||m.difficulty===+p.level)&&
-    (!p.time||m.duration.bucket===p.time)&&(!p.type||m.type===p.type)&&
-    (!p.strong||strong(m))&&(!p.run||approved[m.id])&&(!p.tasks||m.taskPath)&&
-    (!p.install||String(m.installRequired)===p.install)&&query.every(t=>m.search.includes(t)))
+    (!p.time||m.duration?.bucket===p.time)&&(!p.type||m.type===p.type)&&
+    (!p.strong||strong(m))&&(!p.run||approved[m.id])&&(!p.tasks||m.taskPath||m.sheet?.solution)&&
+    (!p.install||m.installRequired!==undefined&&String(m.installRequired)===p.install)&&query.every(t=>m.search.includes(t)))
+}
+
+export function refreshSheet(){
+  if(!data)return Promise.resolve(false)
+  if(inflight)return inflight
+  inflight=fetchSheet(data.courses,data.lessons).then(sheetItems=>{
+    const fingerprint=JSON.stringify(sheetItems)
+    const changed=db.sheetError || (previous!==fingerprint && (previous!==''||sheetItems.length>0))
+    db.sheetError=false
+    if(previous!==fingerprint){previous=fingerprint;indexData(sheetItems)}
+    return !!changed
+  }).catch(()=>{
+    const changed=!db.sheetError
+    db.sheetError=true
+    return changed
+  }).finally(()=>{inflight=null})
+  return inflight
 }

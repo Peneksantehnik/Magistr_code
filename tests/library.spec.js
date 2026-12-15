@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test'
 import {readFileSync} from 'node:fs'
+const sheet=JSON.parse(readFileSync('src/sheet-config.json'))
 const items=JSON.parse(readFileSync('public-content/data/materials.json'))
 const allowed=JSON.parse(readFileSync('src/runner/approved.json'))
 const advanced=items.filter(m=>m.audience.includes('strong')).length
@@ -9,6 +10,8 @@ const item=id=>items.find(m=>m.id.endsWith(id))
 const errors=[]
 test.beforeEach(({page})=>{
   errors.length=0
+  await page.route(sheet.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',
+    body:'Курс,Урок,Раздел,Название,Ссылка на материал,Ссылка на решение'}))
   page.on('pageerror',e=>errors.push(String(e)))
 })
 test.afterEach(()=>expect(errors).toEqual([]))
@@ -21,7 +24,7 @@ test('Home, keyboard search, courses and restored catalog state',async({page})=>
   await page.getByText('Открыть курс').click()
   await expect(page.getByText('Предварительные темы')).toBeVisible()
   await page.getByRole('link',{name:/Переменные/}).click()
-  await expect(page.locator('.item')).toHaveCount(1)
+  await expect(page.locator('.sheet-list li')).toHaveCount(1)
   await page.goBack()
   await page.getByText('По категориям').click()
   await expect(page.locator('.entry')).toHaveCount(12)
