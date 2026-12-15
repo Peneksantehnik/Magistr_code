@@ -8,14 +8,6 @@
     "sortOrder": 10
   },
   {
-    "id": "python-lesson-1-2",
-    "courseId": "python",
-    "displayNumber": "1.2",
-    "title": "Слепая печать",
-    "status": "confirmed",
-    "sortOrder": 11
-  },
-  {
     "id": "python-lesson-2",
     "courseId": "python",
     "displayNumber": "2",
