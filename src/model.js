@@ -1,0 +1,45 @@
+export const approved = __DEMOS__
+export const types = {'educational-game':'Игра',exercise:'Задание',trainer:'Тренажёр',simulation:'Симулятор',
+  interactive:'Интерактив',challenge:'Челлендж',experiment:'Эксперимент','mini-project':'Мини-проект','external-guide':'Руководство'}
+export const levels = ['','Закрепление','Практика','Углубление','Развитие','Исследование']
+export const times = {'up-to-5':'До 5 минут','5-15':'5–15 минут','15-30':'15–30 минут','30-60':'30–60 минут','one-lesson':'Один урок','multi-lesson':'Несколько уроков'}
+export const statuses = {confirmed:'Подтверждённые темы',provisional:'Предварительные темы',enrichment:'За пределами курса'}
+export const db={}
+const byOrder=(a,b)=>a.sortOrder-b.sortOrder
+const index = rows=>new Map(rows.map(row=>[row.id,row]))
+const norm = s=>s.toLowerCase().replaceAll('ё','е').trim()
+export const words = s=>norm(s).match(/[\p{L}\d+#]+/gu)||[]
+export const strong = m=>m.audience.includes('strong')
+export const lessonName = l=>[l.displayNumber,l.title].filter(Boolean).join(' · ')
+export async function load(){
+  const [courses,lessons,categories,items]=await Promise.all(['courses','lessons','categories','materials'].map(async name=>{
+    const res=await fetch('data/'+name+'.json')
+    if(!res.ok) throw new Error(name)
+    return res.json()
+  }))
+  Object.assign(db,{courses:courses.filter(c=>items.some(m=>m.courseId===c.id)),items,
+    course:index(courses),lesson:index(lessons),category:index(categories)})
+  for(const [name,field,rows] of [['lessons','lessonIds',lessons],['categories','categoryIds',categories]]){
+    db[name]=rows.sort(byOrder).filter(row=>{
+      row.count=items.filter(m=>m[field].includes(row.id)).length
+      return row.count
+    })
+  }
+  for(const m of items){
+    const topics=m.lessonIds.map(id=>db.lesson.get(id).title)
+    const cats=m.categoryIds.map(id=>db.category.get(id).title)
+    m.search=norm([m.title,m.description,db.course.get(m.courseId).title,...topics,...cats,...m.tags,
+      ...m.prerequisites,m.expectedResult,types[m.type],strong(m)?'для сильных учеников':'',
+      approved[m.id]?'запуск в браузере':'',m.taskPath?'задания с решениями':'',
+      topics.some(t=>t.includes('Цикл '))?'циклы':''].join(' '))
+  }
+}
+export function filter(p){
+  const query=words(p.q||'')
+  return db.items.filter(m=>
+    (!p.course||m.courseId===p.course)&&(!p.lesson||m.lessonIds.includes(p.lesson))&&
+    (!p.category||m.categoryIds.includes(p.category))&&(!p.level||m.difficulty===+p.level)&&
+    (!p.time||m.duration.bucket===p.time)&&(!p.type||m.type===p.type)&&
+    (!p.strong||strong(m))&&(!p.run||approved[m.id])&&(!p.tasks||m.taskPath)&&
+    (!p.install||String(m.installRequired)===p.install)&&query.every(t=>m.search.includes(t)))
+}

@@ -1,0 +1,136 @@
+import {db,types,levels,approved,strong} from '../model.js'
+import {icon,esc,crumbs,download,topic,courseUrl,catalog} from './ui.js'
+import {consoleView,mount} from '../runner/controller.js'
+
+function demoPreview(m){
+  const pr=m.preview
+  if (pr.type==='text'){
+    if ([m.description,m.expectedResult].includes(pr.text))return ''
+    return `<pre class="example" tabindex="0">${esc(pr.text)}</pre>`
+  }
+  const path=esc(pr.path),alt=esc(pr.alt)
+  if(pr.type==='image'){
+    const manual=path.endsWith('.gif')&&matchMedia('(prefers-reduced-motion: reduce)').matches
+    return `<figure>${manual?`<button class="btn" id="animate">${icon('Play')}Показать анимацию</button>`:''}
+    <img ${manual?'hidden data-src':'src'}="${path}" alt="${alt}"></figure>`
+  }
+  return `<figure><${pr.type} controls preload="none" aria-label="${alt}" src="${path}"></${pr.type}>
+    ${download(pr.path,pr.type==='audio'?'Скачать аудио':'Скачать видео')}</figure>`
+}
+function external(m){
+  const label=m.type==='simulation'?'Открыть симулятор':m.type==='external-guide'||m.demo.launchMode==='open-guide'?'Открыть руководство':'Открыть упражнение'
+  const host=new URL(m.demo.url).hostname
+  const restrictions=m.restrictions||[]
+  const info=restrictions.join(' ')
+  const language=/английск|язык|русском|французск/i.test(info)?'':'<li>Язык интерфейса не подтверждён.</li>'
+  const registration=/вход|аккаунт|гост[еья]|регистрац|учётн/i.test(info)?'':'<li>Необходимость регистрации не уточнена.</li>'
+  return `<section class="panel block">
+    <h2>Что попробовать</h2><p>${esc(m.description)}</p>
+    ${demoPreview(m)}
+    <div class="actions"><a class="btn primary" href="${esc(m.demo.url)}" target="_blank" rel="noopener noreferrer">${label}${icon('ExternalLink')}</a><small>${esc(host)} · новая вкладка</small></div>
+    <h3>Условия доступа</h3>
+    <ul>${restrictions.map(r=>`<li>${esc(r)}</li>`).join('')}${language}${registration}
+    ${m.installRequired?'<li>Для полной практики нужна локальная установка.</li>':''}</ul>
+    <p class="hint">Перед занятием проверьте условия использования платформы в частном учебном центре.</p></section>`
+}
+const copy=(key,label)=>`<button class="btn" data-copy="${key}">${icon('Copy',17)}${label}</button>`
+function authored(m){
+  const downloads=m.downloadFiles.filter(path=>!m.solutionPaths.includes(path))
+  return `<section class="panel block" id="demo">
+    <h2>Ожидаемый результат</h2><p>${esc(m.expectedResult)}</p>
+    ${demoPreview(m)}
+    ${approved[m.id]?consoleView(m):`<p class="hint local">${icon('Monitor')}Запуск на компьютере · инструкция ниже</p>`}
+    </section>
+    <section class="panel block" id="task">
+      <h2>Задание для ученика</h2>
+      <div class="markdown" data-file="task">Загружаем задание…</div>
+      <div class="actions">${download(m.taskPath,'Скачать задание')}${copy('task','Скопировать задание')}<button class="btn" id="print">${icon('Printer',17)}Печать</button></div>
+    </section>
+    <details class="panel block" id="solution">
+      <summary>${icon('CodeXml',22)}<span class="closed">Показать решение</span><span class="opened">Скрыть решение</span>${icon('ChevronDown',20)}</summary>
+      ${m.solutionPaths.map((path,i)=>`<div class="source"><h3>${esc(path.split('/').pop())}</h3>
+        <pre tabindex="0"><code data-file="code${i}">Загрузка…</code></pre>
+        <div class="actions">${copy('code'+i,'Скопировать код')}${download(path,'Скачать решение')}</div></div>`).join('')}
+    </details>
+    <section class="panel block"><h2>Как запустить на компьютере</h2>
+      ${downloads.length?`<div class="actions">${downloads.map(path=>download(path,path.endsWith('.zip')?'Скачать проект':path.split('/').pop())).join('')}</div>`:''}
+      <div class="markdown" data-file="how">Загружаем инструкцию…</div>
+    </section>`
+}
+export function detail(m,back){
+  const c=db.course.get(m.courseId), externalLink=m.demo.type==='external'
+  return `<div class="detail">${crumbs([[c.title,courseUrl(c)],['Каталог',back]])}
+    <div class="type">${esc(types[m.type]||m.type)}${strong(m)?' · Для сильных учеников':''}</div>
+    <h1>${esc(m.title)}</h1>
+    ${externalLink?'':`<p class="desc">${esc(m.description)}</p>`}
+    <div class="info">${icon('ChartNoAxesColumn')}${levels[m.difficulty]} ${icon('Clock')}≈ ${m.duration.minutes} мин</div>
+    <div class="knowledge"><p><b>Тема</b> <a href="${catalog({course:c.id,lesson:m.earliestLessonId})}">${topic(m)}</a></p>
+    <p><b>Нужные знания</b> ${esc(m.prerequisites.join(', '))}</p></div>
+    ${externalLink?external(m):authored(m)}
+    <section class="rights"><h2>Источник и права</h2>
+      <a target="_blank" rel="noopener noreferrer" href="${esc(m.source.url)}">${externalLink?'Оригинальный ресурс':'Источник идеи'} · ${esc(new URL(m.source.url).hostname)} ${icon('ExternalLink',15)}</a>
+      ${m.license.attribution?`<p>${esc(m.license.attribution)}</p>`:''}
+      ${[m.license.path,m.license.mediaLicensePath].map((path,i)=>path?`<div class="markdown" data-file="rights${i}"></div>`:'').join('')}
+    </section>
+    <a class="link back" href="${esc(back)}">${icon('ArrowLeft')}Вернуться в каталог</a>
+    <div role="status" class="visually-hidden" id="notice"></div></div>`
+}
+
+export function bindDetail(m,auto){
+  const container=document.querySelector('.detail')
+  const controller=new AbortController()
+  const cleanup=approved[m.id]?mount(m,auto):null
+  const sources=new Map()
+  async function show(key,path,code=false){
+    if(!path)return
+    const el=container.querySelector('[data-file="'+key+'"]')
+    const btn=container.querySelector('[data-copy="'+key+'"]')
+    if(btn)btn.disabled=true
+    try{
+      const [res,renderer]=await Promise.all([fetch(path,{signal:controller.signal}),import('./render.js')])
+      if(!res.ok) throw Error()
+      const text=await res.text()
+      sources.set(key,text)
+      if(code) el.innerHTML=renderer.highlight(text,path)
+      else el.innerHTML=renderer.markdown(text)
+      if(btn)btn.disabled=false
+    }catch{el.textContent='Не удалось загрузить файл. Обновите страницу.'}
+  }
+  show('task',m.taskPath)
+  show('how',m.instructionsPath)
+  show('rights0',m.license.path)
+  show('rights1',m.license.mediaLicensePath)
+  container.querySelector('details')?.addEventListener('toggle',()=>{
+    m.solutionPaths.forEach((path,i)=>show('code'+i,path,true))
+  },{once:true})
+  container.addEventListener('click',async e=>{
+    const btn=e.target.closest('button')
+    if(!btn)return
+    if(btn.id==='animate'){
+      const img=btn.nextElementSibling
+      img.src=img.dataset.src
+      img.hidden=false
+      btn.remove()
+    }
+    if(btn.id==='print')window.print()
+    if(btn.dataset.copy){
+      const original=btn.innerHTML
+      btn.disabled=true
+      try{
+        await navigator.clipboard.writeText(sources.get(btn.dataset.copy))
+        btn.innerHTML=icon('Check')+'Скопировано'
+      }catch{
+        btn.textContent='Выделено · Ctrl+C'
+        const range=document.createRange()
+        range.selectNodeContents(container.querySelector('[data-file="'+btn.dataset.copy+'"]'))
+        const selection=window.getSelection()
+        selection.removeAllRanges()
+        selection.addRange(range)
+      }
+      container.querySelector('#notice').textContent=btn.textContent
+      setTimeout(()=>{btn.disabled=false;btn.innerHTML=original},2000)
+    }
+  })
+  return ()=>{controller.abort();cleanup?.()}
+}
+
