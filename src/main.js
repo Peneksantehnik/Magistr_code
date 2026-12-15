@@ -1,7 +1,8 @@
-import {db,load} from './model.js'
+import {db,load,approved} from './model.js'
 import {home,course,listing,results,controls} from './components/browse.js'
 import {detail,bindDetail} from './components/detail.js'
 import {icon,catalog} from './components/ui.js'
+import {lesson,bindLesson} from './components/lesson.js'
 const main=document.querySelector('main')
 const nav=document.querySelector('#nav')
 let cleanup,params={},pending,autorun
@@ -9,23 +10,27 @@ const scrolls=new Map()
 history.scrollRestoration='manual'
 
 function route(){
-  cleanup?.()
-  cleanup=null
   clearTimeout(pending)
   const hash=location.hash||'#/'
   const [path,query]=hash.slice(2).split('?')
-  const [page,slug,id]=path.split('/')
+  const [page,slug,id,taskId]=path.split('/')
   const c=db.courses.find(x=>x.slug===slug)
   params=Object.fromEntries(new URLSearchParams(query))
   nav.innerHTML=`<a href="#/" ${!page?'aria-current="page"':''}>${icon('House')}Главная</a>
     <a href="#/catalog" ${page==='catalog'?'aria-current="page"':''}>${icon('LayoutGrid')}Каталог</a>`
+  const l=page==='lesson'&&c&&db.lessons.find(x=>x.courseId===c.id&&encodeURIComponent(x.id)===id)
   const m=page==='material'&&c&&db.items.find(row=>row.courseId===c.id&&row.slug===id)
+  cleanup?.((!!l&&(!taskId||l.tasks.some(t=>t.id===taskId)))||!!(m&&approved[m.id]))
+  cleanup=null
   main.style.setProperty('--accent',c?.accent||'#376BA5')
-  const back=(history.state?.from?.startsWith('#/catalog')&&history.state.from)||catalog({course:c?.id})
+  const back=(/^#\/(catalog|lesson\/)/.test(history.state?.from)&&history.state.from)||catalog({course:c?.id})
   if(!page)main.innerHTML=home()
   else if(page==='course'&&c)main.innerHTML=course(c,id==='categories')
   else if(page==='catalog')main.innerHTML=listing(params)
-  else if(m){
+  else if(l&&(!taskId||l.tasks.some(t=>t.id===taskId))){
+    main.innerHTML=lesson(l)
+    cleanup=bindLesson(l,taskId)
+  }else if(m){
     main.innerHTML=detail(m,back)
     cleanup=bindDetail(m,autorun===hash)
   }else main.innerHTML='<h1>Страница не найдена</h1><a href="#/catalog">Открыть каталог</a>'
@@ -33,6 +38,11 @@ function route(){
   document.title=main.querySelector('h1').textContent+' · Магистр Кода'
   main.focus({preventScroll:true})
   window.scrollTo(0,scrolls.get(hash)||0)
+  if(l&&taskId){
+    const row=document.getElementById(taskId)
+    row?.scrollIntoView()
+    row?.querySelector('summary').focus({preventScroll:true})
+  }
 }
 document.addEventListener('click',e=>{
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
@@ -42,7 +52,7 @@ document.addEventListener('click',e=>{
   if(a.hash==='#main'){main.focus();return}
   if(a.dataset.start)autorun=a.hash
   const from=location.hash
-  if(from.startsWith('#/catalog')&&a.hash.startsWith('#/material/'))scrolls.set(from,window.scrollY)
+  if(/^#\/(catalog|lesson\/)/.test(from)&&/^#\/(material|lesson)\//.test(a.hash))scrolls.set(from,window.scrollY)
   else if(!from.startsWith('#/material/'))scrolls.delete(a.hash)
   history.pushState({from},'',a.hash)
   route()

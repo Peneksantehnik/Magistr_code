@@ -3,72 +3,84 @@
     "id": "games",
     "courseId": "python",
     "title": "Игры и интерактивы",
-    "sortOrder": 1
+    "sortOrder": 1,
+    "lessonSection": "games"
   },
   {
     "id": "trainers",
     "courseId": "python",
     "title": "Тренажёры и задачники",
-    "sortOrder": 2
+    "sortOrder": 2,
+    "lessonSection": "games"
   },
   {
     "id": "mini-projects",
     "courseId": "python",
     "title": "Полезные мини-проекты",
-    "sortOrder": 3
+    "sortOrder": 3,
+    "lessonSection": "projects"
   },
   {
     "id": "game-development",
     "courseId": "python",
     "title": "Разработка игр",
-    "sortOrder": 4
+    "sortOrder": 4,
+    "lessonSection": "projects"
   },
   {
     "id": "creative",
     "courseId": "python",
     "title": "Творческое программирование",
-    "sortOrder": 5
+    "sortOrder": 5,
+    "lessonSection": "projects"
   },
   {
     "id": "automation",
     "courseId": "python",
     "title": "Автоматизация",
-    "sortOrder": 6
+    "sortOrder": 6,
+    "lessonSection": "projects"
   },
   {
     "id": "real-development",
     "courseId": "python",
     "title": "Реальная разработка",
-    "sortOrder": 7
+    "sortOrder": 7,
+    "lessonSection": "projects"
   },
   {
     "id": "challenges",
     "courseId": "python",
     "title": "Программировочные челленджи",
-    "sortOrder": 8
+    "sortOrder": 8,
+    "lessonSection": "games"
   },
   {
     "id": "science",
     "courseId": "python",
     "title": "Научные эксперименты",
-    "sortOrder": 9
+    "sortOrder": 9,
+    "lessonSection": "extra"
   },
   {
     "id": "unusual-tech",
     "courseId": "python",
     "title": "Необычные технологии",
-    "sortOrder": 10
+    "sortOrder": 10,
+    "lessonSection": "extra"
   },
   {
     "id": "robotics",
     "courseId": "python",
     "title": "Виртуальная робототехника",
-    "sortOrder": 11
+    "sortOrder": 11,
+    "lessonSection": "extra"
   },
   {
     "id": "research",
     "courseId": "python",
     "title": "Цифровые исследования",
-    "sortOrder": 12
+    "sortOrder": 12,
+    "lessonSection": "extra"
   }
 ]

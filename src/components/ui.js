@@ -20,6 +20,8 @@ export const catalog = (params={})=>{
   return '#/catalog'+(q.size?'?'+q:'')
 }
 export const address = m=>'#/material/'+db.course.get(m.courseId).slug+'/'+m.slug
+export const lessonUrl=(l,id='')=>'#/lesson/'+db.course.get(l.courseId).slug+'/'+encodeURIComponent(l.id)+(id?'/'+id:'')
+export const taskCount=n=>n+' '+(n%100>=11&&n%100<=14?'задач':n%10===1?'задача':[2,3,4].includes(n%10)?'задачи':'задач')
 export const courseUrl = c=>'#/course/'+c.slug
 const forms=['материал','материала','материалов']
 export const count = n=>n+' '+forms[n%100>=11&&n%100<=14?2:n%10===1?0:[2,3,4].includes(n%10)?1:2]

@@ -4,6 +4,7 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
+from practice import outputs
 import re
 import sys
 from zipfile import ZipFile
@@ -57,6 +58,8 @@ for c in courses:
     if c.get('icon'): local(c['icon'])
 for x in lessons+categories:
     assert x['courseId'] in C and isinstance(x['sortOrder'],(int,float))
+for category in categories:
+    assert category.get('lessonSection','extra') in ('projects','games','extra')
 for l in lessons:
     assert l['status'] in ('confirmed','provisional','enrichment')
 valid_demo={'external':{'prior-practical-check','prior-practical-route'},
@@ -143,11 +146,32 @@ approved=json.loads(Path('src/runner/approved.json').read_text())
 assert all(demos[k]==v for k,v in approved.items()),'Changed demo requires a new browser test'
 py=[m for m in materials if m['courseId']=='python']
 assert len(py)>=145 and len(archives)>=45 and sum(bool(m.get('taskPath')) for m in py)>=76
+extras=json.loads(Path('src/runner/inputs.json').read_text('utf8'))
+for key,(label,example) in extras.items():
+    material=next(m for m in materials if m['id']==key)
+    assert label and example and material['demo']['type']=='local'
+    source=local(material['solutionPaths'][0])
+    for node in ast.walk(ast.parse(source.read_text('utf8'))):
+        if isinstance(node, ast.Import):
+            assert all(item.name=='sys' for item in node.names),key
+        if isinstance(node, ast.ImportFrom):
+            assert node.module=='calendar',key
+        if isinstance(node, ast.Name):
+            assert node.id not in {'exec','eval','open','__import__','compile','breakpoint'},key
+generated, tasks = outputs()
+for name, data in generated.items():
+    assert not forbidden(name)
+    if not name.endswith('.zip'):
+        check_text(name,data)
+print(f"OK · {len(tasks)} practice tasks · {len({t['lessonId'] for t in tasks})} practice lessons")
 if '--dist' in sys.argv:
     dist=Path('dist')
     for f in dist.rglob('*'):
         assert not forbidden(f) and not f.is_symlink(),f
         if not f.is_file(): continue
+        if f.is_relative_to(dist/'practice'):
+            assert generated.pop(f.relative_to(dist/'practice').as_posix())==f.read_bytes(),f
+            continue
         src=p/f.relative_to(dist)
         if src.exists():
             assert src.read_bytes()==f.read_bytes()
@@ -155,6 +179,7 @@ if '--dist' in sys.argv:
         assert f.relative_to(dist).parts[0] in ('index.html','app','vendor','.nojekyll'),f
         if f.suffix not in ('.wasm','.woff2','.zip'):
             check_text(f.name,f.read_bytes())
+    assert not generated, list(generated)[:5]
     for f in p.rglob('*'):
         if f.is_file(): assert (dist/f.relative_to(p)).is_file()
 print(f'OK · {len(materials)} materials · {len(lessons)} lessons · {len(categories)} categories · {len(archives)} projects · {len(approved)}/{len(demos)} approved demos')

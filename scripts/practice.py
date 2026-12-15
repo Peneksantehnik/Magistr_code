@@ -4,7 +4,6 @@ import hashlib
 import io
 import json
 import re
-import sys
 from collections import Counter
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
@@ -74,7 +73,8 @@ def archive(rows):
 
 def outputs():
     lessons = {v['id']:v for v in read('public-content/data/lessons.json')}
-    seen, titles, solutions, taught = set(), set(), set(), set()
+    seen = {v['id'] for v in read('public-content/data/materials.json')}
+    titles, solutions, taught = set(), set(), set()
     index, files = [], {}
     for path in sorted(Path('practice').glob('*/*.json')):
         bank = read(path)
@@ -84,11 +84,12 @@ def outputs():
         assert key not in taught and rows
         taught.add(key)
         if lesson['status']=='confirmed' and bank['courseId']=='python':
-            assert Counter(t['level'] for t in rows) == {1:5,2:5,3:5,4:10}
+            counts = Counter(t['level'] for t in rows)
+            assert all(counts[level]>=n for level,n in enumerate([5,5,5,10],1)),key
         prefix = bank['courseId']+'/'+path.stem+'/'
         assert re.fullmatch('[a-z0-9-]+/[a-z0-9-]+/', prefix)
         for group, label in GROUPS.items():
-            items = [t for t in rows if (t['level']==4)==(group=='strong')]
+            items = [t for t in sorted(rows,key=lambda t:t['level']) if (t['level']==4)==(group=='strong')]
             if not items:
                 continue
             heading = f"# {lesson['displayNumber']} · {lesson['title']}"

@@ -1,5 +1,5 @@
 import {db,types,levels,approved,strong} from '../model.js'
-import {icon,esc,crumbs,download,topic,courseUrl,catalog} from './ui.js'
+import {icon,esc,crumbs,download,topic,courseUrl,lessonUrl} from './ui.js'
 import {consoleView,mount} from '../runner/controller.js'
 
 function demoPreview(m){
@@ -25,8 +25,8 @@ function external(m){
   const language=/английск|язык|русском|французск/i.test(info)?'':'<li>Язык интерфейса не подтверждён.</li>'
   const registration=/вход|аккаунт|гост[еья]|регистрац|учётн/i.test(info)?'':'<li>Необходимость регистрации не уточнена.</li>'
   return `<section class="panel block">
-    <h2>Что попробовать</h2><p>${esc(m.description)}</p>
-    ${demoPreview(m)}
+    <h2>Что попробовать</h2><p>${esc(m.expectedResult||m.description)}</p>
+    ${m.preview.type==='text'?'':demoPreview(m)}
     <div class="actions"><a class="btn primary" href="${esc(m.demo.url)}" target="_blank" rel="noopener noreferrer">${label}${icon('ExternalLink')}</a><small>${esc(host)} · новая вкладка</small></div>
     <h3>Условия доступа</h3>
     <ul>${restrictions.map(r=>`<li>${esc(r)}</li>`).join('')}${language}${registration}
@@ -59,12 +59,13 @@ function authored(m){
 }
 export function detail(m,back){
   const c=db.course.get(m.courseId), externalLink=m.demo.type==='external'
-  return `<div class="detail">${crumbs([[c.title,courseUrl(c)],['Каталог',back]])}
+  const from=back.startsWith('#/lesson/')?'урок':'каталог'
+  return `<div class="detail">${crumbs([[c.title,courseUrl(c)],[from==='урок'?'Урок':'Каталог',back]])}
     <div class="type">${esc(types[m.type]||m.type)}${strong(m)?' · Для сильных учеников':''}</div>
     <h1>${esc(m.title)}</h1>
-    ${externalLink?'':`<p class="desc">${esc(m.description)}</p>`}
+    <p class="desc">${esc(m.description)}</p>
     <div class="info">${icon('ChartNoAxesColumn')}${levels[m.difficulty]} ${icon('Clock')}≈ ${m.duration.minutes} мин</div>
-    <div class="knowledge"><p><b>Тема</b> <a href="${catalog({course:c.id,lesson:m.earliestLessonId})}">${topic(m)}</a></p>
+    <div class="knowledge"><p><b>Тема</b> <a href="${lessonUrl(db.lesson.get(m.earliestLessonId))}">${topic(m)}</a></p>
     <p><b>Нужные знания</b> ${esc(m.prerequisites.join(', '))}</p></div>
     ${externalLink?external(m):authored(m)}
     <section class="rights"><h2>Источник и права</h2>
@@ -72,7 +73,7 @@ export function detail(m,back){
       ${m.license.attribution?`<p>${esc(m.license.attribution)}</p>`:''}
       ${[m.license.path,m.license.mediaLicensePath].map((path,i)=>path?`<div class="markdown" data-file="rights${i}"></div>`:'').join('')}
     </section>
-    <a class="link back" href="${esc(back)}">${icon('ArrowLeft')}Вернуться в каталог</a>
+    <a class="link back" href="${esc(back)}">${icon('ArrowLeft')}Вернуться ${from==='урок'?'к уроку':'в каталог'}</a>
     <div role="status" class="visually-hidden" id="notice"></div></div>`
 }
 
@@ -131,6 +132,6 @@ export function bindDetail(m,auto){
       setTimeout(()=>{btn.disabled=false;btn.innerHTML=original},2000)
     }
   })
-  return ()=>{controller.abort();cleanup?.()}
+  return keep=>{controller.abort();cleanup?.(keep)}
 }
 
