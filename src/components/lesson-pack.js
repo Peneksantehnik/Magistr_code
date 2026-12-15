@@ -18,16 +18,20 @@ export function createLessonPack(packs,id,section){
   const check=selfCheck&&(section==='tasks'||(section==='resources'&&!entries(pack.tasks?.exercises).length))?selfCheck:null
   const titles=new Set([
     ...(exerciseItems.length?[group.taskTitle??(section==='tasks'?'Практические задания':'Дополнительные задания')]:[]),
+    ...(group?.assetsPath?['Учебные HTML']:[]),
+    ...(section==='tasks'&&exerciseItems.some(item=>item.previewPath)?['Образцы рисунков']:[]),
     ...projects.map(project=>project.title),...((check||(section==='resources'&&selfCheck))?[selfCheck.title]:[])
   ].map(titleKey))
   const card=(item,key,controls,showSolution=true)=>{
     const solution=showSolution&&typeof item.solution==='string'&&item.solution.trim()?item.solution:null
+    const preview=localPath(item.previewPath)&&item.previewPath.endsWith('.png')
+    const body=preview?item.body.replace(/^!\[[^\]\n]*\]\((?:Изображения\/[^)\n]+|Результат\.png)\) *$/gmu,''):item.body
     const token=`${section}-${key}`
     return `<details class="practice-card" name="lesson-pack-${esc(section)}" data-lesson-disclosure="card-${token}">
       <summary><span>${esc(item.title)}</span>${icon('ChevronDown',17)}</summary>
       <div class="practice-content">
-        <div class="markdown">${markdown(item.body)}</div>
-        ${localPath(item.previewPath)&&item.previewPath.endsWith('.png')?`<img class="practice-preview" loading="lazy" src="${esc(item.previewPath)}" alt="Пример результата: ${esc(item.title)}">`:''}
+        <div class="markdown">${markdown(body)}</div>
+        ${preview?`<img class="practice-preview" loading="lazy" src="${esc(item.previewPath)}" alt="Пример результата: ${esc(item.title)}">`:''}
         ${controls?`<div class="actions practice-actions">${controls}</div>`:''}
         ${solution?`<details class="practice-answer" data-lesson-disclosure="answer-${token}">
           <summary><span class="answer-show">Показать решение</span><span class="answer-hide">Скрыть решение</span>${icon('ChevronDown',16)}</summary>
@@ -39,9 +43,10 @@ export function createLessonPack(packs,id,section){
 
   let html=''
   if(exerciseItems.length){
-    const files=file(group.taskPath,'Скачать все задания')+file(group.solutionPath,'Скачать решения')
+    const files=file(group.taskPath,'Скачать все задания')+file(group.solutionPath,'Скачать решения')+file(group.assetsPath,'Скачать учебные HTML')
     html=`<section class="practice-pack panel" aria-label="${section==='tasks'?'Практические задания':'Дополнительные задания'}">
       ${files?`<div class="actions practice-downloads">${files}</div>`:''}
+      ${typeof group.intro==='string'?`<details class="practice-card"><summary><span>Как начать</span>${icon('ChevronDown',17)}</summary><div class="practice-content markdown">${markdown(group.intro)}</div></details>`:''}
       ${exerciseItems.map((item,index)=>card(item,index,'')).join('')}
       ${check?card(check,'check',file(check.path,'Скачать самопроверку'),false):''}
     </section>`

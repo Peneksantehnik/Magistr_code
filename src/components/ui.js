@@ -14,7 +14,6 @@ export function icon(key,size=18){
   return `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes}</svg>`
 }
 export const esc = (s='')=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-export const badge = c=>c.minAge?`<span class="age">${c.minAge}+</span>`:''
 export const catalog = (params={})=>{
   const q=new URLSearchParams(Object.entries(params).filter(([,v])=>v))
   return '#/catalog'+(q.size?'?'+q:'')

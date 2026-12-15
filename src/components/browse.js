@@ -1,6 +1,6 @@
 import {lessonUrl,sheetActions} from './lesson.js'
-import {db,filter,levels,times,types,statuses,approved} from '../model.js'
-import {esc,icon,badge,count,search,catalog,crumbs,address,courseUrl,topic} from './ui.js'
+import {db,filter,levels,times,types,approved} from '../model.js'
+import {esc,icon,count,search,catalog,crumbs,address,courseUrl,topic} from './ui.js'
 
 const art=c=>`<div class="art" aria-hidden="true">${c.icon?`<img src="${esc(c.icon)}" alt="">`:icon('BookOpen',62)}</div>`
 export function home(){
@@ -12,7 +12,7 @@ export function home(){
     <section><h2>Доступные курсы</h2>
       ${db.courses.map(c=>`<article class="course-card panel" style="--accent:${c.accent||'#376BA5'}">
       ${art(c)}
-      <div><h3>${esc(c.title)} ${badge(c)}</h3>
+      <div><h3>${esc(c.title)}</h3>
       <p>${esc(c.description)}</p>
       <div class="amount">${icon('Layers',17)}${count(filter({course:c.id}).length)}</div></div>
       <a class="btn primary stretch" href="${courseUrl(c)}">Открыть курс ${icon('ArrowRight')}</a></article>`).join('')}
@@ -37,7 +37,7 @@ export function course(c,byCategory){
   const group=list=>`<div class="topics">${list.map(link).join('')}</div>`
   return `${crumbs([[c.title]])}
     <section class="course-head">${art(c)}<div>
-    <h1>${esc(c.title)} ${badge(c)}</h1><p>${esc(c.description)}</p></div>
+    <h1>${esc(c.title)}</h1><p>${esc(c.description)}</p></div>
     <span class="amount">${icon('Layers')}${count(filter(options).length)}</span></section>
     ${search('',c.id)}
     <div class="actions routes">
@@ -49,10 +49,7 @@ export function course(c,byCategory){
       <a href="${url}/categories" ${byCategory?'aria-current="page"':''}>${icon('Tags')}По категориям</a>
     </nav>
     ${byCategory?group(db.categories.filter(r=>r.courseId===c.id)):
-    Object.entries(statuses).map(([status,title])=>{
-      const rows=db.lessonPages.filter(r=>r.courseId===c.id&&r.status===status)
-      return rows.length?`<section class="topic-group">${status!=='enrichment'?`<h2>${title}</h2>`:''}${group(rows)}</section>`:''
-    }).join('')}`
+    group(db.lessonPages.filter(r=>r.courseId===c.id))}`
 }
 function card(m){
   if(m.sheet)return `<article class="panel item sheet-card"><div class="type">${esc(m.tags[0])}</div>

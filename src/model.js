@@ -4,7 +4,6 @@ export const types = {'educational-game':'Игра',exercise:'Задание',tr
   interactive:'Интерактив',challenge:'Челлендж',experiment:'Эксперимент','mini-project':'Мини-проект','external-guide':'Руководство'}
 export const levels = ['','Закрепление','Практика','Углубление','Развитие','Исследование']
 export const times = {'up-to-5':'До 5 минут','5-15':'5–15 минут','15-30':'15–30 минут','30-60':'30–60 минут','one-lesson':'Один урок','multi-lesson':'Несколько уроков'}
-export const statuses = {confirmed:'Подтверждённые темы',provisional:'Предварительные темы',enrichment:'За пределами курса'}
 export const db={}
 const byOrder=(a,b)=>a.sortOrder-b.sortOrder
 const index = rows=>new Map(rows.map(row=>[row.id,row]))
@@ -21,7 +20,7 @@ async function loadLessonPack(block){
   }catch{return {}}
 }
 const loadLessonPacks=async()=>Object.assign(Object.create(null),...await Promise.all(
-  ['block-01','block-02'].map(loadLessonPack)))
+  ['block-01','block-02','block-03'].map(loadLessonPack)))
 export async function load(){
   const [[courses,lessons,categories,items],packs]=await Promise.all([Promise.all(['courses','lessons','categories','materials'].map(async name=>{
     const res=await fetch('data/'+name+'.json')

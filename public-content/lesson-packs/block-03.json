@@ -1,0 +1,531 @@
+{
+  "lessons": {
+    "python-lesson-11": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-03/11/tasks.md",
+        "exercises": [
+          {
+            "title": "01. Название события",
+            "body": "Используй приложенный festival.html. Шаблон чтения и разбора HTML дан в начале файла задания. Списки самостоятельно создавать не нужно; перебор тегов — по шаблону урока. Выведи содержимое тега h1.\n\n**Пример ввода:**\nНе требуется.\n\n**Результат:**\n```text\nФестиваль Орбита\n```\n\nВ архиве решений HTML-файлы находятся рядом с программами; распакуй архив целиком.",
+            "solution": "from bs4 import BeautifulSoup\nwith open(\"festival.html\", encoding=\"utf-8\") as file:\n    html = file.read()\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(soup.find(\"h1\").text)\n"
+          },
+          {
+            "title": "02. Сколько карточек",
+            "body": "Используй приложенный festival.html. Шаблон чтения и разбора HTML дан в начале файла задания. Списки самостоятельно создавать не нужно; перебор тегов — по шаблону урока. Посчитай только article с классом event, не ссылки и не заголовки.\n\n**Пример ввода:**\nНе требуется.\n\n**Результат:**\n```text\n4\n```\n\nВ архиве решений HTML-файлы находятся рядом с программами; распакуй архив целиком.",
+            "solution": "from bs4 import BeautifulSoup\nwith open(\"festival.html\", encoding=\"utf-8\") as file:\n    html = file.read()\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(len(soup.find_all(\"article\", class_=\"event\")))\n"
+          },
+          {
+            "title": "03. Статус регистрации",
+            "body": "Используй приложенный festival.html. Шаблон чтения и разбора HTML дан в начале файла задания. Списки самостоятельно создавать не нужно; перебор тегов — по шаблону урока. Извлеки текст элемента p с классом status.\n\n**Пример ввода:**\nНе требуется.\n\n**Результат:**\n```text\nРегистрация открыта\n```\n\nВ архиве решений HTML-файлы находятся рядом с программами; распакуй архив целиком.",
+            "solution": "from bs4 import BeautifulSoup\nwith open(\"festival.html\", encoding=\"utf-8\") as file:\n    html = file.read()\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(soup.find(\"p\", class_=\"status\").text)\n"
+          },
+          {
+            "title": "04. Расписание для афиши",
+            "body": "Используй приложенный festival.html. Шаблон чтения и разбора HTML дан в начале файла задания. Списки самостоятельно создавать не нужно; перебор тегов — по шаблону урока. Для каждой карточки выведи время и название через пробел.\n\n**Пример ввода:**\nНе требуется.\n\n**Результат:**\n```text\n10:00 Пиксельная мастерская\n11:30 Звуковая лаборатория\n12:00 Макет Марса\n13:00 Кино без камеры\n```\n\nВ архиве решений HTML-файлы находятся рядом с программами; распакуй архив целиком.",
+            "solution": "from bs4 import BeautifulSoup\nwith open(\"festival.html\", encoding=\"utf-8\") as file:\n    html = file.read()\nsoup = BeautifulSoup(html, \"html.parser\")\nfor event in soup.find_all(\"article\", class_=\"event\"):\n    print(event.find(\"p\", class_=\"time\").text, event.find(\"h2\").text)\n"
+          },
+          {
+            "title": "05. Только адреса занятий",
+            "body": "Используй приложенный festival.html. Шаблон чтения и разбора HTML дан в начале файла задания. Списки самостоятельно создавать не нужно; перебор тегов — по шаблону урока. Выведи href ссылок внутри карточек; ссылки подвала не должны попасть в результат.\n\n**Пример ввода:**\nНе требуется.\n\n**Результат:**\n```text\n/pixel\n/sound\n/mars\n/film\n```\n\nВ архиве решений HTML-файлы находятся рядом с программами; распакуй архив целиком.",
+            "solution": "from bs4 import BeautifulSoup\nwith open(\"festival.html\", encoding=\"utf-8\") as file:\n    html = file.read()\nsoup = BeautifulSoup(html, \"html.parser\")\nfor event in soup.find_all(\"article\", class_=\"event\"):\n    print(event.find(\"a\")[\"href\"])\n"
+          },
+          {
+            "title": "06. Свободные места",
+            "body": "Используй приложенный festival.html. Шаблон чтения и разбора HTML дан в начале файла задания. Списки самостоятельно создавать не нужно; перебор тегов — по шаблону урока. Выведи названия занятий, где число мест больше нуля.\n\n**Пример ввода:**\nНе требуется.\n\n**Результат:**\n```text\nПиксельная мастерская\nМакет Марса\nКино без камеры\n```\n\nВ архиве решений HTML-файлы находятся рядом с программами; распакуй архив целиком.",
+            "solution": "from bs4 import BeautifulSoup\nwith open(\"festival.html\", encoding=\"utf-8\") as file:\n    html = file.read()\nsoup = BeautifulSoup(html, \"html.parser\")\nfor event in soup.find_all(\"article\", class_=\"event\"):\n    if int(event.find(\"p\", class_=\"seats\").text) > 0:\n        print(event.find(\"h2\").text)\n"
+          },
+          {
+            "title": "07. Зал A",
+            "body": "Используй приложенный festival.html. Шаблон чтения и разбора HTML дан в начале файла задания. Списки самостоятельно создавать не нужно; перебор тегов — по шаблону урока. Выведи время и название только для карточек с data-room=\"A\".\n\n**Пример ввода:**\nНе требуется.\n\n**Результат:**\n```text\n10:00 Пиксельная мастерская\n12:00 Макет Марса\n```\n\nВ архиве решений HTML-файлы находятся рядом с программами; распакуй архив целиком.",
+            "solution": "from bs4 import BeautifulSoup\nwith open(\"festival.html\", encoding=\"utf-8\") as file:\n    html = file.read()\nsoup = BeautifulSoup(html, \"html.parser\")\nfor event in soup.find_all(\"article\", class_=\"event\"):\n    if event[\"data-room\"] == \"A\":\n        print(event.find(\"p\", class_=\"time\").text, event.find(\"h2\").text)\n"
+          },
+          {
+            "title": "08. Проверка афиши",
+            "body": "Используй приложенный festival.html. Шаблон чтения и разбора HTML дан в начале файла задания. Списки самостоятельно создавать не нужно; перебор тегов — по шаблону урока. Выведи название каждой карточки, в которой мест нет, вместе со словом ЗАКРЫТО.\n\n**Пример ввода:**\nНе требуется.\n\n**Результат:**\n```text\nЗвуковая лаборатория ЗАКРЫТО\n```\n\nВ архиве решений HTML-файлы находятся рядом с программами; распакуй архив целиком.",
+            "solution": "from bs4 import BeautifulSoup\nwith open(\"festival.html\", encoding=\"utf-8\") as file:\n    html = file.read()\nsoup = BeautifulSoup(html, \"html.parser\")\nfor event in soup.find_all(\"article\", class_=\"event\"):\n    if int(event.find(\"p\", class_=\"seats\").text) == 0:\n        print(event.find(\"h2\").text, \"ЗАКРЫТО\")\n"
+          }
+        ],
+        "assetsPath": "lesson-packs/block-03/11/tasks-assets.zip",
+        "intro": "Установка: `python -m pip install beautifulsoup4`. HTML вымышленный, доступ к сети при выполнении не нужен. Скопируй нужный файл из папки «Учебные HTML» рядом с программой. Шаблон чтения (новая конструкция `with open` дана целиком, не требуется писать самостоятельно):\n```python\nfrom bs4 import BeautifulSoup\nwith open(\"festival.html\", encoding=\"utf-8\") as file:\n    html = file.read()\nsoup = BeautifulSoup(html, \"html.parser\")\n```\nШаблон извлечения: `soup.find(\"h1\").text`; перебор карточек (готовый фрагмент):\n```python\nfor event in soup.find_all(\"article\", class_=\"event\"):\n    print(event.find(\"h2\").text)\n```\n`find` возвращает первый подходящий тег или None, `find_all` — найденные теги. Атрибут можно прочитать как `event[\"data-room\"]`. Для вложенных полей используй `event.find(\"p\", class_=\"time\").text`. В сложных заданиях копируй этот шаблон; переменные-счётчики и второй перебор даны как учебный образец, а не требование знать циклы заранее. Шаблон подсчёта по условию:\n```python\ncount = 0\nfor event in soup.find_all(\"article\", class_=\"event\"):\n    if event[\"data-room\"] == \"A\":\n        count += 1\nprint(count)\n```\nШаблон сопоставления двух версий (old_soup и new_soup — уже разобранные страницы):\n```python\nfor event in new_soup.find_all(\"article\", class_=\"event\"):\n    for old in old_soup.find_all(\"article\", class_=\"event\"):\n        if event.find(\"h2\").text == old.find(\"h2\").text:\n            print(event.find(\"h2\").text)\n```",
+        "solutionPath": "lesson-packs/block-03/11/tasks-solutions.zip"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-03/11/extra.md",
+        "exercises": [
+          {
+            "title": "01. Бесплатный маршрут",
+            "body": "Используй приложенный festival.html. Шаблон чтения и разбора HTML дан в начале файла задания. Списки самостоятельно создавать не нужно; перебор тегов — по шаблону урока. Покажи время и название бесплатных занятий, на которые ещё можно записаться.\n\n**Пример ввода:**\nНе требуется.\n\n**Результат:**\n```text\n10:00 Пиксельная мастерская\n13:00 Кино без камеры\n```\n\nВ архиве решений HTML-файлы находятся рядом с программами; распакуй архив целиком.",
+            "solution": "from bs4 import BeautifulSoup\nwith open(\"festival.html\", encoding=\"utf-8\") as file:\n    html = file.read()\nsoup = BeautifulSoup(html, \"html.parser\")\nfor event in soup.find_all(\"article\", class_=\"event\"):\n    if int(event.find(\"p\", class_=\"price\").text) == 0 and int(event.find(\"p\", class_=\"seats\").text) > 0:\n        print(event.find(\"p\", class_=\"time\").text, event.find(\"h2\").text)\n"
+          },
+          {
+            "title": "02. Поиск по двум правилам",
+            "body": "Используй приложенный festival.html. Шаблон чтения и разбора HTML дан в начале файла задания. Списки самостоятельно создавать не нужно; перебор тегов — по шаблону урока. Пользователь выбирает зал и максимальную цену (неотрицательное целое). Выведи подходящие открытые занятия и число мест; если их нет, сообщи Нет вариантов. Используй готовый шаблон перебора.\n\n**Пример ввода:**\n```text\nA\n150\n```\n\n**Результат:**\n```text\nПиксельная мастерская 8\nМакет Марса 4\n```\n\n**Пример ввода:**\n```text\nB\n500\n```\n\n**Результат:**\n```text\nНет вариантов\n```\n\nВ архиве решений HTML-файлы находятся рядом с программами; распакуй архив целиком.",
+            "solution": "from bs4 import BeautifulSoup\nwith open(\"festival.html\", encoding=\"utf-8\") as file:\n    html = file.read()\nsoup = BeautifulSoup(html, \"html.parser\")\nroom = input()\nbudget = int(input())\nfound = False\nfor event in soup.find_all(\"article\", class_=\"event\"):\n    seats = int(event.find(\"p\", class_=\"seats\").text)\n    if event[\"data-room\"] == room and seats > 0 and int(event.find(\"p\", class_=\"price\").text) <= budget:\n        print(event.find(\"h2\").text, seats)\n        found = True\nif not found:\n    print(\"Нет вариантов\")\n"
+          },
+          {
+            "title": "03. Проверка качества разметки",
+            "body": "Используй приложенный festival.html. Шаблон чтения и разбора HTML дан в начале файла задания. Списки самостоятельно создавать не нужно; перебор тегов — по шаблону урока. В файле broken.html у карточки Макет Марса удалена ссылка. Найди название карточки без ссылки, не допуская обращения к href отсутствующего тега.\n\n**Пример ввода:**\nНе требуется.\n\n**Результат:**\n```text\nМакет Марса\n```\n\nВ архиве решений HTML-файлы находятся рядом с программами; распакуй архив целиком.",
+            "solution": "from bs4 import BeautifulSoup\nwith open(\"festival.html\", encoding=\"utf-8\") as file:\n    html = file.read()\nsoup = BeautifulSoup(html, \"html.parser\")\nwith open(\"broken.html\", encoding=\"utf-8\") as file:\n    broken = BeautifulSoup(file.read(), \"html.parser\")\nfor event in broken.find_all(\"article\", class_=\"event\"):\n    if event.find(\"a\") == None:\n        print(event.find(\"h2\").text)\n"
+          },
+          {
+            "title": "04. Две версии афиши",
+            "body": "Используй приложенный festival.html. Шаблон чтения и разбора HTML дан в начале файла задания. Списки самостоятельно создавать не нужно; перебор тегов — по шаблону урока. В festival_new.html изменились места и цена. Покажи названия карточек новой версии, где появились бесплатные места; для каждой карточки новой версии сравни её с карточкой старой версии по названию (два готовых перебора тегов).\n\n**Пример ввода:**\nНе требуется.\n\n**Результат:**\n```text\nМакет Марса\n```\n\nВ архиве решений HTML-файлы находятся рядом с программами; распакуй архив целиком.",
+            "solution": "from bs4 import BeautifulSoup\nwith open(\"festival.html\", encoding=\"utf-8\") as file:\n    html = file.read()\nsoup = BeautifulSoup(html, \"html.parser\")\nwith open(\"festival_new.html\", encoding=\"utf-8\") as file:\n    new = BeautifulSoup(file.read(), \"html.parser\")\nfor event in new.find_all(\"article\", class_=\"event\"):\n    for old in soup.find_all(\"article\", class_=\"event\"):\n        if event.find(\"h2\").text == old.find(\"h2\").text:\n            if int(event.find(\"p\", class_=\"seats\").text) > 0 and int(event.find(\"p\", class_=\"price\").text) == 0:\n                if int(old.find(\"p\", class_=\"seats\").text) == 0 or int(old.find(\"p\", class_=\"price\").text) > 0:\n                    print(event.find(\"h2\").text)\n"
+          }
+        ],
+        "assetsPath": "lesson-packs/block-03/11/extra-assets.zip",
+        "intro": "Установка: `python -m pip install beautifulsoup4`. HTML вымышленный, доступ к сети при выполнении не нужен. Скопируй нужный файл из папки «Учебные HTML» рядом с программой. Шаблон чтения (новая конструкция `with open` дана целиком, не требуется писать самостоятельно):\n```python\nfrom bs4 import BeautifulSoup\nwith open(\"festival.html\", encoding=\"utf-8\") as file:\n    html = file.read()\nsoup = BeautifulSoup(html, \"html.parser\")\n```\nШаблон извлечения: `soup.find(\"h1\").text`; перебор карточек (готовый фрагмент):\n```python\nfor event in soup.find_all(\"article\", class_=\"event\"):\n    print(event.find(\"h2\").text)\n```\n`find` возвращает первый подходящий тег или None, `find_all` — найденные теги. Атрибут можно прочитать как `event[\"data-room\"]`. Для вложенных полей используй `event.find(\"p\", class_=\"time\").text`. В сложных заданиях копируй этот шаблон; переменные-счётчики и второй перебор даны как учебный образец, а не требование знать циклы заранее. Шаблон подсчёта по условию:\n```python\ncount = 0\nfor event in soup.find_all(\"article\", class_=\"event\"):\n    if event[\"data-room\"] == \"A\":\n        count += 1\nprint(count)\n```\nШаблон сопоставления двух версий (old_soup и new_soup — уже разобранные страницы):\n```python\nfor event in new_soup.find_all(\"article\", class_=\"event\"):\n    for old in old_soup.find_all(\"article\", class_=\"event\"):\n        if event.find(\"h2\").text == old.find(\"h2\").text:\n            print(event.find(\"h2\").text)\n```",
+        "solutionPath": "lesson-packs/block-03/11/extra-solutions.zip"
+      },
+      "projects": [
+        {
+          "title": "Навигатор фестиваля",
+          "body": "Установка: `python -m pip install beautifulsoup4`. HTML вымышленный, доступ к сети при выполнении не нужен. Скопируй нужный файл из папки «Учебные HTML» рядом с программой. Шаблон чтения (новая конструкция `with open` дана целиком, не требуется писать самостоятельно):\n```python\nfrom bs4 import BeautifulSoup\nwith open(\"festival.html\", encoding=\"utf-8\") as file:\n    html = file.read()\nsoup = BeautifulSoup(html, \"html.parser\")\n```\nШаблон извлечения: `soup.find(\"h1\").text`; перебор карточек (готовый фрагмент):\n```python\nfor event in soup.find_all(\"article\", class_=\"event\"):\n    print(event.find(\"h2\").text)\n```\n`find` возвращает первый подходящий тег или None, `find_all` — найденные теги. Атрибут можно прочитать как `event[\"data-room\"]`. Для вложенных полей используй `event.find(\"p\", class_=\"time\").text`. В сложных заданиях копируй этот шаблон; переменные-счётчики и второй перебор даны как учебный образец, а не требование знать циклы заранее. Шаблон подсчёта по условию:\n```python\ncount = 0\nfor event in soup.find_all(\"article\", class_=\"event\"):\n    if event[\"data-room\"] == \"A\":\n        count += 1\nprint(count)\n```\nШаблон сопоставления двух версий (old_soup и new_soup — уже разобранные страницы):\n```python\nfor event in new_soup.find_all(\"article\", class_=\"event\"):\n    for old in old_soup.find_all(\"article\", class_=\"event\"):\n        if event.find(\"h2\").text == old.find(\"h2\").text:\n            print(event.find(\"h2\").text)\n```\n\n## 01. Навигатор фестиваля\n\nИспользуй приложенный festival.html. Шаблон чтения и разбора HTML дан в начале файла задания. Списки самостоятельно создавать не нужно; перебор тегов — по шаблону урока. Создай консольный каталог. Пользователь вводит максимальную цену и зал (A, B, C или * для всех). Выводи время, название, цену, места и адрес каждой доступной записи. В конце показывай количество найденных занятий и суммарное число свободных мест. При отсутствии вариантов выводи нули. Доработка: фильтр по времени.\n\n**Пример ввода:**\n```text\n150\n*\n```\n\n**Результат:**\n```text\n10:00 Пиксельная мастерская 0 8 /pixel\n12:00 Макет Марса 150 4 /mars\n13:00 Кино без камеры 0 12 /film\nЗанятий: 3 Мест: 24\n```\n\n**Пример ввода:**\n```text\n0\nB\n```\n\n**Результат:**\n```text\nЗанятий: 0 Мест: 0\n```\n\nВ архиве решений HTML-файлы находятся рядом с программами; распакуй архив целиком.\n\nЗапуск: `python main.py`. Сначала `python -m pip install -r requirements.txt`.",
+          "solution": "from bs4 import BeautifulSoup\nwith open(\"festival.html\", encoding=\"utf-8\") as file:\n    html = file.read()\nsoup = BeautifulSoup(html, \"html.parser\")\nbudget = int(input())\nroom = input()\ncount = 0\ntotal = 0\nfor event in soup.find_all(\"article\", class_=\"event\"):\n    price = int(event.find(\"p\", class_=\"price\").text)\n    seats = int(event.find(\"p\", class_=\"seats\").text)\n    if seats > 0 and price <= budget and (room == \"*\" or room == event[\"data-room\"]):\n        print(event.find(\"p\", class_=\"time\").text, event.find(\"h2\").text, price, seats, event.find(\"a\")[\"href\"])\n        count += 1\n        total += seats\nprint(\"Занятий:\", count, \"Мест:\", total)\n",
+          "taskPath": "lesson-packs/block-03/11/project-1.md",
+          "projectPath": "lesson-packs/block-03/11/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-12": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-03/12/tasks.md",
+        "exercises": [
+          {
+            "title": "01. Нумератор кадров",
+            "body": "Введи начальный номер и количество кадров (0–100). Выведи имена frame_номер.png по порядку, без создания файлов.\n\n**Пример ввода:**\n```text\n7\n3\n```\n\n**Результат:**\n```text\nframe_7.png\nframe_8.png\nframe_9.png\n```\n\n**Пример ввода:**\n```text\n1\n0\n```\n\n**Результат:**\nНет вывода.",
+            "solution": "start = int(input())\nn = int(input())\nfor i in range(start, start + n):\n    print(\"frame_\" + str(i) + \".png\")\n"
+          },
+          {
+            "title": "02. План рассадки",
+            "body": "Введи количество рядов и мест в ряду (1–10). Выведи код каждого места через дефис, по одному ряду на строку.\n\n**Пример ввода:**\n```text\n2\n3\n```\n\n**Результат:**\n```text\n1-1 1-2 1-3\n2-1 2-2 2-3\n```\n\n**Пример ввода:**\n```text\n1\n1\n```\n\n**Результат:**\n```text\n1-1\n```",
+            "solution": "rows = int(input())\nseats = int(input())\nfor r in range(1, rows + 1):\n    line = \"\"\n    for s in range(1, seats + 1):\n        if s > 1:\n            line += \" \"\n        line += str(r) + \"-\" + str(s)\n    print(line)\n"
+          },
+          {
+            "title": "03. Счётчик брака",
+            "body": "Введи число изделий n (1–20), затем n измерений в мм. Допуск 98–102 включительно. Выведи количество годных и бракованных.\n\n**Пример ввода:**\n```text\n4\n97\n98\n102\n103\n```\n\n**Результат:**\n```text\n2 2\n```\n\n**Пример ввода:**\n```text\n1\n100\n```\n\n**Результат:**\n```text\n1 0\n```",
+            "solution": "n = int(input())\nok = 0\nfor i in range(n):\n    size = int(input())\n    if 98 <= size <= 102:\n        ok += 1\nprint(ok, n - ok)\n"
+          },
+          {
+            "title": "04. Рекорд круга",
+            "body": "Введи число кругов (1–20), затем положительное время каждого в секундах. Выведи лучший результат и номер первого такого круга.\n\n**Пример ввода:**\n```text\n4\n60\n55\n55\n58\n```\n\n**Результат:**\n```text\n55 2\n```\n\n**Пример ввода:**\n```text\n1\n42\n```\n\n**Результат:**\n```text\n42 1\n```",
+            "solution": "n = int(input())\nbest = int(input())\nrecord = 1\nfor i in range(2, n + 1):\n    seconds = int(input())\n    if seconds < best:\n        best = seconds\n        record = i\nprint(best, record)\n"
+          },
+          {
+            "title": "05. График аккумулятора",
+            "body": "Введи стартовый заряд 0–100 и число часов 0–12. За час заряд уменьшается на 7, но не ниже нуля. Покажи состояние после каждого часа.\n\n**Пример ввода:**\n```text\n12\n3\n```\n\n**Результат:**\n```text\n1 5\n2 0\n3 0\n```\n\n**Пример ввода:**\n```text\n100\n0\n```\n\n**Результат:**\nНет вывода.",
+            "solution": "charge = int(input())\nhours = int(input())\nfor h in range(1, hours + 1):\n    charge = max(0, charge - 7)\n    print(h, charge)\n"
+          },
+          {
+            "title": "06. Режим экономии",
+            "body": "Введи бюджет в условных единицах и число дней 1–30. Каждый день расход равен 3 плюс номер дня. Выведи число полностью оплаченных дней и остаток; при нехватке остановись.\n\n**Пример ввода:**\n```text\n9\n5\n```\n\n**Результат:**\n```text\n2 0\n```\n\n**Пример ввода:**\n```text\n3\n1\n```\n\n**Результат:**\n```text\n0 3\n```",
+            "solution": "budget = int(input())\nn = int(input())\npaid = 0\nfor day in range(1, n + 1):\n    cost = 3 + day\n    if budget < cost:\n        break\n    budget -= cost\n    paid += 1\nprint(paid, budget)\n"
+          },
+          {
+            "title": "07. Пропуск дубликатов подряд",
+            "body": "Введи n (1–20), затем n целых кодов. Выведи только первый код из каждой последовательной серии одинаковых значений. Не используй списки.\n\n**Пример ввода:**\n```text\n6\n4\n4\n2\n2\n4\n4\n```\n\n**Результат:**\n```text\n4\n2\n4\n```\n\n**Пример ввода:**\n```text\n1\n0\n```\n\n**Результат:**\n```text\n0\n```",
+            "solution": "n = int(input())\nprevious = int(input())\nprint(previous)\nfor i in range(n - 1):\n    code = int(input())\n    if code == previous:\n        continue\n    print(code)\n    previous = code\n"
+          },
+          {
+            "title": "08. Шахматный пиксельный фон",
+            "body": "Введи ширину и высоту 1–12. Выведи прямоугольный узор из символов # и ., начиная с # в левом верхнем углу.\n\n**Пример ввода:**\n```text\n4\n3\n```\n\n**Результат:**\n```text\n#.#.\n.#.#\n#.#.\n```\n\n**Пример ввода:**\n```text\n1\n2\n```\n\n**Результат:**\n```text\n#\n.\n```",
+            "solution": "w = int(input())\nh = int(input())\nfor y in range(h):\n    line = \"\"\n    for x in range(w):\n        if (x + y) % 2 == 0:\n            line += \"#\"\n        else:\n            line += \".\"\n    print(line)\n"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-03/12/tasks-solutions.zip"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-03/12/extra.md",
+        "exercises": [
+          {
+            "title": "01. Сжатие телеметрии",
+            "body": "Введи n (1–30), затем n целых показаний. Вместо повторов выведи каждую серию как значение и длину. Последняя серия тоже должна попасть в результат.\n\n**Пример ввода:**\n```text\n7\n2\n2\n2\n0\n0\n2\n3\n```\n\n**Результат:**\n```text\n2 3\n0 2\n2 1\n3 1\n```\n\n**Пример ввода:**\n```text\n3\n9\n9\n9\n```\n\n**Результат:**\n```text\n9 3\n```",
+            "solution": "n = int(input())\nprevious = int(input())\nlength = 1\nfor i in range(n - 1):\n    value = int(input())\n    if value == previous:\n        length += 1\n    else:\n        print(previous, length)\n        previous = value\n        length = 1\nprint(previous, length)\n"
+          },
+          {
+            "title": "02. Окно стабильности",
+            "body": "Введи n (1–30), затем n измерений. Найди самую длинную подряд идущую серию значений в диапазоне 40–60 включительно и номер её начала (первой при равенстве). Если серии нет, выведи 0 0.\n\n**Пример ввода:**\n```text\n7\n20\n40\n50\n70\n60\n40\n10\n```\n\n**Результат:**\n```text\n2 2\n```\n\n**Пример ввода:**\n```text\n2\n1\n2\n```\n\n**Результат:**\n```text\n0 0\n```",
+            "solution": "n = int(input())\nrun = 0\nbest = 0\nstart = 0\nbest_start = 0\nfor i in range(1, n + 1):\n    value = int(input())\n    if 40 <= value <= 60:\n        if run == 0:\n            start = i\n        run += 1\n        if run > best:\n            best = run\n            best_start = start\n    else:\n        run = 0\nprint(best, best_start)\n"
+          },
+          {
+            "title": "03. План упаковки без перебора вслепую",
+            "body": "Есть контейнеры на 7 и 4 единицы. Введи объём 0–100. Найди точное заполнение минимальным числом контейнеров; при равенстве выбери больше семёрок. Если невозможно, выведи Нет. Перебирай только количество семёрок, количество четвёрок вычисляй.\n\n**Пример ввода:**\n```text\n28\n```\n\n**Результат:**\n```text\n4 0\n```\n\n**Пример ввода:**\n```text\n11\n```\n\n**Результат:**\n```text\n1 1\n```",
+            "solution": "n = int(input())\nbest = n + 1\nbest_a = 0\nbest_b = 0\nfor a in range(n // 7 + 1):\n    rest = n - 7 * a\n    if rest % 4 == 0:\n        b = rest // 4\n        if a + b <= best:\n            best = a + b\n            best_a = a\n            best_b = b\nif best == n + 1:\n    print(\"Нет\")\nelse:\n    print(best_a, best_b)\n"
+          },
+          {
+            "title": "04. Радиальная мозаика в консоли",
+            "body": "Введи нечётный размер 3–15. Нарисуй ромб: клетка #, если расстояние по горизонтали плюс вертикали от центра не больше половины размера, иначе точка. Не храни матрицу.\n\n**Пример ввода:**\n```text\n3\n```\n\n**Результат:**\n```text\n.#.\n###\n.#.\n```\n\n**Пример ввода:**\n```text\n5\n```\n\n**Результат:**\n```text\n..#..\n.###.\n#####\n.###.\n..#..\n```",
+            "solution": "n = int(input())\nc = n // 2\nfor y in range(n):\n    line = \"\"\n    for x in range(n):\n        if abs(x - c) + abs(y - c) <= c:\n            line += \"#\"\n        else:\n            line += \".\"\n    print(line)\n"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-03/12/extra-solutions.zip"
+      },
+      "projects": [
+        {
+          "title": "Анализатор качества трансляции",
+          "body": "## 01. Анализатор качества трансляции\n\nВведи число замеров 1–60 и задержку каждого в миллисекундах (неотрицательные целые). Считай хорошими ≤100, плохими >200, остальными средними. Выведи минимум, максимум, среднее, число хороших/средних/плохих, самую длинную серию плохих. Построй шкалу: для каждой записи символ G/M/B. Доработка: пользователь задаёт пороги.\n\n**Пример ввода:**\n```text\n5\n100\n201\n250\n200\n49\n```\n\n**Результат:**\n```text\nШкала: GBBMG\nМин/макс/среднее: 49 250 160.0\nG/M/B: 2 1 2\nСерия B: 2\n```\n\n**Пример ввода:**\n```text\n1\n0\n```\n\n**Результат:**\n```text\nШкала: G\nМин/макс/среднее: 0 0 0.0\nG/M/B: 1 0 0\nСерия B: 0\n```\n\nЗапуск: `python main.py`.",
+          "solution": "n = int(input())\nlow = 0\nhigh = 0\ntotal = 0\ngood = 0\nmedium = 0\nbad = 0\nstreak = 0\nworst = 0\nchart = \"\"\nfor i in range(n):\n    value = int(input())\n    if i == 0:\n        low = value\n        high = value\n    low = min(low, value)\n    high = max(high, value)\n    total += value\n    if value <= 100:\n        good += 1\n        chart += \"G\"\n        streak = 0\n    elif value <= 200:\n        medium += 1\n        chart += \"M\"\n        streak = 0\n    else:\n        bad += 1\n        chart += \"B\"\n        streak += 1\n        worst = max(worst, streak)\nprint(\"Шкала:\", chart)\nprint(\"Мин/макс/среднее:\", low, high, total / n)\nprint(\"G/M/B:\", good, medium, bad)\nprint(\"Серия B:\", worst)\n",
+          "taskPath": "lesson-packs/block-03/12/project-1.md",
+          "projectPath": "lesson-packs/block-03/12/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-13": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-03/13/tasks.md",
+        "exercises": [
+          {
+            "title": "01. Пополнение буфера",
+            "body": "Введи начальный объём 0–100 и цель от него до 100. За шаг добавляется 6 единиц, лишнее не добавляется. Выведи количество шагов и финальный объём.\n\n**Пример ввода:**\n```text\n0\n13\n```\n\n**Результат:**\n```text\n3 13\n```\n\n**Пример ввода:**\n```text\n5\n5\n```\n\n**Результат:**\n```text\n0 5\n```",
+            "solution": "volume = int(input())\ntarget = int(input())\nsteps = 0\nwhile volume < target:\n    volume = min(target, volume + 6)\n    steps += 1\nprint(steps, volume)\n"
+          },
+          {
+            "title": "02. Проверка кода команды",
+            "body": "Принимай команды start, pause, stop. При любой другой строке выведи Ошибка и запроси снова. На допустимой команде выведи Принято и её текст.\n\n**Пример ввода:**\n```text\ngo\nSTOP\nstop\n```\n\n**Результат:**\n```text\nОшибка\nОшибка\nПринято stop\n```\n\n**Пример ввода:**\n```text\nstart\n```\n\n**Результат:**\n```text\nПринято start\n```",
+            "solution": "command = input()\nwhile command != \"start\" and command != \"pause\" and command != \"stop\":\n    print(\"Ошибка\")\n    command = input()\nprint(\"Принято\", command)\n"
+          },
+          {
+            "title": "03. Станция очистки",
+            "body": "Введи число загрязнений 0–1000. Каждый проход удаляет треть с округлением вверх. Выведи сколько проходов до нуля.\n\n**Пример ввода:**\n```text\n10\n```\n\n**Результат:**\n```text\n5\n```\n\n**Пример ввода:**\n```text\n0\n```\n\n**Результат:**\n```text\n0\n```",
+            "solution": "dirt = int(input())\npasses = 0\nwhile dirt > 0:\n    dirt -= (dirt + 2) // 3\n    passes += 1\nprint(passes)\n"
+          },
+          {
+            "title": "04. Лимит хранения",
+            "body": "Введи ёмкость хранилища. Далее размеры файлов (положительные целые), 0 означает завершение. Принятый файл уменьшает свободное место; не помещающийся завершает работу и не занимает место. Выведи число принятых файлов и остаток.\n\n**Пример ввода:**\n```text\n10\n4\n6\n1\n```\n\n**Результат:**\n```text\n2 0\n```\n\n**Пример ввода:**\n```text\n9\n0\n```\n\n**Результат:**\n```text\n0 9\n```",
+            "solution": "space = int(input())\ncount = 0\nsize = int(input())\nwhile size > 0 and size <= space:\n    space -= size\n    count += 1\n    size = int(input())\nprint(count, space)\n"
+          },
+          {
+            "title": "05. Серия верных ответов",
+            "body": "Принимай 1 (верно) и 0 (неверно) до трёх верных подряд или пяти попыток. Выведи число попыток и Успех/Конец.\n\n**Пример ввода:**\n```text\n1\n1\n1\n```\n\n**Результат:**\n```text\n3 Успех\n```\n\n**Пример ввода:**\n```text\n1\n0\n1\n1\n1\n```\n\n**Результат:**\n```text\n5 Успех\n```",
+            "solution": "tries = 0\nstreak = 0\nwhile tries < 5 and streak < 3:\n    answer = int(input())\n    tries += 1\n    if answer == 1:\n        streak += 1\n    else:\n        streak = 0\nif streak == 3:\n    print(tries, \"Успех\")\nelse:\n    print(tries, \"Конец\")\n"
+          },
+          {
+            "title": "06. Время выгрузки",
+            "body": "Введи объём данных (неотрицательное целое) и стартовую скорость (положительное целое). За минуту отправляется не больше оставшегося объёма, а скорость следующей минуты падает на 2, но не ниже 1. Выведи минуты.\n\n**Пример ввода:**\n```text\n10\n5\n```\n\n**Результат:**\n```text\n4\n```\n\n**Пример ввода:**\n```text\n0\n2\n```\n\n**Результат:**\n```text\n0\n```",
+            "solution": "remaining = int(input())\nspeed = int(input())\nminutes = 0\nwhile remaining > 0:\n    remaining -= min(remaining, speed)\n    speed = max(1, speed - 2)\n    minutes += 1\nprint(minutes)\n"
+          },
+          {
+            "title": "07. Деление партии",
+            "body": "Введи положительное число деталей. Пока партия больше 1, отложи половину (округляя вниз), а с остатком повтори. Выведи размеры отложенных партий и затем 1.\n\n**Пример ввода:**\n```text\n9\n```\n\n**Результат:**\n```text\n4\n2\n1\n1\n1\n```\n\n**Пример ввода:**\n```text\n1\n```\n\n**Результат:**\n```text\n1\n```",
+            "solution": "n = int(input())\nwhile n > 1:\n    part = n // 2\n    print(part)\n    n -= part\nprint(n)\n"
+          },
+          {
+            "title": "08. Командный счётчик",
+            "body": "Старт 0. Принимай +, -, reset, exit. + прибавляет 1, - уменьшает не ниже нуля, reset сбрасывает, неизвестная команда ничего не меняет. После каждой команды, кроме exit, выводи состояние; exit завершает.\n\n**Пример ввода:**\n```text\n-\n+\n+\nreset\n?\nexit\n```\n\n**Результат:**\n```text\n0\n1\n2\n0\n0\n```\n\n**Пример ввода:**\n```text\nexit\n```\n\n**Результат:**\nНет вывода.",
+            "solution": "count = 0\ncommand = input()\nwhile command != \"exit\":\n    if command == \"+\":\n        count += 1\n    elif command == \"-\":\n        count = max(0, count - 1)\n    elif command == \"reset\":\n        count = 0\n    print(count)\n    command = input()\n"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-03/13/tasks-solutions.zip"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-03/13/extra.md",
+        "exercises": [
+          {
+            "title": "01. Дробь без плавающей точки",
+            "body": "Введи числитель 0–100 и знаменатель 1–100. Выведи целую часть, затем до 8 цифр дробной части через умножение остатка на 10. Остановись раньше, если остаток ноль. Если дробная часть отсутствует, точку не выводи.\n\n**Пример ввода:**\n```text\n1\n8\n```\n\n**Результат:**\n```text\n0.125\n```\n\n**Пример ввода:**\n```text\n1\n3\n```\n\n**Результат:**\n```text\n0.33333333\n```",
+            "solution": "a = int(input())\nb = int(input())\nresult = str(a // b)\nrest = a % b\nif rest != 0:\n    result += \".\"\ncount = 0\nwhile rest != 0 and count < 8:\n    rest *= 10\n    result += str(rest // b)\n    rest %= b\n    count += 1\nprint(result)\n"
+          },
+          {
+            "title": "02. Автокалибровка",
+            "body": "Устройство должно найти первый целый уровень x от 0 до 1000, где x*x не меньше заданного порога 0–1000000. Используй деление диапазона пополам, не перебирай все значения. Выведи найденный x и число сравнений.\n\n**Пример ввода:**\n```text\n0\n```\n\n**Результат:**\n```text\n0 10\n```\n\n**Пример ввода:**\n```text\n1000000\n```\n\n**Результат:**\n```text\n1000 9\n```",
+            "solution": "target = int(input())\nlo = 0\nhi = 1000\nchecks = 0\nwhile lo < hi:\n    middle = (lo + hi) // 2\n    checks += 1\n    if middle * middle >= target:\n        hi = middle\n    else:\n        lo = middle + 1\nprint(lo, checks)\n"
+          },
+          {
+            "title": "03. Распределение ресурса",
+            "body": "Есть a и b одинаковых по ширине полос (целые длины 1–10000). Нужно разрезать обе на максимально длинные одинаковые части без остатка. Используй остаток от деления: замени пару (a,b) на (b,a%b) пока b не станет нулём. Выведи длину и количество частей. Объясни, почему цикл заканчивается.\n\n**Пример ввода:**\n```text\n18\n24\n```\n\n**Результат:**\n```text\n6 7\n```\n\n**Пример ввода:**\n```text\n7\n11\n```\n\n**Результат:**\n```text\n1 18\n```",
+            "solution": "a = int(input())\nb = int(input())\ntotal = a + b\nwhile b != 0:\n    rest = a % b\n    a = b\n    b = rest\nprint(a, total // a)\n"
+          },
+          {
+            "title": "04. Переговоры двух станций",
+            "body": "Введи начальный запас A и B (0–100) и цель разницы не больше 1. На каждом шаге более богатая станция отдаёт другой половину разницы с округлением вниз, но максимум 3. Выведи конечные запасы и шаги; сохранение суммы обязательно.\n\n**Пример ввода:**\n```text\n10\n0\n```\n\n**Результат:**\n```text\n5 5 2\n```\n\n**Пример ввода:**\n```text\n0\n9\n```\n\n**Результат:**\n```text\n4 5 2\n```",
+            "solution": "a = int(input())\nb = int(input())\nsteps = 0\nwhile abs(a - b) > 1:\n    transfer = min(3, abs(a - b) // 2)\n    if a > b:\n        a -= transfer\n        b += transfer\n    else:\n        b -= transfer\n        a += transfer\n    steps += 1\nprint(a, b, steps)\n"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-03/13/extra-solutions.zip"
+      },
+      "projects": [
+        {
+          "title": "Робот на складе",
+          "body": "## 01. Робот на складе\n\nСимулятор: робот находится на клетке 0 коридора 0–5, батарея 8, доставить посылку нужно в клетку 5. Команды r/l двигают на одну клетку за 1 энергию, charge на клетке 0 восстанавливает 8, quit завершает. Недопустимые движения не тратят энергию. Максимум 15 команд, победа при достижении 5, поражение при нулевой энергии вне 0. После каждой команды выведи позицию и энергию, в конце итог. Доработка: обратная доставка.\n\n**Пример ввода:**\n```text\nr\nr\nr\nr\nr\n```\n\n**Результат:**\n```text\n1 7\n2 6\n3 5\n4 4\n5 3\nДоставлено\n```\n\n**Пример ввода:**\n```text\nl\nr\nl\ncharge\nquit\n```\n\n**Результат:**\n```text\n0 8\n1 7\n0 6\n0 8\n0 8\nОтмена\n```\n\nЗапуск: `python main.py`.",
+          "solution": "position = 0\nenergy = 8\nturns = 0\nquit_game = False\nwhile position != 5 and (energy > 0 or position == 0) and turns < 15 and not quit_game:\n    command = input()\n    turns += 1\n    if command == \"quit\":\n        quit_game = True\n    elif command == \"r\" and energy > 0 and position < 5:\n        position += 1\n        energy -= 1\n    elif command == \"l\" and energy > 0 and position > 0:\n        position -= 1\n        energy -= 1\n    elif command == \"charge\" and position == 0:\n        energy = 8\n    print(position, energy)\nif position == 5:\n    print(\"Доставлено\")\nelif quit_game:\n    print(\"Отмена\")\nelse:\n    print(\"Не доставлено\")\n",
+          "taskPath": "lesson-packs/block-03/13/project-1.md",
+          "projectPath": "lesson-packs/block-03/13/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-14": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-03/14/tasks.md",
+        "exercises": [
+          {
+            "title": "01. Ценник в условных единицах",
+            "body": "Создай cost(quantity, unit) возвращающую стоимость. Введи количество и цену, выведи стоимость и стоимость удвоенной партии. Не дублируй формулу.\n\n**Пример ввода:**\n```text\n3\n7\n```\n\n**Результат:**\n```text\n21 42\n```\n\n**Пример ввода:**\n```text\n0\n3\n```\n\n**Результат:**\n```text\n0 0\n```",
+            "solution": "def cost(quantity, unit):\n    return quantity * unit\nq = int(input())\nu = int(input())\nprint(cost(q, u), cost(q * 2, u))\n"
+          },
+          {
+            "title": "02. Ограничитель громкости",
+            "body": "Создай clamp(value, lower, upper) возвращающую значение в пределах диапазона. Введи три целых (lower ≤ upper). Выведи результат.\n\n**Пример ввода:**\n```text\n120\n0\n100\n```\n\n**Результат:**\n```text\n100\n```\n\n**Пример ввода:**\n```text\n-3\n0\n10\n```\n\n**Результат:**\n```text\n0\n```",
+            "solution": "def clamp(value, lower, upper):\n    return min(upper, max(lower, value))\nv = int(input())\na = int(input())\nb = int(input())\nprint(clamp(v, a, b))\n"
+          },
+          {
+            "title": "03. Билетный код",
+            "body": "Создай badge(event, number), возвращающую строку event-number. Введи название события и начальный номер. Выведи три последовательных кода, используя функцию.\n\n**Пример ввода:**\n```text\nLAB\n8\n```\n\n**Результат:**\n```text\nLAB-8\nLAB-9\nLAB-10\n```\n\n**Пример ввода:**\n```text\nX\n0\n```\n\n**Результат:**\n```text\nX-0\nX-1\nX-2\n```",
+            "solution": "def badge(event, number):\n    return event + \"-\" + str(number)\nevent = input()\nn = int(input())\nfor i in range(n, n + 3):\n    print(badge(event, i))\n"
+          },
+          {
+            "title": "04. Исправь возврат результата",
+            "body": "Дан код:\n```python\ndef points(n):\n    print(n * 3)\nprint(points(4) + 2)\n```\nИсправь функцию так, чтобы она возвращала результат, а не печатала. Введи n и выведи points(n)+2.\n\n**Пример ввода:**\n```text\n4\n```\n\n**Результат:**\n```text\n14\n```\n\n**Пример ввода:**\n```text\n0\n```\n\n**Результат:**\n```text\n2\n```",
+            "solution": "def points(n):\n    return n * 3\nprint(points(int(input())) + 2)\n"
+          },
+          {
+            "title": "05. Проверка упаковки",
+            "body": "Создай fits(w, h, limit_w, limit_h), возвращающую True, если прямоугольная деталь помещается в коробку без поворота или после поворота на 90°. Введи четыре положительных целых.\n\n**Пример ввода:**\n```text\n8\n3\n3\n8\n```\n\n**Результат:**\n```text\nTrue\n```\n\n**Пример ввода:**\n```text\n8\n4\n3\n8\n```\n\n**Результат:**\n```text\nFalse\n```",
+            "solution": "def fits(w, h, limit_w, limit_h):\n    return (w <= limit_w and h <= limit_h) or (h <= limit_w and w <= limit_h)\na = int(input())\nb = int(input())\nc = int(input())\nd = int(input())\nprint(fits(a, b, c, d))\n"
+          },
+          {
+            "title": "06. Повторяемая оценка качества",
+            "body": "Создай grade(value), возвращающую A для ≥90, B для ≥70, C для остальных (0–100). Прими три оценки и выведи три результата в отдельных строках, используя функцию.\n\n**Пример ввода:**\n```text\n90\n70\n69\n```\n\n**Результат:**\n```text\nA\nB\nC\n```\n\n**Пример ввода:**\n```text\n100\n89\n0\n```\n\n**Результат:**\n```text\nA\nB\nC\n```",
+            "solution": "def grade(value):\n    if value >= 90:\n        return \"A\"\n    elif value >= 70:\n        return \"B\"\n    return \"C\"\nfor i in range(3):\n    print(grade(int(input())))\n"
+          },
+          {
+            "title": "07. Две функции вместо одной формулы",
+            "body": "Создай tax(price) возвращающую 5% цены и total(price) вызывающую tax. Введи цену (целое, ≥0) и выведи итоговую сумму.\n\n**Пример ввода:**\n```text\n100\n```\n\n**Результат:**\n```text\n105.0\n```\n\n**Пример ввода:**\n```text\n0\n```\n\n**Результат:**\n```text\n0.0\n```",
+            "solution": "def tax(price):\n    return price * 0.05\ndef total(price):\n    return price + tax(price)\nprint(total(int(input())))\n"
+          },
+          {
+            "title": "08. Убери повторяющийся вывод",
+            "body": "Дан шаблон `print(\"===\", \"Начало\", \"===\")`, `print(\"===\", \"Сбор\", \"===\")`, `print(\"===\", \"Итог\", \"===\")`. Создай show(title), которая печатает общий формат. Вызови её для трёх вводимых названий.\n\n**Пример ввода:**\n```text\nНачало\nСбор\nИтог\n```\n\n**Результат:**\n```text\n=== Начало ===\n=== Сбор ===\n=== Итог ===\n```\n\n**Пример ввода:**\n```text\nA\nB\nC\n```\n\n**Результат:**\n```text\n=== A ===\n=== B ===\n=== C ===\n```",
+            "solution": "def show(title):\n    print(\"===\", title, \"===\")\nfor i in range(3):\n    show(input())\n"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-03/14/tasks-solutions.zip"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-03/14/extra.md",
+        "exercises": [
+          {
+            "title": "01. Планировщик партий",
+            "body": "Создай ceil_div(a,b) для округления деления вверх и estimate(count, batch, seconds) для времени обработки. estimate должна вызывать ceil_div. Введи количество ≥0, вместимость и время партии >0. Выведи партии и время.\n\n**Пример ввода:**\n```text\n11\n5\n8\n```\n\n**Результат:**\n```text\n3 24\n```\n\n**Пример ввода:**\n```text\n0\n5\n8\n```\n\n**Результат:**\n```text\n0 0\n```",
+            "solution": "def ceil_div(a, b):\n    return (a + b - 1) // b\ndef estimate(count, batch, seconds):\n    return ceil_div(count, batch) * seconds\nn = int(input())\nb = int(input())\ns = int(input())\nprint(ceil_div(n, b), estimate(n, b, s))\n"
+          },
+          {
+            "title": "02. Сравнение маршрутов",
+            "body": "Создай travel(distance,speed,stops) возвращающую минуты: расстояние в км / скорость в км/ч *60 + 4 минуты на остановку. Создай faster(a,b), возвращающую A/B/Равно. Введи параметры двух маршрутов (целые, скорость >0), выведи выбор. Не округляй время перед сравнением.\n\n**Пример ввода:**\n```text\n10\n20\n0\n10\n30\n3\n```\n\n**Результат:**\n```text\nA\n```\n\n**Пример ввода:**\n```text\n10\n20\n0\n20\n40\n0\n```\n\n**Результат:**\n```text\nРавно\n```",
+            "solution": "def travel(distance, speed, stops):\n    return distance * 60 / speed + 4 * stops\ndef faster(a, b):\n    if a < b:\n        return \"A\"\n    if b < a:\n        return \"B\"\n    return \"Равно\"\na = travel(int(input()), int(input()), int(input()))\nb = travel(int(input()), int(input()), int(input()))\nprint(faster(a, b))\n"
+          },
+          {
+            "title": "03. Проверяемая функция с ошибкой",
+            "body": "В учебном коде `def fee(n): return 50 + n * 10` плата должна быть 0 для нулевой партии, 50 за первые 5 изделий, 10 за каждое сверх пяти. Исправь функцию и напиши проверку трёх границ 0,5,6 через вызовы; после этого введи ещё n (≥0) и выведи цену.\n\n**Пример ввода:**\n```text\n10\n```\n\n**Результат:**\n```text\nTrue True True\n100\n```\n\n**Пример ввода:**\n```text\n0\n```\n\n**Результат:**\n```text\nTrue True True\n0\n```",
+            "solution": "def fee(n):\n    if n == 0:\n        return 0\n    return 50 + max(0, n - 5) * 10\nprint(fee(0) == 0, fee(5) == 50, fee(6) == 60)\nprint(fee(int(input())))\n"
+          },
+          {
+            "title": "04. Декомпозиция числовой шкалы",
+            "body": "Дан работающий, но повторяющийся код:\n```python\nfirst = \"\"\nfor i in range(int(input())):\n    value = int(input())\n    if value < 30:\n        first += \".\"\n    elif value < 70:\n        first += \"+\"\n    else:\n        first += \"#\"\nprint(first)\nsecond = \"\"\nfor i in range(int(input())):\n    value = int(input())\n    if value < 30:\n        second += \".\"\n    elif value < 70:\n        second += \"+\"\n    else:\n        second += \"#\"\nprint(second)\n```\nПерепиши его: symbol(value) возвращает ., +, # для диапазонов 0–29, 30–69, 70–100; bar(n) читает n значений и возвращает строку символов. Введи длину и значения для двух шкал; выведи каждую. Не используй глобальные переменные. Результат исходного и нового кода должен совпадать.\n\n**Пример ввода:**\n```text\n4\n0\n29\n30\n70\n2\n69\n100\n```\n\n**Результат:**\n```text\n..+#\n+#\n```\n\n**Пример ввода:**\n```text\n1\n100\n1\n0\n```\n\n**Результат:**\n```text\n#\n.\n```",
+            "solution": "def symbol(value):\n    if value < 30:\n        return \".\"\n    if value < 70:\n        return \"+\"\n    return \"#\"\ndef bar(n):\n    result = \"\"\n    for i in range(n):\n        result += symbol(int(input()))\n    return result\nprint(bar(int(input())))\nprint(bar(int(input())))\n"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-03/14/extra-solutions.zip"
+      },
+      "projects": [
+        {
+          "title": "Калькулятор заказа мастерской",
+          "body": "## 01. Калькулятор заказа мастерской\n\nМастерская печатает детали: 12 единиц за штуку, заготовка 40 при ненулевом заказе, срочность добавляет 20%. Создай base_cost, order_cost, show_quote. Меню: ввод количества ≥0; -1 завершает, затем срочность 1/0. Вывод стоимости каждой партии и итога всех заказов. Срочность не меняет нулевой заказ. Предложи отдельную функцию для новой услуги.\n\n**Пример ввода:**\n```text\n5\n0\n5\n1\n-1\n```\n\n**Результат:**\n```text\nПартия: 5 Стоимость: 100\nПартия: 5 Стоимость: 120.0\nИтого: 220.0\n```\n\n**Пример ввода:**\n```text\n-1\n```\n\n**Результат:**\n```text\nИтого: 0\n```\n\nЗапуск: `python main.py`.",
+          "solution": "def base_cost(n):\n    if n == 0:\n        return 0\n    return 40 + n * 12\ndef order_cost(n, urgent):\n    base = base_cost(n)\n    if urgent == 1:\n        return base * 1.2\n    return base\ndef show_quote(n, amount):\n    print(\"Партия:\", n, \"Стоимость:\", amount)\ntotal = 0\nn = int(input())\nwhile n != -1:\n    urgent = int(input())\n    amount = order_cost(n, urgent)\n    show_quote(n, amount)\n    total += amount\n    n = int(input())\nprint(\"Итого:\", total)\n",
+          "taskPath": "lesson-packs/block-03/14/project-1.md",
+          "projectPath": "lesson-packs/block-03/14/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-15": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-03/15/tasks.md",
+        "exercises": [
+          {
+            "title": "01. Длина учебной фразы",
+            "body": "Введи вымышленную строку, не реальный пароль. Выведи Короткая при длине <12, иначе Длина достаточна. Это проверка одного правила, не гарантия стойкости.\n\n**Пример ввода:**\n```text\ndemo\n```\n\n**Результат:**\n```text\nКороткая\n```\n\n**Пример ввода:**\n```text\nfictional123\n```\n\n**Результат:**\n```text\nДлина достаточна\n```",
+            "solution": "phrase = input()\nif len(phrase) < 12:\n    print(\"Короткая\")\nelse:\n    print(\"Длина достаточна\")\n"
+          },
+          {
+            "title": "02. Разрешение на доступ",
+            "body": "В учебной системе доступны роли reader и editor. Введи роль и действие read/write. reader может читать, editor читать и писать. Любая неизвестная комбинация запрещена.\n\n**Пример ввода:**\n```text\nreader\nwrite\n```\n\n**Результат:**\n```text\nЗапрещено\n```\n\n**Пример ввода:**\n```text\neditor\nwrite\n```\n\n**Результат:**\n```text\nРазрешено\n```",
+            "solution": "role = input()\naction = input()\nif (role == \"reader\" and action == \"read\") or (role == \"editor\" and (action == \"read\" or action == \"write\")):\n    print(\"Разрешено\")\nelse:\n    print(\"Запрещено\")\n"
+          },
+          {
+            "title": "03. Проверка резервной копии",
+            "body": "Введи возраст вымышленной копии в днях и результат проверки восстановления (1/0). Копия готова, если возраст ≤7 и восстановление проверено. Иначе вывести Нужна проверка.\n\n**Пример ввода:**\n```text\n7\n1\n```\n\n**Результат:**\n```text\nГотова\n```\n\n**Пример ввода:**\n```text\n8\n1\n```\n\n**Результат:**\n```text\nНужна проверка\n```",
+            "solution": "days = int(input())\nverified = int(input())\nif days <= 7 and verified == 1:\n    print(\"Готова\")\nelse:\n    print(\"Нужна проверка\")\n"
+          },
+          {
+            "title": "04. Учебный индикатор обновлений",
+            "body": "Введи три числа 1/0: обновления ОС, браузера и антивируса установлены. Выведи количество незавершённых пунктов и Готово, если все установлены, иначе Обновить.\n\n**Пример ввода:**\n```text\n1\n0\n0\n```\n\n**Результат:**\n```text\n2\nОбновить\n```\n\n**Пример ввода:**\n```text\n1\n1\n1\n```\n\n**Результат:**\n```text\n0\nГотово\n```",
+            "solution": "missing = 0\nfor i in range(3):\n    if int(input()) == 0:\n        missing += 1\nprint(missing)\nif missing == 0:\n    print(\"Готово\")\nelse:\n    print(\"Обновить\")\n"
+          },
+          {
+            "title": "05. Признаки подозрительного сообщения",
+            "body": "Введи три флага 1/0: неожиданная срочность, просьба сообщить секрет, неизвестный отправитель. Выведи число признаков и рекомендацию: при просьбе о секрете или ≥2 признаках — Не отвечать, иначе Проверить источник. Ни один результат не подтверждает безопасность.\n\n**Пример ввода:**\n```text\n0\n1\n0\n```\n\n**Результат:**\n```text\n1\nНе отвечать\n```\n\n**Пример ввода:**\n```text\n1\n0\n1\n```\n\n**Результат:**\n```text\n2\nНе отвечать\n```",
+            "solution": "urgent = int(input())\nsecret = int(input())\nunknown = int(input())\nprint(urgent + secret + unknown)\nif secret == 1 or urgent + secret + unknown >= 2:\n    print(\"Не отвечать\")\nelse:\n    print(\"Проверить источник\")\n"
+          },
+          {
+            "title": "06. Локальный журнал событий",
+            "body": "Введи n (1–20), затем n вымышленных кодов OK, FAIL, UPDATE. Посчитай FAIL и UPDATE отдельно. Не подключайся к реальной системе.\n\n**Пример ввода:**\n```text\n4\nOK\nFAIL\nUPDATE\nFAIL\n```\n\n**Результат:**\n```text\n2 1\n```\n\n**Пример ввода:**\n```text\n1\nOK\n```\n\n**Результат:**\n```text\n0 0\n```",
+            "solution": "n = int(input())\nfails = 0\nupdates = 0\nfor i in range(n):\n    event = input()\n    if event == \"FAIL\":\n        fails += 1\n    elif event == \"UPDATE\":\n        updates += 1\nprint(fails, updates)\n"
+          },
+          {
+            "title": "07. Разрешения приложения",
+            "body": "Учебный редактор заметок запросил доступ к камере, контактам и геолокации. Введи три флага 1/0. Выведи названия всех запрошенных лишних разрешений, либо Нет лишних. Система вымышленная.\n\n**Пример ввода:**\n```text\n1\n0\n1\n```\n\n**Результат:**\n```text\nКамера\nГеолокация\n```\n\n**Пример ввода:**\n```text\n0\n0\n0\n```\n\n**Результат:**\n```text\nНет лишних\n```",
+            "solution": "camera = int(input())\ncontacts = int(input())\nlocation = int(input())\nif camera == 1:\n    print(\"Камера\")\nif contacts == 1:\n    print(\"Контакты\")\nif location == 1:\n    print(\"Геолокация\")\nif camera + contacts + location == 0:\n    print(\"Нет лишних\")\n"
+          },
+          {
+            "title": "08. Проверка двух факторов",
+            "body": "Введи два вымышленных результата проверок 1/0 и флаг восстановления 1/0. Если обе проверки успешны, вывести Доступ; если восстановление запрошено, вывести Проверка восстановления; иначе Отказ. Это модель решений, не настоящая аутентификация.\n\n**Пример ввода:**\n```text\n1\n1\n0\n```\n\n**Результат:**\n```text\nДоступ\n```\n\n**Пример ввода:**\n```text\n1\n0\n1\n```\n\n**Результат:**\n```text\nПроверка восстановления\n```",
+            "solution": "a = int(input())\nb = int(input())\nrecovery = int(input())\nif a == 1 and b == 1:\n    print(\"Доступ\")\nelif recovery == 1:\n    print(\"Проверка восстановления\")\nelse:\n    print(\"Отказ\")\n"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-03/15/tasks-solutions.zip"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-03/15/extra.md",
+        "exercises": [
+          {
+            "title": "01. Детектор серии отказов",
+            "body": "Введи n (1–30) и n искусственных событий OK/FAIL. Выведи номер первого события, на котором накопились три FAIL подряд. Если не было, 0. Все события вымышленные; не проверяй пароли.\n\n**Пример ввода:**\n```text\n6\nFAIL\nOK\nFAIL\nFAIL\nFAIL\nFAIL\n```\n\n**Результат:**\n```text\n5\n```\n\n**Пример ввода:**\n```text\n3\nFAIL\nOK\nFAIL\n```\n\n**Результат:**\n```text\n0\n```",
+            "solution": "n = int(input())\nstreak = 0\nalarm = 0\nfor i in range(1, n + 1):\n    event = input()\n    if event == \"FAIL\":\n        streak += 1\n        if streak == 3 and alarm == 0:\n            alarm = i\n    else:\n        streak = 0\nprint(alarm)\n"
+          },
+          {
+            "title": "02. Аудит правила минимальных полномочий",
+            "body": "Создай функцию allowed(role,action) для ролей viewer (read), writer (read/write), admin (read/write/manage). Введи n (1–20), затем пары роль, действие. Выведи номера запрещённых действий и итоговое число нарушений. Не создавай реальных аккаунтов.\n\n**Пример ввода:**\n```text\n3\nviewer\nwrite\nadmin\nmanage\nother\nread\n```\n\n**Результат:**\n```text\n1\n3\nНарушений: 2\n```\n\n**Пример ввода:**\n```text\n1\nwriter\nread\n```\n\n**Результат:**\n```text\nНарушений: 0\n```",
+            "solution": "def allowed(role, action):\n    if role == \"viewer\":\n        return action == \"read\"\n    if role == \"writer\":\n        return action == \"read\" or action == \"write\"\n    if role == \"admin\":\n        return action == \"read\" or action == \"write\" or action == \"manage\"\n    return False\nn = int(input())\nviolations = 0\nfor i in range(1, n + 1):\n    role = input()\n    action = input()\n    if not allowed(role, action):\n        print(i)\n        violations += 1\nprint(\"Нарушений:\", violations)\n"
+          },
+          {
+            "title": "03. Симулятор блокировки",
+            "body": "Модель получает готовые события FAIL/OK/RESET (не пароли). После трёх последовательных FAIL состояние BLOCKED; пока оно действует, только RESET возвращает NORMAL. Введи n (1–30) и события; после каждого выведи NORMAL/BLOCKED. OK в NORMAL сбрасывает серию.\n\n**Пример ввода:**\n```text\n6\nFAIL\nFAIL\nFAIL\nOK\nRESET\nOK\n```\n\n**Результат:**\n```text\nNORMAL\nNORMAL\nBLOCKED\nBLOCKED\nNORMAL\nNORMAL\n```\n\n**Пример ввода:**\n```text\n4\nFAIL\nFAIL\nOK\nFAIL\n```\n\n**Результат:**\n```text\nNORMAL\nNORMAL\nNORMAL\nNORMAL\n```",
+            "solution": "blocked = False\nstreak = 0\nn = int(input())\nfor i in range(n):\n    event = input()\n    if event == \"RESET\":\n        blocked = False\n        streak = 0\n    elif not blocked:\n        if event == \"FAIL\":\n            streak += 1\n            if streak == 3:\n                blocked = True\n        elif event == \"OK\":\n            streak = 0\n    if blocked:\n        print(\"BLOCKED\")\n    else:\n        print(\"NORMAL\")\n"
+          },
+          {
+            "title": "04. Правила реагирования на инцидент",
+            "body": "Создай функцию level(secret,download,verified): сообщение просит секрет или неожиданно предлагает файл от непроверенного источника — HIGH; непроверенный источник без этих признаков — REVIEW; иначе NORMAL. Все три параметра 1/0. Прогони все 8 сочетаний вложенными циклами и выведи комбинацию и уровень. NORMAL не означает гарантированно безопасно.\n\n**Пример ввода:**\nНе требуется.\n\n**Результат:**\n```text\n0 0 0 REVIEW\n0 0 1 NORMAL\n0 1 0 HIGH\n0 1 1 NORMAL\n1 0 0 HIGH\n1 0 1 HIGH\n1 1 0 HIGH\n1 1 1 HIGH\n```",
+            "solution": "def level(secret, download, verified):\n    if secret == 1 or (download == 1 and verified == 0):\n        return \"HIGH\"\n    if verified == 0:\n        return \"REVIEW\"\n    return \"NORMAL\"\nfor s in range(2):\n    for d in range(2):\n        for v in range(2):\n            print(s, d, v, level(s, d, v))\n"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-03/15/extra-solutions.zip"
+      },
+      "projects": [
+        {
+          "title": "Тренажёр решений цифрового волонтёра",
+          "body": "**Предварительный статус.** Оригинальный урок недоступен. Все данные вымышленные; не вводи настоящие пароли, коды и личные сведения. Программы моделируют защитные правила, не подключаются к реальным системам и не определяют фактическую безопасность.\n\n## 01. Тренажёр решений цифрового волонтёра\n\nТри вымышленных ситуации: 1) чат просит код подтверждения; 2) пришло неожиданное вложение; 3) обновление доступно в официальных настройках. На каждую предложи выбор из двух действий (1/2), оцени ответ, объясни безопасный выбор, покажи итог и число ошибок. Для неверного ввода повторяй вопрос. Не вводить реальные данные. Доработка: добавь ситуацию про резервные копии.\n\n**Пример ввода:**\n```text\n2\n1\n1\n```\n\n**Результат:**\n```text\nЧат просит код подтверждения.\n1: передать; 2: не передавать\nКоды никому не передаём.\nНеожиданное вложение.\n1: проверить отправителя отдельно; 2: открыть\nСначала проверяем источник.\nОбновление в официальных настройках.\n1: установить; 2: игнорировать всегда\nОфициальные обновления снижают риск.\nБаллы: 3 Ошибки: 0\n```\n\n**Пример ввода:**\n```text\n1\n2\n2\n```\n\n**Результат:**\n```text\nЧат просит код подтверждения.\n1: передать; 2: не передавать\nКоды никому не передаём.\nНеожиданное вложение.\n1: проверить отправителя отдельно; 2: открыть\nСначала проверяем источник.\nОбновление в официальных настройках.\n1: установить; 2: игнорировать всегда\nОфициальные обновления снижают риск.\nБаллы: 0 Ошибки: 3\n```\n\nЗапуск: `python main.py`.",
+          "solution": "def ask(question, options, correct, explanation):\n    print(question)\n    print(options)\n    answer = input()\n    while answer != \"1\" and answer != \"2\":\n        print(\"Выбери 1 или 2\")\n        answer = input()\n    print(explanation)\n    if answer == correct:\n        return 1\n    return 0\nscore = ask(\"Чат просит код подтверждения.\", \"1: передать; 2: не передавать\", \"2\", \"Коды никому не передаём.\")\nscore += ask(\"Неожиданное вложение.\", \"1: проверить отправителя отдельно; 2: открыть\", \"1\", \"Сначала проверяем источник.\")\nscore += ask(\"Обновление в официальных настройках.\", \"1: установить; 2: игнорировать всегда\", \"1\", \"Официальные обновления снижают риск.\")\nprint(\"Баллы:\", score, \"Ошибки:\", 3 - score)\n",
+          "taskPath": "lesson-packs/block-03/15/project-1.md",
+          "projectPath": "lesson-packs/block-03/15/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-16": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-03/16/tasks.md",
+        "exercises": [
+          {
+            "title": "01. Навигатор по сетке",
+            "body": "Стрелки перемещают черепаху на 30 пикселей по четырём направлениям. Пробел возвращает в центр без следа. Проверь вправо, вверх, сброс.\n\n![Пример после взаимодействия](Изображения/Практические%20задания%2001.png)",
+            "solution": "import turtle\nscreen = turtle.Screen()\nscreen.setup(640, 480)\nscreen.bgcolor(\"#172536\")\nscreen.title(\"Учебная программа\")\npen = turtle.Turtle()\npen.color(\"#70e1d3\")\npen.speed(0)\npen.pensize(3)\n\npen.penup()\ndef right():\n    pen.setx(pen.xcor() + 30)\ndef left():\n    pen.setx(pen.xcor() - 30)\ndef up():\n    pen.sety(pen.ycor() + 30)\ndef down():\n    pen.sety(pen.ycor() - 30)\ndef reset():\n    pen.goto(0, 0)\nscreen.onkey(right, \"Right\")\nscreen.onkey(left, \"Left\")\nscreen.onkey(up, \"Up\")\nscreen.onkey(down, \"Down\")\nscreen.onkey(reset, \"space\")\n\nscreen.listen()\nturtle.done()\n",
+            "previewPath": "lesson-packs/block-03/16/Изображения/Практические задания 01.png"
+          },
+          {
+            "title": "02. Курсор ограниченной области",
+            "body": "Стрелки сдвигают маркер на 40, но координаты не выходят за квадрат от -120 до 120. Нарисуй границу, затем проверь достижение края.\n\n![Пример после взаимодействия](Изображения/Практические%20задания%2002.png)",
+            "solution": "import turtle\nscreen = turtle.Screen()\nscreen.setup(640, 480)\nscreen.bgcolor(\"#172536\")\nscreen.title(\"Учебная программа\")\npen = turtle.Turtle()\npen.color(\"#70e1d3\")\npen.speed(0)\npen.pensize(3)\n\npen.penup()\npen.goto(-120,-120)\npen.pendown()\nfor i in range(4):\n    pen.forward(240)\n    pen.left(90)\npen.penup()\npen.goto(0,0)\ndef right():\n    pen.setx(min(120, pen.xcor()+40))\ndef left():\n    pen.setx(max(-120, pen.xcor()-40))\ndef up():\n    pen.sety(min(120, pen.ycor()+40))\ndef down():\n    pen.sety(max(-120, pen.ycor()-40))\nscreen.onkey(right,\"Right\")\nscreen.onkey(left,\"Left\")\nscreen.onkey(up,\"Up\")\nscreen.onkey(down,\"Down\")\n\nscreen.listen()\nturtle.done()\n",
+            "previewPath": "lesson-packs/block-03/16/Изображения/Практические задания 02.png"
+          },
+          {
+            "title": "03. Телепорт в точку",
+            "body": "Щелчок мыши перемещает маркер к выбранной точке без линии. Клавиша c возвращает в центр. Покажи два щелчка и сброс.\n\n![Пример после взаимодействия](Изображения/Практические%20задания%2003.png)",
+            "solution": "import turtle\nscreen = turtle.Screen()\nscreen.setup(640, 480)\nscreen.bgcolor(\"#172536\")\nscreen.title(\"Учебная программа\")\npen = turtle.Turtle()\npen.color(\"#70e1d3\")\npen.speed(0)\npen.pensize(3)\n\npen.penup()\npen.shape(\"circle\")\ndef jump(x,y):\n    pen.goto(x,y)\ndef center():\n    pen.goto(0,0)\nscreen.onscreenclick(jump)\nscreen.onkey(center,\"c\")\n\nscreen.listen()\nturtle.done()\n",
+            "previewPath": "lesson-packs/block-03/16/Изображения/Практические задания 03.png"
+          },
+          {
+            "title": "04. Стрелка-компас",
+            "body": "Клавиши n/e/s/w поворачивают стрелку на север/восток/юг/запад. Пробел рисует луч длиной 90 и возвращает стрелку в центр, сохраняя направление.\n\n![Пример после взаимодействия](Изображения/Практические%20задания%2004.png)",
+            "solution": "import turtle\nscreen = turtle.Screen()\nscreen.setup(640, 480)\nscreen.bgcolor(\"#172536\")\nscreen.title(\"Учебная программа\")\npen = turtle.Turtle()\npen.color(\"#70e1d3\")\npen.speed(0)\npen.pensize(3)\n\npen.shape(\"arrow\")\npen.pensize(5)\ndef north():\n    pen.setheading(90)\ndef east():\n    pen.setheading(0)\ndef south():\n    pen.setheading(270)\ndef west():\n    pen.setheading(180)\ndef ray():\n    pen.pendown()\n    pen.forward(90)\n    pen.penup()\n    pen.goto(0,0)\nscreen.onkey(north,\"n\")\nscreen.onkey(east,\"e\")\nscreen.onkey(south,\"s\")\nscreen.onkey(west,\"w\")\nscreen.onkey(ray,\"space\")\n\nscreen.listen()\nturtle.done()\n",
+            "previewPath": "lesson-packs/block-03/16/Изображения/Практические задания 04.png"
+          },
+          {
+            "title": "05. Звуковой пульт без звука",
+            "body": "Клавиши 1,2,3 переключают визуальный уровень сигнала: высота столбца 30,90,150. При переключении старый столбец исчезает. Используй отдельную функцию рисования.\n\n![Пример после взаимодействия](Изображения/Практические%20задания%2005.png)",
+            "solution": "import turtle\nscreen = turtle.Screen()\nscreen.setup(640, 480)\nscreen.bgcolor(\"#172536\")\nscreen.title(\"Учебная программа\")\npen = turtle.Turtle()\npen.color(\"#70e1d3\")\npen.speed(0)\npen.pensize(3)\n\npen.hideturtle()\npen.penup()\ndef level(height):\n    pen.clear()\n    pen.goto(0,-100)\n    pen.setheading(90)\n    pen.pensize(42)\n    pen.pendown()\n    pen.forward(height)\n    pen.penup()\ndef low():\n    level(30)\ndef middle():\n    level(90)\ndef high():\n    level(150)\nlow()\nscreen.onkey(low,\"1\")\nscreen.onkey(middle,\"2\")\nscreen.onkey(high,\"3\")\n\nscreen.listen()\nturtle.done()\n",
+            "previewPath": "lesson-packs/block-03/16/Изображения/Практические задания 05.png"
+          },
+          {
+            "title": "06. Измеритель расстояния",
+            "body": "Щёлкни по любой точке. Нарисуй отрезок от центра до неё, подпиши целую длину в пикселях. Предыдущий отрезок удаляй.\n\n![Пример после взаимодействия](Изображения/Практические%20задания%2006.png)",
+            "solution": "import turtle\nscreen = turtle.Screen()\nscreen.setup(640, 480)\nscreen.bgcolor(\"#172536\")\nscreen.title(\"Учебная программа\")\npen = turtle.Turtle()\npen.color(\"#70e1d3\")\npen.speed(0)\npen.pensize(3)\n\npen.hideturtle()\npen.penup()\ndef measure(x,y):\n    pen.clear()\n    pen.goto(0,0)\n    pen.pendown()\n    pen.goto(x,y)\n    pen.penup()\n    pen.write(int((x*x+y*y)**0.5),font=(\"Arial\",16,\"normal\"))\nscreen.onscreenclick(measure)\n\nscreen.listen()\nturtle.done()\n",
+            "previewPath": "lesson-packs/block-03/16/Изображения/Практические задания 06.png"
+          },
+          {
+            "title": "07. Двухрежимный указатель",
+            "body": "Щелчок слева от центра окрашивает маркер в оранжевый, справа или на центре — в бирюзовый. Маркер перемещается в точку. Проверь обе зоны.\n\n![Пример после взаимодействия](Изображения/Практические%20задания%2007.png)",
+            "solution": "import turtle\nscreen = turtle.Screen()\nscreen.setup(640, 480)\nscreen.bgcolor(\"#172536\")\nscreen.title(\"Учебная программа\")\npen = turtle.Turtle()\npen.color(\"#70e1d3\")\npen.speed(0)\npen.pensize(3)\n\npen.penup()\npen.shape(\"circle\")\ndef choose(x,y):\n    pen.goto(x,y)\n    if x < 0:\n        pen.color(\"orange\")\n    else:\n        pen.color(\"#70e1d3\")\nscreen.onscreenclick(choose)\n\nscreen.listen()\nturtle.done()\n",
+            "previewPath": "lesson-packs/block-03/16/Изображения/Практические задания 07.png"
+          },
+          {
+            "title": "08. Перетаскиваемый маяк",
+            "body": "Маркер можно перетащить мышью. При перемещении не должно быть следа. Клавиша r ставит его в центр.\n\n![Пример после взаимодействия](Изображения/Практические%20задания%2008.png)",
+            "solution": "import turtle\nscreen = turtle.Screen()\nscreen.setup(640, 480)\nscreen.bgcolor(\"#172536\")\nscreen.title(\"Учебная программа\")\npen = turtle.Turtle()\npen.color(\"#70e1d3\")\npen.speed(0)\npen.pensize(3)\n\npen.shape(\"circle\")\npen.shapesize(2)\npen.penup()\ndef drag(x,y):\n    pen.goto(x,y)\ndef reset():\n    pen.goto(0,0)\npen.ondrag(drag)\nscreen.onkey(reset,\"r\")\n\nscreen.listen()\nturtle.done()\n",
+            "previewPath": "lesson-packs/block-03/16/Изображения/Практические задания 08.png"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-03/16/tasks-solutions.zip"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-03/16/extra.md",
+        "exercises": [
+          {
+            "title": "01. Парковочный тренажёр",
+            "body": "Управляй стрелками на 20 пикселей. Начало (0,0); зона назначения 80≤x≤120, 40≤y≤80. После каждого хода обновляй индикатор: PARKED внутри, MOVE снаружи. Движение ограничено ±200 и ±150. Нарисуй зону.\n\n![Пример после взаимодействия](Изображения/Дополнительные%20задания%2001.png)",
+            "solution": "import turtle\nscreen = turtle.Screen()\nscreen.setup(640, 480)\nscreen.bgcolor(\"#172536\")\nscreen.title(\"Учебная программа\")\npen = turtle.Turtle()\npen.color(\"#70e1d3\")\npen.speed(0)\npen.pensize(3)\n\npen.penup()\npen.shape(\"square\")\nzone = turtle.Turtle()\nzone.hideturtle()\nzone.color(\"orange\")\nzone.penup()\nzone.goto(80,40)\nzone.pendown()\nfor i in range(4):\n    zone.forward(40)\n    zone.left(90)\nlabel = turtle.Turtle()\nlabel.hideturtle()\nlabel.color(\"white\")\nlabel.penup()\nlabel.goto(-270,190)\ndef status():\n    label.clear()\n    if 80 <= pen.xcor() <= 120 and 40 <= pen.ycor() <= 80:\n        label.write(\"PARKED\",font=(\"Arial\",18,\"bold\"))\n    else:\n        label.write(\"MOVE\",font=(\"Arial\",18,\"bold\"))\ndef move(dx,dy):\n    pen.goto(max(-200,min(200,pen.xcor()+dx)),max(-150,min(150,pen.ycor()+dy)))\n    status()\ndef right():\n    move(20,0)\ndef left():\n    move(-20,0)\ndef up():\n    move(0,20)\ndef down():\n    move(0,-20)\nstatus()\nscreen.onkey(right,\"Right\")\nscreen.onkey(left,\"Left\")\nscreen.onkey(up,\"Up\")\nscreen.onkey(down,\"Down\")\n\nscreen.listen()\nturtle.done()\n",
+            "previewPath": "lesson-packs/block-03/16/Изображения/Дополнительные задания 01.png"
+          },
+          {
+            "title": "02. Планировщик координат",
+            "body": "Щелчками добавляй точки маршрута, начиная в центре. Суммируй длины отрезков, показывай целую часть общей длины и число точек. r очищает маршрут, возвращает в центр и сбрасывает счётчики. Используй global только по шаблону состояния обработчика.\n\n![Пример после взаимодействия](Изображения/Дополнительные%20задания%2002.png)",
+            "solution": "import turtle\nscreen = turtle.Screen()\nscreen.setup(640, 480)\nscreen.bgcolor(\"#172536\")\nscreen.title(\"Учебная программа\")\npen = turtle.Turtle()\npen.color(\"#70e1d3\")\npen.speed(0)\npen.pensize(3)\n\npen.penup()\nlabel = turtle.Turtle()\nlabel.hideturtle()\nlabel.color(\"white\")\nlabel.penup()\nlabel.goto(-280,185)\ntotal = 0\npoints = 0\ndef show():\n    label.clear()\n    label.write(\"Points: \" + str(points) + \" / Length: \" + str(int(total)),font=(\"Arial\",16,\"normal\"))\ndef point(x,y):\n    global total, points\n    total += pen.distance(x,y)\n    points += 1\n    pen.pendown()\n    pen.goto(x,y)\n    pen.dot(10)\n    pen.penup()\n    show()\ndef reset():\n    global total, points\n    pen.clear()\n    pen.goto(0,0)\n    total = 0\n    points = 0\n    show()\nshow()\nscreen.onscreenclick(point)\nscreen.onkey(reset,\"r\")\n\nscreen.listen()\nturtle.done()\n",
+            "previewPath": "lesson-packs/block-03/16/Изображения/Дополнительные задания 02.png"
+          },
+          {
+            "title": "03. Панель направления ветра",
+            "body": "Щелчок задаёт направление от центра к точке и силу ветра: длина стрелки равна расстоянию, но максимум 150. Нулевой щелчок рисует точку. Клавиша r очищает панель.\n\n![Пример после взаимодействия](Изображения/Дополнительные%20задания%2003.png)",
+            "solution": "import turtle\nscreen = turtle.Screen()\nscreen.setup(640, 480)\nscreen.bgcolor(\"#172536\")\nscreen.title(\"Учебная программа\")\npen = turtle.Turtle()\npen.color(\"#70e1d3\")\npen.speed(0)\npen.pensize(3)\n\npen.hideturtle()\npen.penup()\ndef wind(x,y):\n    pen.clear()\n    pen.goto(0,0)\n    length = min(150,pen.distance(x,y))\n    if length == 0:\n        pen.dot(12)\n    else:\n        pen.setheading(pen.towards(x,y))\n        pen.pendown()\n        pen.forward(length)\n        pen.left(150)\n        pen.forward(15)\n        pen.backward(15)\n        pen.right(300)\n        pen.forward(15)\n        pen.backward(15)\n        pen.left(150)\n        pen.penup()\ndef reset():\n    pen.clear()\n    pen.goto(0,0)\nscreen.onscreenclick(wind)\nscreen.onkey(reset,\"r\")\n\nscreen.listen()\nturtle.done()\n",
+            "previewPath": "lesson-packs/block-03/16/Изображения/Дополнительные задания 03.png"
+          },
+          {
+            "title": "04. Координатный шифр для выставки",
+            "body": "Ввод через textinput по клавише t: короткая вымышленная метка. Щелчок помещает её в указанную точку. Если пользователь отменил окно или ввёл пустую строку, прежняя метка остаётся. r очищает надписи. Не сохраняй персональные сведения.\n\n![Пример после взаимодействия](Изображения/Дополнительные%20задания%2004.png)",
+            "solution": "import turtle\nscreen = turtle.Screen()\nscreen.setup(640, 480)\nscreen.bgcolor(\"#172536\")\nscreen.title(\"Учебная программа\")\npen = turtle.Turtle()\npen.color(\"#70e1d3\")\npen.speed(0)\npen.pensize(3)\n\npen.hideturtle()\npen.penup()\ncaption = \"ART\"\ndef change():\n    global caption\n    value = screen.textinput(\"Label\",\"Fictional label, 1-12 characters\")\n    if value != None and 1 <= len(value) <= 12:\n        caption = value\ndef place(x,y):\n    pen.goto(x,y)\n    pen.write(caption,font=(\"Arial\",16,\"bold\"))\ndef reset():\n    pen.clear()\nscreen.onkey(change,\"t\")\nscreen.onscreenclick(place)\nscreen.onkey(reset,\"r\")\n\nscreen.listen()\nturtle.done()\n",
+            "previewPath": "lesson-packs/block-03/16/Изображения/Дополнительные задания 04.png"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-03/16/extra-solutions.zip"
+      },
+      "projects": [
+        {
+          "title": "Курьер на орбитальной станции",
+          "body": "Запуск: Python 3 с Tkinter/Turtle. Щёлкни по окну, чтобы оно получило фокус. Закрытие — крестиком. В примерах используются методы Turtle по образцу: `setx`, `sety`, `distance`, `towards`, `dot`, `write`, `shapesize`; в `write(..., font=(\"Arial\",16,\"normal\"))` кортеж — готовый параметр оформления. Для счётчиков событий скопируй шаблон `global count` внутри обработчика, если функция изменяет внешнюю переменную; отдельное изучение области видимости не требуется.\n\n## 01. Курьер на орбитальной станции\n\nИгровое поле: старт (-200,0), груз (-80,0), доставка (160,80). Стрелки перемещают на 40, пределы x ±240, y ±160. При попадании на груз автоматически подбери его; доставка только с грузом. Максимум 14 перемещений (включая попытки выйти за границу). После победы или поражения управление остановлено, r начинает заново. Покажи остаток ходов и статус. Доработка: второй груз.\n\n![Пример после взаимодействия](Результат.png)\n\nЗапуск: `python main.py`.",
+          "solution": "import turtle\nscreen = turtle.Screen()\nscreen.setup(640, 480)\nscreen.bgcolor(\"#172536\")\nscreen.title(\"Учебная программа\")\npen = turtle.Turtle()\npen.color(\"#70e1d3\")\npen.speed(0)\npen.pensize(3)\n\npen.shape(\"turtle\")\npen.penup()\nscreen.tracer(0)\nboard = turtle.Turtle()\nboard.hideturtle()\nboard.speed(0)\nboard.color(\"#334a60\")\nboard.pensize(1)\nboard.penup()\nfor x in range(-260,261,40):\n    board.goto(x,-180)\n    board.pendown()\n    board.goto(x,180)\n    board.penup()\nfor y in range(-180,181,40):\n    board.goto(-260,y)\n    board.pendown()\n    board.goto(260,y)\n    board.penup()\nboard.color(\"#91acc3\")\nboard.goto(-244,-200)\nboard.write(\"ARROWS: MOVE     R: RESTART\",font=(\"Arial\",11,\"normal\"))\nboard.goto(-224,20)\nboard.write(\"START\",font=(\"Arial\",10,\"bold\"))\nboard.goto(-110,20)\nboard.write(\"CARGO\",font=(\"Arial\",10,\"bold\"))\nboard.goto(124,104)\nboard.write(\"DOCK\",font=(\"Arial\",10,\"bold\"))\nscreen.update()\nscreen.tracer(1)\nmarker = turtle.Turtle()\nmarker.hideturtle()\nmarker.penup()\nmarker.color(\"orange\")\nlabel = turtle.Turtle()\nlabel.hideturtle()\nlabel.color(\"white\")\nlabel.penup()\nlabel.goto(-290,190)\nsteps = 14\ncargo = False\nfinished = False\nwon = False\ndef draw():\n    marker.clear()\n    if not cargo:\n        marker.goto(-80,0)\n        marker.dot(24)\n    marker.goto(160,80)\n    marker.dot(32,\"#71baff\")\n    label.clear()\n    if won:\n        message = \"DELIVERED\"\n    elif finished:\n        message = \"OUT OF MOVES\"\n    elif cargo:\n        message = \"CARGO ON BOARD\"\n    else:\n        message = \"COLLECT ORANGE CARGO\"\n    label.write(message + \" / \" + str(steps),font=(\"Arial\",15,\"bold\"))\ndef reset():\n    global steps,cargo,finished,won\n    steps = 14\n    cargo = False\n    finished = False\n    won = False\n    pen.goto(-200,0)\n    draw()\ndef move(dx,dy):\n    global steps,cargo,finished,won\n    if not finished:\n        pen.goto(max(-240,min(240,pen.xcor()+dx)),max(-160,min(160,pen.ycor()+dy)))\n        steps -= 1\n        if pen.distance(-80,0) < 1:\n            cargo = True\n        if cargo and pen.distance(160,80) < 1:\n            won = True\n            finished = True\n        elif steps == 0:\n            finished = True\n        draw()\ndef right():\n    move(40,0)\ndef left():\n    move(-40,0)\ndef up():\n    move(0,40)\ndef down():\n    move(0,-40)\nreset()\nscreen.onkey(right,\"Right\")\nscreen.onkey(left,\"Left\")\nscreen.onkey(up,\"Up\")\nscreen.onkey(down,\"Down\")\nscreen.onkey(reset,\"r\")\n\nscreen.listen()\nturtle.done()\n",
+          "taskPath": "lesson-packs/block-03/16/project-1/Задание.md",
+          "previewPath": "lesson-packs/block-03/16/project-1/Результат.png",
+          "projectPath": "lesson-packs/block-03/16/project-1.zip"
+        }
+      ]
+    }
+  }
+}

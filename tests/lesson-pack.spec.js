@@ -11,18 +11,19 @@ const mock=(page,...rows)=>page.route(config.csv,r=>r.fulfill({
 const tabs=page=>page.getByRole('navigation',{name:'Материалы урока'})
 const disclosure=(page,key)=>page.locator(`[data-lesson-disclosure="group-${key}"]`)
 
-test('Both blocks put all authored exercises and downloads in the intended lessons',async({page})=>{
+test('All blocks put all authored exercises and downloads in the intended lessons',async({page})=>{
   await mock(page)
   const second=JSON.parse(readFileSync('public-content/lesson-packs/block-02.json','utf8')).lessons
-  for(const [lessonId,{tasks,extra,projects,check}] of Object.entries({...pack,...second})){
+  const third=JSON.parse(readFileSync('public-content/lesson-packs/block-03.json','utf8')).lessons
+  for(const [lessonId,{tasks,extra,projects,check}] of Object.entries({...pack,...second,...third})){
     await page.goto(lesson(encodeURIComponent(lessonId.slice('python-lesson-'.length))))
     const group=page.getByRole('region',{name:'Практические задания'})
-    await expect(group.locator('.practice-card>summary')).toHaveCount(tasks.exercises.length+(check?1:0))
+    await expect(group.locator('.practice-card[data-lesson-disclosure]>summary')).toHaveCount(tasks.exercises.length+(check?1:0))
     await expect(group.getByRole('link',{name:'Скачать все задания'})).toHaveAttribute('href',tasks.taskPath)
     if(tasks.solutionPath)await expect(group.getByRole('link',{name:'Скачать решения'})).toHaveAttribute('href',tasks.solutionPath)
     await expect(tabs(page).getByRole('link',{name:'Практика',exact:true})).toHaveAttribute('aria-current','page')
     await disclosure(page,'extra').locator(':scope>summary').click()
-    await expect(page.getByRole('region',{name:'Дополнительные задания'}).locator('.practice-card>summary')).toHaveCount(extra.exercises.length)
+    await expect(page.getByRole('region',{name:'Дополнительные задания'}).locator('.practice-card[data-lesson-disclosure]>summary')).toHaveCount(extra.exercises.length)
     await disclosure(page,'projects').locator(':scope>summary').click()
     await expect(page.getByRole('region',{name:'Мини-проекты'}).locator('.practice-card>summary')).toHaveCount(projects.length)
   }
@@ -132,4 +133,20 @@ test('Unbundled worksheet rows do not acquire an inline solution',async({page})=
   const row=page.locator('.sheet-list li').filter({hasText:'Внешний лист'})
   await expect(row.getByRole('link',{name:'Открыть решение'})).toHaveAttribute('href','https://example.test/answer')
   await expect(row.getByText('Показать решение',{exact:true})).toHaveCount(0)
+})
+
+test('Web scraping lesson supplies downloads, local fixtures and exact code',async({page,request})=>{
+  await mock(page,'Python,11,Задания,Учебные HTML,https://example.test/duplicate,')
+  await page.goto(lesson('11'))
+  const group=page.getByRole('region',{name:'Практические задания'})
+  await group.getByText('Как начать',{exact:true}).click()
+  await expect(group.getByText(/доступ к сети при выполнении не нужен/)).toBeVisible()
+  const path=await group.getByRole('link',{name:'Скачать учебные HTML'}).getAttribute('href')
+  expect((await request.get(path)).ok()).toBe(true)
+  const card=group.locator('.practice-card[data-lesson-disclosure]').first()
+  await expect(card.locator(':scope>summary')).toHaveText('01. Название события')
+  await card.locator(':scope>summary').click()
+  await card.locator('.practice-answer>summary').click()
+  await expect(group.locator('.practice-answer[open] code')).toContainText('BeautifulSoup')
+  await expect(page.locator('.sheet-list').getByText('Учебные HTML',{exact:true})).toHaveCount(0)
 })

@@ -7,6 +7,7 @@ from pathlib import Path, PurePosixPath
 import re
 import sys
 from zipfile import ZipFile
+from urllib.parse import unquote
 from xml.etree import ElementTree as ET
 
 if not __debug__:
@@ -122,24 +123,39 @@ if pack_dir.exists():
         public.add(f)
         return f
 
-    def pack_program(name, data):
+    from import_lesson_pack import HTML_FIXTURES
+
+    def plain_fixture(name, data):
+        check_text(name,data)
+        assert not re.search(r'<\s*(?:script|iframe|object|embed|form|base|img|link|style)\b|\son[a-z]+\s*=|(?:https?:|javascript:|data:|//)',data.decode('utf-8'),re.I),name
+
+    def pack_program(name, data, third=False):
         check_text(name,data)
         tree=ast.parse(data.decode('utf-8-sig'))
         allowed_turtle={'Turtle','goto','pencolor','penup','pendown','pensize','setup',
                         'speed','bgcolor','hideturtle','done','circle','setheading','forward',
                         'left','right','backward','color'}
         allowed_calls={'int','float','type','input','print','abs','min','max','range','len'}
+        definitions={x.name for x in ast.walk(tree) if isinstance(x,ast.FunctionDef) and not x.name.startswith('_')}
+        safe_third_attributes={'Screen','Turtle','dot','write','clear','distance','listen','onkey','ondrag','onscreenclick','setx','sety','shape','shapesize','textinput','title','towards','tracer','update','xcor','ycor','find','find_all','text','read'}
         instance_calls={'goto','color','penup','pendown','hideturtle'}
         for node in ast.walk(tree):
-            assert not isinstance(node,ast.ImportFrom), name
+            if isinstance(node,ast.ImportFrom):
+                assert third and node.level==0 and node.module=='bs4' and [(x.name,x.asname) for x in node.names]==[('BeautifulSoup',None)],name
             if isinstance(node,ast.Import):
-                assert all((m.name,m.asname) in {('turtle','t'),('math',None),('random',None)} for m in node.names),name
+                assert all((m.name,m.asname) in ({('turtle','t'),('math',None),('random',None)}|({('turtle',None)} if third else set())) for m in node.names),name
             if isinstance(node,ast.Attribute):
+                if third:
+                    assert node.attr in allowed_turtle|safe_third_attributes,name
+                    continue
                 assert isinstance(node.value,ast.Name),name
                 root=node.value.id
                 assert (root=='t' and node.attr in allowed_turtle) or (root in ('a','b') and node.attr in instance_calls) or (root,node.attr) in {('math','sqrt'),('math','pi'),('random','randint')},name
             if isinstance(node,ast.Call):
-                assert isinstance(node.func,ast.Attribute) or isinstance(node.func,ast.Name) and node.func.id in allowed_calls,name
+                assert isinstance(node.func,ast.Attribute) or isinstance(node.func,ast.Name) and node.func.id in (allowed_calls|(definitions|{'str','BeautifulSoup','open'} if third else set())),name
+                if isinstance(node.func,ast.Name) and node.func.id=='open':
+                    assert third and len(node.args)==1 and isinstance(node.args[0],ast.Constant) and node.args[0].value in HTML_FIXTURES,name
+                    assert len(node.keywords)==1 and node.keywords[0].arg=='encoding' and isinstance(node.keywords[0].value,ast.Constant) and node.keywords[0].value.value=='utf-8',name
 
     def pack_preview(item):
         if 'previewPath' in item:
@@ -150,6 +166,7 @@ if pack_dir.exists():
         return None
 
     for manifest in sorted(pack_dir.glob('*.json')):
+        third=manifest.name=='block-03.json'
         public.add(manifest)
         document=json.loads(manifest.read_text('utf-8'))
         assert set(document)=={'lessons'} and document['lessons']
@@ -159,8 +176,18 @@ if pack_dir.exists():
             for key in ('tasks','extra'):
                 if key not in lesson_pack: continue
                 group=lesson_pack[key]
-                assert set(group) in ({'taskTitle','taskPath','exercises'},{'taskTitle','taskPath','exercises','solutionPath'})
+                web=third and lesson_id=='python-lesson-11'
+                assert set(group)-{'solutionPath'}==({'taskTitle','taskPath','exercises'}|({'assetsPath','intro'} if web else set()))
+                if web:
+                    assets=pack_file(group['assetsPath'],'.zip')
+                    pack_archives.add(assets)
+                    with ZipFile(assets) as z:
+                        unique(z.namelist())
+                        assert z.testzip() is None and set(z.namelist())=={f'Учебные HTML/{f}' for f in HTML_FIXTURES}
+                        fixtures={f:z.read(f'Учебные HTML/{f}') for f in HTML_FIXTURES}
+                        for filename,data in fixtures.items(): plain_fixture(filename,data)
                 task=pack_file(group['taskPath'],'.md')
+                if web: assert group['intro']==task.read_text('utf-8-sig').split('\n## 01. ',1)[0].partition('\n')[2].strip()
                 assert group['taskTitle'] in {'Практические задания','Дополнительные задания'}
                 assert group['exercises'] and [{k:v for k,v in x.items() if k in ('title','body')} for x in group['exercises']]==md_parts(task.read_text('utf-8-sig'))
                 for exercise in group['exercises']:
@@ -172,11 +199,16 @@ if pack_dir.exists():
                     pack_archives.add(f)
                     with ZipFile(f) as z:
                         unique(z.namelist())
-                        assert z.testzip() is None and set(z.namelist())=={f'{i:02d}.py' for i in range(1,len(group['exercises'])+1)}
+                        expected={f'{i:02d}.py' for i in range(1,len(group['exercises'])+1)}
+                        extra=set(z.namelist())-expected
+                        assert z.testzip() is None and expected<=set(z.namelist()) and extra<=(HTML_FIXTURES|{'Запуск.txt'} if web else set())
+                        if web:
+                            for filename in extra&HTML_FIXTURES: assert z.read(filename)==fixtures[filename]
+                            if 'Запуск.txt' in extra: check_text('Запуск.txt',z.read('Запуск.txt'))
                         for i,exercise in enumerate(group['exercises'],1):
                             name=f'{i:02d}.py'
                             code=z.read(name)
-                            pack_program(name,code)
+                            pack_program(name,code,third)
                             assert exercise.get('solution')==code.decode('utf-8-sig'), name
                 else:
                     assert not any('solution' in x for x in group['exercises'])
@@ -190,14 +222,19 @@ if pack_dir.exists():
                 pack_counts['projects']+=1
                 with ZipFile(f) as z:
                     unique(z.namelist())
-                    members={'Задание.md','solution.py','README.md'}
+                    entry_script='main.py' if third else 'solution.py'
+                    members={'Задание.md',entry_script,'README.md'}
+                    if third and lesson_id=='python-lesson-11':
+                        members.update({'festival.html','requirements.txt'})
+                        plain_fixture('festival.html',z.read('festival.html'))
+                        assert z.read('requirements.txt').strip()==b'beautifulsoup4'
                     if preview: members.add('Результат.png')
                     assert z.testzip() is None and set(z.namelist())==members
                     if preview: assert z.read('Результат.png')==preview.read_bytes()
                     assert z.read('Задание.md')==task.read_bytes()
                     check_text('README.md',z.read('README.md'))
-                    code=z.read('solution.py')
-                    pack_program('solution.py',code)
+                    code=z.read(entry_script)
+                    pack_program(entry_script,code,third)
                     assert project['solution']==code.decode('utf-8-sig')
             if 'check' in lesson_pack:
                 check=lesson_pack['check']
@@ -229,7 +266,7 @@ for f in p.rglob('*'):
         if f.suffix=='.md':
             for url in re.findall(r'\]\(([^)]+)\)',f.read_text('utf8')):
                 if not url.startswith(('https://','#')):
-                    local(str(f.parent.relative_to(p)/url.split('#')[0]))
+                    local(str(f.parent.relative_to(p)/unquote(url.split('#')[0],errors='strict')))
 unlisted={f for f in p.rglob('*') if f.is_file()}-public
 assert not unlisted, f'Files not in public catalog or project downloads: {unlisted}'
 approved=json.loads(Path('src/runner/approved.json').read_text())

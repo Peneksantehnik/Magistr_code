@@ -1,4 +1,4 @@
-"""Convert the approved first-block ZIP into lesson cards and original downloads."""
+"""Convert the approved source ZIP into lesson cards and original downloads."""
 from io import BytesIO
 from pathlib import Path, PurePosixPath
 import hashlib
@@ -21,6 +21,16 @@ BLOCK_02 = {
     '08. Вложенные условия и логические операторы': ('8', '8'),
     '09–10. Проект Текстовая игра': ('9–10','9-10'),
 }
+
+BLOCK_03 = {
+    '11. Веб-скраппинг': ('11','11'),
+    '12. Цикл for': ('12','12'),
+    '13. Цикл while': ('13','13'),
+    '14. Функции': ('14','14'),
+    '15. Кибербезопасность': ('15','15'),
+    '16. Интерактивные программы': ('16','16'),
+}
+HTML_FIXTURES = {'festival.html','broken.html','festival_new.html'}
 
 def md_parts(source):
     current = None
@@ -77,7 +87,7 @@ def import_pack(source, block_number):
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes(content)
         return path.relative_to(p).as_posix()
-    sources={x:(y,y) for x,y in BLOCK_01.items()} if block_number==1 else BLOCK_02
+    sources={x:(y,y) for x,y in BLOCK_01.items()} if block_number==1 else {2:BLOCK_02,3:BLOCK_03}[block_number]
     with ZipFile(source) as z:
         names=z.namelist()
         assert len(names)==len(set(names)) and z.testzip() is None
@@ -90,27 +100,43 @@ def import_pack(source, block_number):
                 ('extra','Дополнительные задания','дополнительных','Дополнительные'),
             ):
                 part=z.read(f'{folder}/{title}.md')
-                exercises=md_parts(get_text(part))
+                md=get_text(part)
+                exercises=md_parts(md)
                 entry={'taskTitle':title,'taskPath':write(f'{slug}/{group}.md',part),'exercises':exercises}
+                if key=='11':
+                    fixtures={f'Учебные HTML/{filename}':z.read(f'{folder}/Учебные HTML/{filename}') for filename in sorted(HTML_FIXTURES)}
+                    entry['assetsPath']=write(f'{slug}/{group}-assets.zip',make_zip(fixtures))
+                    entry['intro']=md.split('\n## 01. ',1)[0].partition('\n')[2].strip()
                 sol=f'{folder}/Решения {sol_prefix} заданий.zip'
                 if sol in names:
                     raw=z.read(sol)
                     with ZipFile(BytesIO(raw)) as solution:
                         assert solution.testzip() is None
                         expected={f'{i:02d}.py' for i in range(1,len(exercises)+1)}
-                        assert len(solution.namelist())==len(expected) and set(solution.namelist())==expected
+                        members=solution.namelist()
+                        assert len(members)==len(set(members)) and expected<=set(members)
+                        if key=='11':
+                            assert set(members)-expected <= HTML_FIXTURES|{'Запуск.txt'}
+                            for filename in set(members)&HTML_FIXTURES:
+                                assert solution.read(filename)==fixtures[f'Учебные HTML/{filename}']
+                        else:
+                            assert set(members)==expected
                         for i,exercise in enumerate(exercises,1):
                             exercise['solution']=get_text(solution.read(f'{i:02d}.py'))
                     entry['solutionPath']=write(f'{slug}/{group}-solutions.zip',raw)
                 for i,exercise in enumerate(exercises,1):
-                    img=f'{folder}/Изображения/{image_prefix} {i:02d}.png'
+                    suffix=' задания' if block_number==3 else ''
+                    img=f'{folder}/Изображения/{image_prefix}{suffix} {i:02d}.png'
                     if img in names:
-                        exercise['previewPath']=write(f'{slug}/{group}-{i:02d}.png',z.read(img))
+                        dest=f'{slug}/Изображения/{PurePosixPath(img).name}' if block_number==3 else f'{slug}/{group}-{i:02d}.png'
+                        exercise['previewPath']=write(dest,z.read(img))
                 result[group]=entry
             projects=[]
             for n in names:
                 if not n.startswith(f'{folder}/Проекты/') or not n.endswith(('/Задание.md','/Условие.md')): continue
                 raw=z.read(n)
+                if block_number==3:
+                    raw=('\n'.join(re.sub(r'(?<! ) $','',line) for line in get_text(raw).split('\n'))).encode()
                 title,body=strip_title(get_text(raw))
                 project_root=n.rsplit('/',1)[0]
                 original_name='solution.py' if f'{project_root}/solution.py' in names else 'main.py'
@@ -119,12 +145,21 @@ def import_pack(source, block_number):
                 instructions=('# Как запустить\n\n1. Распакуйте архив.\n2. Откройте «Задание.md».\n'
                               '3. В терминале этой папки выполните `python solution.py`.\n'
                               '   На Windows, если команда не найдена, попробуйте `py solution.py`.\n')
-                bundle_files={'Задание.md':raw,'solution.py':program,'README.md':instructions.encode()}
-                entry={'title':title,'body':body,'solution':get_text(program),'taskPath':write(prefix+'.md',raw)}
+                entry_script=original_name if block_number==3 else 'solution.py'
+                instructions=instructions.replace('solution.py',entry_script)
+                bundle_files={'Задание.md':raw,entry_script:program,'README.md':instructions.encode()}
+                if key=='11':
+                    for filename in ('festival.html','requirements.txt'):
+                        bundle_files[filename]=z.read(f'{project_root}/{filename}')
+                    assert bundle_files['festival.html']==fixtures['Учебные HTML/festival.html']
+                    assert bundle_files['requirements.txt'].strip()==b'beautifulsoup4'
+                    bundle_files['README.md']=instructions.replace('3. В терминале', '3. Установите зависимость: `python -m pip install -r requirements.txt`.\n4. В терминале').encode()
+                named_preview=block_number==3 and f'{project_root}/Результат.png' in names
+                entry={'title':title,'body':body,'solution':get_text(program),'taskPath':write(prefix+('/Задание.md' if named_preview else '.md'),raw)}
                 if f'{project_root}/Результат.png' in names:
                     preview=z.read(f'{project_root}/Результат.png')
                     bundle_files['Результат.png']=preview
-                    entry['previewPath']=write(prefix+'.png',preview)
+                    entry['previewPath']=write(prefix+('/Результат.png' if named_preview else '.png'),preview)
                 entry['projectPath']=write(prefix+'.zip',make_zip(bundle_files))
                 projects.append(entry)
             if projects: result['projects']=projects
@@ -136,5 +171,5 @@ def import_pack(source, block_number):
 
 if __name__=='__main__':
     block=int(sys.argv[2]) if len(sys.argv)>2 else 1
-    assert block in (1,2), 'Choose block 1 or 2'
+    assert block in (1,2,3), 'Choose an existing block'
     import_pack(Path(sys.argv[1]),block)
