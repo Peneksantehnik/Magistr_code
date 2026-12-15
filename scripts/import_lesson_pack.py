@@ -51,6 +51,14 @@ BLOCK_06 = {
     '35. Словари': '35',
     '36. Обработка ошибок': '36',
 }
+BLOCK_07 = {
+    '37. Создание веб-приложений': '37',
+    '38. Таймеры': '38',
+    '39. Создание простых игр': '39',
+    '40. Telegram-bot — основы': '40',
+    '41. Telegram-bot — диалоги': '41',
+    '42. Работа с файлами — Office, PDF': '42',
+}
 HTML_FIXTURES = {'festival.html','broken.html','festival_new.html'}
 
 def md_parts(source):
@@ -356,10 +364,100 @@ def import_block_six(source):
     print('SHA-256 source:',hashlib.sha256(source.read_bytes()).hexdigest())
     print('Imported',len(lesson_packs),'lessons,',sum(len(l[g]['exercises']) for l in lesson_packs.values() for g in ('tasks','extra')),'exercises')
 
+def import_block_seven(source):
+    public=Path('public-content')
+    root=public/'lesson-packs'/'block-07'
+    manifest=root.with_suffix('.json')
+    assert not root.exists() and not manifest.exists()
+    def write(path,data):
+        dest=root/path
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        dest.write_bytes(data)
+        return dest.relative_to(public).as_posix()
+    def markdown_bytes(raw):
+        return ('\n'.join(re.sub(r'(?<! ) $','',line) for line in get_text(raw).split('\n')).rstrip('\n')+'\n').encode()
+    lesson_packs={}
+    with ZipFile(source) as z:
+        names=z.namelist()
+        assert len(names)==len(set(names)) and z.testzip() is None
+        assert all(not PurePosixPath(n).is_absolute() and '..' not in PurePosixPath(n).parts and chr(92) not in n for n in names)
+        for folder,num in BLOCK_07.items():
+            pack={}
+            for label,title,form in [('tasks','Практические задания','практических'),('extra','Дополнительные задания','дополнительных')]:
+                raw=markdown_bytes(z.read(f'{folder}/{title}.md'))
+                md=get_text(raw)
+                cards=md_parts(md)
+                sol=z.read(f'{folder}/Решения {form} заданий.zip')
+                item={'taskTitle':title,'taskPath':write(f'{num}/{label}.md',raw),
+                      'solutionPath':write(f'{num}/{label}-solutions.zip',sol),'exercises':cards,
+                      'intro':md.split('\n## 01. ',1)[0].partition('\n')[2].strip()}
+                assets={'README урока.md':markdown_bytes(z.read(f'{folder}/README.md'))}
+                with ZipFile(BytesIO(sol)) as answers:
+                    assert answers.testzip() is None
+                    assert len(answers.namelist())==len(set(answers.namelist()))
+                    assert {x.rsplit('/',1)[0] for x in answers.namelist()}=={x['title'] for x in cards}
+                    for i,card in enumerate(cards,1):
+                        fid=card['title']
+                        card['solution']=get_text(answers.read(fid+'/main.py'))
+                        images=sorted(x for x in answers.namelist() if x.startswith(fid+'/') and x.endswith('.png'))
+                        if images:
+                            card['previewPath']=write(f'{num}/{label}-{i:02d}.png',answers.read(images[0]))
+                        prefix=f'{folder}/Исходные учебные файлы/{title}/{fid}/'
+                        for n in names:
+                            if n.startswith(prefix):
+                                member=n[len(prefix):]
+                                assert '/' not in member and member
+                                assets[f'{fid}/{member}']=z.read(n)
+                assert len(assets)>1
+                item['assetsPath']=write(f'{num}/{label}-assets.zip',make_zip(assets))
+                item['assetsLabel']='Скачать стартовый комплект'
+                pack[label]=item
+            projects=[]
+            for n in names:
+                if not n.startswith(f'{folder}/Проекты/') or not n.endswith('/Условие.md'): continue
+                raw=markdown_bytes(z.read(n))
+                title,body=strip_title(get_text(raw))
+                project_root=n.rsplit('/',1)[0]
+                program=z.read(f'{project_root}/main.py')
+                dest=f'{num}/project-{len(projects)+1}'
+                project={'title':title,'body':body,'solution':get_text(program),
+                         'taskPath':write(dest+'/Задание.md',raw)}
+                instruction='# Как запустить\n\nРаспакуйте архив в учебную папку, откройте «Задание.md» и выполните `python main.py` из этой папки. На Windows можно использовать `py main.py`.\n'
+                bundle={'Задание.md':raw,'main.py':program}
+                starter={'Задание.md':raw}
+                for entry in names:
+                    if not entry.startswith(project_root+'/') or entry in (n,project_root+'/main.py'): continue
+                    asset=entry.removeprefix(project_root+'/')
+                    if asset.startswith('Стартовый комплект/'):
+                        member=asset.split('/',1)[1]
+                        assert '/' not in member and member
+                        starter[member]=z.read(entry)
+                        continue
+                    assert '/' not in asset
+                    bundle[asset]=z.read(entry)
+                    if asset.endswith('.png'):
+                        project['previewPath']=write(dest+'/'+asset,bundle[asset])
+                if num=='37': instruction+='\nОткройте http://127.0.0.1:8000. Сервер предназначен только для запуска на своём компьютере.\n'
+                if num in ('40','41'): instruction+='\nПо умолчанию запускается локальный учебный чат без аккаунта, сети и токена. Не помещайте токен в исходники.\n'
+                if 'requirements.txt' in bundle:
+                    instruction+='\nПеред запуском установите зависимости: `python -m pip install -r requirements.txt`.\n'
+                bundle['README.md']=instruction.encode()
+                project['projectPath']=write(dest+'.zip',make_zip(bundle))
+                assert 'README.md' in starter
+                project['starterPath']=write(dest+'-starter.zip',make_zip(starter))
+                projects.append(project)
+            pack['projects']=projects
+            lesson_packs[f'python-lesson-{num}']=pack
+    manifest.write_text(json.dumps({'lessons':lesson_packs},ensure_ascii=False,indent=2)+'\n','utf-8')
+    print('SHA-256 source:',hashlib.sha256(source.read_bytes()).hexdigest())
+    print('Imported',len(lesson_packs),'lessons,',sum(len(l[g]['exercises']) for l in lesson_packs.values() for g in ('tasks','extra')),'exercises')
+
 if __name__=='__main__':
     block=int(sys.argv[2]) if len(sys.argv)>2 else 1
-    assert block in (1,2,3,4,5,6), 'Choose an existing block'
-    if block==6:
+    assert block in (1,2,3,4,5,6,7), 'Choose an existing block'
+    if block==7:
+        import_block_seven(Path(sys.argv[1]))
+    elif block==6:
         import_block_six(Path(sys.argv[1]))
     elif block==4:
         import_block_four(Path(sys.argv[1]))

@@ -12,7 +12,8 @@ const assetFiles={
   'Скачать изображения':'Изображения результата',
   'Скачать GIF':'GIF-анимации',
   'Скачать учебные файлы':'Исходные учебные файлы',
-  'Скачать учебные HTML':'Учебные HTML'
+  'Скачать учебные HTML':'Учебные HTML',
+  'Скачать стартовый комплект':'Стартовый комплект'
 }
 
 export function createLessonPack(packs,id,section){
@@ -28,7 +29,7 @@ export function createLessonPack(packs,id,section){
     ...(exerciseItems.length?[group.taskTitle??(section==='tasks'?'Практические задания':'Дополнительные задания')]:[]),
     ...(group?.assetsPath?[assetFiles[dlLabel]]:[]),
     ...(section==='tasks'&&exerciseItems.some(item=>item.previewPath)?['Образцы рисунков']:[]),
-    ...projects.map(project=>project.title),...((check||(section==='resources'&&selfCheck))?[selfCheck.title]:[])
+    ...projects.flatMap(project=>project.starterPath?[project.title,project.title+' — стартовый комплект']:[project.title]),...((check||(section==='resources'&&selfCheck))?[selfCheck.title]:[])
   ].map(titleKey))
   const card=(item,key,controls,showSolution=true)=>{
     const solution=showSolution&&typeof item.solution==='string'&&item.solution.trim()?item.solution:null
@@ -64,7 +65,7 @@ export function createLessonPack(packs,id,section){
     </section>`
   }else if(projects.length){
     html=`<section class="practice-pack panel" aria-label="Мини-проекты">
-      ${projects.map((item,index)=>card(item,index,file(item.taskPath,'Скачать задание')+file(item.projectPath,'Скачать проект'))).join('')}
+      ${projects.map((item,index)=>card(item,index,file(item.taskPath,'Скачать задание')+file(item.projectPath,'Скачать проект')+file(item.starterPath,'Скачать стартовый комплект'))).join('')}
     </section>`
   }else if(check){
     html=`<section class="practice-pack panel" aria-label="Самопроверка">
