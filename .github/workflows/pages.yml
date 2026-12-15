@@ -28,6 +28,8 @@ jobs:
       - run: npm run build
       - run: python3 -m pip install -r tests/requirements.txt
       - run: npm run solutions
+      - run: python3 tests/practice.py
+      - run: xvfb-run -a python3 tests/visual.py
       - run: xvfb-run -a python3 tests/tk.py
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test
@@ -61,6 +63,7 @@ jobs:
           test -f site/.nojekyll
           grep -Fq "$GITHUB_SHA" site/index.html
           test -f site/data/materials.json
+          test -f site/practice/index.json
           rsync -a --delete --exclude=.git site/ published/
           cd published
           git config user.name "github-actions[bot]"
@@ -92,6 +95,8 @@ jobs:
             if curl -fsSL --max-time 15 "${SITE}?rev=${GITHUB_SHA}&attempt=${attempt}" -o home.html && grep -Fq "$GITHUB_SHA" home.html; then
               curl -fsSL --retry 3 "${SITE}data/materials.json?rev=$GITHUB_SHA" -o catalog.json
               cmp site/data/materials.json catalog.json
+              curl -fsSL --retry 3 "${SITE}practice/index.json?rev=$GITHUB_SHA" -o tasks.json
+              cmp site/practice/index.json tasks.json
               echo "Published [$GITHUB_SHA]($SITE)" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
