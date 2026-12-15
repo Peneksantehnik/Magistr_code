@@ -1,0 +1,443 @@
+{
+  "lessons": {
+    "python-lesson-18": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-04/18/tasks.md",
+        "solutionPath": "lesson-packs/block-04/18/tasks-solutions.zip",
+        "exercises": [
+          {
+            "title": "P01. Первый снимок",
+            "body": "Создай новый репозиторий, файл notes.txt со строкой version 1 и первый коммит Start. Проверь чистый статус и имя коммита.",
+            "solutionLanguage": "bash",
+            "solution": "#!/usr/bin/env bash\nset -eu\nexport LC_ALL=C\nwork=$(mktemp -d)\ntrap 'rm -rf -- \"$work\"' EXIT\ncd \"$work\"\ngit init -q -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\ngit config --local core.autocrlf false\nprintf \"version 1\\n\" > notes.txt\ngit add notes.txt\ngit commit -qm \"Start\"\ntest -z \"$(git status --porcelain)\"\ntest \"$(git log -1 --format=%s)\" = Start\necho \"OK\"\n"
+          },
+          {
+            "title": "P02. Три состояния файла",
+            "body": "После первого коммита измени notes.txt на version 2. Сравни статус до и после git add, затем сделай коммит.",
+            "solutionLanguage": "bash",
+            "solution": "#!/usr/bin/env bash\nset -eu\nexport LC_ALL=C\nwork=$(mktemp -d)\ntrap 'rm -rf -- \"$work\"' EXIT\ncd \"$work\"\ngit init -q -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\ngit config --local core.autocrlf false\nprintf \"version 1\\n\" > notes.txt\ngit add notes.txt\ngit commit -qm \"Start\"\nprintf \"version 2\\n\" > notes.txt\ngit status --short\ntest \"$(git status --porcelain)\" = \" M notes.txt\"\ngit add notes.txt\ntest \"$(git status --porcelain)\" = \"M  notes.txt\"\ngit commit -qm Update\necho \"OK\"\n"
+          },
+          {
+            "title": "P03. Выборочный коммит",
+            "body": "Создай design.txt и draft.txt. В коммит должен попасть только design.txt; черновик остаётся неотслеживаемым.",
+            "solutionLanguage": "bash",
+            "solution": "#!/usr/bin/env bash\nset -eu\nexport LC_ALL=C\nwork=$(mktemp -d)\ntrap 'rm -rf -- \"$work\"' EXIT\ncd \"$work\"\ngit init -q -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\ngit config --local core.autocrlf false\nprintf \"version 1\\n\" > notes.txt\ngit add notes.txt\ngit commit -qm \"Start\"\necho design > design.txt\necho draft > draft.txt\ngit add design.txt\ngit commit -qm Design\ntest \"$(git status --porcelain)\" = \"?? draft.txt\"\necho \"OK\"\n"
+          },
+          {
+            "title": "P04. История изменений",
+            "body": "Сделай ещё два коммита с версиями 2 и 3. Покажи историю и содержимое первого снимка без изменения текущего файла.",
+            "solutionLanguage": "bash",
+            "solution": "#!/usr/bin/env bash\nset -eu\nexport LC_ALL=C\nwork=$(mktemp -d)\ntrap 'rm -rf -- \"$work\"' EXIT\ncd \"$work\"\ngit init -q -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\ngit config --local core.autocrlf false\nprintf \"version 1\\n\" > notes.txt\ngit add notes.txt\ngit commit -qm \"Start\"\necho \"version 2\" > notes.txt\ngit commit -qam Second\necho \"version 3\" > notes.txt\ngit commit -qam Third\ngit log --oneline\ngit show HEAD~2:notes.txt\ntest \"$(git show HEAD~2:notes.txt)\" = \"version 1\"\necho \"OK\"\n"
+          },
+          {
+            "title": "P05. Рецензия правок",
+            "body": "Добавь строку approved в notes.txt. Покажи разницу до индексации и после неё, не создавая коммит.",
+            "solutionLanguage": "bash",
+            "solution": "#!/usr/bin/env bash\nset -eu\nexport LC_ALL=C\nwork=$(mktemp -d)\ntrap 'rm -rf -- \"$work\"' EXIT\ncd \"$work\"\ngit init -q -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\ngit config --local core.autocrlf false\nprintf \"version 1\\n\" > notes.txt\ngit add notes.txt\ngit commit -qm \"Start\"\necho approved >> notes.txt\ngit diff\ngit diff --quiet && exit 1\ngit add notes.txt\ngit diff --quiet\ngit diff --cached\ngit diff --cached --quiet && exit 1\ntrue\necho \"OK\"\n"
+          },
+          {
+            "title": "P06. Верни удалённую заметку",
+            "body": "Удали отслеживаемый notes.txt, затем восстанови из HEAD. Проверь, что файл снова содержит version 1.",
+            "solutionLanguage": "bash",
+            "solution": "#!/usr/bin/env bash\nset -eu\nexport LC_ALL=C\nwork=$(mktemp -d)\ntrap 'rm -rf -- \"$work\"' EXIT\ncd \"$work\"\ngit init -q -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\ngit config --local core.autocrlf false\nprintf \"version 1\\n\" > notes.txt\ngit add notes.txt\ngit commit -qm \"Start\"\nrm notes.txt\ngit restore notes.txt\ntest \"$(cat notes.txt)\" = \"version 1\"\necho \"OK\"\n"
+          },
+          {
+            "title": "P07. Снять с индекса",
+            "body": "Измени notes.txt, добавь в индекс, затем убери из индекса, сохранив саму правку.",
+            "solutionLanguage": "bash",
+            "solution": "#!/usr/bin/env bash\nset -eu\nexport LC_ALL=C\nwork=$(mktemp -d)\ntrap 'rm -rf -- \"$work\"' EXIT\ncd \"$work\"\ngit init -q -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\ngit config --local core.autocrlf false\nprintf \"version 1\\n\" > notes.txt\ngit add notes.txt\ngit commit -qm \"Start\"\necho draft > notes.txt\ngit add notes.txt\ngit restore --staged notes.txt\ntest \"$(cat notes.txt)\" = draft\ntest \"$(git status --porcelain)\" = \" M notes.txt\"\necho \"OK\"\n"
+          },
+          {
+            "title": "P08. Не хранить временные файлы",
+            "body": "Добавь правило *.tmp в .gitignore. Создай render.tmp и scene.txt, закоммить полезные файлы и проверь игнорирование.",
+            "solutionLanguage": "bash",
+            "solution": "#!/usr/bin/env bash\nset -eu\nexport LC_ALL=C\nwork=$(mktemp -d)\ntrap 'rm -rf -- \"$work\"' EXIT\ncd \"$work\"\ngit init -q -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\ngit config --local core.autocrlf false\nprintf \"version 1\\n\" > notes.txt\ngit add notes.txt\ngit commit -qm \"Start\"\necho \"*.tmp\" > .gitignore\necho cache > render.tmp\necho scene > scene.txt\ngit add .\ngit commit -qm Scene\ngit check-ignore render.tmp\ntest -z \"$(git status --porcelain)\"\necho \"OK\"\n"
+          }
+        ],
+        "intro": "Предварительный раздел. Используй Git Bash и только новую учебную папку."
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-04/18/extra.md",
+        "solutionPath": "lesson-packs/block-04/18/extra-solutions.zip",
+        "exercises": [
+          {
+            "title": "A01. Два независимых эксперимента",
+            "body": "Создай ветку layout, добавь layout.txt; вернись в main и добавь audio.txt. Объедини ветки без потери файлов.",
+            "solutionLanguage": "bash",
+            "solution": "#!/usr/bin/env bash\nset -eu\nexport LC_ALL=C\nwork=$(mktemp -d)\ntrap 'rm -rf -- \"$work\"' EXIT\ncd \"$work\"\ngit init -q -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\ngit config --local core.autocrlf false\nprintf \"version 1\\n\" > notes.txt\ngit add notes.txt\ngit commit -qm \"Start\"\ngit switch -qc layout\necho layout > layout.txt\ngit add layout.txt\ngit commit -qm Layout\ngit switch -q main\necho audio > audio.txt\ngit add audio.txt\ngit commit -qm Audio\ngit merge --no-edit layout\ntest -f layout.txt && test -f audio.txt\necho \"OK\"\n"
+          },
+          {
+            "title": "A02. Отмена опубликованной правки",
+            "body": "Сделай ошибочный коммит с version broken и отмени его новым коммитом, не переписывая историю. Должно быть три коммита.",
+            "solutionLanguage": "bash",
+            "solution": "#!/usr/bin/env bash\nset -eu\nexport LC_ALL=C\nwork=$(mktemp -d)\ntrap 'rm -rf -- \"$work\"' EXIT\ncd \"$work\"\ngit init -q -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\ngit config --local core.autocrlf false\nprintf \"version 1\\n\" > notes.txt\ngit add notes.txt\ngit commit -qm \"Start\"\necho broken > notes.txt\ngit commit -qam Broken\ngit revert --no-edit HEAD\ntest \"$(cat notes.txt)\" = \"version 1\"\ntest \"$(git rev-list --count HEAD)\" = 3\necho \"OK\"\n"
+          },
+          {
+            "title": "A03. Расследование регрессии",
+            "body": "Сделай три снимка: limit=10, limit=20, limit=0. Найди первый неправильный снимок (0), сравни с предыдущим, восстанови только файл из предыдущей версии и сохрани исправление.",
+            "solutionLanguage": "bash",
+            "solution": "#!/usr/bin/env bash\nset -eu\nexport LC_ALL=C\nwork=$(mktemp -d)\ntrap 'rm -rf -- \"$work\"' EXIT\ncd \"$work\"\ngit init -q -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\ngit config --local core.autocrlf false\necho limit=10 > config.txt\ngit add config.txt\ngit commit -qm Initial\necho limit=20 > config.txt\ngit commit -qam Increase\necho limit=0 > config.txt\ngit commit -qam Regression\ngit log -p -- config.txt\ngit restore --source=HEAD~1 config.txt\ngit commit -qam Fix\ntest \"$(cat config.txt)\" = limit=20\necho \"OK\"\n"
+          },
+          {
+            "title": "A04. Конфликт редакторов",
+            "body": "В двух ветках измени одну строку notes.txt на blue и green. При слиянии оставь blue+green, создай merge-коммит. Проверь оба родителя.",
+            "solutionLanguage": "bash",
+            "solution": "#!/usr/bin/env bash\nset -eu\nexport LC_ALL=C\nwork=$(mktemp -d)\ntrap 'rm -rf -- \"$work\"' EXIT\ncd \"$work\"\ngit init -q -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\ngit config --local core.autocrlf false\nprintf \"version 1\\n\" > notes.txt\ngit add notes.txt\ngit commit -qm \"Start\"\ngit switch -qc color\necho blue > notes.txt\ngit commit -qam Blue\ngit switch -q main\necho green > notes.txt\ngit commit -qam Green\nif git merge color; then exit 1; fi\necho blue+green > notes.txt\ngit add notes.txt\ngit commit -qm Resolve\ntest \"$(cat notes.txt)\" = blue+green\ngit rev-parse HEAD^2\necho \"OK\"\n"
+          }
+        ],
+        "intro": "Предварительный раздел. Используй Git Bash и только новую учебную папку."
+      },
+      "projects": [
+        {
+          "title": "История релиза школьного клуба",
+          "body": "Создай локальный репозиторий сайта клуба: README, расписание, черновик. Сделай отдельные коммиты для первоначальной версии и расписания, тег v1.0; в отдельной ветке добавь анонс, объедини её с main. Случайно испорть расписание и исправь новым коммитом. Финальный статус чистый, тег содержит старую версию, анонс сохранён. Дополнительно: создай тег v1.1 и сравни релизы.\n\n**Запуск:** `bash Решение.sh` (Git Bash; новый временный репозиторий).\n\n**Самопроверка:** сверь итоговые сообщения скрипта с требованиями.",
+          "solution": "#!/usr/bin/env bash\nset -eu\nexport LC_ALL=C\nwork=$(mktemp -d)\ntrap 'rm -rf -- \"$work\"' EXIT\ncd \"$work\"\ngit init -q -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\ngit config --local core.autocrlf false\necho Club > README.md\necho Monday > schedule.txt\ngit add .\ngit commit -qm Initial\necho Friday > schedule.txt\ngit commit -qam Schedule\ngit tag v1.0\ngit switch -qc announcement\necho Event > event.txt\ngit add event.txt\ngit commit -qm Event\ngit switch -q main\ngit merge --no-edit announcement\necho Wrong > schedule.txt\ngit commit -qam Mistake\ngit revert --no-edit HEAD\ntest \"$(cat schedule.txt)\" = Friday\ntest \"$(git show v1.0:schedule.txt)\" = Friday\ntest -f event.txt\ntest -z \"$(git status --porcelain)\"\necho OK\n",
+          "taskPath": "lesson-packs/block-04/18/project-1/Задание.md",
+          "solutionLanguage": "bash",
+          "projectPath": "lesson-packs/block-04/18/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-19": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-04/19/tasks.md",
+        "solutionPath": "lesson-packs/block-04/19/tasks-solutions.zip",
+        "exercises": [
+          {
+            "title": "P01. Калибровка весов",
+            "body": "Введи три показания пустых весов, вычисли среднее смещение, затем исправь четвёртое показание. Пример 2, 4, 6, 20 → 16.0.",
+            "solution": "def offset(a,b,c):\n    return (a+b+c)/3\nzero=offset(float(input()),float(input()),float(input()))\nprint(float(input())-zero)\n"
+          },
+          {
+            "title": "P02. Аудит тиража",
+            "body": "Введи число партий (0–100), затем число годных и бракованных изделий в каждой партии. Выведи суммарный брак и процент брака (0 при пустом тираже). Пример 2 партии: 8/2 и 9/1 → 3 и 15%.",
+            "solution": "n=int(input()); good=0; bad=0\nfor i in range(n):\n    good+=int(input()); bad+=int(input())\nprint(bad)\nif good+bad==0:\n    print(0)\nelse:\n    print(round(100*bad/(good+bad),2))\n"
+          },
+          {
+            "title": "P03. Кодировка маяка",
+            "body": "Введи целое число 0–31. Напечатай пять двоичных разрядов от старшего к младшему, используя деление и остаток, без bin(). Пример 19 → 10011.",
+            "solution": "n=int(input())\nfor i in range(4,-1,-1):\n    print(n//2**i%2,end='')\nprint()\n"
+          },
+          {
+            "title": "P04. Проверка контрольной суммы",
+            "body": "Введи четырёхзначный код 0000–9999 как целое число. Умножь цифры слева направо на 1,2,3,4; остаток суммы по 10 — контрольная цифра. Пример 1234 → 0.",
+            "solution": "n=int(input()); total=0\nfor i in range(1,5):\n    total+=n//10**(4-i)%10*i\nprint(total%10)\n"
+          }
+        ],
+        "intro": "Предварительный раздел. Используй ранее изученные конструкции Python."
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-04/19/extra.md",
+        "solutionPath": "lesson-packs/block-04/19/extra-solutions.zip",
+        "exercises": [
+          {
+            "title": "A01. Планирование радиоканалов",
+            "body": "Введи положительные периоды двух передатчиков в секундах. Найди первый момент после нуля, когда оба передают одновременно. Не используй math.lcm. Пример 6, 8 → 24.",
+            "solution": "a=int(input()); b=int(input()); x=a\nwhile x%b!=0:\n    x+=a\nprint(x)\n"
+          },
+          {
+            "title": "A02. Оптимальный маршрут лифта",
+            "body": "Введи этаж старта и два этажа назначения (0–30). Сравни оба порядка посещения и выведи минимальное число пройденных этажей и первый этаж (при равенстве — первый введённый).",
+            "solution": "s=int(input()); a=int(input()); b=int(input())\ndef distance(first,second):\n    return abs(s-first)+abs(first-second)\nif distance(a,b)<=distance(b,a):\n    print(distance(a,b),a)\nelse:\n    print(distance(b,a),b)\n"
+          }
+        ],
+        "intro": "Предварительный раздел. Используй ранее изученные конструкции Python."
+      },
+      "projects": [
+        {
+          "title": "Лаборатория волн",
+          "body": "Создай интерактивный визуализатор синусоиды на Turtle. Построй сетку и волну по формуле `y = A * math.sin(2 * math.pi * (x + 300) / T)` для x от −300 до 300. Начальная амплитуда A=60, период T=120. Стрелки вверх/вниз изменяют амплитуду на 10 в пределах 0–120, влево/вправо — период на 20 в пределах 40–300. Клавиша R (латинская r в нижнем регистре) сбрасывает параметры. После каждой команды перерисовывай график и показатели. При A=0 должна появиться горизонтальная линия. Используй функции для рисования и обработчиков.\n\nЗапуск: `python main.py`. Python 3 с Turtle и Tkinter. Нажми на окно для фокуса.\n\nДополнительно: добавь второй график с фазовым сдвигом на pi/2 или подписи делений.\n\n![Результат](Результат.png)",
+          "solution": "import turtle\nimport math\nscreen=turtle.Screen()\nscreen.setup(720,520)\nscreen.title('Лаборатория волн')\nscreen.bgcolor('#edf2f7')\nscreen.tracer(0)\npen=turtle.Turtle(visible=False)\npen.speed(0)\namp=60\nperiod=120\n\ndef draw():\n    pen.clear()\n    pen.color('#aab7c6')\n    pen.pensize(1)\n    for x in range(-300,301,60):\n        pen.penup();pen.goto(x,-140);pen.pendown();pen.goto(x,140)\n    for y in range(-120,121,40):\n        pen.penup();pen.goto(-300,y);pen.pendown();pen.goto(300,y)\n    pen.color('#355d80');pen.pensize(3)\n    pen.penup();pen.goto(-300,amp*math.sin(0));pen.pendown()\n    for x in range(-300,301):\n        pen.goto(x,amp*math.sin(2*math.pi*(x+300)/period))\n    pen.penup();pen.goto(0,185);pen.color('#24344c')\n    pen.write('ЛАБОРАТОРИЯ ВОЛН',align='center',font=('Arial',20,'bold'))\n    pen.goto(0,-185)\n    pen.write('Амплитуда: '+str(amp)+'   Период: '+str(period),align='center',font=('Arial',15,'normal'))\n    pen.goto(0,-220)\n    pen.write('↑ ↓ амплитуда   ← → период   R сброс',align='center',font=('Arial',12,'normal'))\n    screen.update()\n\ndef up():\n    global amp\n    amp=min(120,amp+10);draw()\ndef down():\n    global amp\n    amp=max(0,amp-10);draw()\ndef shorter():\n    global period\n    period=max(40,period-20);draw()\ndef longer():\n    global period\n    period=min(300,period+20);draw()\ndef reset():\n    global amp,period\n    amp=60;period=120;draw()\nscreen.onkey(up,'Up')\nscreen.onkey(down,'Down')\nscreen.onkey(shorter,'Left')\nscreen.onkey(longer,'Right')\nscreen.onkey(reset,'r')\nscreen.listen()\ndraw()\nscreen.mainloop()\n",
+          "taskPath": "lesson-packs/block-04/19/project-1/Задание.md",
+          "previewPath": "lesson-packs/block-04/19/project-1/Результат.png",
+          "projectPath": "lesson-packs/block-04/19/project-1.zip"
+        },
+        {
+          "title": "Пункт проката",
+          "body": "Создай консольную систему проката 6 комплектов оборудования. Команды: взять, вернуть, отчёт, выход (1–4). Нельзя выдать больше остатка или вернуть больше выданного. Ввод количества — положительное целое; тариф 120 за комплект за день, выручка начисляется при выдаче. Отчёт показывает остаток, выдано, выручку. При выходе выводится итог. Пример: 1,2,3,2,1,4 → остаток 5, выручка 240. Для сильных: разные тарифы и лимит выдачи.\n\n**Запуск:** `python main.py` из папки проекта. Python 3.\n\n**Самопроверка:** проверь примеры и крайние случаи, описанные выше.",
+          "solution": "stock=6; revenue=0\nwhile True:\n    command=input('1 взять / 2 вернуть / 3 отчёт / 4 выход: ')\n    if command=='4':\n        print('Итог',stock,revenue)\n        break\n    elif command=='3':\n        print('Остаток',stock,'Выдано',6-stock,'Выручка',revenue)\n    elif command=='1' or command=='2':\n        n=int(input('Количество: '))\n        if command=='1' and 0<n<=stock:\n            stock-=n; revenue+=120*n\n        elif command=='2' and 0<n<=6-stock:\n            stock+=n\n        else:\n            print('Операция отклонена')\n    else:\n        print('Неизвестная команда')\n",
+          "taskPath": "lesson-packs/block-04/19/project-2/Задание.md",
+          "projectPath": "lesson-packs/block-04/19/project-2.zip"
+        }
+      ]
+    },
+    "python-lesson-20": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-04/20/tasks.md",
+        "solutionPath": "lesson-packs/block-04/20/tasks-solutions.zip",
+        "exercises": [
+          {
+            "title": "P01. Карточка выставки",
+            "body": "Собери афишу: заголовок, подзаголовок, отдельная белая карточка с датой, местом и временем. Используй pack, отступы и разный размер шрифта.\n\n![Ожидаемый результат](Изображения/P01.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Карточка выставки')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='ВЫСТАВКА / 2027',font=('Arial',24,'bold'),bg='#e9eef5').pack(pady=(30,5))\ntk.Label(root,text='Медиа и дизайн',bg='#e9eef5',font=('Arial',14)).pack()\ncard=tk.Frame(root,bg='white',padx=30,pady=24); card.pack(fill='x',padx=45,pady=25)\ntk.Label(card,text='12 января',font=('Arial',22,'bold'),bg='white').pack(anchor='w')\ntk.Label(card,text='Медиацентр • 16:00–19:00',bg='white',font=('Arial',14)).pack(anchor='w')\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/20/Изображения/P01.png"
+          },
+          {
+            "title": "P02. Форма заявки в кружок",
+            "body": "Сделай форму из трёх подписей и полей: псевдоним, направление, удобное время. Выровняй по двум колонкам grid; кнопка пока без действия.\n\n![Ожидаемый результат](Изображения/P02.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Форма заявки в кружок')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Заявка в кружок',font=('Arial',24,'bold'),bg='#e9eef5').pack(pady=25)\nform=tk.Frame(root,bg='white',padx=24,pady=20);form.pack(fill='x',padx=40)\nform.columnconfigure(1,weight=1)\nfor i in range(3):\n    if i==0: label='Псевдоним'\n    elif i==1: label='Направление'\n    else: label='Время'\n    tk.Label(form,text=label,bg='white').grid(row=i,column=0,sticky='w',pady=8)\n    tk.Entry(form).grid(row=i,column=1,sticky='ew',padx=12)\ntk.Button(form,text='Отправить (макет)').grid(row=3,column=1,sticky='e',pady=10)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/20/Изображения/P02.png"
+          },
+          {
+            "title": "P03. Панель редактора",
+            "body": "Создай левую панель инструментов шириной 140 и рабочее поле справа, которое растягивается. Панель содержит три кнопки-макета, рабочее поле — подсказку.\n\n![Ожидаемый результат](Изображения/P03.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Панель редактора')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\nbar=tk.Frame(root,bg='#24344c',width=140);bar.pack(side='left',fill='y');bar.pack_propagate(False)\ntk.Label(bar,text='ИНСТРУМЕНТЫ',bg='#24344c',fg='white').pack(pady=20)\ntk.Button(bar,text='Карандаш').pack(fill='x',padx=12,pady=6)\ntk.Button(bar,text='Линия').pack(fill='x',padx=12,pady=6)\ntk.Button(bar,text='Текст').pack(fill='x',padx=12,pady=6)\nwork=tk.Frame(root,bg='white');work.pack(side='right',fill='both',expand=True,padx=16,pady=16)\ntk.Label(work,text='Рабочая область',bg='white',font=('Arial',22)).pack(expand=True)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/20/Изображения/P03.png"
+          },
+          {
+            "title": "P04. Сводка спортивного клуба",
+            "body": "Создай три информационные карточки в одной строке: 12 занятий, 8 участников, 3 группы. Карточки равной ширины; нижняя строка — примечание.\n\n![Ожидаемый результат](Изображения/P04.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Сводка спортивного клуба')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Сводка клуба',font=('Arial',24,'bold'),bg='#e9eef5').pack(pady=30)\nrow=tk.Frame(root,bg='#e9eef5');row.pack(fill='x',padx=20)\nfor i in range(3):\n    row.columnconfigure(i,weight=1,uniform='cards')\n    if i==0: value='12'; label='Занятий'\n    elif i==1: value='8'; label='Участников'\n    else: value='3'; label='Группы'\n    card=tk.Frame(row,bg='white',padx=10,pady=22);card.grid(row=0,column=i,sticky='nsew',padx=6)\n    tk.Label(card,text=value,bg='white',font=('Arial',30,'bold')).pack()\n    tk.Label(card,text=label,bg='white').pack()\ntk.Label(root,text='Данные учебного примера',bg='#e9eef5').pack(pady=20)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/20/Изображения/P04.png"
+          },
+          {
+            "title": "P05. Экран медиаплеера",
+            "body": "Размести область обложки, название трека, шкалу-заглушку и три кнопки управления в нижнем ряду. Кнопки пока не работают.\n\n![Ожидаемый результат](Изображения/P05.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Экран медиаплеера')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ncover=tk.Frame(root,bg='#355d80',height=170);cover.pack(fill='x',padx=50,pady=(20,8));cover.pack_propagate(False)\ntk.Label(cover,text='SOUND / 01',bg='#355d80',fg='white',font=('Arial',30,'bold')).pack(expand=True)\ntk.Label(root,text='Night Signal — демо',font=('Arial',16),bg='#e9eef5').pack()\ntk.Scale(root,from_=0,to=180,orient='horizontal',length=430,bg='#e9eef5',highlightthickness=0).pack()\nbar=tk.Frame(root,bg='#e9eef5');bar.pack(pady=8)\ntk.Button(bar,text='Назад',width=10).pack(side='left',padx=5)\ntk.Button(bar,text='Пуск',width=10).pack(side='left',padx=5)\ntk.Button(bar,text='Вперёд',width=10).pack(side='left',padx=5)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/20/Изображения/P05.png"
+          },
+          {
+            "title": "P06. Карточка товара",
+            "body": "Сделай двухколоночную карточку: слева цветовой макет изображения, справа название, цена, описание и кнопка. Используй grid и растягивание правой колонки.\n\n![Ожидаемый результат](Изображения/P06.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Карточка товара')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\nroot.columnconfigure(1,weight=1);root.rowconfigure(0,weight=1)\nphoto=tk.Frame(root,bg='#597d70',width=180);photo.grid(row=0,column=0,sticky='nsew',padx=18,pady=25);photo.grid_propagate(False)\ntk.Label(photo,text='NOTE',fg='white',bg='#597d70',font=('Arial',25,'bold')).place(relx=.5,rely=.5,anchor='center')\ninfo=tk.Frame(root,bg='white',padx=18,pady=20);info.grid(row=0,column=1,sticky='nsew',padx=(0,18),pady=25)\ntk.Label(info,text='Блокнот A5',font=('Arial',22,'bold'),bg='white').pack(anchor='w')\ntk.Label(info,text='350 ₽',font=('Arial',18),bg='white').pack(anchor='w',pady=12)\ntk.Label(info,text='80 страниц • плотная бумага',bg='white').pack(anchor='w')\ntk.Button(info,text='В корзину (макет)').pack(anchor='w',pady=20)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/20/Изображения/P06.png"
+          },
+          {
+            "title": "P07. Экран расписания",
+            "body": "Сделай сетку расписания из двух дней и трёх временных слотов. Заголовки должны отличаться цветом; свободный слот выдели зелёным.\n\n![Ожидаемый результат](Изображения/P07.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Экран расписания')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Расписание студии',font=('Arial',24,'bold'),bg='#e9eef5').pack(pady=25)\ngrid=tk.Frame(root,bg='#e9eef5');grid.pack(fill='both',expand=True,padx=24,pady=16)\nfor col in range(3): grid.columnconfigure(col,weight=1)\nfor col in range(3):\n    if col==0: name='Время'\n    elif col==1: name='Пн'\n    else: name='Ср'\n    tk.Label(grid,text=name,bg='#24344c',fg='white',pady=8).grid(row=0,column=col,sticky='ew',padx=2)\nfor row in range(1,4):\n    tk.Label(grid,text=str(14+row)+':00',bg='white',pady=12).grid(row=row,column=0,sticky='ew',padx=2,pady=2)\n    tk.Label(grid,text='Монтаж' if row==1 else 'Свободно',bg='#d6eedc' if row!=1 else 'white').grid(row=row,column=1,sticky='nsew',padx=2,pady=2)\n    tk.Label(grid,text='Дизайн' if row==2 else 'Свободно',bg='#d6eedc' if row!=2 else 'white').grid(row=row,column=2,sticky='nsew',padx=2,pady=2)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/20/Изображения/P07.png"
+          },
+          {
+            "title": "P08. Диалог настройки экспорта",
+            "body": "Создай форму настройки: имя файла, формат, переключатель качества, нижняя панель подтверждения. Без обработчиков; выбери начальные значения.\n\n![Ожидаемый результат](Изображения/P08.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Диалог настройки экспорта')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Экспорт проекта',font=('Arial',24,'bold'),bg='#e9eef5').pack(pady=20)\nform=tk.Frame(root,bg='white',padx=22,pady=18);form.pack(fill='x',padx=35)\nform.columnconfigure(1,weight=1)\ntk.Label(form,text='Имя файла',bg='white').grid(row=0,column=0,sticky='w')\nentry=tk.Entry(form);entry.insert(0,'scene');entry.grid(row=0,column=1,sticky='ew',pady=8)\nfmt=tk.StringVar(value='PNG');tk.Label(form,text='Формат',bg='white').grid(row=1,column=0,sticky='w');tk.OptionMenu(form,fmt,'PNG','JPEG').grid(row=1,column=1,sticky='w')\nquality=tk.IntVar(value=1);tk.Checkbutton(form,text='Высокое качество',variable=quality,bg='white').grid(row=2,column=1,sticky='w')\nbar=tk.Frame(root,bg='#e9eef5');bar.pack(anchor='e',padx=35,pady=15)\ntk.Button(bar,text='Отмена').pack(side='left',padx=5);tk.Button(bar,text='Экспорт').pack(side='left')\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/20/Изображения/P08.png"
+          }
+        ],
+        "intro": "Python 3 с Tkinter (`python -m tkinter` для проверки). Распакуй ZIP решений и запусти соответствующий .py. Изображения в папке урока получены из настоящих окон программы. Tkinter — выбранная учебная технология, не подтверждённая библиотека курса. `global`, StringVar/IntVar, методы виджетов и проверка isdecimal() используются как небольшие предоставленные шаблоны, а не требования знать ООП или строки в полном объёме. Данные не сохраняются после закрытия.",
+        "assetsPath": "lesson-packs/block-04/20/tasks-assets.zip",
+        "assetsLabel": "Скачать изображения"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-04/20/extra.md",
+        "solutionPath": "lesson-packs/block-04/20/extra-solutions.zip",
+        "exercises": [
+          {
+            "title": "A01. Адаптивная панель мониторинга",
+            "body": "Сделай верхнюю широкую карточку состояния, две равные нижние карточки и строку статуса. При увеличении окна нижние карточки растут вместе; используй columnspan и веса.\n\n![Ожидаемый результат](Изображения/A01.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Адаптивная панель мониторинга')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\nfor i in range(2): root.columnconfigure(i,weight=1,uniform='a')\nroot.rowconfigure(1,weight=1)\ntk.Label(root,text='Система онлайн',font=('Arial',25,'bold'),bg='#d6eedc',pady=25).grid(row=0,column=0,columnspan=2,sticky='ew',padx=16,pady=16)\ntk.Label(root,text='Сеть\\n24 мс',font=('Arial',22),bg='white').grid(row=1,column=0,sticky='nsew',padx=16,pady=8)\ntk.Label(root,text='Хранилище\\n72%',font=('Arial',22),bg='white').grid(row=1,column=1,sticky='nsew',padx=16,pady=8)\ntk.Label(root,text='Обновлено: учебный пример',bg='#e9eef5').grid(row=2,column=0,columnspan=2,sticky='w',padx=16,pady=12)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/20/Изображения/A01.png"
+          },
+          {
+            "title": "A02. Составная форма бронирования",
+            "body": "Раздели окно на две независимые секции: контакты и параметры брони; итоговый блок снизу. Внутри секций grid, снаружи pack; не смешивай менеджеры в одном контейнере.\n\n![Ожидаемый результат](Изображения/A02.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Составная форма бронирования')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Бронирование студии',font=('Arial',24,'bold'),bg='#e9eef5').pack(pady=18)\na=tk.LabelFrame(root,text='Контакты',padx=12,pady=10);a.pack(fill='x',padx=28,pady=5);a.columnconfigure(1,weight=1)\ntk.Label(a,text='Псевдоним').grid(row=0,column=0);tk.Entry(a).grid(row=0,column=1,sticky='ew',padx=10)\nb=tk.LabelFrame(root,text='Параметры',padx=12,pady=10);b.pack(fill='x',padx=28,pady=5);b.columnconfigure(1,weight=1)\ntk.Label(b,text='Дата').grid(row=0,column=0);tk.Entry(b).grid(row=0,column=1,sticky='ew',padx=10)\ntk.Label(b,text='Часы').grid(row=1,column=0);tk.Spinbox(b,from_=1,to=8).grid(row=1,column=1,sticky='w',padx=10,pady=6)\ntk.Label(root,text='Итого: уточняется',font=('Arial',16),bg='#e9eef5').pack(pady=12)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/20/Изображения/A02.png"
+          },
+          {
+            "title": "A03. Сетка музыкального контроллера",
+            "body": "Собери сетку 4×3 разноцветных пэдов с номерами, верхний заголовок и нижнюю подпись. Размер пэдов должен меняться вместе с окном.\n\n![Ожидаемый результат](Изображения/A03.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Сетка музыкального контроллера')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='BEAT / PAD',font=('Arial',26,'bold'),bg='#e9eef5').pack(pady=12)\npads=tk.Frame(root,bg='#e9eef5');pads.pack(fill='both',expand=True,padx=24,pady=10)\nfor col in range(4): pads.columnconfigure(col,weight=1,uniform='p')\nfor row in range(3):\n    pads.rowconfigure(row,weight=1,uniform='p')\n    for col in range(4):\n        color='#acc9ee' if row==0 else '#b9dfcb' if row==1 else '#e9c2a4'\n        tk.Button(pads,text=str(row*4+col+1),bg=color).grid(row=row,column=col,sticky='nsew',padx=4,pady=4)\ntk.Label(root,text='Макет: звук не подключён',bg='#e9eef5').pack(pady=10)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/20/Изображения/A03.png"
+          },
+          {
+            "title": "A04. Исправление компоновки",
+            "body": "Исправь макет, в котором виджеты одного контейнера одновременно используют pack и grid: заголовок сверху, поля в отдельном Frame с grid, итог снизу. Проверь изменение размера. Стартовый фрагмент: `tk.Label(root,text=\"Профиль\").pack(); tk.Entry(root).grid(row=1,column=0)`.\n\n![Ожидаемый результат](Изображения/A04.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Исправление компоновки')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Профиль участника',font=('Arial',24,'bold'),bg='#e9eef5').pack(pady=24)\nform=tk.Frame(root,bg='white',padx=20,pady=20);form.pack(fill='x',padx=35);form.columnconfigure(1,weight=1)\ntk.Label(form,text='Имя',bg='white').grid(row=0,column=0,sticky='w');tk.Entry(form).grid(row=0,column=1,sticky='ew',padx=10)\ntk.Label(form,text='Роль',bg='white').grid(row=1,column=0,sticky='w',pady=12);tk.Entry(form).grid(row=1,column=1,sticky='ew',padx=10)\ntk.Label(root,text='Черновик профиля',bg='#e9eef5').pack(pady=20)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/20/Изображения/A04.png"
+          }
+        ],
+        "intro": "Python 3 с Tkinter (`python -m tkinter` для проверки). Распакуй ZIP решений и запусти соответствующий .py. Изображения в папке урока получены из настоящих окон программы. Tkinter — выбранная учебная технология, не подтверждённая библиотека курса. `global`, StringVar/IntVar, методы виджетов и проверка isdecimal() используются как небольшие предоставленные шаблоны, а не требования знать ООП или строки в полном объёме. Данные не сохраняются после закрытия.",
+        "assetsPath": "lesson-packs/block-04/20/extra-assets.zip",
+        "assetsLabel": "Скачать изображения"
+      },
+      "projects": [
+        {
+          "title": "Макет панели волонтёрского центра",
+          "body": "Спроектируй интерфейс с боковым меню, заголовком, двумя карточками показателей, секцией ближайшего события и строкой статуса. При расширении окна карточки растут. На этом уроке кнопки — макеты. Для сильных: добавь третью карточку без нарушения сетки.\n\n**Запуск:** `python main.py` из папки проекта. Python 3 с Tkinter.\n\n**Самопроверка:** проверь примеры и крайние случаи, описанные выше.\n\n![Результат](Результат.png)",
+          "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Волонтёрский центр')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\nside=tk.Frame(root,bg='#24344c',width=145);side.pack(side='left',fill='y');side.pack_propagate(False)\ntk.Label(side,text='ЦЕНТР',bg='#24344c',fg='white',font=('Arial',18,'bold')).pack(pady=25)\ntk.Button(side,text='Обзор').pack(fill='x',padx=12,pady=5)\ntk.Button(side,text='События').pack(fill='x',padx=12,pady=5)\nmain=tk.Frame(root,bg='#e9eef5');main.pack(side='right',fill='both',expand=True,padx=18,pady=18)\ntk.Label(main,text='Сегодня',font=('Arial',24,'bold'),bg='#e9eef5').pack(anchor='w')\nrow=tk.Frame(main,bg='#e9eef5');row.pack(fill='x',pady=15)\nfor i in range(2):\n    row.columnconfigure(i,weight=1,uniform='a')\n    text='18\\nЗаявок' if i==0 else '4\\nКоманды'\n    tk.Label(row,text=text,bg='white',font=('Arial',20),pady=18).grid(row=0,column=i,sticky='ew',padx=4)\ntk.Label(main,text='Ближайшее событие\\nСбор книг • 17:00',bg='white',font=('Arial',16),pady=20).pack(fill='x')\ntk.Label(main,text='Демонстрационные данные',bg='#e9eef5').pack(anchor='w',pady=10)\nroot.mainloop()\n",
+          "taskPath": "lesson-packs/block-04/20/project-1/Задание.md",
+          "previewPath": "lesson-packs/block-04/20/project-1/Результат.png",
+          "projectPath": "lesson-packs/block-04/20/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-21": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-04/21/tasks.md",
+        "solutionPath": "lesson-packs/block-04/21/tasks-solutions.zip",
+        "exercises": [
+          {
+            "title": "P01. Счётчик посетителей",
+            "body": "Создай счётчик от 0 до 20 с кнопками Вход, Выход, Сброс. Не выходи за границы. Показывай занятость и свободные места. Пример: два входа и выход → 1.\n\n![Ожидаемый результат](Изображения/P01.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Счётчик посетителей')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Счётчик посетителей',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\nn=0\nresult=tk.Label(body,font=('Arial',26),bg='white');result.pack(pady=18)\ndef update(): result.config(text=str(n)+' / 20 занято')\ndef enter():\n    global n\n    n=min(20,n+1);update()\ndef leave():\n    global n\n    n=max(0,n-1);update()\ndef reset():\n    global n\n    n=0;update()\nupdate()\na=tk.Button(body,text='Вход',command=enter);a.pack(fill='x',pady=4)\nb=tk.Button(body,text='Выход',command=leave);b.pack(fill='x',pady=4)\nc=tk.Button(body,text='Сброс',command=reset);c.pack(fill='x',pady=4)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/21/Изображения/P01.png"
+          },
+          {
+            "title": "P02. Переключатель режима чтения",
+            "body": "Создай кнопки День и Ночь, меняющие цвет области чтения и текста. Текст должен оставаться читаемым. Начальный режим — День.\n\n![Ожидаемый результат](Изображения/P02.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Переключатель режима чтения')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Переключатель режима чтения',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\npage=tk.Label(body,text='Глава 01\\n\\nСеверный ветер стих.\\nНа горизонте появился свет.',font=('Arial',18),bg='#ffffff',fg='#24344c',pady=28);page.pack(fill='both',expand=True)\ndef day(): page.config(bg='white',fg='#24344c')\ndef night(): page.config(bg='#24344c',fg='white')\na=tk.Button(body,text='День',command=day);a.pack(side='left',expand=True,pady=8)\nb=tk.Button(body,text='Ночь',command=night);b.pack(side='right',expand=True,pady=8)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/21/Изображения/P02.png"
+          },
+          {
+            "title": "P03. Тариф печати",
+            "body": "Введи число страниц 1–999; кнопки Ч/б и Цвет рассчитывают 4 и 12 рублей за страницу. Для недопустимого ввода выведи сообщение, не завершая программу. Пример 10 → 40 или 120.\n\n![Ожидаемый результат](Изображения/P03.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Тариф печати')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Тариф печати',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\ntk.Label(body,text='Количество страниц',bg='white').pack(anchor='w')\nentry=tk.Entry(body,font=('Arial',18));entry.insert(0,'10');entry.pack(fill='x',pady=8)\nresult=tk.Label(body,text='Выбери режим',bg='white',font=('Arial',20));result.pack(pady=15)\ndef calc(price):\n    text=entry.get()\n    if not text.isdecimal() or len(text)>3 or int(text)==0:\n        result.config(text='Введите 1–999');return\n    result.config(text=str(int(text)*price)+' ₽')\ndef mono(): calc(4)\ndef color(): calc(12)\na=tk.Button(body,text='Ч/б',command=mono);a.pack(fill='x',pady=4)\nb=tk.Button(body,text='Цвет',command=color);b.pack(fill='x',pady=4)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/21/Изображения/P03.png"
+          },
+          {
+            "title": "P04. Пульт яркости",
+            "body": "Кнопки − и + меняют яркость на 10% в пределах 0–100; кнопка Авто устанавливает 50. Отображай числовой результат и полоску яркости.\n\n![Ожидаемый результат](Изображения/P04.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Пульт яркости')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Пульт яркости',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\nlevel=50\nresult=tk.Label(body,bg='white',font=('Arial',24));result.pack(pady=12)\ncanvas=tk.Canvas(body,width=400,height=45,bg='white',highlightthickness=0);canvas.pack()\ndef update():\n    result.config(text=str(level)+'%');canvas.delete('all');canvas.create_rectangle(0,0,400,45,fill='#dce4ef',outline='');canvas.create_rectangle(0,0,4*level,45,fill='#355d80',outline='')\ndef up():\n    global level\n    level=min(100,level+10);update()\ndef down():\n    global level\n    level=max(0,level-10);update()\ndef auto():\n    global level\n    level=50;update()\nupdate()\na=tk.Button(body,text='+',command=up);a.pack(side='left',expand=True)\nb=tk.Button(body,text='−',command=down);b.pack(side='left',expand=True)\nc=tk.Button(body,text='Авто',command=auto);c.pack(side='left',expand=True)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/21/Изображения/P04.png"
+          },
+          {
+            "title": "P05. Карточки для запоминания",
+            "body": "Покажи одну из трёх карточек (RAM, CPU, SSD). Ответ открывается кнопкой, Следующая переключает карточку и скрывает ответ. После третьей возвращайся к первой.\n\n![Ожидаемый результат](Изображения/P05.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Карточки для запоминания')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Карточки для запоминания',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\nindex=0\nquestion=tk.Label(body,font=('Arial',30,'bold'),bg='white');question.pack(pady=20)\nanswer=tk.Label(body,text='Ответ скрыт',bg='white',font=('Arial',16));answer.pack(pady=15)\ndef show():\n    if index==0: question.config(text='RAM')\n    elif index==1: question.config(text='CPU')\n    else: question.config(text='SSD')\n    answer.config(text='Ответ скрыт')\ndef reveal():\n    if index==0: answer.config(text='Оперативная память')\n    elif index==1: answer.config(text='Центральный процессор')\n    else: answer.config(text='Твердотельный накопитель')\ndef next_card():\n    global index\n    index=(index+1)%3;show()\nshow()\na=tk.Button(body,text='Показать ответ',command=reveal);a.pack(fill='x',pady=4)\nb=tk.Button(body,text='Следующая',command=next_card);b.pack(fill='x',pady=4)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/21/Изображения/P05.png"
+          },
+          {
+            "title": "P06. Редактор бейджа",
+            "body": "Введи вымышленное имя, выбери роль одной из двух кнопок. Обновляй карточку только при непустом имени, ограничь длину 20 символами. Кнопка Очистить сбрасывает карточку.\n\n![Ожидаемый результат](Изображения/P06.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Редактор бейджа')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Редактор бейджа',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\nentry=tk.Entry(body,font=('Arial',18));entry.pack(fill='x',pady=8);entry.insert(0,'Алекс')\nresult=tk.Label(body,text='БЕЙДЖ',font=('Arial',22,'bold'),bg='#d6eedc',pady=24);result.pack(fill='x',pady=8)\ndef badge(role):\n    name=entry.get().strip()\n    if 1<=len(name)<=20: result.config(text=name+' / '+role)\n    else: result.config(text='Имя: 1–20 символов')\ndef guest(): badge('Гость')\ndef team(): badge('Команда')\ndef reset(): entry.delete(0,'end');result.config(text='БЕЙДЖ')\na=tk.Button(body,text='Гость',command=guest);a.pack(fill='x',pady=3)\nb=tk.Button(body,text='Команда',command=team);b.pack(fill='x',pady=3)\nc=tk.Button(body,text='Очистить',command=reset);c.pack(fill='x',pady=3)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/21/Изображения/P06.png"
+          },
+          {
+            "title": "P07. Табло матча",
+            "body": "Создай табло двух команд. Кнопки начисляют очко каждой команде; после 5 очков объяви победителя и отключи обе кнопки до сброса.\n\n![Ожидаемый результат](Изображения/P07.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Табло матча')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Табло матча',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\nx=0;y=0\nresult=tk.Label(body,font=('Arial',32,'bold'),bg='white');result.pack(pady=20)\nstatus=tk.Label(body,bg='white',font=('Arial',16));status.pack(pady=10)\ndef update():\n    result.config(text=str(x)+' : '+str(y))\n    if x==5 or y==5:\n        status.config(text='Победа A' if x==5 else 'Победа B');a.config(state='disabled');b.config(state='disabled')\n    else: status.config(text='Матч идёт');a.config(state='normal');b.config(state='normal')\ndef left():\n    global x\n    x+=1;update()\ndef right():\n    global y\n    y+=1;update()\ndef reset():\n    global x,y\n    x=0;y=0;update()\na=tk.Button(body,text='+ A',command=left);a.pack(side='left',expand=True)\nb=tk.Button(body,text='+ B',command=right);b.pack(side='left',expand=True)\nc=tk.Button(body,text='Новый матч',command=reset);c.pack(side='left',expand=True)\nupdate()\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/21/Изображения/P07.png"
+          },
+          {
+            "title": "P08. Проверка комплекта",
+            "body": "Три кнопки переключают наличие кабеля, адаптера и чехла. Отображай состояние каждой позиции, число готовых позиций и сообщение Готово только при 3/3.\n\n![Ожидаемый результат](Изображения/P08.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Проверка комплекта')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Проверка комплекта',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\nx=0;y=0;z=0\nresult=tk.Label(body,font=('Arial',20),bg='white');result.pack(pady=15)\ndef update():\n    a.config(text='Кабель: '+('есть' if x else 'нет'));b.config(text='Адаптер: '+('есть' if y else 'нет'));c.config(text='Чехол: '+('есть' if z else 'нет'))\n    result.config(text=str(x+y+z)+'/3 '+('Готово' if x+y+z==3 else 'Собираем'))\ndef first():\n    global x\n    x=1-x;update()\ndef second():\n    global y\n    y=1-y;update()\ndef third():\n    global z\n    z=1-z;update()\na=tk.Button(body,command=first);a.pack(fill='x',pady=5)\nb=tk.Button(body,command=second);b.pack(fill='x',pady=5)\nc=tk.Button(body,command=third);c.pack(fill='x',pady=5)\nupdate()\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/21/Изображения/P08.png"
+          }
+        ],
+        "intro": "Python 3 с Tkinter (`python -m tkinter` для проверки). Распакуй ZIP решений и запусти соответствующий .py. Изображения в папке урока получены из настоящих окон программы. Tkinter — выбранная учебная технология, не подтверждённая библиотека курса. `global`, StringVar/IntVar, методы виджетов и проверка isdecimal() используются как небольшие предоставленные шаблоны, а не требования знать ООП или строки в полном объёме. Данные не сохраняются после закрытия.",
+        "assetsPath": "lesson-packs/block-04/21/tasks-assets.zip",
+        "assetsLabel": "Скачать изображения"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-04/21/extra.md",
+        "solutionPath": "lesson-packs/block-04/21/extra-solutions.zip",
+        "exercises": [
+          {
+            "title": "A01. Дозатор смеси",
+            "body": "Смоделируй смешивание двух компонентов: кнопки добавляют A по 10 мл и B по 5 мл. Общий объём не более 60 мл. Показывай долю A в процентах и запрет переполнения; сброс очищает сосуд.\n\n![Ожидаемый результат](Изображения/A01.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Дозатор смеси')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Дозатор смеси',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\nx=0;y=0\nresult=tk.Label(body,font=('Arial',20),bg='white');result.pack(pady=12)\nstatus=tk.Label(body,bg='white');status.pack()\ndef update():\n    percent=0 if x+y==0 else round(100*x/(x+y))\n    result.config(text=str(x+y)+' / 60 мл • A '+str(percent)+'%')\ndef add_a():\n    global x\n    if x+y+10<=60: x+=10;status.config(text='Добавлено A')\n    else: status.config(text='Нет места')\n    update()\ndef add_b():\n    global y\n    if x+y+5<=60: y+=5;status.config(text='Добавлено B')\n    else: status.config(text='Нет места')\n    update()\ndef reset():\n    global x,y\n    x=0;y=0;status.config(text='');update()\na=tk.Button(body,text='+10 мл A',command=add_a);a.pack(fill='x',pady=5)\nb=tk.Button(body,text='+5 мл B',command=add_b);b.pack(fill='x',pady=5)\nc=tk.Button(body,text='Сброс',command=reset);c.pack(fill='x',pady=5)\nupdate()\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/21/Изображения/A01.png"
+          },
+          {
+            "title": "A02. Одношаговая отмена",
+            "body": "Создай редактор числового параметра 0–100, шаг 5. Каждая успешная правка запоминает предыдущее значение. Отмена возвращает его один раз и отключается до новой правки; неуспешная правка не стирает историю.\n\n![Ожидаемый результат](Изображения/A02.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Одношаговая отмена')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Одношаговая отмена',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\nn=50;previous=50;can_undo=False\nresult=tk.Label(body,font=('Arial',30),bg='white');result.pack(pady=18)\ndef update():\n    result.config(text=str(n));c.config(state='normal' if can_undo else 'disabled')\ndef change(delta):\n    global n,previous,can_undo\n    if 0<=n+delta<=100:\n        previous=n;n+=delta;can_undo=True\n    update()\ndef plus(): change(5)\ndef minus(): change(-5)\ndef undo():\n    global n,can_undo\n    if can_undo: n=previous;can_undo=False\n    update()\na=tk.Button(body,text='+5',command=plus);a.pack(fill='x',pady=4)\nb=tk.Button(body,text='−5',command=minus);b.pack(fill='x',pady=4)\nc=tk.Button(body,text='Отменить',command=undo);c.pack(fill='x',pady=4)\nupdate()\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/21/Изображения/A02.png"
+          },
+          {
+            "title": "A03. Двухэтапное подтверждение",
+            "body": "Смоделируй безопасное удаление вымышленного черновика только в памяти. Первый клик открывает подтверждение; Отмена возвращает состояние; повторный клик подтверждает; после удаления кнопка отключена. Восстановить создаёт черновик заново.\n\n![Ожидаемый результат](Изображения/A03.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Двухэтапное подтверждение')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Двухэтапное подтверждение',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\nstate=0\nresult=tk.Label(body,font=('Arial',22),bg='white');result.pack(pady=22)\ndef update():\n    if state==0: result.config(text='Черновик существует');a.config(text='Удалить',state='normal');b.config(state='disabled')\n    elif state==1: result.config(text='Подтвердить удаление?');a.config(text='Подтвердить');b.config(state='normal')\n    else: result.config(text='Черновик удалён');a.config(state='disabled');b.config(state='disabled')\ndef remove():\n    global state\n    state=min(2,state+1);update()\ndef cancel():\n    global state\n    state=0;update()\na=tk.Button(body,command=remove);a.pack(fill='x',pady=4)\nb=tk.Button(body,text='Отмена',command=cancel);b.pack(fill='x',pady=4)\nc=tk.Button(body,text='Восстановить',command=cancel);c.pack(fill='x',pady=4)\nupdate()\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/21/Изображения/A03.png"
+          },
+          {
+            "title": "A04. Логическая панель питания",
+            "body": "Три переключателя моделируют сеть, резерв и разрешение запуска. Устройство работает, если разрешение включено и есть хотя бы один источник. Показывай источник (сеть приоритетнее резерва), иначе причину остановки.\n\n![Ожидаемый результат](Изображения/A04.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Логическая панель питания')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Логическая панель питания',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\nx=False;y=False;z=False\nresult=tk.Label(body,font=('Arial',20),bg='white');result.pack(pady=20)\ndef update():\n    a.config(text='Сеть: '+str(x));b.config(text='Резерв: '+str(y));c.config(text='Разрешение: '+str(z))\n    if not z: result.config(text='Запуск запрещён')\n    elif x: result.config(text='Работает от сети')\n    elif y: result.config(text='Работает от резерва')\n    else: result.config(text='Нет питания')\ndef first():\n    global x\n    x=not x;update()\ndef second():\n    global y\n    y=not y;update()\ndef third():\n    global z\n    z=not z;update()\na=tk.Button(body,command=first);a.pack(fill='x',pady=5)\nb=tk.Button(body,command=second);b.pack(fill='x',pady=5)\nc=tk.Button(body,command=third);c.pack(fill='x',pady=5)\nupdate()\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/21/Изображения/A04.png"
+          }
+        ],
+        "intro": "Python 3 с Tkinter (`python -m tkinter` для проверки). Распакуй ZIP решений и запусти соответствующий .py. Изображения в папке урока получены из настоящих окон программы. Tkinter — выбранная учебная технология, не подтверждённая библиотека курса. `global`, StringVar/IntVar, методы виджетов и проверка isdecimal() используются как небольшие предоставленные шаблоны, а не требования знать ООП или строки в полном объёме. Данные не сохраняются после закрытия.",
+        "assetsPath": "lesson-packs/block-04/21/extra-assets.zip",
+        "assetsLabel": "Скачать изображения"
+      },
+      "projects": [
+        {
+          "title": "Планировщик стенда",
+          "body": "Создай приложение для организации выставочного стенда: 12 мест, отдельный учёт макетов и постеров. Кнопки добавляют и удаляют оба вида работ, не допускают отрицательных значений или переполнения. Стоимость материалов: макет 80, постер 30. Покажи свободные места, итоговую стоимость и статус готовности (12 мест заняты). Сброс очищает план. Для сильных: добавь ограничение бюджета и отдельный статус.\n\n**Запуск:** `python main.py` из папки проекта. Python 3 с Tkinter.\n\n**Самопроверка:** проверь примеры и крайние случаи, описанные выше.\n\n![Результат](Результат.png)",
+          "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Планировщик стенда')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Планировщик стенда',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\nmodels=0;posters=0\nresult=tk.Label(body,font=('Arial',19),bg='white');result.pack(pady=12)\nstatus=tk.Label(body,bg='white');status.pack()\ndef update():\n    result.config(text='Свободно: '+str(12-models-posters)+' / 12\\nМакеты: '+str(models)+' • Постеры: '+str(posters)+'\\nМатериалы: '+str(models*80+posters*30)+' ₽')\n    status.config(text='Стенд готов' if models+posters==12 else 'Планирование')\ndef add_model():\n    global models\n    if models+posters<12: models+=1\n    update()\ndef add_poster():\n    global posters\n    if models+posters<12: posters+=1\n    update()\ndef remove_model():\n    global models\n    models=max(0,models-1);update()\ndef remove_poster():\n    global posters\n    posters=max(0,posters-1);update()\ndef reset():\n    global models,posters\n    models=0;posters=0;update()\nbar=tk.Frame(body,bg='white');bar.pack(pady=12)\na=tk.Button(bar,text='+ Макет',command=add_model);a.grid(row=0,column=0,padx=5,pady=4)\nb=tk.Button(bar,text='+ Постер',command=add_poster);b.grid(row=0,column=1,padx=5,pady=4)\nc=tk.Button(bar,text='− Макет',command=remove_model);c.grid(row=1,column=0,padx=5,pady=4)\nd=tk.Button(bar,text='− Постер',command=remove_poster);d.grid(row=1,column=1,padx=5,pady=4)\ne=tk.Button(body,text='Очистить план',command=reset);e.pack()\nupdate()\nroot.mainloop()\n",
+          "taskPath": "lesson-packs/block-04/21/project-1/Задание.md",
+          "previewPath": "lesson-packs/block-04/21/project-1/Результат.png",
+          "projectPath": "lesson-packs/block-04/21/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-22": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-04/22/tasks.md",
+        "solutionPath": "lesson-packs/block-04/22/tasks-solutions.zip",
+        "exercises": [
+          {
+            "title": "P01. Проверка дедлайна",
+            "body": "Введи оставшиеся дни 0–99 и число задач 0–99. Кнопка Рассчитать показывает минимум задач в день с округлением вверх. При 0 дней и ненулевом числе задач сообщи, что срок истёк; нулевые задачи — всё готово.\n\n![Ожидаемый результат](Изображения/P01.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Проверка дедлайна')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Проверка дедлайна',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\ntk.Label(body,text='Дни / задачи (0–99)',bg='white').pack(anchor='w')\ndays=tk.Entry(body);days.insert(0,'3');days.pack(fill='x',pady=4)\ntasks=tk.Entry(body);tasks.insert(0,'10');tasks.pack(fill='x',pady=4)\nresult=tk.Label(body,font=('Arial',20),bg='white');result.pack(pady=20)\ndef calc():\n    d=days.get();t=tasks.get()\n    if not d.isdecimal() or not t.isdecimal() or len(d)>2 or len(t)>2: result.config(text='Введи 0–99');return\n    d=int(d);t=int(t)\n    if t==0: result.config(text='Всё готово')\n    elif d==0: result.config(text='Срок истёк')\n    else: result.config(text=str((t+d-1)//d)+' задач в день')\na=tk.Button(body,text='Рассчитать',command=calc);a.pack(fill='x')\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/22/Изображения/P01.png"
+          },
+          {
+            "title": "P02. Проверка настроек перед запуском",
+            "body": "Три флажка: звук, экран, управление. Кнопка проверки показывает число выполненных проверок и разрешение запуска только если все три отмечены.\n\n![Ожидаемый результат](Изображения/P02.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Проверка настроек перед запуском')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Проверка настроек перед запуском',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\nx=tk.IntVar();y=tk.IntVar();z=tk.IntVar()\ntk.Checkbutton(body,text='Звук проверен',variable=x,bg='white').pack(anchor='w',pady=6)\ntk.Checkbutton(body,text='Экран проверен',variable=y,bg='white').pack(anchor='w',pady=6)\ntk.Checkbutton(body,text='Управление проверено',variable=z,bg='white').pack(anchor='w',pady=6)\nresult=tk.Label(body,font=('Arial',18),bg='white');result.pack(pady=18)\ndef check():\n    n=x.get()+y.get()+z.get();result.config(text=str(n)+'/3 — '+('Можно запускать' if n==3 else 'Не готово'))\na=tk.Button(body,text='Проверить',command=check);a.pack(fill='x')\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/22/Изображения/P02.png"
+          }
+        ],
+        "intro": "Python 3 с Tkinter (`python -m tkinter` для проверки). Распакуй ZIP решений и запусти соответствующий .py. Изображения в папке урока получены из настоящих окон программы. Tkinter — выбранная учебная технология, не подтверждённая библиотека курса. `global`, StringVar/IntVar, методы виджетов и проверка isdecimal() используются как небольшие предоставленные шаблоны, а не требования знать ООП или строки в полном объёме. Данные не сохраняются после закрытия.",
+        "assetsPath": "lesson-packs/block-04/22/tasks-assets.zip",
+        "assetsLabel": "Скачать изображения"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-04/22/extra.md",
+        "solutionPath": "lesson-packs/block-04/22/extra-solutions.zip",
+        "exercises": [
+          {
+            "title": "A01. Проверка непротиворечивости бюджета",
+            "body": "Сделай форму: лимит и две статьи расхода (целые 0–9999). Рассчитай остаток; при перерасходе укажи его размер, при точном попадании — нулевой остаток. Кнопка сброса возвращает исходные значения. Сформулируй минимум четыре граничных теста.\n\n![Ожидаемый результат](Изображения/A01.png)",
+            "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Проверка непротиворечивости бюджета')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Проверка непротиворечивости бюджета',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\ntk.Label(body,text='Лимит / оборудование / материалы',bg='white').pack(anchor='w')\na1=tk.Entry(body);a1.insert(0,'1000');a1.pack(fill='x',pady=3)\na2=tk.Entry(body);a2.insert(0,'400');a2.pack(fill='x',pady=3)\na3=tk.Entry(body);a3.insert(0,'300');a3.pack(fill='x',pady=3)\nresult=tk.Label(body,font=('Arial',18),bg='white');result.pack(pady=12)\ndef calc():\n    x=a1.get();y=a2.get();z=a3.get()\n    if not (x.isdecimal() and y.isdecimal() and z.isdecimal()) or max(len(x),len(y),len(z))>4: result.config(text='Введите 0–9999');return\n    rest=int(x)-int(y)-int(z)\n    result.config(text=('Остаток: '+str(rest)) if rest>=0 else ('Перерасход: '+str(-rest)))\ndef reset():\n    a1.delete(0,'end');a1.insert(0,'1000');a2.delete(0,'end');a2.insert(0,'400');a3.delete(0,'end');a3.insert(0,'300');calc()\na=tk.Button(body,text='Рассчитать',command=calc);a.pack(fill='x',pady=3)\nb=tk.Button(body,text='Сброс',command=reset);b.pack(fill='x',pady=3)\nroot.mainloop()\n",
+            "previewPath": "lesson-packs/block-04/22/Изображения/A01.png"
+          }
+        ],
+        "intro": "Python 3 с Tkinter (`python -m tkinter` для проверки). Распакуй ZIP решений и запусти соответствующий .py. Изображения в папке урока получены из настоящих окон программы. Tkinter — выбранная учебная технология, не подтверждённая библиотека курса. `global`, StringVar/IntVar, методы виджетов и проверка isdecimal() используются как небольшие предоставленные шаблоны, а не требования знать ООП или строки в полном объёме. Данные не сохраняются после закрытия.",
+        "assetsPath": "lesson-packs/block-04/22/extra-assets.zip",
+        "assetsLabel": "Скачать изображения"
+      },
+      "projects": [
+        {
+          "title": "Лаборатория контраста",
+          "body": "ТЗ: приложение для дизайнера, оценивающее контраст текста с фоном. Два поля принимают уровни серого 0–255 (0 — чёрный). Кнопка Проверить обновляет образец и вычисляет контраст по формуле WCAG: сначала нормализовать канал c=gray/255, затем L=c/12.92 при c<=0.04045, иначе ((c+0.055)/1.055)**2.4; отношение (max(L1,L2)+0.05)/(min(L1,L2)+0.05). Отобразить оценку: от 4.5 — подходит для обычного текста, иначе недостаточно. Кнопка Обмен меняет цвета местами. Некорректный ввод не меняет образец. Самостоятельно реализуй отдельную функцию яркости и функции обработки кнопок. Пример 0/255 → 21.00, 128/128 → 1.00. Для сильных: отдельная оценка крупного текста от 3:1 и кнопки готовых сочетаний.\n\n**Запуск:** `python main.py` из папки проекта. Python 3 с Tkinter.\n\n**Самопроверка:** проверь примеры и крайние случаи, описанные выше.\n\n![Результат](Результат.png)",
+          "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Лаборатория контраста')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Лаборатория контраста',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\ntk.Label(body,text='Текст / фон (0–255)',bg='white').pack(anchor='w')\nfg=tk.Entry(body);fg.insert(0,'30');fg.pack(fill='x',pady=3)\nbg=tk.Entry(body);bg.insert(0,'240');bg.pack(fill='x',pady=3)\nsample=tk.Label(body,text='Пример читаемого текста',font=('Arial',19),pady=16);sample.pack(fill='x',pady=8)\nresult=tk.Label(body,bg='white',font=('Arial',14));result.pack(pady=5)\ndef luminance(v):\n    c=v/255\n    if c<=0.04045: return c/12.92\n    return ((c+0.055)/1.055)**2.4\ndef valid(s): return s.isdecimal() and len(s)<=3 and int(s)<=255\ndef calc():\n    x=fg.get();y=bg.get()\n    if not valid(x) or not valid(y): result.config(text='Введи целые 0–255');return\n    x=int(x);y=int(y);l1=luminance(x);l2=luminance(y);ratio=(max(l1,l2)+.05)/(min(l1,l2)+.05)\n    sample.config(fg='#%02x%02x%02x'%(x,x,x),bg='#%02x%02x%02x'%(y,y,y))\n    result.config(text='%.2f : 1 — '%ratio+('Подходит' if ratio>=4.5 else 'Недостаточно'))\ndef swap():\n    x=fg.get();y=bg.get();fg.delete(0,'end');fg.insert(0,y);bg.delete(0,'end');bg.insert(0,x);calc()\nbar=tk.Frame(body,bg='white');bar.pack(pady=8)\na=tk.Button(bar,text='Проверить',command=calc);a.pack(side='left',padx=6)\nb=tk.Button(bar,text='Обмен',command=swap);b.pack(side='left',padx=6)\ncalc()\nroot.mainloop()\n",
+          "taskPath": "lesson-packs/block-04/22/project-1/Задание.md",
+          "previewPath": "lesson-packs/block-04/22/project-1/Результат.png",
+          "projectPath": "lesson-packs/block-04/22/project-1.zip"
+        },
+        {
+          "title": "Сборка светового узора",
+          "body": "ТЗ: интерактивный инструмент на Canvas. Пользователь выбирает один из трёх цветов, затем нажимает на поле 6×4 клеток; закрашивается только выбранная клетка. Кнопка Очистить убирает рисунок, но оставляет сетку; кнопка Ластик выбирает белый цвет. Клик по внешнему краю игнорируется. Не используй списки и сохранение в файл. Самостоятельно раздели выбор цвета, обработку координат и построение сетки. Для сильных: симметричный режим или ограничение палитры.\n\n**Запуск:** `python main.py` из папки проекта. Python 3 с Tkinter.\n\n**Самопроверка:** проверь примеры и крайние случаи, описанные выше.\n\n![Результат](Результат.png)",
+          "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Сборка светового узора')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Сборка светового узора',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\ncolor='#355d80'\nstatus=tk.Label(body,text='Синий',bg='white');status.pack()\ncanvas=tk.Canvas(body,width=360,height=240,bg='white',highlightthickness=0);canvas.pack(pady=8)\ndef grid():\n    canvas.delete('all')\n    for i in range(7): canvas.create_line(i*60,0,i*60,240,fill='#aab4c2')\n    for i in range(5): canvas.create_line(0,i*60,360,i*60,fill='#aab4c2')\ndef select(new,name):\n    global color\n    color=new;status.config(text=name)\ndef blue(): select('#355d80','Синий')\ndef green(): select('#597d70','Зелёный')\ndef orange(): select('#d99462','Оранжевый')\ndef erase(): select('white','Ластик')\ndef paint(event):\n    if 0<=event.x<360 and 0<=event.y<240:\n        x=event.x//60*60;y=event.y//60*60\n        tag='cell'+str(x)+'_'+str(y);canvas.delete(tag)\n        canvas.create_rectangle(x+1,y+1,x+59,y+59,fill=color,outline='',tags=tag)\ncanvas.bind('<Button-1>',paint)\nbar=tk.Frame(body,bg='white');bar.pack()\na=tk.Button(bar,text='Синий',command=blue);a.pack(side='left',padx=2)\nb=tk.Button(bar,text='Зелёный',command=green);b.pack(side='left',padx=2)\nc=tk.Button(bar,text='Оранжевый',command=orange);c.pack(side='left',padx=2)\nd=tk.Button(bar,text='Ластик',command=erase);d.pack(side='left',padx=2)\ne=tk.Button(bar,text='Очистить',command=grid);e.pack(side='left',padx=2)\ngrid()\nroot.mainloop()\n",
+          "taskPath": "lesson-packs/block-04/22/project-2/Задание.md",
+          "previewPath": "lesson-packs/block-04/22/project-2/Результат.png",
+          "projectPath": "lesson-packs/block-04/22/project-2.zip"
+        },
+        {
+          "title": "Симулятор аккумулятора",
+          "body": "ТЗ: симулятор заряда устройства. Начальный заряд 60%. Три режима потребляют за один условный час 5, 15, 30 процентов. Кнопка Зарядить прибавляет 20% (максимум 100). Кнопка Час применяет выбранный режим; при нуле отключается расход до зарядки. Показывай режим, заряд, прошедшие часы и предупреждение при 20% и ниже. Кнопка Новый день сбрасывает состояние. Пример: режим турбо, два часа → 0% и 2 часа. Для сильных: прогноз оставшихся часов для каждого режима.\n\n**Запуск:** `python main.py` из папки проекта. Python 3 с Tkinter.\n\n**Самопроверка:** проверь примеры и крайние случаи, описанные выше.\n\n![Результат](Результат.png)",
+          "solution": "import tkinter as tk\nroot = tk.Tk()\nroot.title('Симулятор аккумулятора')\nroot.geometry(\"700x500\")\nroot.configure(bg=\"#e9eef5\")\ntk.Label(root,text='Симулятор аккумулятора',font=('Arial',22,'bold'),wraplength=640,bg='#e9eef5',fg='#24344c').pack(pady=(22,12))\nbody=tk.Frame(root,bg='white',padx=24,pady=18);body.pack(fill='both',expand=True,padx=30,pady=(0,22))\ncharge=60;hours=0;rate=5\nresult=tk.Label(body,font=('Arial',19),bg='white');result.pack(pady=10)\ncanvas=tk.Canvas(body,width=400,height=30,bg='white',highlightthickness=0);canvas.pack(pady=8)\ndef update():\n    result.config(text='Заряд '+str(charge)+'% • Часы '+str(hours)+'\\nРасход '+str(rate)+'%/ч • '+('Разряжен' if charge==0 else 'Низкий заряд' if charge<=20 else 'Работает'))\n    canvas.delete('all');canvas.create_rectangle(0,0,400,30,fill='#dce4ef',outline='');canvas.create_rectangle(0,0,charge*4,30,fill='#c16c57' if charge<=20 else '#597d70',outline='')\n    d.config(state='disabled' if charge==0 else 'normal')\ndef eco():\n    global rate\n    rate=5;update()\ndef normal():\n    global rate\n    rate=15;update()\ndef turbo():\n    global rate\n    rate=30;update()\ndef tick():\n    global charge,hours\n    if charge>0: charge=max(0,charge-rate);hours+=1\n    update()\ndef recharge():\n    global charge\n    charge=min(100,charge+20);update()\ndef reset():\n    global charge,hours,rate\n    charge=60;hours=0;rate=5;update()\nbar=tk.Frame(body,bg='white');bar.pack(pady=8)\na=tk.Button(bar,text='Эко',command=eco);a.pack(side='left',padx=4)\nb=tk.Button(bar,text='Обычный',command=normal);b.pack(side='left',padx=4)\nc=tk.Button(bar,text='Турбо',command=turbo);c.pack(side='left',padx=4)\nd=tk.Button(body,text='Час',command=tick);d.pack(fill='x',pady=4)\ne=tk.Button(body,text='Зарядить',command=recharge);e.pack(fill='x',pady=4)\nf=tk.Button(body,text='Новый день',command=reset);f.pack(fill='x',pady=4)\nupdate()\nroot.mainloop()\n",
+          "taskPath": "lesson-packs/block-04/22/project-3/Задание.md",
+          "previewPath": "lesson-packs/block-04/22/project-3/Результат.png",
+          "projectPath": "lesson-packs/block-04/22/project-3.zip"
+        }
+      ]
+    }
+  }
+}
