@@ -123,7 +123,7 @@ for f in p.rglob('*'):
                 assert not forbidden(name) and PurePosixPath(name).name==name and '\\' not in name
                 assert name.endswith(('.py','.json','.md','.txt','.xml','.csv'))
                 check_text(name,z.read(name))
-                if name!='README.md': assert z.read(name)==f.with_name(name).read_bytes(),(f,name)
+                assert z.read(name)==f.with_name('instructions.md' if name=='README.md' else name).read_bytes(),(f,name)
             for item in f.parent.glob('*'):
                 if item.suffix in ('.txt','.csv','.json','.xml'): assert item.name in z.namelist()
     elif f.suffix not in ('.png','.wav','.mp4','.gif'):
