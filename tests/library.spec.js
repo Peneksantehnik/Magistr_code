@@ -8,7 +8,7 @@ const levels=['','Закрепление','Практика','Углублени
 const url=m=>'./#/material/python/'+m.slug
 const item=id=>items.find(m=>m.id.endsWith(id))
 const errors=[]
-test.beforeEach(({page})=>{
+test.beforeEach(async({page})=>{
   errors.length=0
   await page.route(sheet.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',
     body:'Курс,Урок,Раздел,Название,Ссылка на материал,Ссылка на решение'}))
