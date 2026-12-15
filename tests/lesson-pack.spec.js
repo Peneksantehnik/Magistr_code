@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 import config from '../src/sheet-config.json' with {type:'json'}
 
 const pack=JSON.parse(readFileSync('public-content/lesson-packs/block-01.json','utf8')).lessons
-const ids=['1','1-2','2','3','4']
+const ids=['1','2','3','4']
 const lesson=(id,section='tasks')=>'./#/course/python/lesson/python-lesson-'+id+'?section='+section
 const headers='Курс,Урок,Раздел,Название,Ссылка на материал,Ссылка на решение'
 const mock=(page,...rows)=>page.route(config.csv,r=>r.fulfill({
@@ -49,12 +49,11 @@ test('One expanded task at a time, phone layout, copy and download',async({page,
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
 })
 
-test('Projects and typing self-check; no extra Drive copies in the lesson',async({page})=>{
+test('Projects and no extra Drive copies in the lesson',async({page})=>{
   await mock(page,
     'Python,3,Задания,Практические задания,https://example.test/duplicate,',
     'Python,3,Задания,Ещё материал,https://example.test/separate,',
-    'Python,3,Проекты,Планировщик видеопамяти,https://example.test/duplicate-project,',
-    'Python,1.2,Ресурсы,Самопроверка,https://example.test/duplicate-check,'
+    'Python,3,Проекты,Планировщик видеопамяти,https://example.test/duplicate-project,'
   )
   await page.goto(lesson('3'))
   await expect(page.locator('.sheet-list').getByText('Ещё материал')).toBeVisible()
@@ -65,20 +64,18 @@ test('Projects and typing self-check; no extra Drive copies in the lesson',async
   await expect(project.locator('.markdown')).toContainText('1200')
   await expect(project.getByRole('link',{name:'Скачать проект'})).toHaveAttribute('href',pack['python-lesson-3'].projects[0].projectPath)
   await expect(page.locator('.sheet-list').getByText('Планировщик видеопамяти')).toHaveCount(0)
-  await page.goto(lesson('1-2'))
-  const check=page.locator('details').filter({has:page.locator('summary',{hasText:'Самопроверка'})})
-  await check.locator('summary').click()
-  await expect(check.getByRole('link',{name:'Скачать самопроверку'})).toHaveAttribute('href',pack['python-lesson-1-2'].check.path)
-  await expect(page.getByRole('link',{name:'Скачать решения'})).toHaveCount(0)
-  await expect(tabs(page).getByRole('link',{name:'Ресурсы',exact:true})).toHaveCount(0)
 })
 
-test('Typing examples retain literal comment markers inside code fences',async({page})=>{
-  await mock(page)
-  await page.goto(lesson('1-2','extra'))
-  const card=page.locator('details').filter({has:page.locator('summary',{hasText:'Переключение раскладок'})})
-  await card.locator('summary').click()
-  await expect(card.locator('pre code')).toHaveText('# Начало сцены\nprint("Start")\n# Конец сцены\nprint("End")\n')
+test('Removed lesson stays out of course, catalog and public downloads even with old Sheet rows',async({page,request})=>{
+  await mock(page,'Python,01.2,Задания,Упражнение слепой печати,https://example.test/removed,')
+  await page.goto('./#/course/python')
+  await expect(page.getByRole('link',{name:/Слепая печать/i})).toHaveCount(0)
+  await page.goto('./#/catalog?q='+encodeURIComponent('Упражнение слепой печати'))
+  await expect(page.locator('.sheet-card')).toHaveCount(0)
+  await page.goto(lesson('1-2'))
+  await expect(page.getByRole('heading',{name:'Страница не найдена'})).toBeVisible()
+  expect((await request.get('lesson-packs/block-01/1-2/tasks.md')).status()).toBe(404)
+  expect(pack['python-lesson-1-2']).toBeUndefined()
 })
 
 test('Missing lesson packs do not hide existing resources',async({page})=>{

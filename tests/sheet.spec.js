@@ -26,11 +26,13 @@ const lesson=id=>'./#/course/python/lesson/'+encodeURIComponent('python-lesson-'
 test('Parse a real-style CSV: UTF-8 BOM, escaped quotes, CRLF, newlines and invalid rows',()=>{
   expect(parseCSV('a,b\r\n"a""b","a\nb"')).toEqual([['a','b'],['a"b','a\nb']])
   const entries=sheetRows('\uFEFF'+csv,data('courses'),data('lessons'))
-  expect(entries).toHaveLength(7)
+  expect(entries).toHaveLength(6)
   expect(entries.map(x=>x.earliestLessonId)).toEqual([
-    ...Array(4).fill('python-lesson-9–10'),'python-lesson-1-2','python-lesson-12','python-lesson-9–10'
+    ...Array(4).fill('python-lesson-9–10'),'python-lesson-12','python-lesson-9–10'
   ])
-  expect(entries[5].sheet.solution).toBe('')
+  expect(entries[4].sheet.solution).toBe('')
+  const simulated=[...data('lessons'),{id:'decimal-fixture',courseId:'python',displayNumber:'1.2',title:'Тест составного номера'}]
+  expect(sheetRows([headers,rows[4]].join('\n'),data('courses'),simulated)[0].earliestLessonId).toBe('decimal-fixture')
   expect(sheetRows(headers,data('courses'),data('lessons'))).toEqual([])
   expect(()=>sheetRows('<html>not CSV</html>',data('courses'),data('lessons'))).toThrow()
 })
@@ -57,8 +59,6 @@ test('All sections, live refresh, existing catalog and mobile layout',async({pag
     await expect(list.getByText(title)).toBeVisible()
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
   }
-  await page.goto(lesson('1-2'))
-  await expect(list.getByText('Составной номер')).toBeVisible()
   await page.goto('./#/catalog?q='+encodeURIComponent('ночной проект'))
   await expect(page.locator('.sheet-card')).toHaveCount(1)
   body=headers
