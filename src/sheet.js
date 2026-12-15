@@ -13,6 +13,7 @@ export const folderUrl = (course,lesson) => {
   return id ? 'https://drive.google.com/drive/folders/'+id : ''
 }
 export const rootFolderUrl = 'https://drive.google.com/drive/folders/'+config.root
+export const findsName='Доп. материалы'
 const headers = ['Курс','Урок','Раздел','Название','Ссылка на материал','Ссылка на решение'].map(normalize)
 
 // CSV supports Google Sheets' quoted commas, escaped quotes, CRLF and line breaks in cells.
@@ -78,7 +79,8 @@ export function sheetRows(text,courses,lessons){
     if(matches.length!==1||!title||!lesson)continue
     const c=matches[0]
     const l=lessonFor(lesson,lessons.filter(l=>l.courseId===c.id))
-    const key=Object.keys(sections).find(k=>normalize(sections[k])===normalize(section))
+    const label=normalize(section)
+    const key=label===normalize(findsName)?'resources':Object.keys(sections).find(k=>normalize(sections[k])===label)
     const href=safeUrl(material)
     if(!l||!key||!href)continue
     const sourceKey=JSON.stringify([c.id,l.id,key,normalize(title),href])
@@ -86,7 +88,7 @@ export function sheetRows(text,courses,lessons){
     seen.add(sourceKey)
     items.push({courseId:c.id,lessonIds:[l.id],earliestLessonId:l.id,title,
       type:key==='projects'?'mini-project':key==='resources'?'external-guide':'exercise',
-      audience:key==='extra'?['strong']:[],categoryIds:[],tags:[sections[key]],prerequisites:[],
+      audience:key==='extra'?['strong']:[],categoryIds:[],tags:key==='resources'?[findsName,sections[key]]:[sections[key]],prerequisites:[],
       sheet:{section:key,href,solution:safeUrl(solution)}})
   }
   return items

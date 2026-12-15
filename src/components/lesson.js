@@ -1,5 +1,5 @@
 import {approved,db,lessonName,strong} from '../model.js'
-import {sections,editUrl,folderUrl,rootFolderUrl} from '../sheet.js'
+import {sections,findsName,editUrl,folderUrl,rootFolderUrl} from '../sheet.js'
 import {createLessonPack} from './lesson-pack.js'
 import {address,courseUrl,crumbs,download,esc,icon} from './ui.js'
 
@@ -15,6 +15,7 @@ export function sheetActions(m){
 
 function sectionOf(m){
   if(m.sheet)return m.sheet.section
+  if(['educational-game','trainer','simulation','interactive','external-guide'].includes(m.type))return 'resources'
   if(m.type==='mini-project'||m.type==='expandable-project')return 'projects'
   if(m.taskPath)return strong(m)?'extra':'tasks'
   return 'resources'
@@ -39,16 +40,23 @@ export function lessonPage(course,lesson,active){
     const rows=items.filter(m=>sectionOf(m)===key&&!pack?.hides(m))
     return {key,name,rows,pack}
   }).filter(({rows,pack})=>rows.length||pack?.html)
-  const current=groups.find(({key})=>key===active)||groups[0]
+  const practice=groups.filter(({key})=>key!=='resources')
+  const finds=groups.find(({key})=>key==='resources')
+  const tabs=[...(practice.length?[['practice','Практика']]:[]),...(finds?[['resources',findsName]]:[])]
+  const current=(active==='resources'&&finds)?'resources':practice.length?'practice':finds?'resources':null
+  const groupContent=({name,rows,pack})=>(pack?.html||'')+
+    (rows.length?`<ul class="panel sheet-list" aria-label="${esc(name)}">${rows.map(entry).join('')}</ul>`:'')
   const folder=folderUrl(course,lesson)
   return `${crumbs([[course.title,courseUrl(course)],[lessonName(lesson)]])}
     <h1>${esc(lessonName(lesson))}</h1>
     ${folder?`<div class="actions sheet-tools">${link(editUrl,'Добавить материал','FileText')}${link(folder,'Папка урока','FolderOpen')}</div>`:
       course.id==='python'?`<div class="actions sheet-tools">${link(editUrl,'Добавить материал','FileText')}${link(rootFolderUrl,'Google Диск','FolderOpen')}</div>`:''}
     ${db.sheetError?`<p class="sheet-notice" role="status">Не удалось загрузить Google Таблицу. Материалы сайта по-прежнему доступны. <button class="link" data-retry-sheet>Повторить</button></p>`:''}
-    ${current?`<nav class="tabs sheet-tabs" aria-label="Материалы урока">${groups.map(({key,name})=>
-      `<a href="${esc(lessonUrl(course,lesson,key))}" ${key===current.key?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
-      ${current.pack?.html||''}
-      ${current.rows.length?`<ul class="panel sheet-list" aria-label="${esc(current.name)}">${current.rows.map(entry).join('')}</ul>`:''}`:
+    ${current?`<nav class="tabs sheet-tabs" aria-label="Материалы урока">${tabs.map(([key,name])=>
+      `<a href="${esc(lessonUrl(course,lesson,key))}" ${key===current?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
+      ${current==='practice'?practice.map(group=>`<details class="practice-group panel" data-lesson-disclosure="group-${group.key}" ${group.key===active?'open':''}>
+        <summary><span>${esc(group.name)}</span>${icon('ChevronDown',18)}</summary>
+        <div class="practice-group-content">${groupContent(group)}</div>
+      </details>`).join(''):groupContent({...finds,name:findsName})}`:
       '<p class="sheet-notice">В этом уроке пока нет материалов.</p>'}`
 }

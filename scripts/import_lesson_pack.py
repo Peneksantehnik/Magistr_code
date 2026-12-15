@@ -7,11 +7,19 @@ import re
 import sys
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-SOURCES = {
+BLOCK_01 = {
     '01. Знакомство с Python': '1',
     '02. Переменные': '2',
     '03. Работа с целыми числами': '3',
     '04. Самостоятельная практика и отладка': '4',
+}
+
+BLOCK_02 = {
+    '05. Черепашья графика': ('5', '5'),
+    '06. Функции': ('6', '6'),
+    '07. Условия': ('7', '7'),
+    '08. Вложенные условия и логические операторы': ('8', '8'),
+    '09–10. Проект Текстовая игра': ('9–10','9-10'),
 }
 
 def md_parts(source):
@@ -56,31 +64,34 @@ def make_zip(entries):
             z.writestr(item,blob)
     return buf.getvalue()
 
-def import_pack(source):
+def import_pack(source, block_number):
     p=Path('public-content')
     pack_dir=p/'lesson-packs'
-    assert not pack_dir.exists(), 'Refusing to overwrite an existing pack directory'
-    pack_dir.mkdir()
+    block_key=f'block-{block_number:02d}'
+    assert not (pack_dir/f'{block_key}.json').exists(), 'Refusing to overwrite an existing pack'
+    assert not (pack_dir/block_key).exists(), 'Refusing to overwrite an existing asset directory'
+    pack_dir.mkdir(exist_ok=True)
     lessons={}
     def write(dest, content):
-        path=pack_dir/dest
+        path=pack_dir/block_key/dest
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes(content)
         return path.relative_to(p).as_posix()
+    sources={x:(y,y) for x,y in BLOCK_01.items()} if block_number==1 else BLOCK_02
     with ZipFile(source) as z:
         names=z.namelist()
         assert len(names)==len(set(names)) and z.testzip() is None
-        assert all(not PurePosixPath(n).is_absolute() and '..' not in PurePosixPath(n).parts and '\\' not in n for n in names)
-        for folder,key in SOURCES.items():
+        assert all(not PurePosixPath(n).is_absolute() and '..' not in PurePosixPath(n).parts and chr(92) not in n for n in names)
+        for folder,(key,slug) in sources.items():
             lesson_id=f'python-lesson-{key}'
             result={}
-            for group,title,sol_prefix in (
-                ('tasks','Практические задания','практических'),
-                ('extra','Дополнительные задания','дополнительных'),
+            for group,title,sol_prefix,image_prefix in (
+                ('tasks','Практические задания','практических','Практические'),
+                ('extra','Дополнительные задания','дополнительных','Дополнительные'),
             ):
                 part=z.read(f'{folder}/{title}.md')
                 exercises=md_parts(get_text(part))
-                entry={'taskTitle':title,'taskPath':write(f'block-01/{key}/{group}.md',part),'exercises':exercises}
+                entry={'taskTitle':title,'taskPath':write(f'{slug}/{group}.md',part),'exercises':exercises}
                 sol=f'{folder}/Решения {sol_prefix} заданий.zip'
                 if sol in names:
                     raw=z.read(sol)
@@ -88,31 +99,42 @@ def import_pack(source):
                         assert solution.testzip() is None
                         expected={f'{i:02d}.py' for i in range(1,len(exercises)+1)}
                         assert len(solution.namelist())==len(expected) and set(solution.namelist())==expected
-                    entry['solutionPath']=write(f'block-01/{key}/{group}-solutions.zip',raw)
+                        for i,exercise in enumerate(exercises,1):
+                            exercise['solution']=get_text(solution.read(f'{i:02d}.py'))
+                    entry['solutionPath']=write(f'{slug}/{group}-solutions.zip',raw)
+                for i,exercise in enumerate(exercises,1):
+                    img=f'{folder}/Изображения/{image_prefix} {i:02d}.png'
+                    if img in names:
+                        exercise['previewPath']=write(f'{slug}/{group}-{i:02d}.png',z.read(img))
                 result[group]=entry
             projects=[]
             for n in names:
-                if not n.startswith(f'{folder}/Проекты/') or not n.endswith('/Задание.md'): continue
+                if not n.startswith(f'{folder}/Проекты/') or not n.endswith(('/Задание.md','/Условие.md')): continue
                 raw=z.read(n)
                 title,body=strip_title(get_text(raw))
-                program=z.read(n.removesuffix('Задание.md')+'solution.py')
-                prefix=f'block-01/{key}/project-{len(projects)+1}'
+                project_root=n.rsplit('/',1)[0]
+                original_name='solution.py' if f'{project_root}/solution.py' in names else 'main.py'
+                program=z.read(f'{project_root}/{original_name}')
+                prefix=f'{slug}/project-{len(projects)+1}'
                 instructions=('# Как запустить\n\n1. Распакуйте архив.\n2. Откройте «Задание.md».\n'
                               '3. В терминале этой папки выполните `python solution.py`.\n'
                               '   На Windows, если команда не найдена, попробуйте `py solution.py`.\n')
-                bundle=make_zip({'Задание.md':raw,'solution.py':program,'README.md':instructions.encode()})
-                projects.append({'title':title,'body':body,'taskPath':write(prefix+'.md',raw),
-                                 'projectPath':write(prefix+'.zip',bundle)})
+                bundle_files={'Задание.md':raw,'solution.py':program,'README.md':instructions.encode()}
+                entry={'title':title,'body':body,'solution':get_text(program),'taskPath':write(prefix+'.md',raw)}
+                if f'{project_root}/Результат.png' in names:
+                    preview=z.read(f'{project_root}/Результат.png')
+                    bundle_files['Результат.png']=preview
+                    entry['previewPath']=write(prefix+'.png',preview)
+                entry['projectPath']=write(prefix+'.zip',make_zip(bundle_files))
+                projects.append(entry)
             if projects: result['projects']=projects
-            if f'{folder}/Самопроверка.md' in names:
-                raw=z.read(f'{folder}/Самопроверка.md')
-                title,body=strip_title(get_text(raw))
-                result['check']={'title':title,'body':body,'path':write(f'block-01/{key}/self-check.md',raw)}
             lessons[lesson_id]=result
     block={'lessons':lessons}
-    (pack_dir/'block-01.json').write_text(json.dumps(block,ensure_ascii=False,indent=2)+'\n','utf-8')
+    (pack_dir/f'{block_key}.json').write_text(json.dumps(block,ensure_ascii=False,indent=2)+'\n','utf-8')
     print('SHA-256 source:',hashlib.sha256(source.read_bytes()).hexdigest())
     print('Imported',len(lessons),'lessons,',sum(len(l[g]['exercises']) for l in lessons.values() for g in ('tasks','extra')),'exercises')
 
 if __name__=='__main__':
-    import_pack(Path(sys.argv[1]))
+    block=int(sys.argv[2]) if len(sys.argv)>2 else 1
+    assert block in (1,2), 'Choose block 1 or 2'
+    import_pack(Path(sys.argv[1]),block)

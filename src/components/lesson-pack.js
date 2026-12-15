@@ -1,4 +1,4 @@
-import {markdown} from './render.js'
+import {highlight,markdown} from './render.js'
 import {download,esc,icon} from './ui.js'
 
 const titleKey=value=>String(value??'').normalize('NFC').trim().toLowerCase().replace(/\.(?:md|zip)$/i,'')
@@ -20,22 +20,30 @@ export function createLessonPack(packs,id,section){
     ...(exerciseItems.length?[group.taskTitle??(section==='tasks'?'Практические задания':'Дополнительные задания')]:[]),
     ...projects.map(project=>project.title),...((check||(section==='resources'&&selfCheck))?[selfCheck.title]:[])
   ].map(titleKey))
-  const card=(item,key,controls,copy=false)=>`<details class="practice-card" name="lesson-pack-${esc(section)}" data-practice-key="${key}">
-    <summary><span>${esc(item.title)}</span>${icon('ChevronDown',17)}</summary>
-    <div class="practice-content">
-      <div class="markdown">${markdown(item.body)}</div>
-      ${controls||copy?`<div class="actions practice-actions">${controls}
-        ${copy?`<button class="btn" type="button" data-copy-exercise>${icon('Copy',16)}Скопировать условие</button><span class="practice-feedback" role="status"></span>`:''}</div>`:''}
-    </div>
-  </details>`
+  const card=(item,key,controls,showSolution=true)=>{
+    const solution=showSolution&&typeof item.solution==='string'&&item.solution.trim()?item.solution:null
+    const token=`${section}-${key}`
+    return `<details class="practice-card" name="lesson-pack-${esc(section)}" data-lesson-disclosure="card-${token}">
+      <summary><span>${esc(item.title)}</span>${icon('ChevronDown',17)}</summary>
+      <div class="practice-content">
+        <div class="markdown">${markdown(item.body)}</div>
+        ${localPath(item.previewPath)&&item.previewPath.endsWith('.png')?`<img class="practice-preview" loading="lazy" src="${esc(item.previewPath)}" alt="Пример результата: ${esc(item.title)}">`:''}
+        ${controls?`<div class="actions practice-actions">${controls}</div>`:''}
+        ${solution?`<details class="practice-answer" data-lesson-disclosure="answer-${token}">
+          <summary><span class="answer-show">Показать решение</span><span class="answer-hide">Скрыть решение</span>${icon('ChevronDown',16)}</summary>
+          <pre><code class="hljs language-python">${highlight(solution,'python')}</code></pre>
+        </details>`:''}
+      </div>
+    </details>`
+  }
 
   let html=''
   if(exerciseItems.length){
     const files=file(group.taskPath,'Скачать все задания')+file(group.solutionPath,'Скачать решения')
     html=`<section class="practice-pack panel" aria-label="${section==='tasks'?'Практические задания':'Дополнительные задания'}">
       ${files?`<div class="actions practice-downloads">${files}</div>`:''}
-      ${exerciseItems.map((item,index)=>card(item,index,'',true)).join('')}
-      ${check?card(check,'check',file(check.path,'Скачать самопроверку')):''}
+      ${exerciseItems.map((item,index)=>card(item,index,'')).join('')}
+      ${check?card(check,'check',file(check.path,'Скачать самопроверку'),false):''}
     </section>`
   }else if(projects.length){
     html=`<section class="practice-pack panel" aria-label="Мини-проекты">
@@ -43,20 +51,8 @@ export function createLessonPack(packs,id,section){
     </section>`
   }else if(check){
     html=`<section class="practice-pack panel" aria-label="Самопроверка">
-      ${card(check,0,file(check.path,'Скачать самопроверку'))}
+      ${card(check,0,file(check.path,'Скачать самопроверку'),false)}
     </section>`
   }
   return (html||titles.size)?{html,hides(item){return !!item.sheet&&titles.has(titleKey(item.title))}}:null
-}
-
-export async function copyExercise(button){
-  const content=button.closest('.practice-content')
-  const body=content.querySelector('.markdown')
-  const status=content.querySelector('.practice-feedback')
-  button.disabled=true
-  try{
-    await navigator.clipboard.writeText(body.innerText.trim())
-    status.textContent='Условие скопировано'
-  }catch{status.textContent='Не удалось скопировать. Выделите текст вручную.'}
-  finally{button.disabled=false}
 }

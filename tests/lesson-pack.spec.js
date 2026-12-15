@@ -3,49 +3,57 @@ import {readFileSync} from 'node:fs'
 import config from '../src/sheet-config.json' with {type:'json'}
 
 const pack=JSON.parse(readFileSync('public-content/lesson-packs/block-01.json','utf8')).lessons
-const ids=['1','2','3','4']
 const lesson=(id,section='tasks')=>'./#/course/python/lesson/python-lesson-'+id+'?section='+section
 const headers='Курс,Урок,Раздел,Название,Ссылка на материал,Ссылка на решение'
 const mock=(page,...rows)=>page.route(config.csv,r=>r.fulfill({
   headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:[headers,...rows].join('\n')
 }))
 const tabs=page=>page.getByRole('navigation',{name:'Материалы урока'})
+const disclosure=(page,key)=>page.locator(`[data-lesson-disclosure="group-${key}"]`)
 
-test('All first-block lessons keep the exercises and compact download controls',async({page})=>{
+test('Both blocks put all authored exercises and downloads in the intended lessons',async({page})=>{
   await mock(page)
-  for(const id of ids){
-    await page.goto(lesson(id))
-    const {tasks,extra,check}=pack['python-lesson-'+id]
+  const second=JSON.parse(readFileSync('public-content/lesson-packs/block-02.json','utf8')).lessons
+  for(const [lessonId,{tasks,extra,projects,check}] of Object.entries({...pack,...second})){
+    await page.goto(lesson(encodeURIComponent(lessonId.slice('python-lesson-'.length))))
     const group=page.getByRole('region',{name:'Практические задания'})
-    await expect(group.locator('summary')).toHaveCount(tasks.exercises.length+(check?1:0))
+    await expect(group.locator('.practice-card>summary')).toHaveCount(tasks.exercises.length+(check?1:0))
     await expect(group.getByRole('link',{name:'Скачать все задания'})).toHaveAttribute('href',tasks.taskPath)
     if(tasks.solutionPath)await expect(group.getByRole('link',{name:'Скачать решения'})).toHaveAttribute('href',tasks.solutionPath)
-    await tabs(page).getByRole('link',{name:'Доп. задания',exact:true}).click()
-    await expect(page.getByRole('region',{name:'Дополнительные задания'}).locator('summary')).toHaveCount(extra.exercises.length)
+    await expect(tabs(page).getByRole('link',{name:'Практика',exact:true})).toHaveAttribute('aria-current','page')
+    await disclosure(page,'extra').locator(':scope>summary').click()
+    await expect(page.getByRole('region',{name:'Дополнительные задания'}).locator('.practice-card>summary')).toHaveCount(extra.exercises.length)
+    await disclosure(page,'projects').locator(':scope>summary').click()
+    await expect(page.getByRole('region',{name:'Мини-проекты'}).locator('.practice-card>summary')).toHaveCount(projects.length)
   }
 })
 
-test('One expanded task at a time, phone layout, copy and download',async({page,context})=>{
+test('Collapsed groups, a single open task, Python solution and ZIP on a phone',async({page})=>{
   await mock(page)
-  await context.grantPermissions(['clipboard-read','clipboard-write'])
   await page.setViewportSize({width:360,height:800})
-  await page.goto(lesson('3'))
+  await page.goto(lesson('3','practice'))
+  await expect(page.locator('.practice-group[open]')).toHaveCount(0)
+  await disclosure(page,'tasks').locator(':scope>summary').click()
   const group=page.getByRole('region',{name:'Практические задания'})
-  const rows=group.locator('details')
-  await rows.nth(4).locator('summary').click()
+  const rows=group.locator('.practice-card')
   const opened=rows.nth(4)
+  await opened.locator(':scope>summary').click()
   await expect(opened.locator('.markdown')).toContainText('3 1')
   await expect(opened.locator('.markdown')).toBeVisible()
   await expect(rows.first().locator('.markdown')).toBeHidden()
-  await opened.getByRole('button',{name:'Скопировать условие'}).click()
-  await expect(opened.getByRole('status')).toHaveText('Условие скопировано')
-  await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toContain('Места пронумерованы')
-  await rows.first().locator('summary').click()
+  const answer=opened.locator('.practice-answer')
+  await expect(answer.locator('code')).toBeHidden()
+  await answer.locator(':scope>summary').click()
+  await expect(answer.locator('code')).toHaveText(pack['python-lesson-3'].tasks.exercises[4].solution)
+  await expect(answer.locator('code .hljs-built_in').first()).toBeVisible()
+  await answer.locator(':scope>summary').click()
+  await expect(answer.locator('code')).toBeHidden()
+  await rows.first().locator(':scope>summary').click()
   await expect(opened.locator('.markdown')).toBeHidden()
   await expect(rows.first().locator('.markdown')).toBeVisible()
-  const d=await Promise.all([page.waitForEvent('download'),group.getByRole('link',{name:'Скачать решения'}).click()])
+  const [download]=await Promise.all([page.waitForEvent('download'),group.getByRole('link',{name:'Скачать решения'}).click()])
   const filename=pack['python-lesson-3'].tasks.solutionPath
-  expect(readFileSync(await d[0].path()).equals(readFileSync('public-content/'+filename))).toBe(true)
+  expect(readFileSync(await download.path()).equals(readFileSync('public-content/'+filename))).toBe(true)
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
 })
 
@@ -58,10 +66,12 @@ test('Projects and no extra Drive copies in the lesson',async({page})=>{
   await page.goto(lesson('3'))
   await expect(page.locator('.sheet-list').getByText('Ещё материал')).toBeVisible()
   await expect(page.locator('.sheet-list').getByText('Практические задания')).toHaveCount(0)
-  await tabs(page).getByRole('link',{name:'Проекты',exact:true}).click()
+  await disclosure(page,'projects').locator(':scope>summary').click()
   const project=page.getByRole('region',{name:'Мини-проекты'})
-  await project.locator('summary',{hasText:'Планировщик видеопамяти'}).click()
+  await project.locator('.practice-card>summary',{hasText:'Планировщик видеопамяти'}).click()
   await expect(project.locator('.markdown')).toContainText('1200')
+  await project.locator('.practice-answer>summary').click()
+  await expect(project.locator('code.language-python')).toHaveText(pack['python-lesson-3'].projects[0].solution)
   await expect(project.getByRole('link',{name:'Скачать проект'})).toHaveAttribute('href',pack['python-lesson-3'].projects[0].projectPath)
   await expect(page.locator('.sheet-list').getByText('Планировщик видеопамяти')).toHaveCount(0)
 })
@@ -84,4 +94,42 @@ test('Missing lesson packs do not hide existing resources',async({page})=>{
   await page.goto(lesson('3'))
   await expect(page.locator('.sheet-list').getByText('Резервная ссылка')).toBeVisible()
   await expect(page.locator('.practice-pack')).toHaveCount(0)
+})
+
+test('Legacy section routes highlight the right tab, open only the requested group',async({page})=>{
+  await mock(page)
+  for(const key of ['tasks','extra','projects']){
+    await page.goto(lesson('3',key))
+    await expect(tabs(page).getByRole('link',{name:'Практика',exact:true})).toHaveAttribute('aria-current','page')
+    await expect(disclosure(page,key)).toHaveAttribute('open','')
+    await expect(page.locator('.practice-group[open]')).toHaveCount(1)
+  }
+  await page.goto(lesson('2','resources'))
+  await expect(tabs(page).getByRole('link',{name:'Доп. материалы',exact:true})).toHaveAttribute('aria-current','page')
+  await expect(page.locator('.practice-group')).toHaveCount(0)
+})
+
+test('Second-block Turtle preview renders as a real local image and code is optional',async({page})=>{
+  await mock(page)
+  await page.goto(lesson('5'))
+  const group=page.getByRole('region',{name:'Практические задания'})
+  const seeded=group.locator('.practice-card').filter({has:page.locator('img.practice-preview')})
+  await expect(seeded).not.toHaveCount(0)
+  const card=seeded.first()
+  await card.locator(':scope>summary').click()
+  const preview=card.getByRole('img',{name:/Пример результата/})
+  await expect(preview).toBeVisible()
+  await expect.poll(()=>preview.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true)
+  await expect(preview).toHaveAttribute('src',/^lesson-packs\/block-02\//)
+  await expect(card.locator('.practice-answer code')).toBeHidden()
+  await card.getByText('Показать решение',{exact:true}).click()
+  await expect(card.locator('.practice-answer code')).toBeVisible()
+})
+
+test('Unbundled worksheet rows do not acquire an inline solution',async({page})=>{
+  await mock(page,'Python,3,Задания,Внешний лист,https://example.test/task,https://example.test/answer')
+  await page.goto(lesson('3'))
+  const row=page.locator('.sheet-list li').filter({hasText:'Внешний лист'})
+  await expect(row.getByRole('link',{name:'Открыть решение'})).toHaveAttribute('href','https://example.test/answer')
+  await expect(row.getByText('Показать решение',{exact:true})).toHaveCount(0)
 })

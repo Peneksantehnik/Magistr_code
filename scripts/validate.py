@@ -125,10 +125,29 @@ if pack_dir.exists():
     def pack_program(name, data):
         check_text(name,data)
         tree=ast.parse(data.decode('utf-8-sig'))
+        allowed_turtle={'Turtle','goto','pencolor','penup','pendown','pensize','setup',
+                        'speed','bgcolor','hideturtle','done','circle','setheading','forward',
+                        'left','right','backward','color'}
+        allowed_calls={'int','float','type','input','print','abs','min','max','range','len'}
+        instance_calls={'goto','color','penup','pendown','hideturtle'}
         for node in ast.walk(tree):
-            assert not isinstance(node,(ast.Import,ast.ImportFrom,ast.Attribute)),name
+            assert not isinstance(node,ast.ImportFrom), name
+            if isinstance(node,ast.Import):
+                assert all((m.name,m.asname) in {('turtle','t'),('math',None),('random',None)} for m in node.names),name
+            if isinstance(node,ast.Attribute):
+                assert isinstance(node.value,ast.Name),name
+                root=node.value.id
+                assert (root=='t' and node.attr in allowed_turtle) or (root in ('a','b') and node.attr in instance_calls) or (root,node.attr) in {('math','sqrt'),('math','pi'),('random','randint')},name
             if isinstance(node,ast.Call):
-                assert isinstance(node.func,ast.Name) and node.func.id in {'int','float','type','input','print'},name
+                assert isinstance(node.func,ast.Attribute) or isinstance(node.func,ast.Name) and node.func.id in allowed_calls,name
+
+    def pack_preview(item):
+        if 'previewPath' in item:
+            preview=pack_file(item['previewPath'],'.png')
+            assert preview.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'),preview
+            pack_counts['previews']+=1
+            return preview
+        return None
 
     for manifest in sorted(pack_dir.glob('*.json')):
         public.add(manifest)
@@ -143,7 +162,10 @@ if pack_dir.exists():
                 assert set(group) in ({'taskTitle','taskPath','exercises'},{'taskTitle','taskPath','exercises','solutionPath'})
                 task=pack_file(group['taskPath'],'.md')
                 assert group['taskTitle'] in {'Практические задания','Дополнительные задания'}
-                assert group['exercises'] and group['exercises']==md_parts(task.read_text('utf-8-sig'))
+                assert group['exercises'] and [{k:v for k,v in x.items() if k in ('title','body')} for x in group['exercises']]==md_parts(task.read_text('utf-8-sig'))
+                for exercise in group['exercises']:
+                    assert set(exercise)<={'title','body','solution','previewPath'}
+                    pack_preview(exercise)
                 pack_counts['exercises']+=len(group['exercises'])
                 if 'solutionPath' in group:
                     f=pack_file(group['solutionPath'],'.zip')
@@ -151,9 +173,16 @@ if pack_dir.exists():
                     with ZipFile(f) as z:
                         unique(z.namelist())
                         assert z.testzip() is None and set(z.namelist())=={f'{i:02d}.py' for i in range(1,len(group['exercises'])+1)}
-                        for name in z.namelist(): pack_program(name,z.read(name))
+                        for i,exercise in enumerate(group['exercises'],1):
+                            name=f'{i:02d}.py'
+                            code=z.read(name)
+                            pack_program(name,code)
+                            assert exercise.get('solution')==code.decode('utf-8-sig'), name
+                else:
+                    assert not any('solution' in x for x in group['exercises'])
             for project in lesson_pack.get('projects',[]):
-                assert set(project)=={'title','body','taskPath','projectPath'}
+                assert set(project)-{'previewPath'}=={'title','body','taskPath','projectPath','solution'}
+                preview=pack_preview(project)
                 task=pack_file(project['taskPath'],'.md')
                 assert (project['title'],project['body'])==strip_title(task.read_text('utf-8-sig'))
                 f=pack_file(project['projectPath'],'.zip')
@@ -161,10 +190,15 @@ if pack_dir.exists():
                 pack_counts['projects']+=1
                 with ZipFile(f) as z:
                     unique(z.namelist())
-                    assert z.testzip() is None and set(z.namelist())=={'Задание.md','solution.py','README.md'}
+                    members={'Задание.md','solution.py','README.md'}
+                    if preview: members.add('Результат.png')
+                    assert z.testzip() is None and set(z.namelist())==members
+                    if preview: assert z.read('Результат.png')==preview.read_bytes()
                     assert z.read('Задание.md')==task.read_bytes()
                     check_text('README.md',z.read('README.md'))
-                    pack_program('solution.py',z.read('solution.py'))
+                    code=z.read('solution.py')
+                    pack_program('solution.py',code)
+                    assert project['solution']==code.decode('utf-8-sig')
             if 'check' in lesson_pack:
                 check=lesson_pack['check']
                 assert set(check)=={'title','body','path'}

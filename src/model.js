@@ -12,14 +12,16 @@ const norm = s=>s.toLowerCase().replaceAll('ё','е').trim()
 export const words = s=>norm(s).match(/[\p{L}\d+#]+/gu)||[]
 export const strong = m=>m.audience.includes('strong')
 export const lessonName = l=>[l.displayNumber,l.title].filter(Boolean).join(' · ')
-async function loadLessonPacks(){
+async function loadLessonPack(block){
   try{
-    const response=await fetch('lesson-packs/block-01.json',{signal:AbortSignal.timeout(2500)})
+    const response=await fetch('lesson-packs/'+block+'.json',{signal:AbortSignal.timeout(2500)})
     if(!response.ok)return {}
     const {lessons}=await response.json()
     return lessons&&typeof lessons==='object'&&!Array.isArray(lessons)?lessons:{}
   }catch{return {}}
 }
+const loadLessonPacks=async()=>Object.assign(Object.create(null),...await Promise.all(
+  ['block-01','block-02'].map(loadLessonPack)))
 export async function load(){
   const [[courses,lessons,categories,items],packs]=await Promise.all([Promise.all(['courses','lessons','categories','materials'].map(async name=>{
     const res=await fetch('data/'+name+'.json')
@@ -36,7 +38,7 @@ function indexData(sheetItems){
   const items=[...data.items,...sheetItems]
   Object.assign(db,{courses:courses.filter(c=>items.some(m=>m.courseId===c.id)||lessons.some(l=>l.courseId===c.id&&folderUrl(c,l))),items,
     course:index(courses),lesson:index(lessons),category:index(categories)})
-  db.lessonPages=lessons.sort(byOrder).filter(l=>folderUrl(db.course.get(l.courseId),l)||items.some(m=>m.lessonIds.includes(l.id)))
+  db.lessonPages=lessons.sort(byOrder).filter(l=>Object.hasOwn(db.lessonPacks,l.id)||folderUrl(db.course.get(l.courseId),l)||items.some(m=>m.lessonIds.includes(l.id)))
   for(const [name,field,rows] of [['lessons','lessonIds',lessons],['categories','categoryIds',categories]]){
     db[name]=rows.sort(byOrder).filter(row=>{
       row.count=items.filter(m=>m[field].includes(row.id)).length

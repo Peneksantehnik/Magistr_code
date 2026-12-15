@@ -31,6 +31,8 @@ test('Parse a real-style CSV: UTF-8 BOM, escaped quotes, CRLF, newlines and inva
     ...Array(4).fill('python-lesson-9–10'),'python-lesson-12','python-lesson-9–10'
   ])
   expect(entries[4].sheet.solution).toBe('')
+  const alias=sheetRows([headers,'Python,10,Доп. материалы,Новый раздел,https://example.test/alias,'].join('\n'),data('courses'),data('lessons'))
+  expect(alias[0].sheet.section).toBe('resources')
   const simulated=[...data('lessons'),{id:'decimal-fixture',courseId:'python',displayNumber:'1.2',title:'Тест составного номера'}]
   expect(sheetRows([headers,rows[4]].join('\n'),data('courses'),simulated)[0].earliestLessonId).toBe('decimal-fixture')
   expect(sheetRows(headers,data('courses'),data('lessons'))).toEqual([])
@@ -44,21 +46,25 @@ test('All sections, live refresh, existing catalog and mobile layout',async({pag
   await page.goto(lesson('9–10'))
   await expect(page.getByRole('heading',{level:1})).toContainText('9–10')
   const tabs=page.getByRole('navigation',{name:'Материалы урока'})
-  await expect(tabs.getByRole('link')).toHaveCount(4)
-  await expect(tabs.getByRole('link',{name:'Задания',exact:true})).toHaveAttribute('aria-current','page')
-  const list=page.locator('.sheet-list')
-  const first=list.getByRole('listitem').filter({hasText:'Игра, первая "версия"'})
+  await expect(tabs.getByRole('link')).toHaveCount(2)
+  await expect(tabs.getByRole('link',{name:'Практика',exact:true})).toHaveAttribute('aria-current','page')
+  const tasks=page.locator('[data-lesson-disclosure=group-tasks]')
+  await tasks.locator(':scope>summary').click()
+  const first=tasks.getByRole('listitem').filter({hasText:'Игра, первая "версия"'})
   await expect(first.getByRole('link',{name:'Открыть материал'})).toHaveAttribute('href','https://example.test/task')
   await expect(first.getByRole('link',{name:'Открыть решение'})).toHaveAttribute('href','https://example.test/answer')
-  await expect(list.getByText('<b>Текст без разметки</b>',{exact:true})).toBeVisible()
-  await expect(list.locator('b')).toHaveCount(0)
+  await expect(tasks.getByText('<b>Текст без разметки</b>',{exact:true})).toBeVisible()
+  await expect(tasks.locator('b')).toHaveCount(0)
   await expect(page.getByRole('link',{name:'Добавить материал'})).toHaveAttribute('href',config.edit)
   await expect(page.getByRole('link',{name:'Папка урока'})).toHaveAttribute('href','https://drive.google.com/drive/folders/'+config.folders.python['9-10'])
-  for(const [tab,title] of [['Доп. задания','Дополнительный материал'],['Проекты','Ночной проект'],['Ресурсы','Строка вторая']]){
-    await tabs.getByRole('link',{name:tab,exact:true}).click()
-    await expect(list.getByText(title)).toBeVisible()
+  for(const [key,title] of [['extra','Дополнительный материал'],['projects','Ночной проект']]){
+    const group=page.locator(`[data-lesson-disclosure=group-${key}]`)
+    await group.locator(':scope>summary').click()
+    await expect(group.getByText(title)).toBeVisible()
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
   }
+  await tabs.getByRole('link',{name:'Доп. материалы',exact:true}).click()
+  await expect(page.locator('.sheet-list').getByText('Строка вторая')).toBeVisible()
   await page.goto('./#/catalog?q='+encodeURIComponent('ночной проект'))
   await expect(page.locator('.sheet-card')).toHaveCount(1)
   body=headers
