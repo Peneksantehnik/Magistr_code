@@ -178,7 +178,7 @@ test('Block 05 shows shared exercise instructions, Python code and three project
   const card=group.locator('.practice-card[data-lesson-disclosure]').first()
   await card.locator(':scope>summary').click()
   await card.locator('.practice-answer>summary').click()
-  await expect(card.locator('code.language-python')).toContainText('def solve')
+  await expect(card.locator('.practice-answer code.language-python')).toContainText('def solve')
   await disclosure(page,'projects').locator(':scope>summary').click()
   const projects=page.getByRole('region',{name:'Мини-проекты'})
   const rows=projects.locator('.practice-card')
