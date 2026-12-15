@@ -1,0 +1,419 @@
+{
+  "lessons": {
+    "python-lesson-5": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-02/5/tasks.md",
+        "exercises": [
+          {
+            "title": "01. Сигнал связи",
+            "body": "Нарисуйте три отрезка, образующих ломаную: от (-120,0) до (-60,0), затем (0,90), затем (60,0). Цвет cyan, толщина 4; фон navy.",
+            "solution": "import turtle as t\nt.setup(640, 480)\nt.speed(0)\nt.bgcolor(\"navy\")\nt.penup()\nt.goto(-120, 0)\nt.pendown()\nt.pencolor('cyan')\nt.pensize(4)\nt.goto(-60, 0)\nt.goto(0, 90)\nt.goto(60, 0)\n\nt.hideturtle()\nt.done()\n",
+            "previewPath": "lesson-packs/block-02/5/tasks-01.png"
+          },
+          {
+            "title": "02. Орбиты",
+            "body": "На тёмном фоне нарисуйте три окружности с общим центром (0,0), радиусы 40, 80, 120. Используйте разные цвета.",
+            "solution": "import turtle as t\nt.setup(640, 480)\nt.speed(0)\nt.bgcolor(\"#172033\")\nt.penup()\nt.goto(0, -40)\nt.setheading(0)\nt.pendown()\nt.pencolor('gold')\nt.pensize(3)\nt.circle(40)\nt.penup()\nt.goto(0, -80)\nt.setheading(0)\nt.pendown()\nt.pencolor('cyan')\nt.pensize(3)\nt.circle(80)\nt.penup()\nt.goto(0, -120)\nt.setheading(0)\nt.pendown()\nt.pencolor('white')\nt.pensize(3)\nt.circle(120)\n\nt.hideturtle()\nt.done()\n",
+            "previewPath": "lesson-packs/block-02/5/tasks-02.png"
+          },
+          {
+            "title": "03. Пульс",
+            "body": "Постройте кардиограмму по точкам (-200,0), (-100,0), (-60,40), (-20,-90), (25,120), (65,0), (200,0). Зелёная линия на чёрном фоне.",
+            "solution": "import turtle as t\nt.setup(640, 480)\nt.speed(0)\nt.bgcolor(\"black\")\nt.penup()\nt.goto(-200, 0)\nt.pendown()\nt.pencolor('lime')\nt.pensize(4)\nt.goto(-100, 0)\nt.goto(-60, 40)\nt.goto(-20, -90)\nt.goto(25, 120)\nt.goto(65, 0)\nt.goto(200, 0)\n\nt.hideturtle()\nt.done()\n",
+            "previewPath": "lesson-packs/block-02/5/tasks-03.png"
+          },
+          {
+            "title": "04. Карта метро",
+            "body": "Нарисуйте две пересекающиеся линии маршрутов: горизонтальную от (-180,0) до (180,0) и вертикальную от (0,-150) до (0,150). На пересечении белое кольцо радиуса 12.",
+            "solution": "import turtle as t\nt.setup(640, 480)\nt.speed(0)\nt.bgcolor(\"#202020\")\nt.penup()\nt.goto(-180, 0)\nt.pendown()\nt.pencolor('orange')\nt.pensize(8)\nt.goto(180, 0)\nt.penup()\nt.goto(0, -150)\nt.pendown()\nt.pencolor('cyan')\nt.pensize(8)\nt.goto(0, 150)\nt.penup()\nt.goto(0, -12)\nt.setheading(0)\nt.pendown()\nt.pencolor('white')\nt.pensize(4)\nt.circle(12)\n\nt.hideturtle()\nt.done()\n",
+            "previewPath": "lesson-packs/block-02/5/tasks-04.png"
+          },
+          {
+            "title": "05. Луна над горами",
+            "body": "Составьте силуэт гор из ломаной по точкам (-240,-100),(-130,70),(-50,-40),(70,140),(220,-100). Луна — окружность радиуса 35 с центром (170,130).",
+            "solution": "import turtle as t\nt.setup(640, 480)\nt.speed(0)\nt.bgcolor(\"#14213d\")\nt.penup()\nt.goto(-240, -100)\nt.pendown()\nt.pencolor('lightblue')\nt.pensize(5)\nt.goto(-130, 70)\nt.goto(-50, -40)\nt.goto(70, 140)\nt.goto(220, -100)\nt.penup()\nt.goto(170, 95)\nt.setheading(0)\nt.pendown()\nt.pencolor('gold')\nt.pensize(3)\nt.circle(35)\n\nt.hideturtle()\nt.done()\n",
+            "previewPath": "lesson-packs/block-02/5/tasks-05.png"
+          },
+          {
+            "title": "06. Вентилятор",
+            "body": "Из начала координат проведите 12 лучей длиной 110, поворачивая на 30 градусов после каждого. Используйте простой for по образцу.",
+            "solution": "import turtle as t\nt.setup(640, 480)\nt.speed(0)\nt.bgcolor(\"black\")\nt.pencolor(\"cyan\")\nfor i in range(12):\n    t.forward(110)\n    t.backward(110)\n    t.right(30)\nt.hideturtle()\nt.done()\n",
+            "previewPath": "lesson-packs/block-02/5/tasks-06.png"
+          },
+          {
+            "title": "07. Звуковая дорожка",
+            "body": "Нарисуйте шесть вертикальных полос на расстоянии 45 пикселей. Начните в (-135,-60); высота полос 30, 70, 120, 90, 50, 20. Перемещайтесь с поднятым пером.",
+            "solution": "import turtle as t\nt.setup(640, 480)\nt.speed(0)\nt.bgcolor(\"#202030\")\nt.penup()\nt.goto(-135, -60)\nt.pendown()\nt.pencolor('hotpink')\nt.pensize(12)\nt.goto(-135, -30)\nt.penup()\nt.goto(-90, -60)\nt.pendown()\nt.pencolor('hotpink')\nt.pensize(12)\nt.goto(-90, 10)\nt.penup()\nt.goto(-45, -60)\nt.pendown()\nt.pencolor('hotpink')\nt.pensize(12)\nt.goto(-45, 60)\nt.penup()\nt.goto(0, -60)\nt.pendown()\nt.pencolor('hotpink')\nt.pensize(12)\nt.goto(0, 30)\nt.penup()\nt.goto(45, -60)\nt.pendown()\nt.pencolor('hotpink')\nt.pensize(12)\nt.goto(45, -10)\nt.penup()\nt.goto(90, -60)\nt.pendown()\nt.pencolor('hotpink')\nt.pensize(12)\nt.goto(90, -40)\n\nt.hideturtle()\nt.done()\n",
+            "previewPath": "lesson-packs/block-02/5/tasks-07.png"
+          },
+          {
+            "title": "08. Две антенны",
+            "body": "Создайте две черепахи разных цветов. Первая рисует луч от (-140,-80) к (0,100), вторая — от (140,-80) к (0,100). Затем обозначьте точку встречи окружностью.\n\nЭталонные изображения: папка «Изображения», соответствующий номер.",
+            "solution": "import turtle as t\nt.setup(640, 480)\nt.speed(0)\nt.bgcolor(\"#222222\")\na=t.Turtle()\nb=t.Turtle()\na.color(\"cyan\")\nb.color(\"orange\")\na.penup()\na.goto(-140,-80)\na.pendown()\na.goto(0,100)\nb.penup()\nb.goto(140,-80)\nb.pendown()\nb.goto(0,100)\na.hideturtle()\nb.hideturtle()\nt.penup()\nt.goto(0, 85)\nt.setheading(0)\nt.pendown()\nt.pencolor('white')\nt.pensize(3)\nt.circle(15)\n\nt.hideturtle()\nt.done()\n",
+            "previewPath": "lesson-packs/block-02/5/tasks-08.png"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-02/5/tasks-solutions.zip"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-02/5/extra.md",
+        "exercises": [
+          {
+            "title": "01. Розетка",
+            "body": "Создайте орнамент из 12 окружностей радиуса 65, каждая начинается в центре, направление меняется на 30°. Подберите контрастный цвет.",
+            "solution": "import turtle as t\nt.setup(640, 480)\nt.speed(0)\nt.bgcolor(\"#102030\")\nt.pencolor(\"gold\")\nfor i in range(12):\n    t.circle(65)\n    t.right(30)\nt.hideturtle()\nt.done()\n",
+            "previewPath": "lesson-packs/block-02/5/extra-01.png"
+          },
+          {
+            "title": "02. Радар",
+            "body": "Нарисуйте три концентрические окружности радиусами 50, 100, 150; добавьте перекрестие и диагональный луч от центра к (106,106).",
+            "solution": "import turtle as t\nt.setup(640, 480)\nt.speed(0)\nt.bgcolor(\"black\")\nt.penup()\nt.goto(0, -50)\nt.setheading(0)\nt.pendown()\nt.pencolor('green')\nt.pensize(3)\nt.circle(50)\nt.penup()\nt.goto(0, -100)\nt.setheading(0)\nt.pendown()\nt.pencolor('green')\nt.pensize(3)\nt.circle(100)\nt.penup()\nt.goto(0, -150)\nt.setheading(0)\nt.pendown()\nt.pencolor('green')\nt.pensize(3)\nt.circle(150)\nt.penup()\nt.goto(-150, 0)\nt.pendown()\nt.pencolor('green')\nt.pensize(3)\nt.goto(150, 0)\nt.penup()\nt.goto(0, -150)\nt.pendown()\nt.pencolor('green')\nt.pensize(3)\nt.goto(0, 150)\nt.penup()\nt.goto(0, 0)\nt.pendown()\nt.pencolor('lime')\nt.pensize(5)\nt.goto(106, 106)\n\nt.hideturtle()\nt.done()\n",
+            "previewPath": "lesson-packs/block-02/5/extra-02.png"
+          },
+          {
+            "title": "03. Город будущего",
+            "body": "Создайте непрерывный силуэт минимум трёх зданий разной высоты на линии y=-120. Добавьте минимум три светящихся окна и луну. Координаты выберите самостоятельно.",
+            "solution": "import turtle as t\nt.setup(640, 480)\nt.speed(0)\nt.bgcolor(\"#101830\")\nt.penup()\nt.goto(-220, -120)\nt.pendown()\nt.pencolor('cyan')\nt.pensize(4)\nt.goto(-220, 20)\nt.goto(-120, 20)\nt.goto(-120, -120)\nt.goto(-80, -120)\nt.goto(-80, 120)\nt.goto(30, 120)\nt.goto(30, -120)\nt.goto(70, -120)\nt.goto(70, 60)\nt.goto(200, 60)\nt.goto(200, -120)\nt.penup()\nt.goto(-190, -10)\nt.pendown()\nt.pencolor('gold')\nt.pensize(8)\nt.goto(-150, -10)\nt.penup()\nt.goto(-50, 80)\nt.pendown()\nt.pencolor('gold')\nt.pensize(8)\nt.goto(0, 80)\nt.penup()\nt.goto(100, 20)\nt.pendown()\nt.pencolor('gold')\nt.pensize(8)\nt.goto(165, 20)\nt.penup()\nt.goto(175, 125)\nt.setheading(0)\nt.pendown()\nt.pencolor('white')\nt.pensize(3)\nt.circle(30)\n\nt.hideturtle()\nt.done()\n",
+            "previewPath": "lesson-packs/block-02/5/extra-03.png"
+          },
+          {
+            "title": "04. Оптическая иллюзия",
+            "body": "Постройте 18 одинаковых ромбов с углами 60° и 120°, поворачивая всю фигуру на 20° после каждого. Используйте один простой цикл, без вложенных циклов.\n\nЭталонные изображения: папка «Изображения», соответствующий номер.",
+            "solution": "import turtle as t\nt.setup(640, 480)\nt.speed(0)\nt.bgcolor(\"#181828\")\nt.pencolor(\"violet\")\nfor i in range(18):\n    t.forward(90)\n    t.left(60)\n    t.forward(90)\n    t.left(120)\n    t.forward(90)\n    t.left(60)\n    t.forward(90)\n    t.left(120)\n    t.right(20)\nt.hideturtle()\nt.done()\n",
+            "previewPath": "lesson-packs/block-02/5/extra-04.png"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-02/5/extra-solutions.zip"
+      },
+      "projects": [
+        {
+          "title": "Обложка космической миссии",
+          "body": "Создайте обложку: планета с внешним контуром и кольцом, силуэт корабля, три звезды и линия горизонта. Выберите собственную палитру. Доработка: добавьте второй корабль или измените композицию.",
+          "solution": "import turtle as t\nt.setup(640, 480)\nt.speed(0)\nt.bgcolor(\"#10152c\")\nt.penup()\nt.goto(-100, -80)\nt.setheading(0)\nt.pendown()\nt.pencolor('cyan')\nt.pensize(5)\nt.circle(90)\nt.penup()\nt.goto(-100, -95)\nt.setheading(0)\nt.pendown()\nt.pencolor('#6477aa')\nt.pensize(3)\nt.circle(105)\nt.penup()\nt.goto(-235, -30)\nt.pendown()\nt.pencolor('gold')\nt.pensize(4)\nt.goto(35, -30)\nt.penup()\nt.goto(80, -80)\nt.pendown()\nt.pencolor('white')\nt.pensize(4)\nt.goto(180, 0)\nt.goto(80, 35)\nt.goto(110, -10)\nt.goto(80, -80)\nt.penup()\nt.goto(-10, -160)\nt.pendown()\nt.pencolor('violet')\nt.pensize(5)\nt.goto(240, -160)\nt.penup()\nt.goto(92, 130)\nt.pendown()\nt.pencolor('white')\nt.pensize(2)\nt.goto(108, 130)\nt.penup()\nt.goto(100, 122)\nt.pendown()\nt.pencolor('white')\nt.pensize(2)\nt.goto(100, 138)\nt.penup()\nt.goto(192, 100)\nt.pendown()\nt.pencolor('white')\nt.pensize(2)\nt.goto(208, 100)\nt.penup()\nt.goto(200, 92)\nt.pendown()\nt.pencolor('white')\nt.pensize(2)\nt.goto(200, 108)\nt.penup()\nt.goto(22, 170)\nt.pendown()\nt.pencolor('white')\nt.pensize(2)\nt.goto(38, 170)\nt.penup()\nt.goto(30, 162)\nt.pendown()\nt.pencolor('white')\nt.pensize(2)\nt.goto(30, 178)\n\nt.hideturtle()\nt.done()\n",
+          "taskPath": "lesson-packs/block-02/5/project-1.md",
+          "previewPath": "lesson-packs/block-02/5/project-1.png",
+          "projectPath": "lesson-packs/block-02/5/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-6": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-02/6/tasks.md",
+        "exercises": [
+          {
+            "title": "01. Длина имени файла",
+            "body": "Введите имя файла целиком. Выведите количество символов, включая расширение.\n\nПример: ввод `map.png` → вывод `7`.",
+            "solution": "name=input()\nprint(len(name))\n"
+          },
+          {
+            "title": "02. Отклонение датчика",
+            "body": "Введите заданную и измеренную температуру (целые). Выведите абсолютную ошибку.\n\nПример: ввод `20; 17` → вывод `3`.",
+            "solution": "target=int(input())\nactual=int(input())\nprint(abs(target-actual))\n"
+          },
+          {
+            "title": "03. Запас сигнала",
+            "body": "Введите три измерения сигнала. Выведите размах: наибольшее минус наименьшее.\n\nПример: ввод `-80; -60; -70` → вывод `20`.",
+            "solution": "a=int(input())\nb=int(input())\nc=int(input())\nprint(max(a,b,c)-min(a,b,c))\n"
+          },
+          {
+            "title": "04. Круглая наклейка",
+            "body": "Введите радиус в см. Выведите целую часть площади круга (math.pi).\n\nПример: ввод `3` → вывод `28`.",
+            "solution": "import math\nr=int(input())\nprint(int(math.pi*r*r))\n"
+          },
+          {
+            "title": "05. Диагональ экрана",
+            "body": "Введите ширину и высоту в одинаковых единицах. Найдите диагональ через math.sqrt; выведите целую часть.\n\nПример: ввод `3; 4` → вывод `5`.",
+            "solution": "import math\nw=int(input())\nh=int(input())\nprint(int(math.sqrt(w*w+h*h)))\n"
+          },
+          {
+            "title": "06. Место в кадре",
+            "body": "Введите две подписи. Выведите размер поля, достаточный для обеих, плюс 4 символа отступа. На вход подаются сами подписи.\n\nПример: ввод `Mars; Jupiter` → вывод `11`.",
+            "solution": "a=input()\nb=input()\nprint(max(len(a),len(b))+4)\n"
+          },
+          {
+            "title": "07. Ограничитель громкости",
+            "body": "Введите целое число. Ограничьте его диапазоном 0–100 с помощью min и max, без условий.\n\nПример: ввод `-4` → вывод `0`.",
+            "solution": "v=int(input())\nprint(max(0,min(100,v)))\n"
+          },
+          {
+            "title": "08. Разовый код",
+            "body": "Сгенерируйте случайный шестизначный учебный код от 100000 до 999999 через random.randint. Это не код для реальной защиты.",
+            "solution": "import random\nprint(random.randint(100000,999999))\n"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-02/6/tasks-solutions.zip"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-02/6/extra.md",
+        "exercises": [
+          {
+            "title": "01. Робот на сетке",
+            "body": "Введите координаты старта и цели: x1,y1,x2,y2. Робот движется только горизонтально и вертикально. Найдите минимальное число единичных шагов.\n\nПример: ввод `-2; 3; 4; -1` → вывод `10`.",
+            "solution": "x1=int(input())\ny1=int(input())\nx2=int(input())\ny2=int(input())\nprint(abs(x2-x1)+abs(y2-y1))\n"
+          },
+          {
+            "title": "02. Совпадение звуковых фрагментов",
+            "body": "Введите начало и конец каждого из двух звуковых фрагментов в секундах (начало меньше конца). Выведите длительность их пересечения, 0 при отсутствии пересечения. Используйте min и max без условий.\n\nПример: ввод `1; 8; 5; 10` → вывод `3`.",
+            "solution": "a=int(input())\nb=int(input())\nc=int(input())\nd=int(input())\nprint(max(0,min(b,d)-max(a,c)))\n"
+          },
+          {
+            "title": "03. Кадр без искажений",
+            "body": "Введите ширину и высоту изображения, затем ширину и высоту области (все положительные). Найдите максимальный масштаб вписывания; выведите целые части новых размеров.\n\nПример: ввод `400; 200; 100; 100` → вывод `100 50`.",
+            "solution": "w=int(input())\nh=int(input())\na=int(input())\nb=int(input())\nk=min(a/w,b/h)\nprint(int(w*k),int(h*k))\n"
+          },
+          {
+            "title": "04. Погрешность маршрута",
+            "body": "Введите координаты трёх точек на одной оси: старт, остановка, финиш. Выведите лишний путь по сравнению с прямым маршрутом.\n\nПример: ввод `0; 10; 4` → вывод `12`.",
+            "solution": "a=int(input())\nb=int(input())\nc=int(input())\nprint(abs(b-a)+abs(c-b)-abs(c-a))\n"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-02/6/extra-solutions.zip"
+      },
+      "projects": [
+        {
+          "title": "Планировщик фотопечати",
+          "body": "Введите размеры изображения и листа в пикселях (четыре положительных числа). Программа предлагает два варианта размещения: обычный и повёрнутый на 90 градусов. Для каждого найдите размеры вписанного изображения и площадь неиспользованного листа. Доработка: добавьте рамку заданной ширины.\n\nПример: `400; 200; 100; 80` → `Обычный: 100 50 3000 / Поворот: 40 80 4800`.",
+          "solution": "w=int(input())\nh=int(input())\na=int(input())\nb=int(input())\nk=min(a/w,b/h)\nx=int(w*k)\ny=int(h*k)\nprint(\"Обычный:\",x,y,a*b-x*y)\nk=min(a/h,b/w)\nx=int(h*k)\ny=int(w*k)\nprint(\"Поворот:\",x,y,a*b-x*y)\n",
+          "taskPath": "lesson-packs/block-02/6/project-1.md",
+          "projectPath": "lesson-packs/block-02/6/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-7": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-02/7/tasks.md",
+        "exercises": [
+          {
+            "title": "01. Тихий режим",
+            "body": "Введите уровень шума в дБ. Если он выше 60, выведите Тише, иначе Норма.\n\nПример: ввод `60` → вывод `Норма`.",
+            "solution": "v=int(input())\nif v>60:\n    print(\"Тише\")\nelse:\n    print(\"Норма\")\n"
+          },
+          {
+            "title": "02. Статус посылки",
+            "body": "Введите статус: 0 — принят, 1 — в пути, 2 — доставлен. Для остальных значений выведите Неизвестно.\n\nПример: ввод `1` → вывод `В пути`.",
+            "solution": "s=int(input())\nif s==0:\n    print(\"Принят\")\nelif s==1:\n    print(\"В пути\")\nelif s==2:\n    print(\"Доставлен\")\nelse:\n    print(\"Неизвестно\")\n"
+          },
+          {
+            "title": "03. Заряд",
+            "body": "Введите заряд 0–100. Ниже 15 — Критический, от 15 до 39 — Низкий, от 40 — Достаточный.\n\nПример: ввод `14` → вывод `Критический`.",
+            "solution": "v=int(input())\nif v<15:\n    print(\"Критический\")\nelif v<40:\n    print(\"Низкий\")\nelse:\n    print(\"Достаточный\")\n"
+          },
+          {
+            "title": "04. Загрузка диска",
+            "body": "Введите свободное место и размер файла в МБ. Выведите остаток после копирования, если места хватает; иначе недостающее место.\n\nПример: ввод `100; 100` → вывод `Остаток 0`.",
+            "solution": "free=int(input())\nsize=int(input())\nif free>=size:\n    print(\"Остаток\",free-size)\nelse:\n    print(\"Не хватает\",size-free)\n"
+          },
+          {
+            "title": "05. Ориентация фото",
+            "body": "Введите ширину и высоту. Определите формат: Альбомный, Портретный или Квадратный.\n\nПример: ввод `4; 3` → вывод `Альбомный`.",
+            "solution": "w=int(input())\nh=int(input())\nif w>h:\n    print(\"Альбомный\")\nelif w<h:\n    print(\"Портретный\")\nelse:\n    print(\"Квадратный\")\n"
+          },
+          {
+            "title": "06. Режим экспорта",
+            "body": "Введите формат png, jpg или svg. Выведите соответственно Без потерь, Фото, Вектор. Для другого — Не поддерживается.\n\nПример: ввод `png` → вывод `Без потерь`.",
+            "solution": "f=input()\nif f==\"png\":\n    print(\"Без потерь\")\nelif f==\"jpg\":\n    print(\"Фото\")\nelif f==\"svg\":\n    print(\"Вектор\")\nelse:\n    print(\"Не поддерживается\")\n"
+          },
+          {
+            "title": "07. Коррекция координаты",
+            "body": "Введите координату x. Если она меньше -100, замените на -100; если больше 100, замените на 100. Выведите итоговую координату.\n\nПример: ввод `-101` → вывод `-100`.",
+            "solution": "x=int(input())\nif x<-100:\n    x=-100\nelif x>100:\n    x=100\nprint(x)\n"
+          },
+          {
+            "title": "08. Диагностика датчика",
+            "body": "Введите показание давления и эталон. Отклонение до 2 включительно — Точно, до 5 включительно — Калибровка, выше — Замена.\n\nПример: ввод `10; 12` → вывод `Точно`.",
+            "solution": "a=int(input())\nb=int(input())\nd=abs(a-b)\nif d<=2:\n    print(\"Точно\")\nelif d<=5:\n    print(\"Калибровка\")\nelse:\n    print(\"Замена\")\n"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-02/7/tasks-solutions.zip"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-02/7/extra.md",
+        "exercises": [
+          {
+            "title": "01. Тариф облака",
+            "body": "Введите расход в ГБ, целое неотрицательное число. Первые 10 ГБ стоят суммарно 0, следующие до 50 — 3 рубля за ГБ, сверх 50 — 1 рубль за ГБ. Выведите стоимость.\n\nПример: ввод `10` → вывод `0`.",
+            "solution": "n=int(input())\nif n<=10:\n    print(0)\nelif n<=50:\n    print((n-10)*3)\nelse:\n    print(120+n-50)\n"
+          },
+          {
+            "title": "02. Стыковка аудио",
+            "body": "Введите длину дорожки A и момент начала B в секундах. Определите величину разрыва или перекрытия, либо точную стыковку.\n\nПример: ввод `10; 12` → вывод `Разрыв 2`.",
+            "solution": "a=int(input())\nb=int(input())\nif b>a:\n    print(\"Разрыв\",b-a)\nelif b<a:\n    print(\"Перекрытие\",a-b)\nelse:\n    print(\"Стыковка\")\n"
+          },
+          {
+            "title": "03. Один кадр анимации",
+            "body": "Введите номер кадра 0–59. В кадрах 0–19 объект движется вправо на 3 пикселя за кадр; 20–39 стоит в x=60; 40–59 возвращается влево на 3 пикселя за кадр (в 40-м x=60). Выведите x.\n\nПример: ввод `19` → вывод `57`.",
+            "solution": "n=int(input())\nif n<20:\n    x=n*3\nelif n<40:\n    x=60\nelse:\n    x=60-(n-40)*3\nprint(x)\n"
+          },
+          {
+            "title": "04. Очки турнира",
+            "body": "Введите результат матча: победа, ничья, поражение. Затем текущие очки. Победа добавляет 3, ничья 1, поражение 0. Неизвестный результат не меняет счёт и выдаёт Ошибка.\n\nПример: ввод `победа; 5` → вывод `8`.",
+            "solution": "r=input()\np=int(input())\nif r==\"победа\":\n    p=p+3\nelif r==\"ничья\":\n    p=p+1\nelif r!=\"поражение\":\n    print(\"Ошибка\")\nprint(p)\n"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-02/7/extra-solutions.zip"
+      },
+      "projects": [
+        {
+          "title": "Помощник монтажа",
+          "body": "Введите длительность исходника и целевого ролика в секундах (положительные). Программа сообщает, сколько секунд удалить или добавить, либо что длительность подходит. Затем введите формат экспорта: 1 — вертикальный, 2 — горизонтальный, 3 — квадратный; выведите разрешение 1080x1920, 1920x1080 или 1080x1080; неизвестный формат обозначьте ошибкой. В конце программа выводит план монтажа. Доработка: добавить формат 4K.\n\nПример: `80; 60; 1` → `Удалить 20 / 1080x1920`.",
+          "solution": "a=int(input())\nb=int(input())\nf=int(input())\nif a>b:\n    print(\"Удалить\",a-b)\nelif a<b:\n    print(\"Добавить\",b-a)\nelse:\n    print(\"Длительность подходит\")\nif f==1:\n    print(\"1080x1920\")\nelif f==2:\n    print(\"1920x1080\")\nelif f==3:\n    print(\"1080x1080\")\nelse:\n    print(\"Ошибка формата\")\n",
+          "taskPath": "lesson-packs/block-02/7/project-1.md",
+          "projectPath": "lesson-packs/block-02/7/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-8": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-02/8/tasks.md",
+        "exercises": [
+          {
+            "title": "01. Редактор документа",
+            "body": "Введите роль owner, editor или viewer и признак блокировки 0/1. Редактирование разрешено владельцу или редактору, если документ не заблокирован.\n\nПример: ввод `owner; 0` → вывод `Разрешено`.",
+            "solution": "role=input()\nlocked=int(input())\nif (role==\"owner\" or role==\"editor\") and not locked:\n    print(\"Разрешено\")\nelse:\n    print(\"Запрещено\")\n"
+          },
+          {
+            "title": "02. Курсор в окне",
+            "body": "Введите x,y. Курсор внутри прямоугольника, если 0<=x<640 и 0<=y<480. Выведите Внутри или Снаружи.\n\nПример: ввод `0; 0` → вывод `Внутри`.",
+            "solution": "x=int(input())\ny=int(input())\nif 0<=x<640 and 0<=y<480:\n    print(\"Внутри\")\nelse:\n    print(\"Снаружи\")\n"
+          },
+          {
+            "title": "03. Проверка экспорта",
+            "body": "Введите формат и ширину в пикселях. PNG и JPG допустимы только при ширине от 320 до 4096 включительно; SVG допустим при любой положительной ширине.\n\nПример: ввод `png; 320` → вывод `Принят`.",
+            "solution": "f=input()\nw=int(input())\nif ((f==\"png\" or f==\"jpg\") and 320<=w<=4096) or (f==\"svg\" and w>0):\n    print(\"Принят\")\nelse:\n    print(\"Отклонён\")\n"
+          },
+          {
+            "title": "04. Резервная копия",
+            "body": "Введите наличие интернета 0/1 и свободное место в МБ. Если интернета нет — Офлайн. Иначе при наличии 500 МБ или больше — Копировать, иначе — Освободить место. Используйте вложенное условие.\n\nПример: ввод `0; 1000` → вывод `Офлайн`.",
+            "solution": "net=int(input())\nfree=int(input())\nif net==1:\n    if free>=500:\n        print(\"Копировать\")\n    else:\n        print(\"Освободить место\")\nelse:\n    print(\"Офлайн\")\n"
+          },
+          {
+            "title": "05. Доступность субтитров",
+            "body": "Введите два признака: есть встроенные субтитры и есть внешний файл (0/1). При наличии обоих выведите Выбор, только встроенных — Встроенные, только внешних — Внешние, иначе Нет.\n\nПример: ввод `1; 1` → вывод `Выбор`.",
+            "solution": "a=int(input())\nb=int(input())\nif a and b:\n    print(\"Выбор\")\nelif a:\n    print(\"Встроенные\")\nelif b:\n    print(\"Внешние\")\nelse:\n    print(\"Нет\")\n"
+          },
+          {
+            "title": "06. Время брони",
+            "body": "Введите начало и конец двух встреч в минутах от начала суток, начала строго меньше концов. Если встречи пересекаются хотя бы на минуту — Конфликт; касание концами не конфликт.\n\nПример: ввод `10; 20; 20; 30` → вывод `Свободно`.",
+            "solution": "a=int(input())\nb=int(input())\nc=int(input())\nd=int(input())\nif a<d and c<b:\n    print(\"Конфликт\")\nelse:\n    print(\"Свободно\")\n"
+          },
+          {
+            "title": "07. Безопасное деление",
+            "body": "Введите числитель и знаменатель. Если знаменатель не равен нулю и целочисленное деление даёт результат больше 10, выведите Большой; иначе Другой. Используйте короткое замыкание.\n\nПример: ввод `100; 0` → вывод `Другой`.",
+            "solution": "a=int(input())\nb=int(input())\nif b!=0 and a//b>10:\n    print(\"Большой\")\nelse:\n    print(\"Другой\")\n"
+          },
+          {
+            "title": "08. Маршрут доставки",
+            "body": "Введите расстояние в км и вес в кг (положительные целые), затем признак срочности 0/1. Если вес выше 20 или расстояние выше 30 — Недоступно. Иначе базовая цена 100+10 за км, срочная доплата 150.\n\nПример: ввод `30; 20; 1` → вывод `550`.",
+            "solution": "d=int(input())\nw=int(input())\nu=int(input())\nif w>20 or d>30:\n    print(\"Недоступно\")\nelse:\n    cost=100+10*d\n    if u:\n        cost=cost+150\n    print(cost)\n"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-02/8/tasks-solutions.zip"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-02/8/extra.md",
+        "exercises": [
+          {
+            "title": "01. Разрешение публикации",
+            "body": "Введите роль (author, moderator, guest), наличие черновика и жалобы (0/1). Модератор может публиковать любой черновик, автор — только без жалобы; гость никогда. Без черновика публикация невозможна.\n\nПример: ввод `author; 1; 0` → вывод `Публикация`.",
+            "solution": "role=input()\ndraft=int(input())\nreport=int(input())\nif draft and (role==\"moderator\" or (role==\"author\" and not report)):\n    print(\"Публикация\")\nelse:\n    print(\"Отказ\")\n"
+          },
+          {
+            "title": "02. Проверка квадратов на карте",
+            "body": "Введите x,y двух квадратов со стороной 10; координаты задают нижний левый угол. Определите, перекрываются ли их внутренние области. Касание не считается перекрытием.\n\nПример: ввод `0; 0; 9; 9` → вывод `Перекрытие`.",
+            "solution": "x=int(input())\ny=int(input())\na=int(input())\nb=int(input())\nif abs(x-a)<10 and abs(y-b)<10:\n    print(\"Перекрытие\")\nelse:\n    print(\"Нет\")\n"
+          },
+          {
+            "title": "03. Режим трансляции",
+            "body": "Введите скорость сети Мбит/с, заряд 0–100 и наличие питания 0/1. Если сеть ниже 3 — Офлайн. Иначе если заряд ниже 20 без питания — Аудио. Иначе если скорость от 10 — HD, иначе SD.\n\nПример: ввод `2; 100; 1` → вывод `Офлайн`.",
+            "solution": "net=int(input())\nbattery=int(input())\npower=int(input())\nif net<3:\n    print(\"Офлайн\")\nelif battery<20 and not power:\n    print(\"Аудио\")\nelif net>=10:\n    print(\"HD\")\nelse:\n    print(\"SD\")\n"
+          },
+          {
+            "title": "04. Три свидетельства",
+            "body": "Введите три ответа 0/1 от независимых датчиков. Если все три сработали — Тревога, если ровно два — Проверка, если один — Наблюдение, иначе Норма. Решите без циклов, используя логические операторы для проверки пары.\n\nПример: ввод `0; 0; 0` → вывод `Норма`.",
+            "solution": "a=int(input())\nb=int(input())\nc=int(input())\nif a and b and c:\n    print(\"Тревога\")\nelif (a and b) or (a and c) or (b and c):\n    print(\"Проверка\")\nelif a or b or c:\n    print(\"Наблюдение\")\nelse:\n    print(\"Норма\")\n"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-02/8/extra-solutions.zip"
+      },
+      "projects": [
+        {
+          "title": "Диспетчер медиастудии",
+          "body": "Ввод: свободное место в ГБ, размер проекта в ГБ, наличие резервной копии 0/1, режим публикации private/public, наличие согласия участников 0/1. Сначала проверьте возможность сохранения: места должно хватить. Затем публикация разрешена только при резервной копии и, для public, согласии; private не требует согласия. Неизвестный режим отклоняется. Выведите отдельные статусы сохранения и публикации. Если сохранение невозможно, публикация тоже невозможна. Доработка: добавьте режим черновика.\n\nПример: `10; 10; 1; public; 1` → `Сохранение: да / Публикация: да`.",
+          "solution": "free=int(input())\nsize=int(input())\nbackup=int(input())\nmode=input()\nconsent=int(input())\nif free<size:\n    print(\"Сохранение: нет\")\n    print(\"Публикация: нет\")\nelse:\n    print(\"Сохранение: да\")\n    if backup and (mode==\"private\" or (mode==\"public\" and consent)):\n        print(\"Публикация: да\")\n    else:\n        print(\"Публикация: нет\")\n",
+          "taskPath": "lesson-packs/block-02/8/project-1.md",
+          "projectPath": "lesson-packs/block-02/8/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-9–10": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-02/9-10/tasks.md",
+        "exercises": [
+          {
+            "title": "01. Разведка",
+            "body": "Игрок выбирает scan или walk. При scan получает карту (1), иначе карта отсутствует (0). Затем вводит route или direct. Успех, если выбрал direct или имеет карту; иначе Заблудился.\n\nПример: ввод `scan; route` → вывод `Успех`.",
+            "solution": "a=input()\ncard=0\nif a==\"scan\":\n    card=1\nb=input()\nif b==\"direct\" or (b==\"route\" and card):\n    print(\"Успех\")\nelse:\n    print(\"Заблудился\")\n"
+          },
+          {
+            "title": "02. Ограниченный ресурс",
+            "body": "Игрок имеет 5 единиц энергии. Выбирает fast (расход 3) или slow (расход 1), затем lift (расход 2) или stairs (расход 4). Если энергии хватает на оба действия, выведите остаток, иначе Провал. На вход только указанные команды.\n\nПример: ввод `fast; lift` → вывод `Остаток 0`.",
+            "solution": "energy=5\na=input()\nif a==\"fast\":\n    energy=energy-3\nelse:\n    energy=energy-1\nb=input()\nif b==\"lift\":\n    energy=energy-2\nelse:\n    energy=energy-4\nif energy>=0:\n    print(\"Остаток\",energy)\nelse:\n    print(\"Провал\")\n"
+          },
+          {
+            "title": "03. Последствие выбора",
+            "body": "Игрок выбирает help или ignore, затем ask или leave. Если помог и попросил — получает подсказку. Если не помог, просьба остаётся без ответа. Если ушёл — продолжает один.\n\nПример: ввод `help; ask` → вывод `Подсказка`.",
+            "solution": "a=input()\nb=input()\nif b==\"ask\":\n    if a==\"help\":\n        print(\"Подсказка\")\n    else:\n        print(\"Нет ответа\")\nelse:\n    print(\"Один\")\n"
+          },
+          {
+            "title": "04. Случайное событие с тестом",
+            "body": "Введите число 1–6, имитирующее бросок кубика, и признак щита 0/1. При 1–2 герой теряет 2 очка без щита, со щитом — 0; при 3–4 ничего не меняется; при 5–6 получает 1 очко. Начальный счёт 3.\n\nПример: ввод `2; 0` → вывод `1`.",
+            "solution": "dice=int(input())\nshield=int(input())\nscore=3\nif dice<=2 and not shield:\n    score=score-2\nelif dice>=5:\n    score=score+1\nprint(score)\n"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-02/9-10/tasks-solutions.zip"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-02/9-10/extra.md",
+        "exercises": [
+          {
+            "title": "01. Две цели",
+            "body": "Начальные ресурсы: 4 времени, 0 доказательств. Выберите archive (2 времени, 2 доказательства) или interview (1 время, 1 доказательство), или skip (0 времени, 0 доказательств); затем verify (2 времени, +1 доказательство) или publish (0). Финал Полный материал при минимум 3 доказательствах и неотрицательном времени, Черновик при 1–2 доказательствах и неотрицательном времени, иначе Провал.\n\nПример: ввод `archive; verify` → вывод `Полный материал`.",
+            "solution": "time=4\nevidence=0\na=input()\nif a==\"archive\":\n    time=time-2\n    evidence=evidence+2\nelif a==\"interview\":\n    time=time-1\n    evidence=evidence+1\nb=input()\nif b==\"verify\":\n    time=time-2\n    evidence=evidence+1\nif time<0 or evidence==0:\n    print(\"Провал\")\nelif evidence>=3:\n    print(\"Полный материал\")\nelse:\n    print(\"Черновик\")\n"
+          },
+          {
+            "title": "02. Невозможная концовка",
+            "body": "Исправьте логику: герой получает ключ при выборе search, затем может выбрать open или wait. Ошибочная проверка: `if choice == \"open\" or key == 1:`. Дверь должна открываться только при обоих условиях. Выведите Открыто или Закрыто. Проверьте все четыре сочетания.\n\nПример: ввод `search; open` → вывод `Открыто`.",
+            "solution": "action=input()\nkey=0\nif action==\"search\":\n    key=1\nchoice=input()\nif choice==\"open\" and key==1:\n    print(\"Открыто\")\nelse:\n    print(\"Закрыто\")\n"
+          }
+        ],
+        "solutionPath": "lesson-packs/block-02/9-10/extra-solutions.zip"
+      },
+      "projects": [
+        {
+          "title": "Контакт на Европе",
+          "body": "В подлёдной обсерватории Европы получен сигнал неизвестного происхождения. Вы — оператор связи. Цель: понять сообщение и установить безопасный контакт. В первой сцене выберите 1 — изучить повторяющийся сигнал (получите словарь), 2 — немедленно отправить приветствие (словаря нет). Во второй сцене выберите 1 — ЛУМ, 2 — ТАР, 3 — НЕК. Со словарём игрок узнаёт: ЛУМ означает готовность к обмену, ТАР — просьбу уйти, НЕК — неисправность. При ЛУМ приходит ответ с просьбой о встрече; при ТАР контакт прекращается; при НЕК система переходит в режим ожидания. В третьей сцене выберите 1 — отправить нейтральные координаты маяка, 2 — передать координаты самой станции. Если контакт прекращён — концовка «Тишина». При режиме ожидания — «Отложенный контакт». Если выбрали ЛУМ и передали координаты станции без словаря — «Непроверенный контакт». Если выбрали ЛУМ и нейтральный маяк — «Первый контакт». Если выбрали ЛУМ и передали координаты станции со словарём — «Прямой обмен». Неверная команда завершает игру. Доработка: добавьте диалект, в котором значение двух слов меняется, и новый путь получения словаря.\n\nПример: `1; 1; 1` → `Обсерватория Европы. Неизвестный сигнал повторяется. / 1 — изучить сигнал; 2 — отправить приветствие / Словарь: ЛУМ — обмен, ТАР — уход, НЕК — неисправность. / Ответ: 1 — ЛУМ; 2 — ТАР; 3 — НЕК / На карте появился символ встречи. / 1 — координаты маяка; 2 — координаты станции / Первый контакт`.",
+          "solution": "dictionary=0\nvalid=1\nprint(\"Обсерватория Европы. Неизвестный сигнал повторяется.\")\nprint(\"1 — изучить сигнал; 2 — отправить приветствие\")\na=input()\nif a==\"1\":\n    dictionary=1\n    print(\"Словарь: ЛУМ — обмен, ТАР — уход, НЕК — неисправность.\")\nelif a==\"2\":\n    print(\"В ответ слышны три неизвестных слова.\")\nelse:\n    valid=0\nif valid:\n    print(\"Ответ: 1 — ЛУМ; 2 — ТАР; 3 — НЕК\")\n    b=input()\n    if b==\"1\":\n        print(\"На карте появился символ встречи.\")\n    elif b==\"2\":\n        print(\"Сигнал исчезает.\")\n    elif b==\"3\":\n        print(\"Сигнал переходит в редкие импульсы.\")\n    else:\n        valid=0\nif valid:\n    print(\"1 — координаты маяка; 2 — координаты станции\")\n    c=input()\n    if c!=\"1\" and c!=\"2\":\n        valid=0\nif not valid:\n    print(\"Ошибка выбора\")\nelif b==\"2\":\n    print(\"Тишина\")\nelif b==\"3\":\n    print(\"Отложенный контакт\")\nelif c==\"1\":\n    print(\"Первый контакт\")\nelif dictionary:\n    print(\"Прямой обмен\")\nelse:\n    print(\"Непроверенный контакт\")\n",
+          "taskPath": "lesson-packs/block-02/9-10/project-1.md",
+          "projectPath": "lesson-packs/block-02/9-10/project-1.zip"
+        },
+        {
+          "title": "Последний эфир",
+          "body": "На станции связи осталось 6 единиц энергии. Цель: передать запись и спасти архив. Три решения: 1 — усилить сигнал (−2 энергии, сигнал=2), 2 — оставить слабый сигнал (сигнал=1); затем 1 — скопировать архив (−2), 2 — оставить; затем 1 — отправить длинный эфир (−3, требует сильного сигнала), 2 — короткий эфир (−1, любой сигнал). Если энергии не хватает — станция отключилась. Если эфир невозможен — связь потеряна. При успешном эфире и копии — Архив спасён; иначе — Только эфир. Выводите остаток энергии. Любая неверная команда завершает игру сообщением Ошибка выбора. Доработка: добавить вариант восстановления питания.\n\nПример: `1; 1; 1` → `Связь: 1 усилить, 2 оставить / Архив: 1 копировать, 2 оставить / Эфир: 1 длинный, 2 короткий / Станция отключилась / Энергия -1`.",
+          "solution": "energy=6\nsignal=1\narchive=0\nvalid=1\nprint(\"Связь: 1 усилить, 2 оставить\")\na=input()\nif a==\"1\":\n    energy=energy-2\n    signal=2\nelif a!=\"2\":\n    valid=0\nif valid:\n    print(\"Архив: 1 копировать, 2 оставить\")\n    b=input()\n    if b==\"1\":\n        energy=energy-2\n        archive=1\n    elif b!=\"2\":\n        valid=0\nif valid:\n    print(\"Эфир: 1 длинный, 2 короткий\")\n    c=input()\n    if c==\"1\":\n        energy=energy-3\n    elif c==\"2\":\n        energy=energy-1\n    else:\n        valid=0\nif not valid:\n    print(\"Ошибка выбора\")\nelif energy<0:\n    print(\"Станция отключилась\")\nelif c==\"1\" and signal<2:\n    print(\"Связь потеряна\")\nelif archive:\n    print(\"Архив спасён\")\nelse:\n    print(\"Только эфир\")\nif valid:\n    print(\"Энергия\",energy)\n",
+          "taskPath": "lesson-packs/block-02/9-10/project-2.md",
+          "projectPath": "lesson-packs/block-02/9-10/project-2.zip"
+        }
+      ]
+    }
+  }
+}
