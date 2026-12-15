@@ -8,7 +8,7 @@
     "build": "npm run validate && node scripts/build.mjs",
     "start": "python3 -m http.server 3000 --directory dist",
     "test": "npm run build && playwright test",
-    "solutions": "python3 tests/solutions.py && python3 tests/lesson15.py"
+    "solutions": "python3 tests/solutions.py"
   },
   "devDependencies": {
     "@fontsource-variable/inter":"5.3.2",

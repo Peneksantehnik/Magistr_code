@@ -17,6 +17,11 @@ test('All blocks put all authored exercises and downloads in the intended lesson
   const all=Object.assign({},...readdirSync(dir).filter(n=>/^block-\d+\.json$/.test(n)).map(n=>JSON.parse(readFileSync(dir+'/'+n,'utf8')).lessons))
   for(const [lessonId,{tasks,extra,projects,check}] of Object.entries(all)){
     await page.goto(lesson(encodeURIComponent(lessonId.slice('python-lesson-'.length))))
+    if(!tasks&&!extra){
+      await expect(page.getByRole('region',{name:'Мини-проекты'}).locator('.practice-card>summary')).toHaveCount(projects.length)
+      await expect(page.locator('.practice-group')).toHaveCount(0)
+      continue
+    }
     const group=page.getByRole('region',{name:'Практические задания'})
     await expect(group.locator('.practice-card[data-lesson-disclosure]>summary')).toHaveCount(tasks.exercises.length+(check?1:0))
     await expect(group.getByRole('link',{name:'Скачать все задания'})).toHaveAttribute('href',tasks.taskPath)
@@ -91,7 +96,7 @@ test('Removed lesson stays out of course, catalog and public downloads even with
 
 test('Missing lesson packs do not hide existing resources',async({page})=>{
   await mock(page,'Python,3,Задания,Резервная ссылка,https://example.test/fallback,')
-  await page.route('**/lesson-packs/block-01.json',r=>r.abort())
+  await page.route(url=>url.pathname.endsWith('/lesson-packs/block-01.json'),r=>r.abort())
   await page.goto(lesson('3'))
   await expect(page.locator('.sheet-list').getByText('Резервная ссылка')).toBeVisible()
   await expect(page.locator('.practice-pack')).toHaveCount(0)
@@ -254,21 +259,27 @@ test('Block 08 supplies synthetic datasets and graph previews',async({page,reque
   expect((await request.get(starter)).ok()).toBe(true)
 })
 
-test('Lesson 15 shows the new games and ignores the retired Sheets row',async({page})=>{
+test('Lesson 15 opens only simulations with current downloads; stale Sheet rows stay hidden',async({page,request})=>{
   await mock(page,
-    'Python,15,Проекты,Тренажёр решений цифрового волонтёра,https://example.test/retired,',
+    'Python,15,Задания,Практические задания,https://example.test/retired,',
+    'Python,15,Доп. задания,Дополнительные задания,https://example.test/retired-extra,',
+    'Python,15,Проекты,Пиксельный вирус: аркада в терминале,https://example.test/retired-game,',
+    'Python,15,Проекты,Глитч-босс: битва за экран,https://example.test/retired-game-2,',
     'Python,15,Проекты,Новый внешний проект,https://example.test/keep,'
   )
-  await page.goto(lesson('15','projects'))
-  await expect(page.locator('h1')).toContainText('Создание игровых «вирусов»')
+  await page.goto(lesson('15','tasks'))
+  await expect(page.locator('h1')).toContainText('Создание вирусов-имитаций')
   const projects=page.getByRole('region',{name:'Мини-проекты'})
-  await expect(projects.locator('.practice-card>summary')).toHaveCount(2)
-  const card=projects.locator('.practice-card').filter({hasText:'Пиксельный вирус: аркада в терминале'})
+  await expect(projects.locator('.practice-card>summary')).toHaveCount(3)
+  await expect(page.getByRole('region',{name:'Практические задания'})).toHaveCount(0)
+  await expect(page.getByRole('region',{name:'Дополнительные задания'})).toHaveCount(0)
+  const card=projects.locator('.practice-card').filter({hasText:'Вирус-имитация: сбой текста'})
   await card.locator(':scope>summary').click()
   await card.getByText('Показать решение',{exact:true}).click()
-  await expect(card.locator('.practice-answer code')).toContainText('def draw(position)')
+  await expect(card.locator('.practice-answer code')).toContainText('import tkinter as tk')
   const [download]=await Promise.all([page.waitForEvent('download'),card.getByRole('link',{name:'Скачать проект'}).click()])
-  expect(readFileSync(await download.path()).equals(readFileSync('public-content/lesson-packs/block-03/15/project-1.zip'))).toBe(true)
+  expect(readFileSync(await download.path()).equals(readFileSync('public-content/lesson-packs/block-03/15/text-glitch.zip'))).toBe(true)
   await expect(page.locator('.sheet-list').getByText('Новый внешний проект')).toBeVisible()
-  await expect(page.getByText('Тренажёр решений цифрового волонтёра')).toHaveCount(0)
+  await expect(page.getByText('Глитч-босс: битва за экран')).toHaveCount(0)
+  expect((await request.get('lesson-packs/block-03/15/tasks.md')).status()).toBe(404)
 })

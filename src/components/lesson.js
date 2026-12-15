@@ -42,6 +42,7 @@ export function lessonPage(course,lesson,active){
   }).filter(({rows,pack})=>rows.length||pack?.html)
   const practice=groups.filter(({key})=>key!=='resources')
   const finds=groups.find(({key})=>key==='resources')
+  const projectsOnly=groups.length===1&&practice[0]?.key==='projects'
   const tabs=[...(practice.length?[['practice','Практика']]:[]),...(finds?[['resources',findsName]]:[])]
   const current=(active==='resources'&&finds)?'resources':practice.length?'practice':finds?'resources':null
   const groupContent=({name,rows,pack})=>(pack?.html||'')+
@@ -52,7 +53,7 @@ export function lessonPage(course,lesson,active){
     ${folder?`<div class="actions sheet-tools">${link(editUrl,'Добавить материал','FileText')}${link(folder,'Папка урока','FolderOpen')}</div>`:
       course.id==='python'?`<div class="actions sheet-tools">${link(editUrl,'Добавить материал','FileText')}${link(rootFolderUrl,'Google Диск','FolderOpen')}</div>`:''}
     ${db.sheetError?`<p class="sheet-notice" role="status">Не удалось загрузить Google Таблицу. Материалы сайта по-прежнему доступны. <button class="link" data-retry-sheet>Повторить</button></p>`:''}
-    ${current?`<nav class="tabs sheet-tabs" aria-label="Материалы урока">${tabs.map(([key,name])=>
+    ${projectsOnly?`<h2>Проекты</h2>${groupContent(practice[0])}`:current?`<nav class="tabs sheet-tabs" aria-label="Материалы урока">${tabs.map(([key,name])=>
       `<a href="${esc(lessonUrl(course,lesson,key))}" ${key===current?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
       ${current==='practice'?practice.map(group=>`<details class="practice-group panel" data-lesson-disclosure="group-${group.key}" ${group.key===active?'open':''}>
         <summary><span>${esc(group.name)}</span>${icon('ChevronDown',18)}</summary>

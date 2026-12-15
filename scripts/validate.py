@@ -328,15 +328,20 @@ if pack_dir.exists():
             return preview
         return None
 
-    def pack15_game(name, data):
+    def pack15_window(name, data):
         check_text(name,data)
         tree=ast.parse(data.decode('utf-8-sig'))
         local_functions={node.name for node in ast.walk(tree) if isinstance(node,ast.FunctionDef)}
-        # The lesson's effects are in-memory and terminal-only.
+        widget_methods={'Label','Button','Tk','after','after_cancel','bind','config','geometry','mainloop','pack','title'}
+        # The lesson uses a single ordinary window, without OS, file or network capabilities.
         for node in ast.walk(tree):
-            assert not isinstance(node,(ast.Import,ast.ImportFrom,ast.Attribute)),name
-            if isinstance(node,ast.Call):
-                assert isinstance(node.func,ast.Name) and node.func.id in local_functions|{'abs','input','int','min','print','range'},name
+            assert not isinstance(node,ast.ImportFrom),name
+            if isinstance(node,ast.Import):
+                assert [(x.name,x.asname) for x in node.names]==[('tkinter','tk')],name
+            if isinstance(node,ast.Attribute):
+                assert node.attr in widget_methods|{'append'},(name,node.attr)
+            if isinstance(node,ast.Call) and isinstance(node.func,ast.Name):
+                assert node.func.id in local_functions|{'len','range'},name
 
     for manifest in sorted(pack_dir.glob('*.json')):
         third=manifest.name=='block-03.json'
@@ -352,7 +357,8 @@ if pack_dir.exists():
             assert lesson_id in L and set(lesson_pack)<={'tasks','extra','projects','check'}
             pack_counts['lessons']+=1
             git_lesson=fourth and lesson_id=='python-lesson-18'
-            pixel_games=third and lesson_id=='python-lesson-15'
+            imitation_windows=third and lesson_id=='python-lesson-15'
+            if imitation_windows: assert set(lesson_pack)=={'projects'}
             for key in ('tasks','extra'):
                 if key not in lesson_pack: continue
                 group=lesson_pack[key]
@@ -475,8 +481,6 @@ if pack_dir.exists():
                                 assert exercise.get('solutionLanguage')=='bash'
                                 pack_shell(name,code)
                                 check_text('README.md',z.read(f'{cid}/README.md'))
-                            elif pixel_games:
-                                pack15_game(name,code)
                             else:
                                 pack_program(name,code,third,fourth,fifth,sixth,seventh,eighth)
                                 if (seventh or eighth) and 'previewPath' in exercise:
@@ -538,8 +542,8 @@ if pack_dir.exists():
                     if git_lesson:
                         assert project.get('solutionLanguage')=='bash'
                         pack_shell(entry_script,code)
-                    elif pixel_games:
-                        pack15_game(entry_script,code)
+                    elif imitation_windows:
+                        pack15_window(entry_script,code)
                     else:
                         pack_program(entry_script,code,third,fourth,fifth,sixth,seventh,eighth)
                     assert project['solution']==code.decode('utf-8-sig')

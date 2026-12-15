@@ -11,9 +11,12 @@ const norm = s=>s.toLowerCase().replaceAll('ё','е').trim()
 export const words = s=>norm(s).match(/[\p{L}\d+#]+/gu)||[]
 export const strong = m=>m.audience.includes('strong')
 export const lessonName = l=>[l.displayNumber,l.title].filter(Boolean).join(' · ')
+// Coupling static JSON to the published build avoids stale lesson data after deploys.
+const revision=document.querySelector('meta[name=revision]')?.content
+const asset=path=>revision?path+'?rev='+encodeURIComponent(revision):path
 async function loadLessonPack(block){
   try{
-    const response=await fetch('lesson-packs/'+block+'.json',{signal:AbortSignal.timeout(2500)})
+    const response=await fetch(asset('lesson-packs/'+block+'.json'),{signal:AbortSignal.timeout(8000)})
     if(!response.ok)return {}
     const {lessons}=await response.json()
     return lessons&&typeof lessons==='object'&&!Array.isArray(lessons)?lessons:{}
@@ -23,7 +26,7 @@ const loadLessonPacks=async()=>Object.assign(Object.create(null),...await Promis
   ['block-01','block-02','block-03','block-04','block-05','block-06','block-07','block-08'].map(loadLessonPack)))
 export async function load(){
   const [[courses,lessons,categories,items],packs]=await Promise.all([Promise.all(['courses','lessons','categories','materials'].map(async name=>{
-    const res=await fetch('data/'+name+'.json')
+    const res=await fetch(asset('data/'+name+'.json'))
     if(!res.ok) throw new Error(name)
     return res.json()
   })),loadLessonPacks()])

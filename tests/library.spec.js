@@ -26,7 +26,7 @@ test('Home, keyboard search, courses and restored catalog state',async({page})=>
   await expect(page.getByText(/^(Подтверждённые темы|Предварительные темы|14\+)$/)).toHaveCount(0)
   await expect(page.locator('.topics')).toHaveCount(1)
   await expect(page.locator('.topics .entry').first()).toContainText('Знакомство с Python')
-  await expect(page.getByRole('link',{name:/Создание игровых/})).toBeVisible()
+  await expect(page.getByRole('link',{name:/Создание вирусов-имитаций/})).toBeVisible()
   await page.getByRole('link',{name:/Переменные/}).click()
   await page.locator('[data-lesson-disclosure=group-tasks]>summary').click()
   await expect(page.getByRole('region',{name:'Практические задания'})).toBeVisible()

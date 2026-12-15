@@ -345,74 +345,27 @@
       ]
     },
     "python-lesson-15": {
-      "tasks": {
-        "taskTitle": "Практические задания",
-        "taskPath": "lesson-packs/block-03/15/tasks.md",
-        "solutionPath": "lesson-packs/block-03/15/tasks-solutions.zip",
-        "exercises": [
-          {
-            "title": "01. Вирус меняет маску",
-            "body": "В игровом меню появились три разновидности «вируса». Напиши программу, которая по команде игрока показывает маску: `1` → `[o_o]`, `2` → `[x_x]`, `3` → `[>_<]`. Если команда другая, покажи подсказку и не выбирай маску за игрока.\n\n**Проверка:** ввод `2` → `Маска: [x_x]`; ввод `9` → подсказка.",
-            "solution": "mode = input(\"Выбери маску 1, 2 или 3: \")\nif mode == \"1\":\n    print(\"Маска: [o_o]\")\nelif mode == \"2\":\n    print(\"Маска: [x_x]\")\nelif mode == \"3\":\n    print(\"Маска: [>_<]\")\nelse:\n    print(\"Введи 1, 2 или 3\")\n"
-          },
-          {
-            "title": "02. Полоска глитча",
-            "body": "Собери индикатор из шести клеток. Игрок задаёт уровень от 1 до 3: каждый уровень превращает ещё две клетки из точки в `#`. Выведи обе части одной строкой. Для другой команды напечатай подсказку.\n\n**Проверка:** `1` → `##....`; `3` → `######`. Подумай, как изменить ширину полоски до девяти.",
-            "solution": "level = input(\"Уровень глитча (1–3): \")\nif level == \"1\" or level == \"2\" or level == \"3\":\n    filled = 2 * int(level)\n    print(\"#\" * filled + \".\" * (6 - filled))\nelse:\n    print(\"Нужен уровень от 1 до 3\")\n"
-          },
-          {
-            "title": "03. Мутация по кадрам",
-            "body": "Нарисуй четыре состояния игровой маски. Между скобками одна, две, три, затем четыре звёздочки. Используй цикл, а не четыре одинаковые команды.\n\n**Проверка:** первый кадр `[*]`, последний `[****]`. Попробуй сделать обратную последовательность.",
-            "solution": "for size in range(1, 5):\n    print(\"[\" + \"*\" * size + \"]\")\n"
-          },
-          {
-            "title": "04. Убегающий пиксель",
-            "body": "Нарисуй четыре кадра дорожки длиной 7. На первом кадре `@` стоит слева, на каждом следующем сдвигается на две клетки. Остальные клетки — точки. Вынеси построение одного кадра в функцию.\n\n**Проверка:** `@......`, `..@....`, `....@..`, `......@`. Поменяй направление движения.",
-            "solution": "def frame(position):\n    return \".\" * position + \"@\" + \".\" * (6 - position)\n\nfor position in range(0, 7, 2):\n    print(frame(position))\n"
-          },
-          {
-            "title": "05. Аварийный стоп",
-            "body": "На сцене четыре кадра сбоя. Перед каждым кадром спроси команду: Enter показывает следующий кадр, `q` сразу завершает сеанс, другие команды не рисуют кадр и не расходуют его. После четвёртого кадра восстанови обычную заставку.\n\n**Проверка:** Enter, `x`, Enter, `q` → только два кадра, затем обычная заставка.",
-            "solution": "frame_number = 1\nwhile frame_number <= 4:\n    command = input(\"Enter — кадр, q — стоп: \")\n    if command == \"q\":\n        break\n    if command == \"\":\n        print(\"Сбой:\", \"#\" * frame_number)\n        frame_number += 1\n    else:\n        print(\"Нажми Enter или введи q\")\nprint(\"Экран восстановлен\")\n"
-          }
-        ]
-      },
-      "extra": {
-        "taskTitle": "Дополнительные задания",
-        "taskPath": "lesson-packs/block-03/15/extra.md",
-        "solutionPath": "lesson-packs/block-03/15/extra-solutions.zip",
-        "exercises": [
-          {
-            "title": "01. Импульс на линии",
-            "body": "Симулятор показывает девять клеток в одной строке. Импульс начинается в центре и движется наружу. На шаге с номером `r` горят только те клетки, которые находятся ровно в `r` клетках от центра. Нарисуй пять кадров: от центра до краёв.\n\n**Проверка:** первые два кадра `....*....` и `...*.*...`; последний `*.......*`. Списки не нужны.",
-            "solution": "for radius in range(5):\n    row = \"\"\n    for cell in range(9):\n        if abs(cell - 4) == radius:\n            row += \"*\"\n        else:\n            row += \".\"\n    print(row)\n"
-          },
-          {
-            "title": "02. Битый пиксель с рикошетом",
-            "body": "Пиксель `@` движется по дорожке из пяти клеток, начиная слева. Дойдя до края, меняет направление. Покажи девять кадров. Храни отдельно положение и направление.\n\n**Проверка:** первый и девятый кадры `@....`, пятый `....@`. Поменяй ширину и проверь оба края.",
-            "solution": "position = 0\ndirection = 1\nwidth = 5\nfor step in range(9):\n    print(\".\" * position + \"@\" + \".\" * (width - 1 - position))\n    if position == width - 1:\n        direction = -1\n    elif position == 0:\n        direction = 1\n    position += direction\n"
-          },
-          {
-            "title": "03. Два режима глитча",
-            "body": "В меню одна кнопка `m` переключает режим между полосой и зеркалом. Enter показывает текущий эффект, `q` завершает программу. Первый режим выводит `####....`, второй — `##....##`. Ничего не рисуй при ошибочной команде.\n\n**Проверка:** Enter, `m`, Enter, `m`, Enter, `q` → полоса, зеркало, снова полоса, выход.",
-            "solution": "mirror = False\nwhile True:\n    command = input(\"Enter — эффект, m — режим, q — выход: \")\n    if command == \"q\":\n        break\n    if command == \"m\":\n        mirror = not mirror\n    elif command == \"\":\n        if mirror:\n            print(\"##....##\")\n        else:\n            print(\"####....\")\n    else:\n        print(\"Неизвестная команда\")\nprint(\"Сеанс завершён\")\n"
-          }
-        ]
-      },
       "projects": [
         {
-          "title": "Пиксельный вирус: аркада в терминале",
-          "body": "Сделай головоломку из девяти клеток. Игрок управляет вымышленным «вирусом» `@`: за ход он сдвигается на одну клетку или прыгает на две. Цель — добраться до ядра `O` справа, не попав на щиты `X` в клетках 2 и 5. Клетки нумеруются от 0 до 8.\n\n- `1` — шаг, `2` — прыжок, `q` — закончить игру. Ошибочная команда не расходует ход.\n- После каждого хода покажи дорожку. Если персонаж приземлился на щит или вышел за край, раунд проигран.\n- Разреши не больше пяти ходов. Победу засчитывай только при точном попадании в клетку 8.\n- **Пример:** `1, 2, 1, 2, 2` — победа; `2` первым ходом — щит.\n- **Расширение:** придумай второй уровень и подходящий маршрут, прежде чем менять код.\n\nПрограмма использует только текст на экране и переменные. Запуск: `python main.py`.",
-          "solution": "def draw(position):\n    row = \"\"\n    for cell in range(9):\n        if cell == position:\n            row += \"@\"\n        elif cell == 2 or cell == 5:\n            row += \"X\"\n        elif cell == 8:\n            row += \"O\"\n        else:\n            row += \".\"\n    print(row)\n\nposition = 0\nturn = 0\ndraw(position)\nwhile turn < 5:\n    command = input(\"1 — шаг, 2 — прыжок, q — выход: \")\n    if command == \"q\":\n        print(\"Раунд остановлен\")\n        break\n    if command != \"1\" and command != \"2\":\n        print(\"Введи 1, 2 или q\")\n        continue\n    position += int(command)\n    turn += 1\n    if position > 8:\n        print(\"Проигрыш: за краем поля\")\n        break\n    draw(position)\n    if position == 2 or position == 5:\n        print(\"Проигрыш: попал на щит\")\n        break\n    if position == 8:\n        print(\"Победа! Ядро поймано\")\n        break\nelse:\n    print(\"Проигрыш: закончились ходы\")\n",
-          "taskPath": "lesson-packs/block-03/15/project-1.md",
-          "projectPath": "lesson-packs/block-03/15/project-1.zip"
+          "title": "Вирус-имитация: сбой текста",
+          "body": "Сделай окно с пробной надписью «Сигнал в норме». После нажатия «Показать сбой» подменяй каждый третий символ знаком `#`. Кнопка «Сброс» возвращает исходную надпись; через шесть секунд она возвращается сама.\n\n**Как проверить:** открой окно, нажми «Показать сбой» и сравни надпись с исходной. Попробуй изменить шаг замены с трёх символов на два.\n\n**Что понадобится:** строки, цикл, функция и подписи Tkinter. Запуск: `py main.py` на Windows или `python3 main.py` там, где установлен Tkinter.\n\nТолько собственное окно приложения. Видимая отметка «Учебная имитация» остаётся на экране. Esc сбрасывает эффект, обычный крестик закрывает окно.",
+          "solution": "import tkinter as tk\n\ntimer = None\n\nTEXT = \"Сигнал в норме\"\n\ndef glitch():\n    result = \"\"\n    for index in range(len(TEXT)):\n        if index % 3 == 2 and TEXT[index] != \" \":\n            result += \"#\"\n        else:\n            result += TEXT[index]\n    screen.config(text=result, fg=\"#ae441e\", bg=\"#fee5c6\")\n\ndef reset(event=None):\n    global timer\n    if timer is not None:\n        root.after_cancel(timer)\n        timer = None\n    screen.config(text=TEXT, fg=\"#17423d\", bg=\"#dbf2ed\")\n\n\ndef start():\n    global timer\n    reset()\n    glitch()\n    timer = root.after(6000, reset)\n\ndef main():\n    global root, screen\n    root = tk.Tk()\n    root.title(\"Учебная имитация · сбой текста\")\n    root.geometry(\"480x295\")\n    tk.Label(root, text=\"УЧЕБНАЯ ИМИТАЦИЯ\", fg=\"#454064\", pady=14).pack()\n    screen = tk.Label(root, text=TEXT, font=(\"Arial\", 23), bg=\"#dbf2ed\", fg=\"#17423d\", pady=30)\n    screen.pack(fill=\"x\", padx=20)\n    tk.Button(root, text=\"Показать сбой\", command=start).pack(pady=(12, 4))\n    tk.Button(root, text=\"Сброс\", command=reset).pack()\n    root.bind(\"<Escape>\", reset)\n    root.mainloop()\n\nif __name__ == \"__main__\":\n    main()\n",
+          "taskPath": "lesson-packs/block-03/15/text-glitch.md",
+          "projectPath": "lesson-packs/block-03/15/text-glitch.zip"
         },
         {
-          "title": "Глитч-босс: битва за экран",
-          "body": "Сделай пошаговую битву: игрок программирует своего «глитча» и сражается с игровым боссом. У босса 10 очков, у игрока 5 единиц энергии. Босс заранее показывает `ЩИТ` или `ОТКРЫТ`; после каждого действия его режим меняется. Первый ход начинается под щитом.\n\n- `и` — импульс: минус 1 энергия, минус 2 очка босса, если он открыт; под щитом урона нет.\n- `п` — перегрузка: минус 3 энергии и минус 4 очка босса. Работает и под щитом.\n- `з` — зарядка: плюс 2 энергии, но максимум 5. `q` — выход. Ошибки и нехватка энергии не расходуют ход.\n- Выведи состояние перед каждым ходом. Победа, если у босса 0 или меньше очков за семь ходов; иначе победил босс.\n- **Пример:** `п, и, з, и, з, и` — победа. Попробуй выиграть с другим набором ходов.\n- **Расширение:** придумай новый ход, который даёт преимущество ценой риска, и добавь его в дуэль.\n\nПрограмма меняет только счётчики внутри игры. Запуск: `python main.py`.",
-          "solution": "def state(turn, boss, energy):\n    if turn % 2 == 0:\n        mode = \"ЩИТ\"\n    else:\n        mode = \"ОТКРЫТ\"\n    print(\"Ход\", turn + 1, \"|\", mode, \"| Босс:\", boss, \"| Энергия:\", energy)\n\nboss = 10\nenergy = 5\nturn = 0\nwhile turn < 7:\n    state(turn, boss, energy)\n    command = input(\"и — импульс, п — перегрузка, з — зарядка, q — выход: \")\n    if command == \"q\":\n        print(\"Раунд остановлен\")\n        break\n    if command == \"и\" and energy >= 1:\n        energy -= 1\n        if turn % 2 == 1:\n            boss -= 2\n        else:\n            print(\"Щит отразил импульс\")\n    elif command == \"п\" and energy >= 3:\n        energy -= 3\n        boss -= 4\n    elif command == \"з\":\n        energy = min(5, energy + 2)\n    else:\n        print(\"Команда неизвестна или не хватает энергии\")\n        continue\n    turn += 1\n    if boss <= 0:\n        print(\"Победа! Глитч-босс повержен\")\n        break\nelse:\n    print(\"Проигрыш: ходов больше нет\")\n",
-          "taskPath": "lesson-packs/block-03/15/project-2.md",
-          "projectPath": "lesson-packs/block-03/15/project-2.zip"
+          "title": "Вирус-имитация: зависание на 99%",
+          "body": "Сделай учебное окно с вымышленным индикатором «Подготовка сигнала». После запуска счётчик сначала идёт вперёд, затем застревает: показывает 99%, откатывается на 96% и снова доходит до 99%. Визуальный сбой закончится сам. Сброс должен сразу остановить таймер и вернуть 0%.\n\n**Как проверить:** дождись первого 99% и отката. Нажми «Сброс», затем убедись, что старые кадры больше не появляются. Измени место, в котором застревает счётчик.\n\n**Что понадобится:** функция с параметром, последовательность чисел и таймер `after`. Запуск: `py main.py` на Windows или `python3 main.py` там, где установлен Tkinter.\n\nТолько собственное окно приложения. Видимая отметка «Учебная имитация» остаётся на экране. Esc сбрасывает эффект, обычный крестик закрывает окно.",
+          "solution": "import tkinter as tk\n\ntimer = None\nframe = None\n\ndef progress(step):\n    global frame\n    values = (18, 38, 63, 84, 99, 96, 99, 96, 99)\n    percent = values[step]\n    cells = percent // 5\n    status.config(text=f\"Подготовка сигнала: {percent}%\")\n    meter.config(text=\"■\" * cells + \"□\" * (20 - cells))\n    if step + 1 < len(values):\n        frame = root.after(550, progress, step + 1)\n    else:\n        frame = None\n\ndef glitch():\n    progress(0)\n\ndef reset(event=None):\n    global timer\n    if timer is not None:\n        root.after_cancel(timer)\n        timer = None\n    global frame\n    if frame is not None:\n        root.after_cancel(frame)\n        frame = None\n    status.config(text=\"Подготовка сигнала: 0%\")\n    meter.config(text=\"□\" * 20)\n\n\ndef start():\n    global timer\n    reset()\n    glitch()\n    timer = root.after(6000, reset)\n\ndef main():\n    global root, status, meter\n    root = tk.Tk()\n    root.title(\"Учебная имитация · зависание на 99%\")\n    root.geometry(\"480x295\")\n    tk.Label(root, text=\"УЧЕБНАЯ ИМИТАЦИЯ\", fg=\"#454064\", pady=14).pack()\n    status = tk.Label(root, text=\"Подготовка сигнала: 0%\", font=(\"Arial\", 20), pady=16)\n    status.pack(fill=\"x\", padx=20)\n    meter = tk.Label(root, text=\"□\" * 20, fg=\"#7439bd\", font=(\"Arial\", 20), pady=8)\n    meter.pack(fill=\"x\", padx=20)\n    tk.Button(root, text=\"Показать сбой\", command=start).pack(pady=(12, 4))\n    tk.Button(root, text=\"Сброс\", command=reset).pack()\n    root.bind(\"<Escape>\", reset)\n    root.mainloop()\n\nif __name__ == \"__main__\":\n    main()\n",
+          "taskPath": "lesson-packs/block-03/15/stuck-progress.md",
+          "projectPath": "lesson-packs/block-03/15/stuck-progress.zip"
+        },
+        {
+          "title": "Вирус-имитация: эхо ошибок",
+          "body": "Сделай учебную панель, в которой один сбой размножается: предупреждение «E-01 · сбой панели» появляется в первой полоске и затем повторяется в трёх следующих с задержкой. Все сообщения рисуются внутри одного окна. «Сброс» убирает их и возвращает состояние «Всё в норме».\n\n**Как проверить:** запусти эффект и посмотри, как спустя короткие паузы заполняются четыре полоски. Сбрось после первой и проверь, что остальные не появились. Попробуй заменить повтор одного сообщения на цепочку из разных.\n\n**Что понадобится:** список виджетов, цикл, индекс и таймер `after`. Запуск: `py main.py` на Windows или `python3 main.py` там, где установлен Tkinter.\n\nТолько собственное окно приложения. Видимая отметка «Учебная имитация» остаётся на экране. Esc сбрасывает эффект, обычный крестик закрывает окно.",
+          "solution": "import tkinter as tk\n\ntimer = None\nframe = None\n\ndef echo(index):\n    global frame\n    rows[index].config(text=\"E-01 · сбой учебной панели\", bg=\"#fbe0db\", fg=\"#892a21\")\n    if index + 1 < len(rows):\n        frame = root.after(600, echo, index + 1)\n    else:\n        frame = None\n\ndef glitch():\n    echo(0)\n\ndef reset(event=None):\n    global timer\n    if timer is not None:\n        root.after_cancel(timer)\n        timer = None\n    global frame\n    if frame is not None:\n        root.after_cancel(frame)\n        frame = None\n    for row in rows:\n        row.config(text=\"Всё в норме\", bg=\"#dbf2ed\", fg=\"#17423d\")\n\n\ndef start():\n    global timer\n    reset()\n    glitch()\n    timer = root.after(6000, reset)\n\ndef main():\n    global root, rows\n    root = tk.Tk()\n    root.title(\"Учебная имитация · эхо ошибок\")\n    root.geometry(\"480x295\")\n    tk.Label(root, text=\"УЧЕБНАЯ ИМИТАЦИЯ\", fg=\"#454064\", pady=14).pack()\n    rows = []\n    for _ in range(4):\n        row = tk.Label(root, text=\"Всё в норме\", anchor=\"w\", padx=12, pady=4,\n                       bg=\"#dbf2ed\", fg=\"#17423d\", font=(\"Arial\", 12))\n        row.pack(fill=\"x\", padx=20, pady=2)\n        rows.append(row)\n    tk.Button(root, text=\"Показать сбой\", command=start).pack(pady=(12, 4))\n    tk.Button(root, text=\"Сброс\", command=reset).pack()\n    root.bind(\"<Escape>\", reset)\n    root.mainloop()\n\nif __name__ == \"__main__\":\n    main()\n",
+          "taskPath": "lesson-packs/block-03/15/error-echo.md",
+          "projectPath": "lesson-packs/block-03/15/error-echo.zip"
         }
       ]
     },
