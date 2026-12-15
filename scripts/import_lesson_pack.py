@@ -42,6 +42,15 @@ BLOCK_05 = {
     '28. Списки': ('28','28'),
     '29. Самостоятельные задания — списки': ('29','29'),
 }
+BLOCK_06 = {
+    '30. Работа с файлами': '30',
+    '31. Диапазоны': '31',
+    '32. Массивы': '32',
+    '33. Самостоятельные задания — списки': '33',
+    '34. Создание GIF-анимации Python': '34',
+    '35. Словари': '35',
+    '36. Обработка ошибок': '36',
+}
 HTML_FIXTURES = {'festival.html','broken.html','festival_new.html'}
 
 def md_parts(source):
@@ -267,10 +276,92 @@ def import_block_four(source):
     print('SHA-256 source:',hashlib.sha256(source.read_bytes()).hexdigest())
     print('Imported',len(lesson_packs),'lessons,',sum(len(l[g]['exercises']) for l in lesson_packs.values() for g in ('tasks','extra')),'exercises')
 
+def import_block_six(source):
+    public=Path('public-content')
+    root=public/'lesson-packs'/'block-06'
+    manifest=root.with_suffix('.json')
+    assert not root.exists() and not manifest.exists()
+    def write(path,data):
+        dest=root/path
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        dest.write_bytes(data)
+        return dest.relative_to(public).as_posix()
+    def markdown_bytes(raw):
+        return ('\n'.join(re.sub(r'(?<! ) $','',line) for line in get_text(raw).split('\n'))).encode()
+    lesson_packs={}
+    with ZipFile(source) as z:
+        names=z.namelist()
+        assert len(names)==len(set(names)) and z.testzip() is None
+        assert all(not PurePosixPath(n).is_absolute() and '..' not in PurePosixPath(n).parts and chr(92) not in n for n in names)
+        for folder,num in BLOCK_06.items():
+            pack={}
+            for label,title,form in [('tasks','Практические задания','практических'),('extra','Дополнительные задания','дополнительных')]:
+                raw=markdown_bytes(z.read(f'{folder}/{title}.md'))
+                md=get_text(raw)
+                cards=md_parts(md)
+                sol=z.read(f'{folder}/Решения {form} заданий.zip')
+                item={'taskTitle':title,'taskPath':write(f'{num}/{label}.md',raw),
+                      'solutionPath':write(f'{num}/{label}-solutions.zip',sol),'exercises':cards,
+                      'intro':md.split('\n## 01. ',1)[0].partition('\n')[2].strip()}
+                assets={}
+                with ZipFile(BytesIO(sol)) as answers:
+                    assert answers.testzip() is None
+                    assert len(answers.namelist())==len(set(answers.namelist()))
+                    assert {x.rsplit('/',1)[0] for x in answers.namelist()}=={x['title'] for x in cards}
+                    for card in cards:
+                        fid=card['title']
+                        card['solution']=get_text(answers.read(fid+'/main.py'))
+                        sample=f'GIF/{title}/{fid}.gif'
+                        if f'{folder}/{sample}' in names:
+                            assets[sample]=z.read(f'{folder}/{sample}')
+                            card['previewPath']=write(f'{num}/{sample}',assets[sample])
+                        prefix=f'{folder}/Исходные учебные файлы/{title}/{fid}/'
+                        for n in names:
+                            if n.startswith(prefix):
+                                member=n[len(prefix):]
+                                data=z.read(n)
+                                assert data==answers.read(f'{fid}/{member}')
+                                assets[f'{fid}/{member}']=data
+                if assets:
+                    item['assetsPath']=write(f'{num}/{label}-assets.zip',make_zip(assets))
+                    item['assetsLabel']='Скачать GIF' if num=='34' else 'Скачать учебные файлы'
+                pack[label]=item
+            projects=[]
+            for n in names:
+                if not n.startswith(f'{folder}/Проекты/') or not n.endswith('/Условие.md'): continue
+                raw=markdown_bytes(z.read(n))
+                title,body=strip_title(get_text(raw))
+                project_root=n.rsplit('/',1)[0]
+                program=z.read(f'{project_root}/main.py')
+                dest=f'{num}/project-{len(projects)+1}'
+                project={'title':title,'body':body,'solution':get_text(program),
+                         'taskPath':write(dest+'/Задание.md',raw)}
+                instruction='# Как запустить\n\nРаспакуйте архив в отдельную учебную папку, откройте «Задание.md» и выполните `python main.py` из этой папки. На Windows можно использовать `py main.py`.\n'
+                bundle={'Задание.md':raw,'main.py':program}
+                for entry in names:
+                    if not entry.startswith(project_root+'/') or entry in (n,project_root+'/main.py'): continue
+                    asset=entry.removeprefix(project_root+'/')
+                    assert asset in {'Результат.gif','requirements.txt','sessions.txt','readings.txt'},asset
+                    bundle[asset]=z.read(entry)
+                    if asset=='Результат.gif':
+                        project['previewPath']=write(dest+'/'+asset,bundle[asset])
+                    if asset=='requirements.txt':
+                        instruction+='\nПеред запуском установите зависимость: `python -m pip install -r requirements.txt`.\n'
+                bundle['README.md']=instruction.encode()
+                project['projectPath']=write(dest+'.zip',make_zip(bundle))
+                projects.append(project)
+            pack['projects']=projects
+            lesson_packs[f'python-lesson-{num}']=pack
+    manifest.write_text(json.dumps({'lessons':lesson_packs},ensure_ascii=False,indent=2)+'\n','utf-8')
+    print('SHA-256 source:',hashlib.sha256(source.read_bytes()).hexdigest())
+    print('Imported',len(lesson_packs),'lessons,',sum(len(l[g]['exercises']) for l in lesson_packs.values() for g in ('tasks','extra')),'exercises')
+
 if __name__=='__main__':
     block=int(sys.argv[2]) if len(sys.argv)>2 else 1
-    assert block in (1,2,3,4,5), 'Choose an existing block'
-    if block==4:
+    assert block in (1,2,3,4,5,6), 'Choose an existing block'
+    if block==6:
+        import_block_six(Path(sys.argv[1]))
+    elif block==4:
         import_block_four(Path(sys.argv[1]))
     else:
         import_pack(Path(sys.argv[1]),block)

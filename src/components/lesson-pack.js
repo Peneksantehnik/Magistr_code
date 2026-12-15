@@ -8,24 +8,34 @@ const file=(path,label)=>localPath(path)?download(path,label):''
 const entries=value=>Array.isArray(value)?value.filter(item=>item&&typeof item.title==='string'&&typeof item.body==='string'):[]
 const getPack=(packs,id)=>Object.hasOwn(packs,id)?packs[id]:null
 
+const assetFiles={
+  'Скачать изображения':'Изображения результата',
+  'Скачать GIF':'GIF-анимации',
+  'Скачать учебные файлы':'Исходные учебные файлы',
+  'Скачать учебные HTML':'Учебные HTML'
+}
+
 export function createLessonPack(packs,id,section){
   const pack=getPack(packs,id)
   if(!pack||typeof pack!=='object')return null
   const group=section==='tasks'||section==='extra'?pack[section]:null
+  const dlLabel=Object.hasOwn(assetFiles,group?.assetsLabel)?group.assetsLabel:'Скачать учебные HTML'
   const exerciseItems=entries(group?.exercises)
   const projects=section==='projects'?entries(pack.projects):[]
   const selfCheck=pack.check&&typeof pack.check.title==='string'&&typeof pack.check.body==='string'?pack.check:null
   const check=selfCheck&&(section==='tasks'||(section==='resources'&&!entries(pack.tasks?.exercises).length))?selfCheck:null
   const titles=new Set([
     ...(exerciseItems.length?[group.taskTitle??(section==='tasks'?'Практические задания':'Дополнительные задания')]:[]),
-    ...(group?.assetsPath?[group.assetsLabel==='Скачать изображения'?'Изображения результата':'Учебные HTML']:[]),
+    ...(group?.assetsPath?[assetFiles[dlLabel]]:[]),
     ...(section==='tasks'&&exerciseItems.some(item=>item.previewPath)?['Образцы рисунков']:[]),
     ...projects.map(project=>project.title),...((check||(section==='resources'&&selfCheck))?[selfCheck.title]:[])
   ].map(titleKey))
   const card=(item,key,controls,showSolution=true)=>{
     const solution=showSolution&&typeof item.solution==='string'&&item.solution.trim()?item.solution:null
-    const preview=localPath(item.previewPath)&&item.previewPath.endsWith('.png')
-    const body=preview?item.body.replace(/^!\[[^\]\n]*\]\((?:Изображения\/[^)\n]+|Результат\.png)\) *$/gmu,''):item.body
+    const hasPreview=localPath(item.previewPath)&&/\.(?:png|gif)$/.test(item.previewPath)
+    const animation=hasPreview&&item.previewPath.endsWith('.gif')
+    const preview=hasPreview&&(!animation||!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    const body=hasPreview?item.body.replace(/^!\[[^\]\n]*\]\((?:Изображения\/[^)\n]+|GIF\/[^)\n]+|Результат\.(?:png|gif))\) *$/gmu,''):item.body
     const lang=item.solutionLanguage==='bash'?'bash':'python'
     const token=`${section}-${key}`
     return `<details class="practice-card" name="lesson-pack-${esc(section)}" data-lesson-disclosure="card-${token}">
@@ -33,6 +43,7 @@ export function createLessonPack(packs,id,section){
       <div class="practice-content">
         <div class="markdown">${markdown(body)}</div>
         ${preview?`<img class="practice-preview" loading="lazy" src="${esc(item.previewPath)}" alt="Пример результата: ${esc(item.title)}">`:''}
+        ${animation&&!preview?file(item.previewPath,'Скачать GIF'):''}
         ${controls?`<div class="actions practice-actions">${controls}</div>`:''}
         ${solution?`<details class="practice-answer" data-lesson-disclosure="answer-${token}">
           <summary><span class="answer-show">Показать решение</span><span class="answer-hide">Скрыть решение</span>${icon('ChevronDown',16)}</summary>
@@ -44,7 +55,7 @@ export function createLessonPack(packs,id,section){
 
   let html=''
   if(exerciseItems.length){
-    const files=file(group.taskPath,'Скачать все задания')+file(group.solutionPath,'Скачать решения')+file(group.assetsPath,group.assetsLabel==='Скачать изображения'?'Скачать изображения':'Скачать учебные HTML')
+    const files=file(group.taskPath,'Скачать все задания')+file(group.solutionPath,'Скачать решения')+file(group.assetsPath,dlLabel)
     html=`<section class="practice-pack panel" aria-label="${section==='tasks'?'Практические задания':'Дополнительные задания'}">
       ${files?`<div class="actions practice-downloads">${files}</div>`:''}
       ${typeof group.intro==='string'?`<details class="practice-card"><summary><span>Как начать</span>${icon('ChevronDown',17)}</summary><div class="practice-content markdown">${markdown(group.intro)}</div></details>`:''}

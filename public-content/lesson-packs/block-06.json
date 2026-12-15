@@ -1,0 +1,638 @@
+{
+  "lessons": {
+    "python-lesson-30": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-06/30/tasks.md",
+        "solutionPath": "lesson-packs/block-06/30/tasks-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Смена студии",
+            "body": "Из studio.txt выведи названия работ без минут, сохрани порядок и повторы.\n\nИсходные файлы: `studio.txt`.\n\nОжидаемый результат (фрагмент вывода):\n```text\nМонтаж\nЗвук\nМонтаж\nСвет\n```",
+            "solution": "for line in open(\"studio.txt\", encoding=\"utf-8\"):\n    print(line.strip().split(\";\")[0])"
+          },
+          {
+            "title": "02. Время производства",
+            "body": "Суммируй минуты всех работ из studio.txt.\n\nИсходные файлы: `studio.txt`.\n\nОжидаемый результат (фрагмент вывода):\n```text\n110\n```",
+            "solution": "total=0\nfor line in open(\"studio.txt\", encoding=\"utf-8\"):\n    total += int(line.strip().split(\";\")[1])\nprint(total)"
+          },
+          {
+            "title": "03. Чистый список",
+            "body": "Удали пустые строки и пробелы по краям из notes.txt, запиши в clean.txt, покажи количество строк.\n\nИсходные файлы: `notes.txt`.\n\nОжидаемый результат (фрагмент вывода):\n```text\n2\n```",
+            "solution": "count=0\nwith open(\"notes.txt\",encoding=\"utf-8\") as source, open(\"clean.txt\",\"w\",encoding=\"utf-8\") as target:\n    for line in source:\n        if line.strip():\n            target.write(line.strip()+\"\\n\")\n            count+=1\nprint(count)"
+          },
+          {
+            "title": "04. Журнал выдачи",
+            "body": "Добавь введённое название к журналу, затем выведи весь журнал.\n\nИсходные файлы: `log.txt`.\n\nПример ввода:\n```text\nШтатив\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\nКамера\nШтатив\n```",
+            "solution": "name=input()\nwith open(\"log.txt\",\"a\",encoding=\"utf-8\") as f:\n    f.write(name+\"\\n\")\nprint(open(\"log.txt\",encoding=\"utf-8\").read(),end=\"\")"
+          },
+          {
+            "title": "05. Архив черновиков",
+            "body": "Скопируй содержимое draft.txt в backup.txt без изменений; выведи число символов.\n\nИсходные файлы: `draft.txt`.\n\nОжидаемый результат (фрагмент вывода):\n```text\n5\n```",
+            "solution": "text=open(\"draft.txt\",encoding=\"utf-8\").read()\nwith open(\"backup.txt\",\"w\",encoding=\"utf-8\") as f:\n    f.write(text)\nprint(len(text))"
+          },
+          {
+            "title": "06. Замена статуса",
+            "body": "В учебном board.txt замени все строки WAIT на DONE, остальные сохрани. Выведи обновлённый текст.\n\nИсходные файлы: `board.txt`.\n\nОжидаемый результат (фрагмент вывода):\n```text\nDONE\nREADY\nDONE\n```",
+            "solution": "text=open(\"board.txt\",encoding=\"utf-8\").read().splitlines()\nfor i in range(len(text)):\n    if text[i]==\"WAIT\": text[i]=\"DONE\"\nwith open(\"board.txt\",\"w\",encoding=\"utf-8\") as f:\n    f.write(\"\\n\".join(text)+\"\\n\")\nprint(\"\\n\".join(text))"
+          },
+          {
+            "title": "07. Настройка темы",
+            "body": "Прочитай тему из theme.txt, выведи старую, запиши новую из ввода.\n\nИсходные файлы: `theme.txt`.\n\nПример ввода:\n```text\nlight\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\ndark\n```",
+            "solution": "old=open(\"theme.txt\",encoding=\"utf-8\").read().strip()\nprint(old)\nnew=input()\nwith open(\"theme.txt\",\"w\",encoding=\"utf-8\") as f: f.write(new+\"\\n\")"
+          },
+          {
+            "title": "08. Отбор длинных работ",
+            "body": "Создай long.txt из строк studio.txt с длительностью не меньше 30 минут. Выведи количество.\n\nИсходные файлы: `studio.txt`.\n\nОжидаемый результат (фрагмент вывода):\n```text\n2\n```",
+            "solution": "n=0\nwith open(\"long.txt\",\"w\",encoding=\"utf-8\") as out:\n    for line in open(\"studio.txt\",encoding=\"utf-8\"):\n        if int(line.strip().split(\";\")[1])>=30:\n            out.write(line)\n            n+=1\nprint(n)"
+          }
+        ],
+        "intro": "Статус: предварительное содержание (карта знаний 2.0).\n\nЗапускай решения только в отдельной распакованной учебной папке. Исходные данные вымышлены.\n\nВвод: по одной строке на значение. Если не сказано иначе, числовой ввод соответствует указанному диапазону и формату.",
+        "assetsPath": "lesson-packs/block-06/30/tasks-assets.zip",
+        "assetsLabel": "Скачать учебные файлы"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-06/30/extra.md",
+        "solutionPath": "lesson-packs/block-06/30/extra-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Сверка версий",
+            "body": "Найди строки из new.txt, отсутствующие в old.txt. Повторы новых строк выводи один раз.\n\nИсходные файлы: `old.txt`, `new.txt`.\n\nОжидаемый результат (фрагмент вывода):\n```text\nСвет\nЗвук\n```",
+            "solution": "old=open(\"old.txt\",encoding=\"utf-8\").read().splitlines()\nseen=[]\nfor line in open(\"new.txt\",encoding=\"utf-8\"):\n    line=line.strip()\n    if line not in old and line not in seen:\n        print(line)\n        seen.append(line)"
+          },
+          {
+            "title": "02. Слияние журналов",
+            "body": "Два файла содержат отсортированные записи время;событие. Объедини по времени, при равенстве сначала первый файл.\n\nИсходные файлы: `a.txt`, `b.txt`.\n\nОжидаемый результат (фрагмент вывода):\n```text\n09:00;A\n09:00;B\n10:00;C\n```",
+            "solution": "a=open(\"a.txt\",encoding=\"utf-8\").read().splitlines()\nb=open(\"b.txt\",encoding=\"utf-8\").read().splitlines()\ni=j=0\nwhile i<len(a) or j<len(b):\n    if j==len(b) or (i<len(a) and a[i][:5]<=b[j][:5]):\n        print(a[i]); i+=1\n    else:\n        print(b[j]); j+=1"
+          },
+          {
+            "title": "03. Контрольный отчёт",
+            "body": "Сгруппируй минуты по названиям работ без словаря; сохрани отчёт в report.txt и покажи его.\n\nИсходные файлы: `studio.txt`.\n\nОжидаемый результат (фрагмент вывода):\n```text\nМонтаж 60\nЗвук 20\nСвет 30\n```",
+            "solution": "names=[]\nminutes=[]\nfor line in open(\"studio.txt\",encoding=\"utf-8\"):\n    p=line.strip().split(\";\")\n    if p[0] not in names:\n        names.append(p[0]); minutes.append(0)\n    minutes[names.index(p[0])]+=int(p[1])\nwith open(\"report.txt\",\"w\",encoding=\"utf-8\") as f:\n    for i in range(len(names)):\n        row=names[i]+\" \"+str(minutes[i])\n        print(row); f.write(row+\"\\n\")"
+          },
+          {
+            "title": "04. Снимок без дублей",
+            "body": "Сохрани в unique.txt только первые появления непустых строк, порядок не меняй. Покажи число удалённых непустых дублей.\n\nИсходные файлы: `raw.txt`.\n\nОжидаемый результат (фрагмент вывода):\n```text\n2\n```",
+            "solution": "seen=[]\nduplicates=0\nfor line in open(\"raw.txt\",encoding=\"utf-8\"):\n    line=line.strip()\n    if line:\n        if line in seen: duplicates+=1\n        else: seen.append(line)\nwith open(\"unique.txt\",\"w\",encoding=\"utf-8\") as f:\n    for line in seen: f.write(line+\"\\n\")\nprint(duplicates)"
+          }
+        ],
+        "intro": "Статус: предварительное содержание (карта знаний 2.0).\n\nЗапускай решения только в отдельной распакованной учебной папке. Исходные данные вымышлены.\n\nВвод: по одной строке на значение. Если не сказано иначе, числовой ввод соответствует указанному диапазону и формату.",
+        "assetsPath": "lesson-packs/block-06/30/extra-assets.zip",
+        "assetsLabel": "Скачать учебные файлы"
+      },
+      "projects": [
+        {
+          "title": "Журнал творческих сессий",
+          "body": "## 01. Журнал творческих сессий\n\nМеню add, show, total, exit. add запрашивает название и положительные целые минуты, сохраняет строку название;минуты в sessions.txt. show выводит записи, total — сумму. Запрещены пустые названия и точка с запятой. Данные сохраняются при перезапуске. Доработка: отчёт по отдельной работе.\n\nИсходные файлы: `sessions.txt`.\n\nПример ввода:\n```text\nadd\nЭскиз\n25\ntotal\nexit\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\nМинут: 45\n```\n\nЗапуск: `python main.py`. Python 3, дополнительные пакеты не нужны.",
+          "solution": "def show():\n    with open('sessions.txt',encoding='utf-8') as f:\n        print(f.read(),end='')\ndef total():\n    result=0\n    for line in open('sessions.txt',encoding='utf-8'):\n        result+=int(line.strip().split(';')[1])\n    print('Минут:',result)\nwhile True:\n    cmd=input('add/show/total/exit: ')\n    if cmd=='exit': break\n    if cmd=='show': show()\n    elif cmd=='total': total()\n    elif cmd=='add':\n        name=input('Работа: ').strip(); value=input('Минуты: ')\n        if not name or ';' in name or not value.isascii() or not value.isdecimal() or len(value)>6 or int(value)==0:\n            print('Ошибка'); continue\n        with open('sessions.txt','a',encoding='utf-8') as f: f.write(name+';'+value+'\\n')\n        print('Сохранено')\n    else: print('Неизвестная команда')\n",
+          "taskPath": "lesson-packs/block-06/30/project-1/Задание.md",
+          "projectPath": "lesson-packs/block-06/30/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-31": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-06/31/tasks.md",
+        "solutionPath": "lesson-packs/block-06/31/tasks-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Слоты записи",
+            "body": "Выведи минуты начала 15-минутных слотов с 540 до 600, не включая 600.\n\nОжидаемый результат (фрагмент вывода):\n```text\n[540, 555, 570, 585]\n```",
+            "solution": "print(list(range(540,600,15)))"
+          },
+          {
+            "title": "02. Номера кадров",
+            "body": "Выведи номера кадров предпросмотра: каждый четвёртый от 0 до введённого числа кадров, не включая его.\n\nПример ввода:\n```text\n10\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n[0, 4, 8]\n```",
+            "solution": "n=int(input())\nprint(list(range(0,n,4)))"
+          },
+          {
+            "title": "03. Обратная шкала",
+            "body": "Создай шкалу от 100 до 0 включительно с шагом 20 вниз.\n\nОжидаемый результат (фрагмент вывода):\n```text\n[100, 80, 60, 40, 20, 0]\n```",
+            "solution": "print(list(range(100,-1,-20)))"
+          },
+          {
+            "title": "04. Проверка сетки",
+            "body": "Проверь, входит ли введённая минута в слоты 0, 12, 24 … 108.\n\nПример ввода:\n```text\n108\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\nTrue\n```",
+            "solution": "print(int(input()) in range(0,120,12))"
+          },
+          {
+            "title": "05. Общее число измерений",
+            "body": "Введи длительность и положительный шаг; сколько измерений будет в диапазоне от 0 до длительности исключительно?\n\nПример ввода:\n```text\n10\n3\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n4\n```",
+            "solution": "n=int(input()); step=int(input())\nprint(len(range(0,n,step)))"
+          },
+          {
+            "title": "06. Калибровочные отметки",
+            "body": "Выведи отметки от -30 до 30 включительно через 15.\n\nОжидаемый результат (фрагмент вывода):\n```text\n[-30, -15, 0, 15, 30]\n```",
+            "solution": "print(list(range(-30,31,15)))"
+          },
+          {
+            "title": "07. Партии экспорта",
+            "body": "Введи число кадров n и размер партии k>0. Для каждой партии выведи первый и последний индекс включительно.\n\nПример ввода:\n```text\n10\n4\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n0 3\n4 7\n8 9\n```",
+            "solution": "n=int(input()); k=int(input())\nfor start in range(0,n,k):\n    print(start,min(start+k,n)-1)"
+          },
+          {
+            "title": "08. Слоты двух расписаний",
+            "body": "Выведи общие минуты начала двух расписаний: первое от 0 до 60 через 8, второе через 12, граница 60 исключена.\n\nОжидаемый результат (фрагмент вывода):\n```text\n0\n24\n48\n```",
+            "solution": "for x in range(0,60,8):\n    if x in range(0,60,12): print(x)"
+          }
+        ],
+        "intro": "Статус: предварительное содержание (карта знаний 2.0).\n\nРабочее допущение: тема посвящена `range`, включая исключённую правую границу, шаг и принадлежность диапазону.\n\nВвод: по одной строке на значение. Если не сказано иначе, числовой ввод соответствует указанному диапазону и формату."
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-06/31/extra.md",
+        "solutionPath": "lesson-packs/block-06/31/extra-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Сдвиг расписания",
+            "body": "Введи два положительных шага и сдвиг второго расписания (0–59). Найди первую общую минуту в пределах 0–59 либо -1.\n\nПример ввода:\n```text\n6\n4\n2\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n6\n```",
+            "solution": "a=int(input()); b=int(input()); offset=int(input())\nresult=-1\nfor x in range(0,60,a):\n    if x in range(offset,60,b):\n        result=x; break\nprint(result)"
+          },
+          {
+            "title": "02. Оптимальный шаг выборки",
+            "body": "Введи число кадров n>0 и предел выборки k>0. Найди минимальный положительный шаг, при котором число выбранных кадров не больше k.\n\nПример ввода:\n```text\n10\n3\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n4\n```",
+            "solution": "n=int(input()); k=int(input())\nfor step in range(1,n+1):\n    if len(range(0,n,step))<=k:\n        print(step); break"
+          },
+          {
+            "title": "03. Объединение интервалов",
+            "body": "Введи границы двух полуоткрытых интервалов в пределах 0–100. Посчитай число целых минут, покрытых хотя бы одним интервалом.\n\nПример ввода:\n```text\n1\n5\n3\n8\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n7\n```",
+            "solution": "a=int(input()); b=int(input()); c=int(input()); d=int(input())\ncount=0\nfor x in range(0,101):\n    if x in range(a,b) or x in range(c,d): count+=1\nprint(count)"
+          },
+          {
+            "title": "04. Симметричная сетка",
+            "body": "Введи радиус r>=0 и шаг s>0. Выведи все кратные s в пределах [-r,r], включая ноль.\n\nПример ввода:\n```text\n10\n4\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n[-8, -4, 0, 4, 8]\n```",
+            "solution": "r=int(input()); s=int(input())\nstart=-(r//s)*s\nprint(list(range(start,r+1,s)))"
+          }
+        ],
+        "intro": "Статус: предварительное содержание (карта знаний 2.0).\n\nРабочее допущение: тема посвящена `range`, включая исключённую правую границу, шаг и принадлежность диапазону.\n\nВвод: по одной строке на значение. Если не сказано иначе, числовой ввод соответствует указанному диапазону и формату."
+      },
+      "projects": [
+        {
+          "title": "Планировщик съёмочных окон",
+          "body": "## 01. Планировщик съёмочных окон\n\nМеню plan и exit. Введи начало, конец (минуты суток), длительность съёмки и шаг старта, все целые. Покажи допустимые старты, число окон и последнее окончание. Ошибочные границы отклоняй; числовой ввод корректный. Доработка: исключить перерыв.\n\nПример ввода:\n```text\nplan\n540\n600\n20\n15\nexit\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\nПоследнее окончание: 590\n```\n\nЗапуск: `python main.py`. Python 3, дополнительные пакеты не нужны.",
+          "solution": "def plan(start,end,duration,step):\n    if not 0<=start<end<=1440 or duration<=0 or step<=0:\n        print('Ошибка диапазона'); return\n    slots=range(start,end-duration+1,step)\n    print('Окна:',len(slots))\n    for x in slots: print(x,x+duration)\n    if len(slots): print('Последнее окончание:',slots[-1]+duration)\nwhile True:\n    cmd=input('plan/exit: ')\n    if cmd=='exit': break\n    if cmd=='plan':\n        start=int(input()); end=int(input()); duration=int(input()); step=int(input())\n        plan(start,end,duration,step)\n    else: print('Неизвестная команда')\n",
+          "taskPath": "lesson-packs/block-06/31/project-1/Задание.md",
+          "projectPath": "lesson-packs/block-06/31/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-32": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-06/32/tasks.md",
+        "solutionPath": "lesson-packs/block-06/32/tasks-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Карта освещённости",
+            "body": "Для таблицы 2×3 [[12,18,24],[9,30,15]] выведи сумму каждой строки.\n\nОжидаемый результат (фрагмент вывода):\n```text\n54\n54\n```",
+            "solution": "a=[[12,18,24],[9,30,15]]\nfor row in a: print(sum(row))"
+          },
+          {
+            "title": "02. Нагрузка по часам",
+            "body": "В таблице [[4,7,2],[6,1,8]] строки — дни, столбцы — часы. Выведи суммарную нагрузку каждого часа.\n\nОжидаемый результат (фрагмент вывода):\n```text\n10\n8\n10\n```",
+            "solution": "a=[[4,7,2],[6,1,8]]\nfor j in range(3):\n    print(a[0][j]+a[1][j])"
+          },
+          {
+            "title": "03. Места в зале",
+            "body": "Введи номер ряда и места (от 1 до 3). В таблице 3×3 все места свободны (0), кроме центра (1). Если свободно, отметь 1 и выведи ряд, иначе сообщи об этом.\n\nПример ввода:\n```text\n1\n3\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n[0, 0, 1]\n```",
+            "solution": "a=[[0,0,0],[0,1,0],[0,0,0]]\nr=int(input())-1; c=int(input())-1\nif 0<=r<3 and 0<=c<3 and a[r][c]==0:\n    a[r][c]=1; print(a[r])\nelse: print(\"Недоступно\")"
+          },
+          {
+            "title": "04. Тепловая карта",
+            "body": "Для [[18,24,29],[30,21,16]] замени значения символом H при >=25, иначе точкой.\n\nОжидаемый результат (фрагмент вывода):\n```text\n..H\nH..\n```",
+            "solution": "a=[[18,24,29],[30,21,16]]\nfor row in a:\n    s=\"\"\n    for x in row:\n        if x>=25: s+=\"H\"\n        else: s+=\".\"\n    print(s)"
+          },
+          {
+            "title": "05. Поиск дефекта",
+            "body": "Найди координаты всех нулей в таблице [[1,0,1],[0,1,0]]. Нумерация с нуля.\n\nОжидаемый результат (фрагмент вывода):\n```text\n0 1\n1 0\n1 2\n```",
+            "solution": "a=[[1,0,1],[0,1,0]]\nfor i in range(len(a)):\n    for j in range(len(a[i])):\n        if a[i][j]==0: print(i,j)"
+          },
+          {
+            "title": "06. Смена ориентации",
+            "body": "Преобразуй таблицу 2×3 [[1,2,3],[4,5,6]] в 3×2, поменяв строки и столбцы.\n\nОжидаемый результат (фрагмент вывода):\n```text\n[[1, 4], [2, 5], [3, 6]]\n```",
+            "solution": "a=[[1,2,3],[4,5,6]]\nb=[]\nfor j in range(3):\n    row=[]\n    for i in range(2): row.append(a[i][j])\n    b.append(row)\nprint(b)"
+          },
+          {
+            "title": "07. Соседние датчики",
+            "body": "Для ряда [12,16,10,20] вычисли абсолютные разницы соседей.\n\nОжидаемый результат (фрагмент вывода):\n```text\n[4, 6, 10]\n```",
+            "solution": "a=[12,16,10,20]\nb=[]\nfor i in range(1,len(a)): b.append(abs(a[i]-a[i-1]))\nprint(b)"
+          },
+          {
+            "title": "08. Сравнение кадров",
+            "body": "Два кадра 2×2 [[0,1],[1,0]] и [[1,1],[0,0]]. Найди количество изменившихся пикселей.\n\nОжидаемый результат (фрагмент вывода):\n```text\n2\n```",
+            "solution": "a=[[0,1],[1,0]]; b=[[1,1],[0,0]]\nn=0\nfor i in range(2):\n    for j in range(2):\n        if a[i][j]!=b[i][j]: n+=1\nprint(n)"
+          }
+        ],
+        "intro": "Статус: предварительное содержание (карта знаний 2.0).\n\nМассивы здесь представлены обычными списками Python; для таблиц — списками строк. Индексы начинаются с нуля, если не сказано иначе.\n\nВвод: по одной строке на значение. Если не сказано иначе, числовой ввод соответствует указанному диапазону и формату."
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-06/32/extra.md",
+        "solutionPath": "lesson-packs/block-06/32/extra-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Поворот карты",
+            "body": "Поверни прямоугольную таблицу [[1,2,3],[4,5,6]] на 90 градусов по часовой стрелке.\n\nОжидаемый результат (фрагмент вывода):\n```text\n[[4, 1], [5, 2], [6, 3]]\n```",
+            "solution": "a=[[1,2,3],[4,5,6]]\nb=[]\nfor j in range(len(a[0])):\n    row=[]\n    for i in range(len(a)-1,-1,-1): row.append(a[i][j])\n    b.append(row)\nprint(b)"
+          },
+          {
+            "title": "02. Горячая зона",
+            "body": "Найди верхний левый угол квадрата 2×2 с максимальной суммой в [[1,2,3],[4,5,6],[1,9,1]]. При равенстве первый в порядке строк.\n\nОжидаемый результат (фрагмент вывода):\n```text\n1 1 21\n```",
+            "solution": "a=[[1,2,3],[4,5,6],[1,9,1]]\nbest=-1; r=c=0\nfor i in range(len(a)-1):\n    for j in range(len(a[0])-1):\n        s=a[i][j]+a[i+1][j]+a[i][j+1]+a[i+1][j+1]\n        if s>best: best=s; r=i; c=j\nprint(r,c,best)"
+          },
+          {
+            "title": "03. Один шаг распространения",
+            "body": "В сетке [[0,0,0],[0,1,0],[0,0,0]] активные клетки включают соседей по сторонам. Обнови одновременно, не распространяя новые единицы в тот же шаг.\n\nОжидаемый результат (фрагмент вывода):\n```text\n[[0, 1, 0], [1, 1, 1], [0, 1, 0]]\n```",
+            "solution": "a=[[0,0,0],[0,1,0],[0,0,0]]\nb=[]\nfor i in range(3):\n    row=[]\n    for j in range(3):\n        v=a[i][j]\n        if i>0: v=max(v,a[i-1][j])\n        if i<2: v=max(v,a[i+1][j])\n        if j>0: v=max(v,a[i][j-1])\n        if j<2: v=max(v,a[i][j+1])\n        row.append(v)\n    b.append(row)\nprint(b)"
+          },
+          {
+            "title": "04. Путь без препятствий",
+            "body": "Посчитай маршруты из левого верхнего в правый нижний угол сетки [[0,0,0],[0,1,0],[0,0,0]], только вправо и вниз; 1 — препятствие.\n\nОжидаемый результат (фрагмент вывода):\n```text\n2\n```",
+            "solution": "a=[[0,0,0],[0,1,0],[0,0,0]]\nb=[[0,0,0],[0,0,0],[0,0,0]]\nfor i in range(3):\n    for j in range(3):\n        if a[i][j]==0:\n            if i==0 and j==0: b[i][j]=1\n            else:\n                if i>0: b[i][j]+=b[i-1][j]\n                if j>0: b[i][j]+=b[i][j-1]\nprint(b[2][2])"
+          }
+        ],
+        "intro": "Статус: предварительное содержание (карта знаний 2.0).\n\nМассивы здесь представлены обычными списками Python; для таблиц — списками строк. Индексы начинаются с нуля, если не сказано иначе.\n\nВвод: по одной строке на значение. Если не сказано иначе, числовой ввод соответствует указанному диапазону и формату."
+      },
+      "projects": [
+        {
+          "title": "Редактор мозаики",
+          "body": "## 01. Редактор мозаики\n\nСоздай сетку 4×4 из нулей. Меню paint, show, count, clear, exit. paint принимает координаты 0–3 и цвет 0/1; неверные значения отклоняются. show рисует сетку, count считает закрашенные клетки. Доработка: отражение по горизонтали.\n\nПример ввода:\n```text\npaint\n0\n1\n1\nshow\ncount\nexit\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n.#..\n....\n....\n....\n```\n\nЗапуск: `python main.py`. Python 3, дополнительные пакеты не нужны.",
+          "solution": "def blank():\n    a=[]\n    for i in range(4): a.append([0,0,0,0])\n    return a\ndef show(a):\n    for row in a:\n        line=''\n        for x in row:\n            if x: line+='#'\n            else: line+='.'\n        print(line)\na=blank()\nwhile True:\n    cmd=input('paint/show/count/clear/exit: ')\n    if cmd=='exit': break\n    elif cmd=='show': show(a)\n    elif cmd=='clear': a=blank()\n    elif cmd=='count':\n        total=0\n        for row in a: total+=sum(row)\n        print('Клеток:',total)\n    elif cmd=='paint':\n        r=int(input()); c=int(input()); v=int(input())\n        if 0<=r<4 and 0<=c<4 and v in [0,1]: a[r][c]=v\n        else: print('Ошибка')\n    else: print('Неизвестная команда')\n",
+          "taskPath": "lesson-packs/block-06/32/project-1/Задание.md",
+          "projectPath": "lesson-packs/block-06/32/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-33": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-06/33/tasks.md",
+        "solutionPath": "lesson-packs/block-06/33/tasks-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Очередь печати",
+            "body": "Для длительностей [5,2,8] выведи момент окончания каждой работы, если они идут подряд.\n\nОжидаемый результат (фрагмент вывода):\n```text\n5\n7\n15\n```",
+            "solution": "a=[5,2,8]; total=0\nfor x in a:\n    total+=x; print(total)"
+          },
+          {
+            "title": "02. Совместимые форматы",
+            "body": "Из списка желаемых форматов [\"png\",\"gif\",\"png\",\"svg\"] оставь поддерживаемые [\"png\",\"svg\"] без повторов.\n\nОжидаемый результат (фрагмент вывода):\n```text\n['png', 'svg']\n```",
+            "solution": "a=[\"png\",\"gif\",\"png\",\"svg\"]; supported=[\"png\",\"svg\"]; result=[]\nfor x in a:\n    if x in supported and x not in result: result.append(x)\nprint(result)"
+          },
+          {
+            "title": "03. Ротация дежурств",
+            "body": "Сдвинь список [\"Аня\",\"Лев\",\"Мира\",\"Ира\"] влево на введённое неотрицательное число позиций.\n\nПример ввода:\n```text\n5\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n['Лев', 'Мира', 'Ира', 'Аня']\n```",
+            "solution": "a=[\"Аня\",\"Лев\",\"Мира\",\"Ира\"]; k=int(input())%len(a)\nprint(a[k:]+a[:k])"
+          },
+          {
+            "title": "04. Пакетная доставка",
+            "body": "Разбей последовательность [\"A\",\"B\",\"C\",\"D\",\"E\"] на партии по введённому положительному размеру.\n\nПример ввода:\n```text\n2\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n['A', 'B']\n['C', 'D']\n['E']\n```",
+            "solution": "a=[\"A\",\"B\",\"C\",\"D\",\"E\"]; k=int(input())\nfor i in range(0,len(a),k): print(a[i:i+k])"
+          },
+          {
+            "title": "05. Проверка заявок",
+            "body": "В списке ID [101,102,101,103,102] выведи ID, встречающиеся ровно два раза, один раз каждый.\n\nОжидаемый результат (фрагмент вывода):\n```text\n[101, 102]\n```",
+            "solution": "a=[101,102,101,103,102]; result=[]\nfor x in a:\n    if a.count(x)==2 and x not in result: result.append(x)\nprint(result)"
+          },
+          {
+            "title": "06. Сверка очередности",
+            "body": "Для плана [\"A\",\"B\",\"C\"] и факта [\"B\",\"A\",\"C\"] выведи позиции, где элементы различаются (с 1).\n\nОжидаемый результат (фрагмент вывода):\n```text\n1\n2\n```",
+            "solution": "a=[\"A\",\"B\",\"C\"]; b=[\"B\",\"A\",\"C\"]\nfor i in range(len(a)):\n    if a[i]!=b[i]: print(i+1)"
+          },
+          {
+            "title": "07. Сводка серии",
+            "body": "Для оценок [4,5,3,5,4] отбрось по одному минимальному и максимальному значению и найди среднее оставшихся.\n\nОжидаемый результат (фрагмент вывода):\n```text\n4.33\n```",
+            "solution": "a=[4,5,3,5,4]\na.remove(min(a)); a.remove(max(a))\nprint(round(sum(a)/len(a),2))"
+          },
+          {
+            "title": "08. Равномерная очередь",
+            "body": "Чередуй элементы двух очередей [\"A\",\"B\",\"C\"] и [\"X\",\"Y\"], начиная с первой; остаток сохрани.\n\nОжидаемый результат (фрагмент вывода):\n```text\n['A', 'X', 'B', 'Y', 'C']\n```",
+            "solution": "a=[\"A\",\"B\",\"C\"]; b=[\"X\",\"Y\"]; result=[]\nfor i in range(max(len(a),len(b))):\n    if i<len(a): result.append(a[i])\n    if i<len(b): result.append(b[i])\nprint(result)"
+          }
+        ],
+        "intro": "Статус: предварительное содержание (карта знаний 2.0).\n\nВвод: по одной строке на значение. Если не сказано иначе, числовой ввод соответствует указанному диапазону и формату."
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-06/33/extra.md",
+        "solutionPath": "lesson-packs/block-06/33/extra-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Разделение нагрузки",
+            "body": "Распредели задания [8,7,6,5,4] между двумя станциями: каждый следующий груз отдавай менее загруженной, при равенстве первой.\n\nОжидаемый результат (фрагмент вывода):\n```text\n[8, 5, 4] [7, 6] 17 13\n```",
+            "solution": "a=[8,7,6,5,4]; x=[]; y=[]\nfor n in a:\n    if sum(x)<=sum(y): x.append(n)\n    else: y.append(n)\nprint(x,y,sum(x),sum(y))"
+          },
+          {
+            "title": "02. Точное заполнение",
+            "body": "Из доступных модулей [2,3,5,7] выбери два разных по индексу с суммой 10. Выведи все пары.\n\nОжидаемый результат (фрагмент вывода):\n```text\n3 7\n```",
+            "solution": "a=[2,3,5,7]\nfor i in range(len(a)):\n    for j in range(i+1,len(a)):\n        if a[i]+a[j]==10: print(a[i],a[j])"
+          },
+          {
+            "title": "03. Самая длинная растущая цепочка",
+            "body": "Для [5,1,2,2,3,4] найди максимальную длину строго растущей подпоследовательности (не обязательно подряд).\n\nОжидаемый результат (фрагмент вывода):\n```text\n4\n```",
+            "solution": "a=[5,1,2,2,3,4]; dp=[]\nfor i in range(len(a)):\n    best=1\n    for j in range(i):\n        if a[j]<a[i]: best=max(best,dp[j]+1)\n    dp.append(best)\nprint(max(dp) if dp else 0)"
+          },
+          {
+            "title": "04. Минимум монет",
+            "body": "Найди минимальное число жетонов номиналов 1,3,4 для суммы n>=0; номиналы доступны неограниченно.\n\nПример ввода:\n```text\n6\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n2\n```",
+            "solution": "n=int(input()); dp=[0]\nfor x in range(1,n+1):\n    best=x\n    for coin in [1,3,4]:\n        if coin<=x: best=min(best,dp[x-coin]+1)\n    dp.append(best)\nprint(dp[n])"
+          }
+        ],
+        "intro": "Статус: предварительное содержание (карта знаний 2.0).\n\nВвод: по одной строке на значение. Если не сказано иначе, числовой ввод соответствует указанному диапазону и формату."
+      },
+      "projects": [
+        {
+          "title": "Лаборатория распределения задач",
+          "body": "## 01. Лаборатория распределения задач\n\nМеню add, plan, clear, exit. add принимает название и положительную длительность. plan сортирует задачи по убыванию длительности, распределяет по двум рабочим станциям, выводит назначения и максимальную нагрузку. При равенстве — первая станция; одинаковые длительности сохраняют порядок ввода. Доработка: третья станция.\n\nПример ввода:\n```text\nadd\nA\n3\nadd\nB\n8\nadd\nC\n2\nplan\nexit\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\nНагрузки: 8 5\n```\n\nЗапуск: `python main.py`. Python 3, дополнительные пакеты не нужны.",
+          "solution": "def plan(names,times):\n    order=list(range(len(names)))\n    for i in range(len(order)):\n        for j in range(len(order)-1):\n            if times[order[j]]<times[order[j+1]]:\n                order[j],order[j+1]=order[j+1],order[j]\n    a=b=0\n    for i in order:\n        if a<=b:\n            print('A:',names[i]); a+=times[i]\n        else:\n            print('B:',names[i]); b+=times[i]\n    print('Нагрузки:',a,b)\n    print('Завершение:',max(a,b))\nnames=[]; times=[]\nwhile True:\n    cmd=input('add/plan/clear/exit: ')\n    if cmd=='exit': break\n    elif cmd=='plan': plan(names,times)\n    elif cmd=='clear': names=[]; times=[]\n    elif cmd=='add':\n        name=input().strip(); t=input()\n        if name and t.isascii() and t.isdecimal() and len(t)<=6 and int(t)>0:\n            names.append(name); times.append(int(t))\n        else: print('Ошибка')\n    else: print('Неизвестная команда')\n",
+          "taskPath": "lesson-packs/block-06/33/project-1/Задание.md",
+          "projectPath": "lesson-packs/block-06/33/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-34": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-06/34/tasks.md",
+        "solutionPath": "lesson-packs/block-06/34/tasks-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Сигнал маяка",
+            "body": "Пульсирующий маяк: радиус растёт и уменьшается за цикл. Создай GIF 240×160, 24 исходных кадра, задержка 80 мс, бесконечный повтор.\n\nОжидаемый результат (фрагмент вывода):\n```text\nGIF готов\n```\n\n[Готовая анимация](GIF/Практические задания/01. Сигнал маяка.gif)",
+            "solution": "from PIL import Image, ImageDraw\nimport math\nframes=[]\nfor i in range(24):\n    im=Image.new(\"RGB\",(240,160),\"#0f172a\")\n    d=ImageDraw.Draw(im)\n    angle=2*math.pi*i/24\n    r=8+min(i,24-i)*4\n    d.ellipse((120-r,80-r,120+r,80+r),outline=\"#67e8f9\",width=4)\n    d.ellipse((115,75,125,85),fill=\"#ffffff\")\n    frames.append(im)\nframes[0].save(\"Результат.gif\",save_all=True,append_images=frames[1:],duration=80,loop=0)\nprint(\"GIF готов\")\n",
+            "previewPath": "lesson-packs/block-06/34/GIF/Практические задания/01. Сигнал маяка.gif"
+          },
+          {
+            "title": "02. Падающая звезда",
+            "body": "Звезда летит по диагонали, оставляя короткий хвост. Создай GIF 240×160, 24 исходных кадра, задержка 80 мс, бесконечный повтор.\n\nОжидаемый результат (фрагмент вывода):\n```text\nGIF готов\n```\n\n[Готовая анимация](GIF/Практические задания/02. Падающая звезда.gif)",
+            "solution": "from PIL import Image, ImageDraw\nimport math\nframes=[]\nfor i in range(24):\n    im=Image.new(\"RGB\",(240,160),\"#0f172a\")\n    d=ImageDraw.Draw(im)\n    angle=2*math.pi*i/24\n    x=20+i*8; y=15+i*5\n    d.line((x-30,y-18,x,y),fill=\"#818cf8\",width=5)\n    d.ellipse((x-5,y-5,x+5,y+5),fill=\"#fde68a\")\n    frames.append(im)\nframes[0].save(\"Результат.gif\",save_all=True,append_images=frames[1:],duration=80,loop=0)\nprint(\"GIF готов\")\n",
+            "previewPath": "lesson-packs/block-06/34/GIF/Практические задания/02. Падающая звезда.gif"
+          },
+          {
+            "title": "03. Загрузка архива",
+            "body": "Индикатор из 12 сегментов последовательно заполняется. Создай GIF 240×160, 24 исходных кадра, задержка 80 мс, бесконечный повтор.\n\nОжидаемый результат (фрагмент вывода):\n```text\nGIF готов\n```\n\n[Готовая анимация](GIF/Практические задания/03. Загрузка архива.gif)",
+            "solution": "from PIL import Image, ImageDraw\nimport math\nframes=[]\nfor i in range(24):\n    im=Image.new(\"RGB\",(240,160),\"#0f172a\")\n    d=ImageDraw.Draw(im)\n    angle=2*math.pi*i/24\n    for j in range(12):\n        color=\"#34d399\" if j<=i//2 else \"#334155\"\n        d.rounded_rectangle((14+j*18,66,28+j*18,94),radius=4,fill=color)\n    d.text((92,110),str(min(100,(i+1)*100//24))+\"%\",fill=\"white\")\n    frames.append(im)\nframes[0].save(\"Результат.gif\",save_all=True,append_images=frames[1:],duration=80,loop=0)\nprint(\"GIF готов\")\n",
+            "previewPath": "lesson-packs/block-06/34/GIF/Практические задания/03. Загрузка архива.gif"
+          },
+          {
+            "title": "04. Орбита",
+            "body": "Спутник движется вокруг планеты по эллипсу. Создай GIF 240×160, 24 исходных кадра, задержка 80 мс, бесконечный повтор.\n\nОжидаемый результат (фрагмент вывода):\n```text\nGIF готов\n```\n\n[Готовая анимация](GIF/Практические задания/04. Орбита.gif)",
+            "solution": "from PIL import Image, ImageDraw\nimport math\nframes=[]\nfor i in range(24):\n    im=Image.new(\"RGB\",(240,160),\"#0f172a\")\n    d=ImageDraw.Draw(im)\n    angle=2*math.pi*i/24\n    d.ellipse((40,30,200,130),outline=\"#475569\",width=2)\n    d.ellipse((95,55,145,105),fill=\"#38bdf8\")\n    x=120+80*math.cos(angle); y=80+50*math.sin(angle)\n    d.ellipse((x-7,y-7,x+7,y+7),fill=\"#fbbf24\")\n    frames.append(im)\nframes[0].save(\"Результат.gif\",save_all=True,append_images=frames[1:],duration=80,loop=0)\nprint(\"GIF готов\")\n",
+            "previewPath": "lesson-packs/block-06/34/GIF/Практические задания/04. Орбита.gif"
+          },
+          {
+            "title": "05. Эквалайзер",
+            "body": "Семь столбиков меняют высоту с фазовым сдвигом. Создай GIF 240×160, 24 исходных кадра, задержка 80 мс, бесконечный повтор.\n\nОжидаемый результат (фрагмент вывода):\n```text\nGIF готов\n```\n\n[Готовая анимация](GIF/Практические задания/05. Эквалайзер.gif)",
+            "solution": "from PIL import Image, ImageDraw\nimport math\nframes=[]\nfor i in range(24):\n    im=Image.new(\"RGB\",(240,160),\"#0f172a\")\n    d=ImageDraw.Draw(im)\n    angle=2*math.pi*i/24\n    for j in range(7):\n        h=15+int(70*(1+math.sin(angle+j*.8))/2)\n        d.rounded_rectangle((28+j*28,130-h,47+j*28,130),radius=4,fill=\"#a78bfa\")\n    frames.append(im)\nframes[0].save(\"Результат.gif\",save_all=True,append_images=frames[1:],duration=80,loop=0)\nprint(\"GIF готов\")\n",
+            "previewPath": "lesson-packs/block-06/34/GIF/Практические задания/05. Эквалайзер.gif"
+          },
+          {
+            "title": "06. Пиксельный герой",
+            "body": "Герой из прямоугольников шагает по экрану, ноги меняют положение. Создай GIF 240×160, 24 исходных кадра, задержка 80 мс, бесконечный повтор.\n\nОжидаемый результат (фрагмент вывода):\n```text\nGIF готов\n```\n\n[Готовая анимация](GIF/Практические задания/06. Пиксельный герой.gif)",
+            "solution": "from PIL import Image, ImageDraw\nimport math\nframes=[]\nfor i in range(24):\n    im=Image.new(\"RGB\",(240,160),\"#0f172a\")\n    d=ImageDraw.Draw(im)\n    angle=2*math.pi*i/24\n    x=15+i*8; y=65\n    d.rectangle((x,y,x+15,y+15),fill=\"#fbbf24\")\n    d.rectangle((x-3,y+16,x+18,y+37),fill=\"#38bdf8\")\n    shift=6 if i%2==0 else -6\n    d.line((x+3,y+36,x+3+shift,y+48),fill=\"white\",width=5)\n    d.line((x+12,y+36,x+12-shift,y+48),fill=\"white\",width=5)\n    d.line((0,115,239,115),fill=\"#475569\",width=2)\n    frames.append(im)\nframes[0].save(\"Результат.gif\",save_all=True,append_images=frames[1:],duration=80,loop=0)\nprint(\"GIF готов\")\n",
+            "previewPath": "lesson-packs/block-06/34/GIF/Практические задания/06. Пиксельный герой.gif"
+          },
+          {
+            "title": "07. Волна света",
+            "body": "Точки вдоль горизонтали образуют движущуюся синусоиду. Создай GIF 240×160, 24 исходных кадра, задержка 80 мс, бесконечный повтор.\n\nОжидаемый результат (фрагмент вывода):\n```text\nGIF готов\n```\n\n[Готовая анимация](GIF/Практические задания/07. Волна света.gif)",
+            "solution": "from PIL import Image, ImageDraw\nimport math\nframes=[]\nfor i in range(24):\n    im=Image.new(\"RGB\",(240,160),\"#0f172a\")\n    d=ImageDraw.Draw(im)\n    angle=2*math.pi*i/24\n    for x in range(12,240,12):\n        y=80+35*math.sin(angle+x/28)\n        d.ellipse((x-4,y-4,x+4,y+4),fill=\"#5eead4\")\n    frames.append(im)\nframes[0].save(\"Результат.gif\",save_all=True,append_images=frames[1:],duration=80,loop=0)\nprint(\"GIF готов\")\n",
+            "previewPath": "lesson-packs/block-06/34/GIF/Практические задания/07. Волна света.gif"
+          },
+          {
+            "title": "08. Смена дня",
+            "body": "Солнце проходит по дуге, фон постепенно темнеет. Создай GIF 240×160, 24 исходных кадра, задержка 80 мс, бесконечный повтор.\n\nОжидаемый результат (фрагмент вывода):\n```text\nGIF готов\n```\n\n[Готовая анимация](GIF/Практические задания/08. Смена дня.gif)",
+            "solution": "from PIL import Image, ImageDraw\nimport math\nframes=[]\nfor i in range(24):\n    im=Image.new(\"RGB\",(240,160),\"#0f172a\")\n    d=ImageDraw.Draw(im)\n    angle=2*math.pi*i/24\n    light=int(35+90*math.sin(math.pi*i/23))\n    d.rectangle((0,0,239,159),fill=(light,light+20,light+45))\n    x=15+i*9; y=125-100*math.sin(math.pi*i/23)\n    d.ellipse((x-13,y-13,x+13,y+13),fill=\"#fde68a\")\n    d.polygon([(0,145),(45,95),(95,145),(155,88),(239,145),(239,160),(0,160)],fill=\"#183c37\")\n    frames.append(im)\nframes[0].save(\"Результат.gif\",save_all=True,append_images=frames[1:],duration=80,loop=0)\nprint(\"GIF готов\")\n",
+            "previewPath": "lesson-packs/block-06/34/GIF/Практические задания/08. Смена дня.gif"
+          }
+        ],
+        "intro": "Статус: предварительное содержание (карта знаний 2.0).\n\nУстановка: `python -m pip install Pillow`. Запуск: `python main.py`. Все кадры рисуются программой; исходные картинки не требуются. Pillow — выбранная учебная библиотека, не подтверждённая курсом.\n\nВвод: по одной строке на значение. Если не сказано иначе, числовой ввод соответствует указанному диапазону и формату.",
+        "assetsPath": "lesson-packs/block-06/34/tasks-assets.zip",
+        "assetsLabel": "Скачать GIF"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-06/34/extra.md",
+        "solutionPath": "lesson-packs/block-06/34/extra-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Маятниковый ансамбль",
+            "body": "Пять маятников имеют разные частоты, но возвращаются в исходное состояние после полного цикла. Создай GIF 240×160, 24 исходных кадра, задержка 80 мс, бесконечный повтор.\n\nОжидаемый результат (фрагмент вывода):\n```text\nGIF готов\n```\n\n[Готовая анимация](GIF/Дополнительные задания/01. Маятниковый ансамбль.gif)",
+            "solution": "from PIL import Image, ImageDraw\nimport math\nframes=[]\nfor i in range(24):\n    im=Image.new(\"RGB\",(240,160),\"#0f172a\")\n    d=ImageDraw.Draw(im)\n    angle=2*math.pi*i/24\n    for j in range(5):\n        x=30+j*45; y=22\n        a=.65*math.sin(angle*(j+1))\n        endx=x+65*math.sin(a); endy=y+65*math.cos(a)\n        d.line((x,y,endx,endy),fill=\"#94a3b8\",width=2)\n        d.ellipse((endx-7,endy-7,endx+7,endy+7),fill=\"#f472b6\")\n    frames.append(im)\nframes[0].save(\"Результат.gif\",save_all=True,append_images=frames[1:],duration=80,loop=0)\nprint(\"GIF готов\")\n",
+            "previewPath": "lesson-packs/block-06/34/GIF/Дополнительные задания/01. Маятниковый ансамбль.gif"
+          },
+          {
+            "title": "02. Радиальный цветок",
+            "body": "Восемь лепестков вращаются вокруг центра; радиус меняется с фазой. Создай GIF 240×160, 24 исходных кадра, задержка 80 мс, бесконечный повтор.\n\nОжидаемый результат (фрагмент вывода):\n```text\nGIF готов\n```\n\n[Готовая анимация](GIF/Дополнительные задания/02. Радиальный цветок.gif)",
+            "solution": "from PIL import Image, ImageDraw\nimport math\nframes=[]\nfor i in range(24):\n    im=Image.new(\"RGB\",(240,160),\"#0f172a\")\n    d=ImageDraw.Draw(im)\n    angle=2*math.pi*i/24\n    for j in range(8):\n        a=angle+j*math.pi/4\n        r=42+12*math.sin(2*angle+j)\n        x=120+r*math.cos(a); y=80+r*math.sin(a)\n        d.ellipse((x-16,y-16,x+16,y+16),outline=\"#c4b5fd\",width=3)\n    d.ellipse((112,72,128,88),fill=\"#fbbf24\")\n    frames.append(im)\nframes[0].save(\"Результат.gif\",save_all=True,append_images=frames[1:],duration=80,loop=0)\nprint(\"GIF готов\")\n",
+            "previewPath": "lesson-packs/block-06/34/GIF/Дополнительные задания/02. Радиальный цветок.gif"
+          },
+          {
+            "title": "03. Отражённый мяч",
+            "body": "Мяч отражается от границ по треугольному закону, без выхода за холст. Создай GIF 240×160, 24 исходных кадра, задержка 80 мс, бесконечный повтор.\n\nОжидаемый результат (фрагмент вывода):\n```text\nGIF готов\n```\n\n[Готовая анимация](GIF/Дополнительные задания/03. Отражённый мяч.gif)",
+            "solution": "from PIL import Image, ImageDraw\nimport math\nframes=[]\nfor i in range(24):\n    im=Image.new(\"RGB\",(240,160),\"#0f172a\")\n    d=ImageDraw.Draw(im)\n    angle=2*math.pi*i/24\n    x=12+min(i,24-i)*18; y=12+min(i%12,12-i%12)*22\n    d.rectangle((1,1,238,158),outline=\"#64748b\",width=2)\n    d.ellipse((x-10,y-10,x+10,y+10),fill=\"#fb7185\")\n    frames.append(im)\nframes[0].save(\"Результат.gif\",save_all=True,append_images=frames[1:],duration=80,loop=0)\nprint(\"GIF готов\")\n",
+            "previewPath": "lesson-packs/block-06/34/GIF/Дополнительные задания/03. Отражённый мяч.gif"
+          },
+          {
+            "title": "04. Рябь на воде",
+            "body": "Три концентрических кольца расширяются с разными фазами и постепенно исчезают. Создай GIF 240×160, 24 исходных кадра, задержка 80 мс, бесконечный повтор.\n\nОжидаемый результат (фрагмент вывода):\n```text\nGIF готов\n```\n\n[Готовая анимация](GIF/Дополнительные задания/04. Рябь на воде.gif)",
+            "solution": "from PIL import Image, ImageDraw\nimport math\nframes=[]\nfor i in range(24):\n    im=Image.new(\"RGB\",(240,160),\"#0f172a\")\n    d=ImageDraw.Draw(im)\n    angle=2*math.pi*i/24\n    for j in range(3):\n        phase=(i+j*8)%24\n        r=4+phase*3\n        color=(20, max(35,230-phase*8),max(50,255-phase*7))\n        d.ellipse((120-r,80-r,120+r,80+r),outline=color,width=3)\n    frames.append(im)\nframes[0].save(\"Результат.gif\",save_all=True,append_images=frames[1:],duration=80,loop=0)\nprint(\"GIF готов\")\n",
+            "previewPath": "lesson-packs/block-06/34/GIF/Дополнительные задания/04. Рябь на воде.gif"
+          }
+        ],
+        "intro": "Статус: предварительное содержание (карта знаний 2.0).\n\nУстановка: `python -m pip install Pillow`. Запуск: `python main.py`. Все кадры рисуются программой; исходные картинки не требуются. Pillow — выбранная учебная библиотека, не подтверждённая курсом.\n\nВвод: по одной строке на значение. Если не сказано иначе, числовой ввод соответствует указанному диапазону и формату.",
+        "assetsPath": "lesson-packs/block-06/34/extra-assets.zip",
+        "assetsLabel": "Скачать GIF"
+      },
+      "projects": [
+        {
+          "title": "Анимированная заставка клуба",
+          "body": "## 01. Анимированная заставка клуба\n\nСоздай заставку из трёх сцен: появление логотипа, вращающиеся частицы и финальная надпись CODE LAB. 36 кадров, 240×160, 90 мс, повтор. Доработка: собственная палитра и текст.\n\nОжидаемый результат (фрагмент вывода):\n```text\nGIF готов\n```\n\n[Готовая анимация](Результат.gif)\n\nЗапуск: `python main.py`. Установи Pillow: `python -m pip install Pillow`.",
+          "solution": "from PIL import Image, ImageDraw\nimport math\ndef frame(i):\n    im=Image.new('RGB',(240,160),'#0f172a')\n    d=ImageDraw.Draw(im)\n    if i<12:\n        r=5+i*4\n        d.rounded_rectangle((120-r,80-r,120+r,80+r),radius=8,outline='#38bdf8',width=4)\n    elif i<24:\n        a=(i-12)*math.pi/6\n        for j in range(8):\n            x=120+50*math.cos(a+j*math.pi/4); y=80+50*math.sin(a+j*math.pi/4)\n            d.ellipse((x-5,y-5,x+5,y+5),fill='#5eead4')\n        d.rectangle((100,60,140,100),outline='white',width=3)\n    else:\n        d.rounded_rectangle((40,54,200,106),radius=12,fill='#155e75')\n        d.text((91,73),'CODE LAB',fill='white')\n        width=(i-23)*12\n        d.rectangle((48,110,48+width,114),fill='#5eead4')\n    return im\nframes=[]\nfor i in range(36): frames.append(frame(i))\nframes[0].save('Результат.gif',save_all=True,append_images=frames[1:],duration=90,loop=0)\nprint('GIF готов')\n",
+          "taskPath": "lesson-packs/block-06/34/project-1/Задание.md",
+          "previewPath": "lesson-packs/block-06/34/project-1/Результат.gif",
+          "projectPath": "lesson-packs/block-06/34/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-35": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-06/35/tasks.md",
+        "solutionPath": "lesson-packs/block-06/35/tasks-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Справочник оборудования",
+            "body": "Словарь камера: 3, штатив: 5. По введённому названию покажи остаток или «Нет позиции».\n\nПример ввода:\n```text\nкамера\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n3\n```",
+            "solution": "a={\"камера\":3,\"штатив\":5}\nname=input()\nif name in a: print(a[name])\nelse: print(\"Нет позиции\")"
+          },
+          {
+            "title": "02. Расход материалов",
+            "body": "В словаре бумага: 20, картон: 8 уменьши количество введённого материала на 2, если его достаточно. Выведи словарь, иначе «Отказ».\n\nПример ввода:\n```text\nкартон\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n'картон': 6\n```",
+            "solution": "a={\"бумага\":20,\"картон\":8}\nname=input()\nif name in a and a[name]>=2:\n    a[name]-=2; print(a)\nelse: print(\"Отказ\")"
+          },
+          {
+            "title": "03. Статистика реакций",
+            "body": "Для списка [\"like\",\"save\",\"like\",\"share\"] посчитай частоты в словаре.\n\nОжидаемый результат (фрагмент вывода):\n```text\n{'like': 2, 'save': 1, 'share': 1}\n```",
+            "solution": "a={}\nfor x in [\"like\",\"save\",\"like\",\"share\"]:\n    a[x]=a.get(x,0)+1\nprint(a)"
+          },
+          {
+            "title": "04. Стоимость комплекта",
+            "body": "Каталог цен: кабель 150, адаптер 300. По заказу [\"кабель\",\"адаптер\",\"кабель\"] посчитай сумму.\n\nОжидаемый результат (фрагмент вывода):\n```text\n600\n```",
+            "solution": "prices={\"кабель\":150,\"адаптер\":300}\ntotal=0\nfor x in [\"кабель\",\"адаптер\",\"кабель\"]: total+=prices[x]\nprint(total)"
+          },
+          {
+            "title": "05. Низкие остатки",
+            "body": "Для запасов A: 2, B: 8, C: 0 выведи позиции с остатком меньше 3.\n\nОжидаемый результат (фрагмент вывода):\n```text\nA\nC\n```",
+            "solution": "a={\"A\":2,\"B\":8,\"C\":0}\nfor key in a:\n    if a[key]<3: print(key)"
+          },
+          {
+            "title": "06. Объединение статистики",
+            "body": "Сложи счётчики просмотров двух дней: A: 7, B: 3 и A: 2, C: 4.\n\nОжидаемый результат (фрагмент вывода):\n```text\n{'A': 9, 'B': 3, 'C': 4}\n```",
+            "solution": "a={\"A\":7,\"B\":3}; b={\"A\":2,\"C\":4}\nfor key in b: a[key]=a.get(key,0)+b[key]\nprint(a)"
+          },
+          {
+            "title": "07. Настройки интерфейса",
+            "body": "В настройках theme: dark, scale: 100 измени масштаб по вводу, только если он 80–150. Покажи результат или отказ.\n\nПример ввода:\n```text\n120\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n'scale': 120\n```",
+            "solution": "a={\"theme\":\"dark\",\"scale\":100}; n=int(input())\nif 80<=n<=150: a[\"scale\"]=n; print(a)\nelse: print(\"Отказ\")"
+          },
+          {
+            "title": "08. Словарь сокращений",
+            "body": "Расшифруй слова введённой строки через словарь cpu→процессор, ram→память; неизвестные оставь.\n\nПример ввода:\n```text\ncpu и ram\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\nпроцессор и память\n```",
+            "solution": "a={\"cpu\":\"процессор\",\"ram\":\"память\"}; result=[]\nfor word in input().split(): result.append(a.get(word,word))\nprint(\" \".join(result))"
+          }
+        ],
+        "intro": "Статус: предварительное содержание (карта знаний 2.0).\n\nВвод: по одной строке на значение. Если не сказано иначе, числовой ввод соответствует указанному диапазону и формату."
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-06/35/extra.md",
+        "solutionPath": "lesson-packs/block-06/35/extra-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Обратный каталог",
+            "body": "Преобразуй словарь трек→жанр в жанр→список треков, сохрани порядок. Данные A: rock, B: pop, C: rock.\n\nОжидаемый результат (фрагмент вывода):\n```text\n{'rock': ['A', 'C'], 'pop': ['B']}\n```",
+            "solution": "a={\"A\":\"rock\",\"B\":\"pop\",\"C\":\"rock\"}; b={}\nfor track in a:\n    genre=a[track]\n    if genre not in b: b[genre]=[]\n    b[genre].append(track)\nprint(b)"
+          },
+          {
+            "title": "02. Разница конфигураций",
+            "body": "Сравни old={a:1,b:2} и new={b:3,c:4}; выведи удалённые, изменённые и добавленные ключи в порядке исходных словарей.\n\nОжидаемый результат (фрагмент вывода):\n```text\nУдалён a\nИзменён b\nДобавлен c\n```",
+            "solution": "old={\"a\":1,\"b\":2}; new={\"b\":3,\"c\":4}\nfor key in old:\n    if key not in new: print(\"Удалён\",key)\n    elif old[key]!=new[key]: print(\"Изменён\",key)\nfor key in new:\n    if key not in old: print(\"Добавлен\",key)"
+          },
+          {
+            "title": "03. Согласование остатков",
+            "body": "Для склада A:5,B:2 и заявки A:3,B:3,C:1 вычисли дефицит по каждой позиции.\n\nОжидаемый результат (фрагмент вывода):\n```text\n{'B': 1, 'C': 1}\n```",
+            "solution": "stock={\"A\":5,\"B\":2}; order={\"A\":3,\"B\":3,\"C\":1}; missing={}\nfor key in order:\n    n=order[key]-stock.get(key,0)\n    if n>0: missing[key]=n\nprint(missing)"
+          },
+          {
+            "title": "04. Связи между участниками",
+            "body": "Для пар A-B, B-C, A-C, B-A построй словарь участник→список соседей без дубликатов, связи двусторонние.\n\nОжидаемый результат (фрагмент вывода):\n```text\n{'A': ['B', 'C'], 'B': ['A', 'C'], 'C': ['B', 'A']}\n```",
+            "solution": "pairs=[[\"A\",\"B\"],[\"B\",\"C\"],[\"A\",\"C\"],[\"B\",\"A\"]]; graph={}\nfor a,b in pairs:\n    if a not in graph: graph[a]=[]\n    if b not in graph: graph[b]=[]\n    if b not in graph[a]: graph[a].append(b)\n    if a not in graph[b]: graph[b].append(a)\nprint(graph)"
+          }
+        ],
+        "intro": "Статус: предварительное содержание (карта знаний 2.0).\n\nВвод: по одной строке на значение. Если не сказано иначе, числовой ввод соответствует указанному диапазону и формату."
+      },
+      "projects": [
+        {
+          "title": "Бронь учебной студии",
+          "body": "## 01. Бронь учебной студии\n\nМеню book, cancel, show, exit. Словарь хранит слот→имя команды. Разрешены слоты 9–17, повторная бронь запрещена; cancel удаляет существующую. show выводит занятые слоты по времени. Доработка: поиск свободного окна.\n\nПример ввода:\n```text\nbook\n10\nЛаб\nbook\n10\nДругая\nshow\nexit\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n10 Лаб\n```\n\nЗапуск: `python main.py`. Python 3, дополнительные пакеты не нужны.",
+          "solution": "def book(data):\n    slot=int(input('Час: ')); name=input('Команда: ').strip()\n    if not 9<=slot<=17 or not name or slot in data: print('Отказ')\n    else: data[slot]=name; print('Бронь создана')\ndef cancel(data):\n    slot=int(input('Час: '))\n    if slot in data: del data[slot]; print('Отменено')\n    else: print('Нет брони')\ndef show(data):\n    if not data: print('Свободно')\n    for slot in sorted(data): print(slot,data[slot])\ndata={}\nwhile True:\n    cmd=input('book/cancel/show/exit: ')\n    if cmd=='exit': break\n    elif cmd=='book': book(data)\n    elif cmd=='cancel': cancel(data)\n    elif cmd=='show': show(data)\n    else: print('Неизвестная команда')\n",
+          "taskPath": "lesson-packs/block-06/35/project-1/Задание.md",
+          "projectPath": "lesson-packs/block-06/35/project-1.zip"
+        }
+      ]
+    },
+    "python-lesson-36": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/block-06/36/tasks.md",
+        "solutionPath": "lesson-packs/block-06/36/tasks-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Число участников",
+            "body": "Прими целое число участников, при ошибке преобразования выведи «Не число». Отрицательное число — «Недопустимо».\n\nПример ввода:\n```text\n3\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n3\n```",
+            "solution": "try:\n    n=int(input())\n    if n<0: print(\"Недопустимо\")\n    else: print(n)\nexcept ValueError: print(\"Не число\")"
+          },
+          {
+            "title": "02. Средняя длительность",
+            "body": "Прими сумму минут и количество работ; обработай неверные числа и деление на ноль отдельно.\n\nПример ввода:\n```text\n10\n2\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n5.0\n```",
+            "solution": "try:\n    a=int(input()); b=int(input()); print(a/b)\nexcept ValueError: print(\"Не число\")\nexcept ZeroDivisionError: print(\"Нет работ\")"
+          },
+          {
+            "title": "03. Открытие инструкции",
+            "body": "Прочитай help.txt, при отсутствии файла выведи «Нет инструкции».\n\nОжидаемый результат (фрагмент вывода):\n```text\nНет инструкции\n```",
+            "solution": "try:\n    with open(\"help.txt\",encoding=\"utf-8\") as f: print(f.read())\nexcept FileNotFoundError: print(\"Нет инструкции\")"
+          },
+          {
+            "title": "04. Безопасный выбор",
+            "body": "В списке [\"png\",\"gif\"] покажи элемент по индексу 0 или 1; перехвати ValueError и IndexError, отрицательные индексы отклоняй.\n\nПример ввода:\n```text\n1\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\ngif\n```",
+            "solution": "a=[\"png\",\"gif\"]\ntry:\n    i=int(input())\n    if i<0: print(\"Нет позиции\")\n    else: print(a[i])\nexcept ValueError: print(\"Не число\")\nexcept IndexError: print(\"Нет позиции\")"
+          },
+          {
+            "title": "05. Повтор ввода",
+            "body": "Запрашивай целое число 1–10 до успешного ввода. После ошибки объясни причину.\n\nПример ввода:\n```text\nx\n0\n5\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\nНе число\nВне диапазона\nПринято 5\n```",
+            "solution": "while True:\n    try:\n        n=int(input())\n        if 1<=n<=10: print(\"Принято\",n); break\n        print(\"Вне диапазона\")\n    except ValueError: print(\"Не число\")"
+          },
+          {
+            "title": "06. Справочник кодов",
+            "body": "Получай значение из словаря A: камера, B: свет; обработай отсутствующий ключ через KeyError.\n\nПример ввода:\n```text\nA\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\nкамера\n```",
+            "solution": "a={\"A\":\"камера\",\"B\":\"свет\"}\ntry: print(a[input()])\nexcept KeyError: print(\"Неизвестный код\")"
+          },
+          {
+            "title": "07. Повреждённые показания",
+            "body": "Прочитай values.txt, сложи корректные целые строки и посчитай испорченные.\n\nИсходные файлы: `values.txt`.\n\nОжидаемый результат (фрагмент вывода):\n```text\n15 2\n```",
+            "solution": "total=bad=0\nwith open(\"values.txt\",encoding=\"utf-8\") as f:\n    for line in f:\n        try: total+=int(line)\n        except ValueError: bad+=1\nprint(total,bad)"
+          },
+          {
+            "title": "08. Исправление формулы",
+            "body": "Исправь исходник bad.py: он преобразует строку и делит число на введённое значение. Обработай ошибки, успешный расчёт сохрани.\n\nИсходные файлы: `bad.py`.\n\nПример ввода:\n```text\n4\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n25.0\n```",
+            "solution": "try:\n    x=int(input()); print(100/x)\nexcept ValueError: print(\"Не число\")\nexcept ZeroDivisionError: print(\"Нулевой делитель\")"
+          }
+        ],
+        "intro": "Статус: предварительное содержание (карта знаний 2.0).\n\nЗапускай решения только в отдельной распакованной учебной папке. Исходные данные вымышлены.\n\nВвод: по одной строке на значение. Если не сказано иначе, числовой ввод соответствует указанному диапазону и формату.",
+        "assetsPath": "lesson-packs/block-06/36/tasks-assets.zip",
+        "assetsLabel": "Скачать учебные файлы"
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/block-06/36/extra.md",
+        "solutionPath": "lesson-packs/block-06/36/extra-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Устойчивый импорт",
+            "body": "Учебный файл orders.txt содержит название;количество. Пропускай строки с неправильным числом полей, пустым названием или неположительным/нецелым количеством. Выведи сумму и количество ошибок.\n\nИсходные файлы: `orders.txt`.\n\nОжидаемый результат (фрагмент вывода):\n```text\n5 4\n```",
+            "solution": "total=bad=0\nwith open(\"orders.txt\",encoding=\"utf-8\") as f:\n    for line in f:\n        try:\n            name,n=line.strip().split(\";\")\n            n=int(n)\n            if not name or n<=0: bad+=1\n            else: total+=n\n        except ValueError: bad+=1\nprint(total,bad)"
+          },
+          {
+            "title": "02. Резервная настройка",
+            "body": "Прочитай scale.txt; если файл отсутствует, число повреждено или вне 80–150, используй 100. Выведи значение.\n\nИсходные файлы: `scale.txt`.\n\nОжидаемый результат (фрагмент вывода):\n```text\n100\n```",
+            "solution": "try:\n    with open(\"scale.txt\",encoding=\"utf-8\") as f: n=int(f.read())\n    if not 80<=n<=150: n=100\nexcept (FileNotFoundError,ValueError): n=100\nprint(n)"
+          },
+          {
+            "title": "03. Отмена неверной операции",
+            "body": "Баланс 100. Вводи суммы списания до команды stop. Нечисловые, неположительные и превышающие баланс суммы не меняют баланс; после каждой попытки выведи его.\n\nПример ввода:\n```text\n30\nx\n80\n70\nstop\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\n70\nНе число\n70\nОтказ\n70\n0\n```",
+            "solution": "balance=100\nwhile True:\n    s=input()\n    if s==\"stop\": break\n    try:\n        n=int(s)\n        if 0<n<=balance: balance-=n\n        else: print(\"Отказ\")\n    except ValueError: print(\"Не число\")\n    print(balance)"
+          },
+          {
+            "title": "04. Безопасная замена данных",
+            "body": "Исправь bad.py: он очищает файл до проверки ввода. Сначала проверь целое число 1–10; при отказе файл должен остаться прежним. Выведи итоговое содержимое.\n\nИсходные файлы: `level.txt`, `bad.py`.\n\nПример ввода:\n```text\nx\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\nНе число\n5\n```",
+            "solution": "try:\n    n=int(input())\n    if 1<=n<=10:\n        with open(\"level.txt\",\"w\",encoding=\"utf-8\") as f: f.write(str(n))\n    else: print(\"Отказ\")\nexcept ValueError: print(\"Не число\")\nwith open(\"level.txt\",encoding=\"utf-8\") as f: print(f.read())"
+          }
+        ],
+        "intro": "Статус: предварительное содержание (карта знаний 2.0).\n\nЗапускай решения только в отдельной распакованной учебной папке. Исходные данные вымышлены.\n\nВвод: по одной строке на значение. Если не сказано иначе, числовой ввод соответствует указанному диапазону и формату.",
+        "assetsPath": "lesson-packs/block-06/36/extra-assets.zip",
+        "assetsLabel": "Скачать учебные файлы"
+      },
+      "projects": [
+        {
+          "title": "Устойчивый журнал измерений",
+          "body": "## 01. Устойчивый журнал измерений\n\nМеню add, report, exit. add сохраняет целую температуру от -50 до 60 в readings.txt; ошибочный ввод не меняет файл. report пропускает испорченные или недопустимые строки, показывает число корректных и ошибочных, среднее, а при отсутствии файла сообщает об этом. Доработка: минимум и максимум.\n\nИсходные файлы: `readings.txt`.\n\nПример ввода:\n```text\nreport\nexit\n```\n\nОжидаемый результат (фрагмент вывода):\n```text\nКорректных: 2 Ошибок: 2\n```\n\nЗапуск: `python main.py`. Python 3, дополнительные пакеты не нужны.",
+          "solution": "def add():\n    try:\n        n=int(input('Температура: '))\n        if not -50<=n<=60: print('Вне диапазона'); return\n        with open('readings.txt','a',encoding='utf-8') as f: f.write(str(n)+'\\n')\n        print('Сохранено')\n    except ValueError: print('Не число')\n    except OSError: print('Не удалось записать')\ndef report():\n    good=bad=total=0\n    try:\n        with open('readings.txt',encoding='utf-8') as f:\n            for line in f:\n                try:\n                    n=int(line)\n                    if -50<=n<=60: good+=1; total+=n\n                    else: bad+=1\n                except ValueError: bad+=1\n    except FileNotFoundError: print('Нет журнала'); return\n    except OSError: print('Не удалось прочитать'); return\n    print('Корректных:',good,'Ошибок:',bad)\n    if good: print('Среднее:',round(total/good,2))\n    else: print('Нет измерений')\nwhile True:\n    cmd=input('add/report/exit: ')\n    if cmd=='exit': break\n    elif cmd=='add': add()\n    elif cmd=='report': report()\n    else: print('Неизвестная команда')\n",
+          "taskPath": "lesson-packs/block-06/36/project-1/Задание.md",
+          "projectPath": "lesson-packs/block-06/36/project-1.zip"
+        }
+      ]
+    }
+  }
+}

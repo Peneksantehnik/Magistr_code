@@ -143,7 +143,28 @@ if pack_dir.exists():
             assert re.match(r'^(?:git (?:add|commit|status|log|show|diff|restore|switch|merge|revert|rev-list|rev-parse|tag|check-ignore)(?: |$)|(?:printf|echo|test) |true$|rm notes\.txt$|if git merge color; then exit 1; fi$)',line),line
             assert all(re.match(r'^(?:cat [a-z]+\.txt|git (?:status|show|log|rev-list) [\w~.:%= -]+)$',x) for x in re.findall(r'\$\(([^()]+)\)',line)),line
 
-    def pack_program(name, data, third=False, fourth=False, fifth=False):
+    block6_files=set('a.txt b.txt backup.txt board.txt clean.txt draft.txt help.txt level.txt log.txt long.txt new.txt notes.txt old.txt orders.txt raw.txt readings.txt report.txt scale.txt sessions.txt studio.txt theme.txt unique.txt values.txt'.split())
+    block6_labels={'Скачать GIF','Скачать учебные файлы'}
+
+    def pack_media_valid(name,data):
+        if name.endswith('.gif'):
+            assert data.startswith((b'GIF87a',b'GIF89a')) and len(data)>100 and data.endswith(b';'),name
+        else:
+            assert name.endswith('.png') and data.startswith(b'\x89PNG\r\n\x1a\n'),name
+
+    def pack6_attachment(name,data):
+        basename=PurePosixPath(name).name
+        if basename.endswith('.gif'):
+            pack_media_valid(basename,data)
+        elif basename=='requirements.txt':
+            assert data.strip()==b'Pillow>=10',name
+        elif basename=='bad.py':
+            pack_program(basename,data,sixth=True)
+        else:
+            assert basename in block6_files|{'Запуск.md'},name
+            check_text(name,data)
+
+    def pack_program(name, data, third=False, fourth=False, fifth=False, sixth=False):
         check_text(name,data)
         tree=ast.parse(data.decode('utf-8-sig'))
         allowed_turtle={'Turtle','goto','pencolor','penup','pendown','pensize','setup',
@@ -161,11 +182,16 @@ if pack_dir.exists():
         instance_calls={'goto','color','penup','pendown','hideturtle'}
         for node in ast.walk(tree):
             if isinstance(node,ast.ImportFrom):
-                assert third and node.level==0 and node.module=='bs4' and [(x.name,x.asname) for x in node.names]==[('BeautifulSoup',None)],name
+                names=[(x.name,x.asname) for x in node.names]
+                assert node.level==0 and ((third and node.module=='bs4' and names==[('BeautifulSoup',None)])
+                                          or (sixth and node.module=='PIL' and names==[('Image',None),('ImageDraw',None)])),name
             if isinstance(node,ast.Import):
-                assert not fifth,name
+                assert not fifth and (not sixth or all((m.name,m.asname)==('math',None) for m in node.names)),name
                 assert all((m.name,m.asname) in ({('turtle','t'),('math',None),('random',None)}|({('turtle',None)} if third or fourth else set())|({('tkinter','tk')} if fourth else set())) for m in node.names),name
             if isinstance(node,ast.Attribute):
+                if sixth:
+                    assert node.attr in {'Draw','append','cos','count','ellipse','get','index','isascii','isdecimal','join','line','new','pi','polygon','read','rectangle','remove','rounded_rectangle','save','sin','split','splitlines','strip','text','write'},name
+                    continue
                 if fifth:
                     assert node.attr in {'append','count','find','insert','lower','pop','remove','replace','sort','strip','upper'},name
                     continue
@@ -179,15 +205,25 @@ if pack_dir.exists():
                 root=node.value.id
                 assert (root=='t' and node.attr in allowed_turtle) or (root in ('a','b') and node.attr in instance_calls) or (root,node.attr) in {('math','sqrt'),('math','pi'),('random','randint')},name
             if isinstance(node,ast.Call):
-                assert isinstance(node.func,ast.Attribute) or isinstance(node.func,ast.Name) and node.func.id in (allowed_calls|(definitions|{'str','BeautifulSoup','open'} if third else set())|(definitions|{'str','round'} if fourth or fifth else set())),name
+                assert isinstance(node.func,ast.Attribute) or isinstance(node.func,ast.Name) and node.func.id in (allowed_calls|(definitions|{'str','BeautifulSoup','open'} if third else set())|(definitions|{'str','round'} if fourth or fifth else set())|(definitions|{'list','open','round','sorted','str','sum'} if sixth else set())),name
                 if isinstance(node.func,ast.Name) and node.func.id=='open':
-                    assert third and len(node.args)==1 and isinstance(node.args[0],ast.Constant) and node.args[0].value in HTML_FIXTURES,name
-                    assert len(node.keywords)==1 and node.keywords[0].arg=='encoding' and isinstance(node.keywords[0].value,ast.Constant) and node.keywords[0].value.value=='utf-8',name
+                    if sixth:
+                        assert 1<=len(node.args)<=2 and isinstance(node.args[0],ast.Constant) and node.args[0].value in block6_files,name
+                        if len(node.args)==2: assert isinstance(node.args[1],ast.Constant) and node.args[1].value in {'r','w','a'},name
+                        if not node.keywords: assert name=='bad.py' and node.args[0].value=='level.txt',name
+                    else:
+                        assert third and len(node.args)==1 and isinstance(node.args[0],ast.Constant) and node.args[0].value in HTML_FIXTURES,name
+                    if node.keywords or not sixth:
+                        assert len(node.keywords)==1 and node.keywords[0].arg=='encoding' and isinstance(node.keywords[0].value,ast.Constant) and node.keywords[0].value.value=='utf-8',name
+                if sixth and isinstance(node.func,ast.Attribute) and node.func.attr=='save':
+                    assert len(node.args)==1 and isinstance(node.args[0],ast.Constant) and node.args[0].value=='Результат.gif',name
 
     def pack_preview(item):
         if 'previewPath' in item:
-            preview=pack_file(item['previewPath'],'.png')
-            assert preview.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'),preview
+            suffix=PurePosixPath(item['previewPath']).suffix
+            assert suffix in {'.png','.gif'}
+            preview=pack_file(item['previewPath'],suffix)
+            pack_media_valid(preview.name,preview.read_bytes())
             pack_counts['previews']+=1
             return preview
         return None
@@ -196,6 +232,7 @@ if pack_dir.exists():
         third=manifest.name=='block-03.json'
         fourth=manifest.name=='block-04.json'
         fifth=manifest.name=='block-05.json'
+        sixth=manifest.name=='block-06.json'
         public.add(manifest)
         document=json.loads(manifest.read_text('utf-8'))
         assert set(document)=={'lessons'} and document['lessons']
@@ -219,8 +256,28 @@ if pack_dir.exists():
                             unique(z.namelist())
                             assert z.testzip() is None and set(z.namelist())==set(captures)
                             assert all(z.read(path)==data for path,data in captures.items())
-                optional={'intro','assetsPath','assetsLabel'} if fourth else set()
+                optional={'intro','assetsPath','assetsLabel'} if fourth or sixth else set()
                 assert set(group)-{'solutionPath'}-optional==({'taskTitle','taskPath','exercises'}|({'assetsPath','intro'} if web else {'intro'} if fifth else set()))
+                block6_assets={}
+                if sixth:
+                    assert ('assetsPath' in group)==('assetsLabel' in group)
+                    if 'assetsPath' in group:
+                        g=pack_file(group['assetsPath'],'.zip')
+                        pack_archives.add(g)
+                        assert group['assetsLabel'] in block6_labels
+                        with ZipFile(g) as z:
+                            unique(z.namelist())
+                            assert z.testzip() is None
+                            for name in z.namelist():
+                                path=PurePosixPath(name)
+                                assert not path.is_absolute() and '..' not in path.parts and chr(92) not in name
+                                if group['assetsLabel']=='Скачать GIF': assert len(path.parts)==3 and path.parts[:2]==('GIF',group['taskTitle']) and path.suffix=='.gif',name
+                                else: assert len(path.parts)==2 and path.parts[0] in {x['title'] for x in group['exercises']},name
+                                block6_assets[name]=z.read(name)
+                                pack6_attachment(name,block6_assets[name])
+                        if group['assetsLabel']=='Скачать GIF':
+                            captures={str(PurePosixPath(e['previewPath']).relative_to(g.parent.relative_to(p))):pack_file(e['previewPath'],'.gif').read_bytes() for e in group['exercises']}
+                            assert captures==block6_assets
                 if web:
                     assets=pack_file(group['assetsPath'],'.zip')
                     pack_archives.add(assets)
@@ -230,7 +287,7 @@ if pack_dir.exists():
                         fixtures={f:z.read(f'Учебные HTML/{f}') for f in HTML_FIXTURES}
                         for filename,data in fixtures.items(): plain_fixture(filename,data)
                 task=pack_file(group['taskPath'],'.md')
-                if web or fifth: assert group['intro']==task.read_text('utf-8-sig').split('\n## 01. ',1)[0].partition('\n')[2].strip()
+                if web or fifth or sixth: assert group['intro']==task.read_text('utf-8-sig').split('\n## 01. ',1)[0].partition('\n')[2].strip()
                 assert group['taskTitle'] in {'Практические задания','Дополнительные задания'}
                 assert group['exercises'] and [{k:v for k,v in x.items() if k in ('title','body')} for x in group['exercises']]==md_parts(task.read_text('utf-8-sig'))
                 for exercise in group['exercises']:
@@ -245,23 +302,34 @@ if pack_dir.exists():
                         ids=[e['title'].split('.',1)[0] for e in group['exercises']]
                         if git_lesson:
                             expected={f'{cid}/{file}' for cid in ids for file in ('Решение.sh','README.md')}
+                        elif sixth:
+                            titles={e['title'] for e in group['exercises']}
+                            expected={f'{cid}/{file}' for cid in titles for file in ('main.py','Запуск.md')}
                         else:
                             expected={f'{cid}.py' for cid in ids}
                         extra=set(z.namelist())-expected
-                        assert z.testzip() is None and expected<=set(z.namelist()) and extra<=(HTML_FIXTURES|{'Запуск.txt'} if web else set())
+                        assert z.testzip() is None and expected<=set(z.namelist())
+                        if sixth:
+                            for name in set(z.namelist())-({f'{cid}/main.py' for cid in titles}):
+                                path=PurePosixPath(name)
+                                assert not path.is_absolute() and '..' not in path.parts and chr(92) not in name and len(path.parts)==2 and path.parts[0] in titles
+                                pack6_attachment(name,z.read(name))
+                                if path.name not in {'requirements.txt','Запуск.md'}: assert block6_assets.get(name)==z.read(name),name
+                        else:
+                            assert extra<=(HTML_FIXTURES|{'Запуск.txt'} if web else set())
                         if web:
                             for filename in extra&HTML_FIXTURES: assert z.read(filename)==fixtures[filename]
                             if 'Запуск.txt' in extra: check_text('Запуск.txt',z.read('Запуск.txt'))
                         for i,exercise in enumerate(group['exercises'],1):
                             cid=ids[i-1]
-                            name=f'{cid}/Решение.sh' if git_lesson else f'{cid}.py'
+                            name=f'{cid}/Решение.sh' if git_lesson else exercise['title']+'/main.py' if sixth else f'{cid}.py'
                             code=z.read(name)
                             if git_lesson:
                                 assert exercise.get('solutionLanguage')=='bash'
                                 pack_shell(name,code)
                                 check_text('README.md',z.read(f'{cid}/README.md'))
                             else:
-                                pack_program(name,code,third,fourth,fifth)
+                                pack_program(name,code,third,fourth,fifth,sixth)
                             assert exercise.get('solution')==code.decode('utf-8-sig'), name
                 else:
                     assert not any('solution' in x for x in group['exercises'])
@@ -275,7 +343,7 @@ if pack_dir.exists():
                 pack_counts['projects']+=1
                 with ZipFile(f) as z:
                     unique(z.namelist())
-                    entry_script='Решение.sh' if git_lesson else 'main.py' if third or fourth or fifth else 'solution.py'
+                    entry_script='Решение.sh' if git_lesson else 'main.py' if third or fourth or fifth or sixth else 'solution.py'
                     members={'Задание.md',entry_script,'README.md'}
                     if third and lesson_id=='python-lesson-11':
                         members.update({'festival.html','requirements.txt'})
@@ -284,9 +352,14 @@ if pack_dir.exists():
                     if fourth and 'Зависимости.md' in z.namelist():
                         members.add('Зависимости.md')
                         check_text('Зависимости.md',z.read('Зависимости.md'))
-                    if preview: members.add('Результат.png')
+                    if sixth:
+                        extras=set(z.namelist())-members
+                        assert extras<={'Результат.gif','requirements.txt','sessions.txt','readings.txt'},extras
+                        for filename in extras: pack6_attachment(filename,z.read(filename))
+                        members.update(extras)
+                    if preview: members.add(preview.name if sixth else 'Результат.png')
                     assert z.testzip() is None and set(z.namelist())==members
-                    if preview: assert z.read('Результат.png')==preview.read_bytes()
+                    if preview: assert z.read(preview.name if sixth else 'Результат.png')==preview.read_bytes()
                     assert z.read('Задание.md')==task.read_bytes()
                     check_text('README.md',z.read('README.md'))
                     code=z.read(entry_script)
@@ -294,7 +367,7 @@ if pack_dir.exists():
                         assert project.get('solutionLanguage')=='bash'
                         pack_shell(entry_script,code)
                     else:
-                        pack_program(entry_script,code,third,fourth,fifth)
+                        pack_program(entry_script,code,third,fourth,fifth,sixth)
                     assert project['solution']==code.decode('utf-8-sig')
             if 'check' in lesson_pack:
                 check=lesson_pack['check']
