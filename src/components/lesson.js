@@ -1,28 +1,11 @@
 import {db,lessonName,approved} from '../model.js'
-import {icon,esc,courseUrl,lessonUrl,taskCount,crumbs,download} from './ui.js'
-import {card} from './browse.js'
+import {icon,esc,address,courseUrl,lessonUrl,crumbs,download} from './ui.js'
 import {consoleView,mount} from '../runner/controller.js'
 
-const sections=[
-  ['ordinary','Обычная практика'],
-  ['strong','Практика для сильных учеников'],
-  ['projects','Мини-проекты'],
-  ['games','Игры и тренажёры'],
-  ['extra','Дополнительные эксперименты']
-]
-function section(m){
-  const configured=m.categoryIds.map(id=>db.category.get(id).lessonSection).find(Boolean)
-  if(configured)return configured
-  if(m.type==='mini-project')return 'projects'
-  return ['educational-game','trainer','interactive','challenge'].includes(m.type)?'games':'extra'
-}
-
-function exercise(l,t){
+function exercise(t){
   const base=t.folder+t.id
   return `<details id="${t.id}" class="exercise">
-    <summary><span class="num">${String(t.number).padStart(2,'0')}</span>
-      <span>${esc(t.title)}</span>
-      <small>${approved[t.id]?icon('Play',14):icon('Monitor',15)} ${t.minutes} мин</small>${icon('ChevronDown')}</summary>
+    <summary>Условие ${icon('ChevronDown')}</summary>
     <div class="problem">
       <div class="statement">
         <p>${esc(t.statement)}</p>
@@ -31,71 +14,132 @@ function exercise(l,t){
           <div><b>Ожидаемый ${t.mode==='console'?'вывод':'результат'}</b>${t.mode==='console'?`<pre>${esc(t.expected)}</pre>`:`<p>${esc(t.expected)}</p>`}</div>
         </div>
       </div>
-      <p class="hint">Нужные знания · ${esc(t.knowledge.join(', '))}</p>
       <div class="actions">
         <button class="link" data-copy="task">${icon('Copy',16)}Скопировать условие</button>
         ${download(base+'.md','Скачать задание')}
-        <a class="link" href="${lessonUrl(l,t.id)}">${icon('ExternalLink',16)}Прямая ссылка</a>
+        ${download(base+'.py','Скачать решение')}
       </div>
-      ${consoleView(t)||`<p class="local hint">${icon('Monitor')}Запуск на компьютере · ${t.mode==='turtle'?'Python с Turtle':'Python'}</p>`}
+      ${approved[t.id]?`<details class="answer demo-fold"><summary>${icon('Play')}Демонстрация ${icon('ChevronDown')}</summary>${consoleView(t)}</details>`:''}
       <details class="answer">
         <summary>${icon('CodeXml')}Решение${icon('ChevronDown')}</summary>
         <pre tabindex="0"><code>Загрузка…</code></pre>
         <div class="actions">
           <button class="btn" data-copy="code" disabled>${icon('Copy',16)}Скопировать код</button>
-          ${download(base+'.py','Скачать решение')}
         </div>
       </details>
     </div>
   </details>`
 }
-function practice(l,rows,key){
+function practice(rows,key){
   const prefix=rows[0].folder+key
-  return `<div class="actions bundles">
-    ${download(prefix+'.md','Скачать задания · MD')}
-    ${download(prefix+'.zip','Скачать решения · ZIP')}
-  </div>${[...new Set(rows.map(t=>t.level))].map(level=>{
-    const tasks=rows.filter(t=>t.level===level)
-    return `<div class="set panel">
-      ${level===4?'':`<h3>${esc(tasks[0].levelName)}</h3>`}
-      ${tasks.map(t=>exercise(l,t)).join('')}
-    </div>`
-  }).join('')}`
+  const label=key==='ordinary'?'Практические задания':'Задания для сильных учеников'
+  return `<ul class="lesson-files">
+    <li>${download(prefix+'.md',label+' · MD')}
+      <button type="button" class="link file-preview" data-preview="${esc(prefix+'.md')}" data-title="${label}">Просмотреть файл</button></li>
+    <li>${download(prefix+'.zip','Готовые решения · ZIP')}</li>
+  </ul>`
 }
-function resources(rows){
-  return [false,true].map(external=>{
-    const items=rows.filter(m=>(m.demo.type==='external')===external)
-    if(!items.length)return ''
-    return `${external?'<h3 class="outside">Внешние ресурсы</h3>':''}<div class="grid">${items.map(card).join('')}</div>`
-  }).join('')
+
+const isProject=m=>m.type==='mini-project'||m.categoryIds.some(id=>db.category.get(id)?.lessonSection==='projects')
+function materialRows(rows,projects){
+  return `<ul class="lesson-materials">${rows.map(m=>{
+    const zip=(m.downloadFiles||[]).find(path=>path.endsWith('.zip'))
+    const paths=zip?[download(zip,'Скачать проект')]:[
+      m.taskPath?download(m.taskPath,'Скачать задание'):'',
+      ...(m.solutionPaths||[]).map((path,i)=>download(path,m.solutionPaths.length>1?'Скачать '+path.split('/').pop():'Скачать решение')),
+      ...(m.downloadFiles||[]).filter(path=>path!==m.taskPath&&!m.solutionPaths?.includes(path)).map(path=>download(path,'Скачать '+path.split('/').pop()))
+    ]
+    const external=m.demo.type==='external'
+    const demo=approved[m.id]?`<a class="link" data-start="1" href="${address(m)}">${icon('Play',16)}Запустить демо</a>`:
+      external?`<a class="link" href="${esc(m.demo.url)}" target="_blank" rel="noopener noreferrer">${icon('ExternalLink',16)}Перейти к ресурсу</a>`:
+      m.preview?.path?`<a class="link" href="${esc(m.preview?.path)}" target="_blank" rel="noopener noreferrer">${icon('ExternalLink',16)}Смотреть результат</a>`:''
+    return `<li><div><a class="material-name" href="${address(m)}">${esc(m.title)}</a>
+      ${projects&&m.description?`<p>${esc(m.description)}</p>`:''}</div>
+      <div class="row-actions">${paths.join('')}${demo}</div></li>`
+  }).join('')}</ul>`
 }
-export function lesson(l){
+export function lesson(l,taskId){
   const c=db.course.get(l.courseId)
+  const title=lessonName(l)
+  if(taskId){
+    const t=db.task.get(taskId)
+    return `<div class="lesson lesson-task">${crumbs([[c.title,courseUrl(c)],[title,lessonUrl(l)]])}
+      <h1>${esc(t.title)}</h1>${exercise(t)}
+    </div>`
+  }
   const items=db.items.filter(m=>m.lessonIds.includes(l.id))
-  const groups=sections.map(([key,title])=>{
-    const isPractice=key==='ordinary'||key==='strong'
-    const rows=isPractice?l.tasks.filter(t=>t.group===key):items.filter(m=>section(m)===key)
-    return {key,title,isPractice,rows}
-  }).filter(g=>g.rows.length)
-  return `<div class="lesson">${crumbs([[c.title,courseUrl(c)],[l.displayNumber?'Урок '+l.displayNumber:l.title]])}
-    <h1>${esc(lessonName(l))}</h1>
-    ${l.status==='provisional'?'<p class="preliminary">Предварительная тема · содержание и место в программе уточняются.</p>':''}
-    ${groups.length>1?`<nav class="jump" aria-label="Разделы урока">${groups.map(g=>`<button class="link" data-jump="${g.key}">${g.key==='strong'?icon('Zap',16):''}${g.title} <small>${g.rows.length}</small></button>`).join('')}</nav>`:''}
-    ${groups.map(({key,title,isPractice,rows})=>`<section class="lesson-part" id="part-${key}" aria-label="${title}">
-      <h2 tabindex="-1">${title} ${isPractice?`<small>${taskCount(rows.length)}</small>`:''}</h2>
-      ${isPractice?practice(l,rows,key):resources(rows)}
-    </section>`).join('')}
+  const tabs=[
+    ['ordinary','Задания',l.tasks.filter(t=>t.group==='ordinary'),practice],
+    ['strong','Доп. задания',l.tasks.filter(t=>t.group==='strong'),practice],
+    ['projects','Проекты',items.filter(isProject),rows=>materialRows(rows,true)],
+    ['resources','Ресурсы',items.filter(m=>!isProject(m)),rows=>materialRows(rows,false)]
+  ].filter(([, ,rows])=>rows.length)
+  return `<div class="lesson">${crumbs([[c.title,courseUrl(c)]])}
+    <h1>${esc(title)}</h1>
+    ${tabs.length?`<div class="lesson-tabs" role="tablist" aria-label="Материалы урока">
+      ${tabs.map(([key,label],i)=>`<button type="button" role="tab" id="tab-${key}" aria-controls="part-${key}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${label}</button>`).join('')}
+    </div>`:''}
+    ${tabs.map(([key,,rows,render],i)=>`<section class="lesson-part" id="part-${key}" role="tabpanel" aria-labelledby="tab-${key}" ${i?'hidden':''}>${render(rows,key)}</section>`).join('')}
+    ${tabs.some(([key])=>key==='ordinary'||key==='strong')?`<dialog class="lesson-preview" aria-labelledby="file-title">
+      <div><h2 id="file-title"></h2><form method="dialog"><button class="btn">Закрыть</button></form></div>
+      <div class="markdown file-content" tabindex="0"></div>
+    </dialog>`:''}
   </div>`
 }
 
 export function bindLesson(l,taskId){
   const root=document.querySelector('.lesson')
   const abort=new AbortController()
+  if(!taskId){
+    const tabs=[...root.querySelectorAll('[role=tab]')]
+    function select(tab){
+      tabs.forEach(item=>{
+        const active=item===tab
+        item.setAttribute('aria-selected',String(active))
+        item.tabIndex=active?0:-1
+        document.getElementById(item.getAttribute('aria-controls')).hidden=!active
+      })
+    }
+    tabs.forEach((tab,i)=>{
+      tab.addEventListener('click',()=>select(tab))
+      tab.addEventListener('keydown',e=>{
+        const next={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[e.key]
+        if(next===undefined)return
+        e.preventDefault()
+        select(tabs[next])
+        tabs[next].focus()
+      })
+    })
+    const dialog=root.querySelector('dialog')
+    if(!dialog)return
+    let previewRequest
+    dialog.addEventListener('close',()=>previewRequest?.abort())
+    root.addEventListener('click',async e=>{
+      const button=e.target.closest('[data-preview]')
+      if(!button)return
+      const content=dialog.querySelector('.file-content')
+      const title=dialog.querySelector('h2')
+      previewRequest?.abort()
+      const request=previewRequest=new AbortController()
+      title.textContent=button.dataset.title
+      content.textContent='Загрузка…'
+      dialog.showModal()
+      try{
+        const [response,renderer]=await Promise.all([fetch(button.dataset.preview,{signal:request.signal}),import('./render.js')])
+        if(!response.ok)throw Error()
+        const text=await response.text()
+        if(!request.signal.aborted)content.innerHTML=renderer.markdown(text)
+      }catch{
+        if(!request.signal.aborted)content.textContent='Не удалось открыть файл.'
+      }
+    })
+    return ()=>{previewRequest?.abort();abort.abort()}
+  }
   const stop=mount(null,false,root)
-  if(taskId)document.getElementById(taskId).open=true
+  document.getElementById(taskId).open=true
   root.addEventListener('toggle',async e=>{
     const answer=e.target
-    if(!answer.matches('.answer[open]')||answer.dataset.loaded)return
+    if(!answer.matches('.answer:not(.demo-fold)[open]')||answer.dataset.loaded)return
     const t=db.task.get(answer.closest('.exercise').id)
     const code=answer.querySelector('code')
     const path=t.folder+t.id+'.py'
@@ -113,11 +157,6 @@ export function bindLesson(l,taskId){
   root.addEventListener('click',async e=>{
     const btn=e.target.closest('button')
     if(!btn)return
-    if(btn.dataset.jump){
-      const h=root.querySelector('#part-'+btn.dataset.jump+' h2')
-      h.focus({preventScroll:true})
-      h.scrollIntoView()
-    }
     if(!btn.dataset.copy)return
     const row=btn.closest('.exercise')
     const code=btn.dataset.copy==='code'

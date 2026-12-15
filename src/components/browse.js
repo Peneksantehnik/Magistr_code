@@ -8,13 +8,11 @@ export function home(){
   const shortcuts=[['tasks','Задания с решениями','FileText'],['run','Запуск в браузере','Play'],['strong','Для сильных учеников','Zap']]
   return `<div class="home">
     <h1>Библиотека материалов</h1>
-    <p class="lead">Дополнительные задания и ресурсы для преподавателей</p>
     ${search()}
     <section><h2>Доступные курсы</h2>
       ${db.courses.map(c=>`<article class="course-card panel" style="--accent:${c.accent||'#376BA5'}">
       ${art(c)}
       <div><h3>${esc(c.title)} ${badge(c)}</h3>
-      <p>${esc(c.description)}</p>
       <div class="amount">${icon('Layers',17)}${amount({course:c.id})}</div></div>
       <a class="btn primary stretch" href="${courseUrl(c)}">Открыть курс ${icon('ArrowRight')}</a></article>`).join('')}
     </section>
@@ -38,7 +36,7 @@ export function course(c,byCategory){
   const group=list=>`<div class="topics">${list.map(link).join('')}</div>`
   return `${crumbs([[c.title]])}
     <section class="course-head">${art(c)}<div>
-    <h1>${esc(c.title)} ${badge(c)}</h1><p>${esc(c.description)}</p></div>
+    <h1>${esc(c.title)} ${badge(c)}</h1></div>
     <span class="amount">${icon('Layers')}${amount(options)}</span></section>
     ${search('',c.id)}
     <div class="actions routes">
@@ -104,7 +102,7 @@ function matches(tasks,query){
     <summary>${icon('List')}Практика по урокам · ${taskCount(tasks.length)}${icon('ChevronDown')}</summary>
     ${groups.map(([l,rows])=>`<details ${tasks.length<=10||groups.length===1?'open':''}>
       <summary>${esc(lessonName(l))}${l.status==='provisional'?' (предварительно)':''} <small>${rows.length}</small>${icon('ChevronDown')}</summary>
-      ${rows.map(t=>`<a href="${lessonUrl(l,t.id)}"><span>${esc(t.title)}</span><small>${esc(t.levelName)} · ${t.minutes} мин</small></a>`).join('')}
+      ${rows.map(t=>`<a href="${lessonUrl(l,t.id)}"><span>${esc(t.title)}</span><small>${esc(t.levelName)}</small></a>`).join('')}
     </details>`).join('')}
   </details>`
 }

@@ -28,7 +28,7 @@ function route(){
   else if(page==='course'&&c)main.innerHTML=course(c,id==='categories')
   else if(page==='catalog')main.innerHTML=listing(params)
   else if(l&&(!taskId||l.tasks.some(t=>t.id===taskId))){
-    main.innerHTML=lesson(l)
+    main.innerHTML=lesson(l,taskId)
     cleanup=bindLesson(l,taskId)
   }else if(m){
     main.innerHTML=detail(m,back)
@@ -38,11 +38,6 @@ function route(){
   document.title=main.querySelector('h1').textContent+' · Магистр Кода'
   main.focus({preventScroll:true})
   window.scrollTo(0,scrolls.get(hash)||0)
-  if(l&&taskId){
-    const row=document.getElementById(taskId)
-    row?.scrollIntoView()
-    row?.querySelector('summary').focus({preventScroll:true})
-  }
 }
 document.addEventListener('click',e=>{
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
@@ -66,10 +61,11 @@ function update(){
   main.querySelector('#results').innerHTML=results(params)
 }
 main.addEventListener('submit',e=>{
-  e.preventDefault()
   const form=e.target
+  if(!form.matches('.search'))return
+  e.preventDefault()
   if(form.dataset.live==='true')return update()
-  if(form.matches('.search'))location.hash=catalog({course:form.dataset.course,q:form.elements.q.value.trim()})
+  location.hash=catalog({course:form.dataset.course,q:form.elements.q.value.trim()})
 })
 main.addEventListener('input',e=>{
   if(!e.target.matches('[data-live=true] input'))return
