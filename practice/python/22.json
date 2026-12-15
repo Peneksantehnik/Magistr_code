@@ -35,7 +35,7 @@
         "len",
         "get"
       ],
-      "statement": "В окне Tkinter по кнопке «Перевести» преобразуйте целые неотрицательные минуты в часы и остаток минут. При другом вводе покажите «Ошибка».",
+      "statement": "В окне Tkinter по кнопке «Перевести» преобразуйте целые неотрицательные минуты (от 1 до 9 цифр) в часы и остаток минут. При другом вводе покажите «Ошибка».",
       "mode": "local",
       "solution": "import tkinter as tk\nroot = tk.Tk()\ne = tk.Entry(root)\ne.pack()\nout = tk.Label(root)\nout.pack()\n\ndef convert():\n    s = e.get()\n    if s.isdecimal() and len(s) <= 9:\n        n = int(s)\n        out.config(text=f'{n // 60} ч {n % 60} мин')\n    else:\n        out.config(text='Ошибка')\ntk.Button(root, text='Перевести', command=convert).pack()\nroot.mainloop()\n",
       "expected": "Ввод 125 даёт «2 ч 5 мин». Допускается от 1 до 9 десятичных цифр."

@@ -8,14 +8,14 @@
       "level": 2,
       "minutes": 8,
       "knowledge": [
-        "Разработка приложений на Python. Управление компоновкой",
-        "переменные",
-        "цикл for",
-        "списки"
+        "Tkinter",
+        "grid",
+        "Label",
+        "Entry"
       ],
       "statement": "Сделайте окно Tkinter. Разместите метки «Имя» и «Группа» в первом столбце, справа напротив каждой поле ввода.",
       "mode": "local",
-      "solution": "import tkinter as tk\nroot = tk.Tk()\nfor i, title in enumerate(['Имя', 'Группа']):\n    tk.Label(root, text=title).grid(row=i, column=0)\n    tk.Entry(root).grid(row=i, column=1)\nroot.mainloop()\n",
+      "solution": "import tkinter as tk\n\nroot = tk.Tk()\ntk.Label(root, text=\"Имя\").grid(row=0, column=0)\ntk.Entry(root).grid(row=0, column=1)\ntk.Label(root, text=\"Группа\").grid(row=1, column=0)\ntk.Entry(root).grid(row=1, column=1)\nroot.mainloop()\n",
       "expected": "Две строки по два элемента."
     },
     {

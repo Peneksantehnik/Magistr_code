@@ -15,7 +15,7 @@
         "input",
         "int"
       ],
-      "statement": "Напишите рекурсивную функцию, печатающую числа от N до нуля по одному. 0 ≤ N ≤ 100. Вводите каждое значение с новой строки.",
+      "statement": "Напишите рекурсивную функцию, печатающую числа от N до нуля по одному. 0 ≤ N ≤ 100.",
       "mode": "console",
       "solution": "def down(n):\n    print(n)\n    if n > 0:\n        down(n - 1)\ndown(int(input()))\n",
       "cases": [
@@ -44,7 +44,7 @@
         "input",
         "int"
       ],
-      "statement": "Рекурсивно вычислите a в степени n (0–100), не используя возведение в степень. Число вызовов не более 10. Для n=0 верните 1. Вводите каждое значение с новой строки.",
+      "statement": "Рекурсивно вычислите a в степени n (0–100), не используя возведение в степень. Число вызовов не более 10. Для n=0 верните 1.",
       "mode": "console",
       "solution": "def power(a, n):\n    if n == 0:\n        return 1\n    half = power(a, n // 2)\n    if n % 2:\n        return half * half * a\n    return half * half\nprint(power(int(input()), int(input())))\n",
       "cases": [

@@ -8,28 +8,23 @@
       "level": 2,
       "minutes": 8,
       "knowledge": [
-        "Git: Cистема контроля версий",
+        "Git",
+        "git log",
         "переменные",
-        "выражения",
         "цикл for",
-        "списки",
-        "input",
-        "int",
-        "range",
-        "append",
-        "split"
+        "input"
       ],
-      "statement": "Сымитируйте git log --oneline. Даны N записей от старых к новым, каждая содержит длинный хеш и сообщение через пробел. Напечатайте записи в обратном порядке, оставив 7 символов хеша. Вводите каждое значение с новой строки.",
+      "statement": "Введены число коммитов от 1 до 10 и их сообщения по одному на строку от старых к новым. Выведите историю как в git log, начиная с последнего сообщения. Списки не используйте.",
       "mode": "console",
-      "solution": "rows = []\nfor i in range(int(input())):\n    h, msg = input().split(' ', 1)\n    rows.append(h[:7] + ' ' + msg)\nfor row in reversed(rows):\n    print(row)\n",
+      "solution": "history = \"\"\nfor i in range(int(input())):\n    history = input() + \"\\n\" + history\nprint(history, end=\"\")\n",
       "cases": [
         {
-          "input": "2\n123456789 Начало\nabcdef123 Добавлен тест",
-          "output": "abcdef1 Добавлен тест\n1234567 Начало"
+          "input": "3\nНачало\nДобавлен тест\nИсправлена ошибка",
+          "output": "Исправлена ошибка\nДобавлен тест\nНачало"
         },
         {
-          "input": "1\n01234567 Старт",
-          "output": "0123456 Старт"
+          "input": "1\nСтарт",
+          "output": "Старт"
         }
       ]
     },
@@ -39,29 +34,27 @@
       "level": 4,
       "minutes": 11,
       "knowledge": [
-        "Git: Cистема контроля версий",
-        "переменные",
-        "выражения",
-        "логические операторы",
-        "input",
-        "join",
-        "split"
+        "Git",
+        "git add",
+        "git commit",
+        "цикл for",
+        "условия"
       ],
-      "statement": "Даны строки имён изменённых и подготовленных файлов через пробел. В первой строке ответа выведите отсортированные подготовленные имена, во второй — какие изменённые ещё нужно добавить. Пустую группу обозначьте «-». Вводите каждое значение с новой строки.",
+      "statement": "Смоделируйте историю одного файла. Сначала дано N, затем N команд по одной на строку. edit создаёт следующую версию, add запоминает текущую для коммита, commit сохраняет подготовленную версию. Начальные номера равны нулю. Выведите номера последней сохранённой, подготовленной и рабочей версий.",
       "mode": "console",
-      "solution": "changed = set(input().split())\nstaged = set(input().split())\nprint(' '.join(sorted(staged)) or '-')\nprint(' '.join(sorted(changed - staged)) or '-')\n",
+      "solution": "working = 0\nstaged = 0\nsaved = 0\nfor i in range(int(input())):\n    command = input()\n    if command == \"edit\":\n        working += 1\n    elif command == \"add\":\n        staged = working\n    elif command == \"commit\":\n        saved = staged\nprint(saved, staged, working)\n",
       "cases": [
         {
-          "input": "b a c\nc a",
-          "output": "a c\nb"
+          "input": "4\nedit\nadd\nedit\ncommit",
+          "output": "1 1 2"
         },
         {
-          "input": "a\na",
-          "output": "a\n-"
+          "input": "3\nedit\ncommit\nadd",
+          "output": "0 1 1"
         },
         {
-          "input": "a\n",
-          "output": "-\na"
+          "input": "0",
+          "output": "0 0 0"
         }
       ]
     }

@@ -18,7 +18,7 @@
         "int",
         "count"
       ],
-      "statement": "Класс Product хранит цену и количество. Метод total возвращает стоимость запаса. Выведите её для введённых цены и количества. Вводите каждое значение с новой строки.",
+      "statement": "Класс Product хранит цену и количество. Метод total возвращает стоимость запаса. Выведите её для введённых цены и количества.",
       "mode": "console",
       "solution": "class Product:\n\n    def __init__(self, price, count):\n        self.price = price\n        self.count = count\n\n    def total(self):\n        return self.price * self.count\nprint(Product(int(input()), int(input())).total())\n",
       "cases": [
@@ -48,7 +48,7 @@
         "int",
         "min"
       ],
-      "statement": "Создайте класс пустого контейнера с вместимостью из ввода. Метод add принимает неотрицательное количество и возвращает остаток, который не поместился. Введите две партии. Выведите оба остатка и заполнение. Вводите каждое значение с новой строки.",
+      "statement": "Создайте класс пустого контейнера с вместимостью из ввода. Метод add принимает неотрицательное количество и возвращает остаток, который не поместился. Введите две партии. Выведите оба остатка и заполнение.",
       "mode": "console",
       "solution": "class Box:\n\n    def __init__(self, limit):\n        self.limit = limit\n        self.used = 0\n\n    def add(self, n):\n        take = min(self.limit - self.used, n)\n        self.used += take\n        return n - take\nb = Box(int(input()))\nprint(b.add(int(input())), b.add(int(input())), b.used)\n",
       "cases": [
