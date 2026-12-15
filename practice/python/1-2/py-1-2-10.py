@@ -1,2 +1,0 @@
-print('CAT')
-print('САТ')

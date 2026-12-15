@@ -1,2 +1,0 @@
-print('asdfghjkl')
-print('lkjhgfdsa')

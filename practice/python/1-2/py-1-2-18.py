@@ -1,2 +1,0 @@
-print('Ghbdtn')
-print('Привет')

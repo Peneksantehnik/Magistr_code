@@ -1,5 +1,0 @@
-a = int(input())
-b = int(input())
-w = int(input())
-h = int(input())
-print(min(w / a, h / b))

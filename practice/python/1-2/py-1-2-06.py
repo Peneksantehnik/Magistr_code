@@ -1,1 +1,0 @@
-print('Jj Kk Ll')

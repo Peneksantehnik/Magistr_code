@@ -1,5 +1,0 @@
-a = int(input())
-b = int(input())
-c = int(input())
-n = min(a, b, c)
-print(n, a + b + c - 3 * n)
