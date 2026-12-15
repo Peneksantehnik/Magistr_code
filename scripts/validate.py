@@ -352,6 +352,10 @@ if pack_dir.exists():
         eighth=manifest.name=='block-08.json'
         public.add(manifest)
         document=json.loads(manifest.read_text('utf-8'))
+        if manifest.name in {'block-09.json','block-10.json'}:
+            from late_lesson_packs import validate_document
+            validate_document(document,int(manifest.stem.rsplit('-',1)[1]),L,pack_file,pack_preview,pack_archives,pack_counts,check_text,pack_media_valid)
+            continue
         assert set(document)=={'lessons'} and document['lessons']
         for lesson_id, lesson_pack in document['lessons'].items():
             assert lesson_id in L and set(lesson_pack)<={'tasks','extra','projects','check'}
