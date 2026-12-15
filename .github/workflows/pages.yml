@@ -70,11 +70,19 @@ jobs:
             git commit -m "Publish library from $GITHUB_SHA"
             git push origin HEAD:gh-pages
           fi
-      # Push events from GITHUB_TOKEN do not themselves start the Pages build.
-      - name: Request a Pages build for gh-pages
+      - name: Request a Pages build only if the push did not trigger one
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          commit=$(git -C published rev-parse HEAD)
+          for attempt in 1 2 3; do
+            sleep 5
+            latest=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.commit' || true)
+            if [[ "$latest" == "$commit" ]]; then
+              echo "Pages already received $commit"
+              exit 0
+            fi
+          done
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
       - name: Verify the public site is running this revision
         env:
