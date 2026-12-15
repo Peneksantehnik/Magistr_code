@@ -36,6 +36,10 @@ const result = await build({
   external:['../vendor/*'],legalComments:'eof'
 })
 let html=read('src/index.html')
+const revision=process.env.GITHUB_SHA
+if (/^[a-f0-9]{40}$/.test(revision)) {
+  html=html.replace('<title>', `<meta name="revision" content="${revision}">\n  <title>`)
+}
 for (const [name,meta] of Object.entries(result.metafile.outputs)) {
   if (meta.entryPoint && !name.includes('chunk-')) {
     const key=name.split('/').pop().split('-')[0]

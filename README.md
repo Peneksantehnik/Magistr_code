@@ -18,9 +18,9 @@ npm start
 
 1. Отредактируйте файлы в `public-content/` или код в `src/`. Сборка создаёт `dist/` заново.
 2. Выполните `npm run build` и проверьте изменённые страницы. Перед отправкой проверьте `git diff --cached --stat`.
-3. Отправьте коммит в `main`. GitHub Actions запустит проверки и опубликует только успешную сборку. В настройках репозитория выберите **Settings → Pages → Build and deployment → Source → GitHub Actions**. Для повторного запуска откройте Actions → Check and publish library → Run workflow.
+3. Отправьте коммит в `main`. [GitHub Actions](https://github.com/Peneksantehnik/Magistr_code/actions/workflows/pages.yml) проверит материалы и интерфейс, перенесёт успешную сборку в `gh-pages` и запросит сборку Pages. Последний шаг сверяет версию и каталог на [открытом сайте](https://peneksantehnik.github.io/Magistr_code/).
 
-При первой настройке создайте пустой открытый репозиторий в личном аккаунте, подключите его через `git remote add origin https://github.com/OWNER/magistr-code-library.git`, заменив OWNER на свой логин, и выполните `git push -u origin main`. Если код уже отправлен до включения Pages, повторно запустите workflow. Успешный шаг deploy-pages возвращает публичный адрес.
+В этом репозитории выбран источник **Settings → Pages → Deploy from a branch → gh-pages → / (root)**. Редактируйте исходники только в `main`. Ветка `gh-pages` содержит сгенерированные файлы. Для повторного запуска откройте Actions → Check and publish library → Run workflow.
 
 ## Организация данных
 
