@@ -1,0 +1,457 @@
+[
+  {
+    "id": "python-lesson-1",
+    "courseId": "python",
+    "displayNumber": "1",
+    "title": "Знакомство с Python",
+    "status": "confirmed",
+    "sortOrder": 10
+  },
+  {
+    "id": "python-lesson-1-2",
+    "courseId": "python",
+    "displayNumber": "1.2",
+    "title": "Слепая печать",
+    "status": "confirmed",
+    "sortOrder": 11
+  },
+  {
+    "id": "python-lesson-2",
+    "courseId": "python",
+    "displayNumber": "2",
+    "title": "Переменные",
+    "status": "confirmed",
+    "sortOrder": 20
+  },
+  {
+    "id": "python-lesson-3",
+    "courseId": "python",
+    "displayNumber": "3",
+    "title": "Работа с целыми числами",
+    "status": "confirmed",
+    "sortOrder": 30
+  },
+  {
+    "id": "python-lesson-4",
+    "courseId": "python",
+    "displayNumber": "4",
+    "title": "Самостоятельная практика и отладка",
+    "status": "confirmed",
+    "sortOrder": 40
+  },
+  {
+    "id": "python-lesson-5",
+    "courseId": "python",
+    "displayNumber": "5",
+    "title": "Черепашья графика",
+    "status": "confirmed",
+    "sortOrder": 50
+  },
+  {
+    "id": "python-lesson-6",
+    "courseId": "python",
+    "displayNumber": "6",
+    "title": "Функции",
+    "status": "confirmed",
+    "sortOrder": 60
+  },
+  {
+    "id": "python-lesson-7",
+    "courseId": "python",
+    "displayNumber": "7",
+    "title": "Условия",
+    "status": "confirmed",
+    "sortOrder": 70
+  },
+  {
+    "id": "python-lesson-8",
+    "courseId": "python",
+    "displayNumber": "8",
+    "title": "Вложенные условия и логические операторы",
+    "status": "confirmed",
+    "sortOrder": 80
+  },
+  {
+    "id": "python-lesson-9–10",
+    "courseId": "python",
+    "displayNumber": "9–10",
+    "title": "Проект «Текстовая игра»",
+    "status": "confirmed",
+    "sortOrder": 90
+  },
+  {
+    "id": "python-lesson-11",
+    "courseId": "python",
+    "displayNumber": "11",
+    "title": "Мастер-класс «Веб-скраппинг»",
+    "status": "confirmed",
+    "sortOrder": 110
+  },
+  {
+    "id": "python-lesson-12",
+    "courseId": "python",
+    "displayNumber": "12",
+    "title": "Цикл for",
+    "status": "confirmed",
+    "sortOrder": 120
+  },
+  {
+    "id": "python-lesson-13",
+    "courseId": "python",
+    "displayNumber": "13",
+    "title": "Цикл while",
+    "status": "confirmed",
+    "sortOrder": 130
+  },
+  {
+    "id": "python-lesson-14",
+    "courseId": "python",
+    "displayNumber": "14",
+    "title": "Функции. Создание и использование",
+    "status": "confirmed",
+    "sortOrder": 140
+  },
+  {
+    "id": "python-lesson-15",
+    "courseId": "python",
+    "displayNumber": "15",
+    "title": "Кибербезопасность: безопасные образовательные материалы",
+    "status": "provisional",
+    "sortOrder": 150
+  },
+  {
+    "id": "python-lesson-16",
+    "courseId": "python",
+    "displayNumber": "16",
+    "title": "Интерактивные программы",
+    "status": "confirmed",
+    "sortOrder": 160
+  },
+  {
+    "id": "python-lesson-18",
+    "courseId": "python",
+    "displayNumber": "18",
+    "title": "Git: Cистема контроля версий",
+    "status": "provisional",
+    "sortOrder": 180
+  },
+  {
+    "id": "python-lesson-19",
+    "courseId": "python",
+    "displayNumber": "19",
+    "title": "Проекты по изученному материалу",
+    "status": "provisional",
+    "sortOrder": 190
+  },
+  {
+    "id": "python-lesson-20",
+    "courseId": "python",
+    "displayNumber": "20",
+    "title": "Разработка приложений на Python. Управление компоновкой",
+    "status": "provisional",
+    "sortOrder": 200
+  },
+  {
+    "id": "python-lesson-21",
+    "courseId": "python",
+    "displayNumber": "21",
+    "title": "Разработка приложений на Python. Кнопки",
+    "status": "provisional",
+    "sortOrder": 210
+  },
+  {
+    "id": "python-lesson-22",
+    "courseId": "python",
+    "displayNumber": "22",
+    "title": "Самостоятельный проект–приложение",
+    "status": "provisional",
+    "sortOrder": 220
+  },
+  {
+    "id": "python-lesson-23",
+    "courseId": "python",
+    "displayNumber": "23",
+    "title": "Подготовка к конкурсу (без дополнительных материалов)",
+    "status": "provisional",
+    "sortOrder": 230
+  },
+  {
+    "id": "python-lesson-24",
+    "courseId": "python",
+    "displayNumber": "24",
+    "title": "Подготовка к конкурсу (без дополнительных материалов)",
+    "status": "provisional",
+    "sortOrder": 240
+  },
+  {
+    "id": "python-lesson-25",
+    "courseId": "python",
+    "displayNumber": "25",
+    "title": "Подготовка к конкурсу (без дополнительных материалов)",
+    "status": "provisional",
+    "sortOrder": 250
+  },
+  {
+    "id": "python-lesson-26",
+    "courseId": "python",
+    "displayNumber": "26",
+    "title": "Подготовка к конкурсу (без дополнительных материалов)",
+    "status": "provisional",
+    "sortOrder": 260
+  },
+  {
+    "id": "python-lesson-27",
+    "courseId": "python",
+    "displayNumber": "27",
+    "title": "Строки",
+    "status": "provisional",
+    "sortOrder": 270
+  },
+  {
+    "id": "python-lesson-28",
+    "courseId": "python",
+    "displayNumber": "28",
+    "title": "Списки",
+    "status": "provisional",
+    "sortOrder": 280
+  },
+  {
+    "id": "python-lesson-29",
+    "courseId": "python",
+    "displayNumber": "29",
+    "title": "Самостоятельные задания. Тема \"Списки\"",
+    "status": "provisional",
+    "sortOrder": 290
+  },
+  {
+    "id": "python-lesson-30",
+    "courseId": "python",
+    "displayNumber": "30",
+    "title": "Работа с файлами",
+    "status": "provisional",
+    "sortOrder": 300
+  },
+  {
+    "id": "python-lesson-31",
+    "courseId": "python",
+    "displayNumber": "31",
+    "title": "Диапазоны",
+    "status": "provisional",
+    "sortOrder": 310
+  },
+  {
+    "id": "python-lesson-32",
+    "courseId": "python",
+    "displayNumber": "32",
+    "title": "Массивы",
+    "status": "provisional",
+    "sortOrder": 320
+  },
+  {
+    "id": "python-lesson-33",
+    "courseId": "python",
+    "displayNumber": "33",
+    "title": "Самостоятельные задания. Тема \"Списки\"",
+    "status": "provisional",
+    "sortOrder": 330
+  },
+  {
+    "id": "python-lesson-34",
+    "courseId": "python",
+    "displayNumber": "34",
+    "title": "Создание GIF Анимации Python",
+    "status": "provisional",
+    "sortOrder": 340
+  },
+  {
+    "id": "python-lesson-35",
+    "courseId": "python",
+    "displayNumber": "35",
+    "title": "Словари",
+    "status": "provisional",
+    "sortOrder": 350
+  },
+  {
+    "id": "python-lesson-36",
+    "courseId": "python",
+    "displayNumber": "36",
+    "title": "Обработка ошибок",
+    "status": "provisional",
+    "sortOrder": 360
+  },
+  {
+    "id": "python-lesson-37",
+    "courseId": "python",
+    "displayNumber": "37",
+    "title": "Мастер-Класс \"Создание Веб-приложений\"",
+    "status": "provisional",
+    "sortOrder": 370
+  },
+  {
+    "id": "python-lesson-38",
+    "courseId": "python",
+    "displayNumber": "38",
+    "title": "Разработка приложений на Python. Таймеры",
+    "status": "provisional",
+    "sortOrder": 380
+  },
+  {
+    "id": "python-lesson-39",
+    "courseId": "python",
+    "displayNumber": "39",
+    "title": "Разработка приложений на Python. Создание простых игр",
+    "status": "provisional",
+    "sortOrder": 390
+  },
+  {
+    "id": "python-lesson-40",
+    "courseId": "python",
+    "displayNumber": "40",
+    "title": "Telegram-bot",
+    "status": "provisional",
+    "sortOrder": 400
+  },
+  {
+    "id": "python-lesson-41",
+    "courseId": "python",
+    "displayNumber": "41",
+    "title": "Telegram-bot",
+    "status": "provisional",
+    "sortOrder": 410
+  },
+  {
+    "id": "python-lesson-42",
+    "courseId": "python",
+    "displayNumber": "42",
+    "title": "Работа с файлами. Office, PDF",
+    "status": "provisional",
+    "sortOrder": 420
+  },
+  {
+    "id": "python-lesson-43",
+    "courseId": "python",
+    "displayNumber": "43",
+    "title": "Рекурсия",
+    "status": "provisional",
+    "sortOrder": 430
+  },
+  {
+    "id": "python-lesson-44",
+    "courseId": "python",
+    "displayNumber": "44",
+    "title": "Множества",
+    "status": "provisional",
+    "sortOrder": 440
+  },
+  {
+    "id": "python-lesson-45",
+    "courseId": "python",
+    "displayNumber": "45",
+    "title": "Мастер-Класс \"Работа с данными\"",
+    "status": "provisional",
+    "sortOrder": 450
+  },
+  {
+    "id": "python-lesson-46",
+    "courseId": "python",
+    "displayNumber": "46",
+    "title": "Проект \"Крестики Нолики\"",
+    "status": "provisional",
+    "sortOrder": 460
+  },
+  {
+    "id": "python-lesson-47",
+    "courseId": "python",
+    "displayNumber": "47",
+    "title": "Классы",
+    "status": "provisional",
+    "sortOrder": 470
+  },
+  {
+    "id": "python-lesson-48",
+    "courseId": "python",
+    "displayNumber": "48",
+    "title": "Классы",
+    "status": "provisional",
+    "sortOrder": 480
+  },
+  {
+    "id": "python-lesson-49",
+    "courseId": "python",
+    "displayNumber": "49",
+    "title": "ООП",
+    "status": "provisional",
+    "sortOrder": 490
+  },
+  {
+    "id": "python-lesson-50",
+    "courseId": "python",
+    "displayNumber": "50",
+    "title": "Самостоятельные задания. Тема \"ООП\"",
+    "status": "provisional",
+    "sortOrder": 500
+  },
+  {
+    "id": "python-lesson-51",
+    "courseId": "python",
+    "displayNumber": "51",
+    "title": "Мастер-Класс \"Тестирование\"",
+    "status": "provisional",
+    "sortOrder": 510
+  },
+  {
+    "id": "python-lesson-52",
+    "courseId": "python",
+    "displayNumber": "52",
+    "title": "Python. Создание чат-бота",
+    "status": "provisional",
+    "sortOrder": 520
+  },
+  {
+    "id": "python-lesson-53",
+    "courseId": "python",
+    "displayNumber": "53",
+    "title": "Python. Приложение с чат-ботом",
+    "status": "provisional",
+    "sortOrder": 530
+  },
+  {
+    "id": "python-lesson-54",
+    "courseId": "python",
+    "displayNumber": "54",
+    "title": "Python. ИИ-редактор сочинений",
+    "status": "provisional",
+    "sortOrder": 540
+  },
+  {
+    "id": "python-lesson-55",
+    "courseId": "python",
+    "displayNumber": "55",
+    "title": "Python. ИИ-художник на Turtle",
+    "status": "provisional",
+    "sortOrder": 550
+  },
+  {
+    "id": "python-lesson-56",
+    "courseId": "python",
+    "displayNumber": "56",
+    "title": "Игры",
+    "status": "provisional",
+    "sortOrder": 560
+  },
+  {
+    "id": "python-lesson-57",
+    "courseId": "python",
+    "displayNumber": "57",
+    "title": "Подготовка Самостоятельного проекта",
+    "status": "provisional",
+    "sortOrder": 570
+  },
+  {
+    "id": "python-lesson-beyond",
+    "courseId": "python",
+    "title": "За пределами курса",
+    "status": "enrichment",
+    "sortOrder": 10000
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "python",
+    "title": "Python",
+    "slug": "python",
+    "minAge": 14,
+    "locale": "ru",
+    "contentVersion": "1.1",
+    "description": "Задания с решениями, игры, тренажёры и мини-проекты для занятий по Python.",
+    "accent": "#376BA5",
+    "icon": "courses/python/python.svg"
+  }
+]
