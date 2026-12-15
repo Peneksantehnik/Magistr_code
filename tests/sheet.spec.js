@@ -81,7 +81,8 @@ test('Empty CSV, no empty tabs, network error and recovery',async({page})=>{
   // without requiring a real empty lesson slot or changing any published content.
   const lessonId='python-lesson-51'
   expect(config.folders.python['51']).toBeTruthy()
-  expect(data('materials').some(m=>m.lessonIds.includes(lessonId))).toBe(false)
+  const catalogWithoutLesson=data('materials').filter(m=>!m.lessonIds.includes(lessonId))
+  await page.route(url=>url.pathname.endsWith('/data/materials.json'),r=>r.fulfill({json:catalogWithoutLesson}))
   const fixture=JSON.parse(readFileSync('public-content/lesson-packs/block-09.json','utf8'))
   expect(fixture.lessons[lessonId]).toBeDefined()
   delete fixture.lessons[lessonId]
