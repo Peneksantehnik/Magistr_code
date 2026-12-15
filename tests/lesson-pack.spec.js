@@ -253,3 +253,22 @@ test('Block 08 supplies synthetic datasets and graph previews',async({page,reque
   const starter=await rows.first().getByRole('link',{name:'Скачать стартовый комплект'}).getAttribute('href')
   expect((await request.get(starter)).ok()).toBe(true)
 })
+
+test('Lesson 15 shows the new games and ignores the retired Sheets row',async({page})=>{
+  await mock(page,
+    'Python,15,Проекты,Тренажёр решений цифрового волонтёра,https://example.test/retired,',
+    'Python,15,Проекты,Новый внешний проект,https://example.test/keep,'
+  )
+  await page.goto(lesson('15','projects'))
+  await expect(page.locator('h1')).toContainText('Создание игровых «вирусов»')
+  const projects=page.getByRole('region',{name:'Мини-проекты'})
+  await expect(projects.locator('.practice-card>summary')).toHaveCount(2)
+  const card=projects.locator('.practice-card').filter({hasText:'Пиксельный вирус: аркада в терминале'})
+  await card.locator(':scope>summary').click()
+  await card.getByText('Показать решение',{exact:true}).click()
+  await expect(card.locator('.practice-answer code')).toContainText('def draw(position)')
+  const [download]=await Promise.all([page.waitForEvent('download'),card.getByRole('link',{name:'Скачать проект'}).click()])
+  expect(readFileSync(await download.path()).equals(readFileSync('public-content/lesson-packs/block-03/15/project-1.zip'))).toBe(true)
+  await expect(page.locator('.sheet-list').getByText('Новый внешний проект')).toBeVisible()
+  await expect(page.getByText('Тренажёр решений цифрового волонтёра')).toHaveCount(0)
+})

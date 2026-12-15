@@ -83,6 +83,8 @@ export function sheetRows(text,courses,lessons){
     const key=label===normalize(findsName)?'resources':Object.keys(sections).find(k=>normalize(sections[k])===label)
     const href=safeUrl(material)
     if(!l||!key||!href)continue
+    // Do not surface the retired project from an earlier published CSV revision.
+    if(l.id==='python-lesson-15'&&key==='projects'&&normalize(title)==='тренажер решений цифрового волонтера')continue
     const sourceKey=JSON.stringify([c.id,l.id,key,normalize(title),href])
     if(seen.has(sourceKey))continue
     seen.add(sourceKey)
