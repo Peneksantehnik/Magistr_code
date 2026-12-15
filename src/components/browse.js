@@ -56,12 +56,14 @@ export function course(c,byCategory){
 function card(m){
   const pr=m.preview
   const label=approved[m.id]?'Запустить демо':m.taskPath?'Посмотреть результат':'Открыть материал'
-  const img=pr.type==='image'&&!pr.path.endsWith('.gif')
+  const img=pr.type==='image'&&(!pr.path.endsWith('.gif')||!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const text=pr.type==='text'&&![m.description,m.expectedResult].includes(pr.text)
   return `<article class="panel item">
     <div class="type">${esc(types[m.type]||m.type)}${m.demo.type==='external'?icon('ArrowUpRight',16):''}</div>
     ${img?`<img class="thumb" loading="lazy" src="${esc(pr.path)}" alt="${esc(pr.alt)}">`:''}
     <h3><a class="stretch" href="${address(m)}">${esc(m.title)}</a></h3>
     <p>${esc(m.description)}</p>
+    ${text?`<div class="sample">${esc(pr.text.split('\n').slice(0,2).join('\n'))}</div>`:''}
     <div class="topic">${icon('BookOpen',16)}${topic(m)}</div>
     <div class="info">${icon('ChartNoAxesColumn',16)}${levels[m.difficulty]} ${icon('Clock',16)}≈ ${m.duration.minutes} мин</div>
     <a class="view" href="${address(m)}" ${approved[m.id]?'data-start="1"':''}>

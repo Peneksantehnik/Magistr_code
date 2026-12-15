@@ -99,6 +99,7 @@ select{background:white;padding:9px;border:1px solid #d3dbe6;border-radius:8px;w
 .item h3{margin:10px 0}
 .item h3 a{color:inherit}
 .item p{font-size:14px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-bottom:22px}
+.sample{background:#f4f6fa;padding:9px 12px;border-radius:8px;font:13px/1.55 ui-monospace,monospace;white-space:pre;overflow:hidden;text-overflow:ellipsis;margin:-7px 0 16px}
 .topic,.info{font-size:13px;color:var(--muted);gap:7px}
 .topic{margin-top:auto;align-items:baseline}
 .topic svg{align-self:center}
