@@ -37,6 +37,11 @@ BLOCK_04 = {
     '21. Кнопки': '21',
     '22. Самостоятельный проект — приложение': '22',
 }
+BLOCK_05 = {
+    '27. Строки': ('27','27'),
+    '28. Списки': ('28','28'),
+    '29. Самостоятельные задания — списки': ('29','29'),
+}
 HTML_FIXTURES = {'festival.html','broken.html','festival_new.html'}
 
 def md_parts(source):
@@ -94,7 +99,7 @@ def import_pack(source, block_number):
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes(content)
         return path.relative_to(p).as_posix()
-    sources={x:(y,y) for x,y in BLOCK_01.items()} if block_number==1 else {2:BLOCK_02,3:BLOCK_03}[block_number]
+    sources={x:(y,y) for x,y in BLOCK_01.items()} if block_number==1 else {2:BLOCK_02,3:BLOCK_03,5:BLOCK_05}[block_number]
     with ZipFile(source) as z:
         names=z.namelist()
         assert len(names)==len(set(names)) and z.testzip() is None
@@ -110,6 +115,8 @@ def import_pack(source, block_number):
                 md=get_text(part)
                 exercises=md_parts(md)
                 entry={'taskTitle':title,'taskPath':write(f'{slug}/{group}.md',part),'exercises':exercises}
+                if block_number==5:
+                    entry['intro']=md.split('\n## 01. ',1)[0].partition('\n')[2].strip()
                 if key=='11':
                     fixtures={f'Учебные HTML/{filename}':z.read(f'{folder}/Учебные HTML/{filename}') for filename in sorted(HTML_FIXTURES)}
                     entry['assetsPath']=write(f'{slug}/{group}-assets.zip',make_zip(fixtures))
@@ -142,7 +149,7 @@ def import_pack(source, block_number):
             for n in names:
                 if not n.startswith(f'{folder}/Проекты/') or not n.endswith(('/Задание.md','/Условие.md')): continue
                 raw=z.read(n)
-                if block_number==3:
+                if block_number in (3,5):
                     raw=('\n'.join(re.sub(r'(?<! ) $','',line) for line in get_text(raw).split('\n'))).encode()
                 title,body=strip_title(get_text(raw))
                 project_root=n.rsplit('/',1)[0]
@@ -152,7 +159,7 @@ def import_pack(source, block_number):
                 instructions=('# Как запустить\n\n1. Распакуйте архив.\n2. Откройте «Задание.md».\n'
                               '3. В терминале этой папки выполните `python solution.py`.\n'
                               '   На Windows, если команда не найдена, попробуйте `py solution.py`.\n')
-                entry_script=original_name if block_number==3 else 'solution.py'
+                entry_script=original_name if block_number in (3,5) else 'solution.py'
                 instructions=instructions.replace('solution.py',entry_script)
                 bundle_files={'Задание.md':raw,entry_script:program,'README.md':instructions.encode()}
                 if key=='11':
@@ -262,7 +269,7 @@ def import_block_four(source):
 
 if __name__=='__main__':
     block=int(sys.argv[2]) if len(sys.argv)>2 else 1
-    assert block in (1,2,3,4), 'Choose an existing block'
+    assert block in (1,2,3,4,5), 'Choose an existing block'
     if block==4:
         import_block_four(Path(sys.argv[1]))
     else:

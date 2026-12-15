@@ -1,5 +1,5 @@
 import {test, expect} from '@playwright/test'
-import {readFileSync} from 'node:fs'
+import {readFileSync,readdirSync} from 'node:fs'
 import {sheetRows,parseCSV} from '../src/sheet.js'
 import config from '../src/sheet-config.json' with {type:'json'}
 
@@ -77,7 +77,14 @@ test('All sections, live refresh, existing catalog and mobile layout',async({pag
 test('Empty CSV, no empty tabs, network error and recovery',async({page})=>{
   let fail=true
   await page.route(config.csv,r=>fail?r.abort():r.fulfill({body:headers,headers:allow}))
-  await page.goto(lesson('29'))
+  const dir='public-content/lesson-packs'
+  const occupied=new Set([
+    ...data('materials').flatMap(item=>item.lessonIds),
+    ...readdirSync(dir).filter(n=>/^block-\d+\.json$/.test(n)).flatMap(n=>Object.keys(JSON.parse(readFileSync(dir+'/'+n,'utf8')).lessons))
+  ])
+  const empty=data('lessons').find(l=>l.courseId==='python'&&config.folders.python[l.displayNumber]&&!occupied.has(l.id))
+  expect(empty).toBeDefined()
+  await page.goto(lesson(encodeURIComponent(empty.id.slice('python-lesson-'.length))))
   await expect(page.getByText('В этом уроке пока нет материалов.')).toBeVisible()
   await expect(page.getByRole('navigation',{name:'Материалы урока'})).toHaveCount(0)
   await expect(page.getByRole('link',{name:'Папка урока'})).toBeVisible()

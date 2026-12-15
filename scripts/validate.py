@@ -143,7 +143,7 @@ if pack_dir.exists():
             assert re.match(r'^(?:git (?:add|commit|status|log|show|diff|restore|switch|merge|revert|rev-list|rev-parse|tag|check-ignore)(?: |$)|(?:printf|echo|test) |true$|rm notes\.txt$|if git merge color; then exit 1; fi$)',line),line
             assert all(re.match(r'^(?:cat [a-z]+\.txt|git (?:status|show|log|rev-list) [\w~.:%= -]+)$',x) for x in re.findall(r'\$\(([^()]+)\)',line)),line
 
-    def pack_program(name, data, third=False, fourth=False):
+    def pack_program(name, data, third=False, fourth=False, fifth=False):
         check_text(name,data)
         tree=ast.parse(data.decode('utf-8-sig'))
         allowed_turtle={'Turtle','goto','pencolor','penup','pendown','pensize','setup',
@@ -163,8 +163,12 @@ if pack_dir.exists():
             if isinstance(node,ast.ImportFrom):
                 assert third and node.level==0 and node.module=='bs4' and [(x.name,x.asname) for x in node.names]==[('BeautifulSoup',None)],name
             if isinstance(node,ast.Import):
+                assert not fifth,name
                 assert all((m.name,m.asname) in ({('turtle','t'),('math',None),('random',None)}|({('turtle',None)} if third or fourth else set())|({('tkinter','tk')} if fourth else set())) for m in node.names),name
             if isinstance(node,ast.Attribute):
+                if fifth:
+                    assert node.attr in {'append','count','find','insert','lower','pop','remove','replace','sort','strip','upper'},name
+                    continue
                 if fourth:
                     assert node.attr in safe_fourth,name
                     continue
@@ -175,7 +179,7 @@ if pack_dir.exists():
                 root=node.value.id
                 assert (root=='t' and node.attr in allowed_turtle) or (root in ('a','b') and node.attr in instance_calls) or (root,node.attr) in {('math','sqrt'),('math','pi'),('random','randint')},name
             if isinstance(node,ast.Call):
-                assert isinstance(node.func,ast.Attribute) or isinstance(node.func,ast.Name) and node.func.id in (allowed_calls|(definitions|{'str','BeautifulSoup','open'} if third else set())|(definitions|{'str','round'} if fourth else set())),name
+                assert isinstance(node.func,ast.Attribute) or isinstance(node.func,ast.Name) and node.func.id in (allowed_calls|(definitions|{'str','BeautifulSoup','open'} if third else set())|(definitions|{'str','round'} if fourth or fifth else set())),name
                 if isinstance(node.func,ast.Name) and node.func.id=='open':
                     assert third and len(node.args)==1 and isinstance(node.args[0],ast.Constant) and node.args[0].value in HTML_FIXTURES,name
                     assert len(node.keywords)==1 and node.keywords[0].arg=='encoding' and isinstance(node.keywords[0].value,ast.Constant) and node.keywords[0].value.value=='utf-8',name
@@ -191,6 +195,7 @@ if pack_dir.exists():
     for manifest in sorted(pack_dir.glob('*.json')):
         third=manifest.name=='block-03.json'
         fourth=manifest.name=='block-04.json'
+        fifth=manifest.name=='block-05.json'
         public.add(manifest)
         document=json.loads(manifest.read_text('utf-8'))
         assert set(document)=={'lessons'} and document['lessons']
@@ -215,7 +220,7 @@ if pack_dir.exists():
                             assert z.testzip() is None and set(z.namelist())==set(captures)
                             assert all(z.read(path)==data for path,data in captures.items())
                 optional={'intro','assetsPath','assetsLabel'} if fourth else set()
-                assert set(group)-{'solutionPath'}-optional==({'taskTitle','taskPath','exercises'}|({'assetsPath','intro'} if web else set()))
+                assert set(group)-{'solutionPath'}-optional==({'taskTitle','taskPath','exercises'}|({'assetsPath','intro'} if web else {'intro'} if fifth else set()))
                 if web:
                     assets=pack_file(group['assetsPath'],'.zip')
                     pack_archives.add(assets)
@@ -225,7 +230,7 @@ if pack_dir.exists():
                         fixtures={f:z.read(f'Учебные HTML/{f}') for f in HTML_FIXTURES}
                         for filename,data in fixtures.items(): plain_fixture(filename,data)
                 task=pack_file(group['taskPath'],'.md')
-                if web: assert group['intro']==task.read_text('utf-8-sig').split('\n## 01. ',1)[0].partition('\n')[2].strip()
+                if web or fifth: assert group['intro']==task.read_text('utf-8-sig').split('\n## 01. ',1)[0].partition('\n')[2].strip()
                 assert group['taskTitle'] in {'Практические задания','Дополнительные задания'}
                 assert group['exercises'] and [{k:v for k,v in x.items() if k in ('title','body')} for x in group['exercises']]==md_parts(task.read_text('utf-8-sig'))
                 for exercise in group['exercises']:
@@ -256,7 +261,7 @@ if pack_dir.exists():
                                 pack_shell(name,code)
                                 check_text('README.md',z.read(f'{cid}/README.md'))
                             else:
-                                pack_program(name,code,third,fourth)
+                                pack_program(name,code,third,fourth,fifth)
                             assert exercise.get('solution')==code.decode('utf-8-sig'), name
                 else:
                     assert not any('solution' in x for x in group['exercises'])
@@ -270,7 +275,7 @@ if pack_dir.exists():
                 pack_counts['projects']+=1
                 with ZipFile(f) as z:
                     unique(z.namelist())
-                    entry_script='Решение.sh' if git_lesson else 'main.py' if third or fourth else 'solution.py'
+                    entry_script='Решение.sh' if git_lesson else 'main.py' if third or fourth or fifth else 'solution.py'
                     members={'Задание.md',entry_script,'README.md'}
                     if third and lesson_id=='python-lesson-11':
                         members.update({'festival.html','requirements.txt'})
@@ -289,7 +294,7 @@ if pack_dir.exists():
                         assert project.get('solutionLanguage')=='bash'
                         pack_shell(entry_script,code)
                     else:
-                        pack_program(entry_script,code,third,fourth)
+                        pack_program(entry_script,code,third,fourth,fifth)
                     assert project['solution']==code.decode('utf-8-sig')
             if 'check' in lesson_pack:
                 check=lesson_pack['check']
