@@ -1,0 +1,6 @@
+print('---')
+print('Сцена')
+print('---')
+print('Конец')
+print('---')
+print('Титры')

@@ -1,0 +1,2 @@
+print('CAT')
+print('САТ')

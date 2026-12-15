@@ -1,0 +1,11 @@
+import turtle
+t = turtle.Turtle()
+t.speed(0)
+t.penup()
+t.goto(-60, -30)
+t.pendown()
+t.goto(60, -30)
+t.goto(60, 30)
+t.goto(-60, 30)
+t.goto(-60, -30)
+turtle.done()

@@ -1,0 +1,2 @@
+print('Ghbdtn')
+print('Привет')

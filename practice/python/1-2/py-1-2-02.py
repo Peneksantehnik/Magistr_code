@@ -1,0 +1,2 @@
+print('фыва')
+print('asdf')

@@ -1,0 +1,10 @@
+import turtle
+t = turtle.Turtle()
+t.speed(0)
+t.backward(50)
+t.forward(100)
+t.backward(50)
+t.left(90)
+t.backward(50)
+t.forward(100)
+turtle.done()

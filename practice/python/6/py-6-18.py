@@ -1,0 +1,5 @@
+w = int(input())
+h = int(input())
+x = int(input())
+y = int(input())
+print(min(x, y, w - x, h - y))
