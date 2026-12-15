@@ -1,0 +1,2 @@
+# Анимация двойного маятника
+Кадры экспортированы школой «Магистр Кода» из вычисленной траектории по [Matplotlib Development Team, v3.10.8](https://github.com/matplotlib/matplotlib/blob/v3.10.8/galleries/examples/animation/double_pendulum.py), лицензия примера и проекта — [Matplotlib](https://matplotlib.org/stable/project/license.html). Архив включает только результат собственной экспортной обвязки, а не исходник Matplotlib. Из 250 расчётных состояний сохранено 25 кадров; это симуляция, не физический эксперимент.

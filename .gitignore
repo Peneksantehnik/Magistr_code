@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.venv/
+test-results/
+playwright-report/
+__pycache__/
+*.pyc
+.env*
+*.log
+*.zip
+!public-content/courses/*/materials/*/project.zip
+internal-review/
+integration/
+*REVIEW*
+*.pem
+.DS_Store
