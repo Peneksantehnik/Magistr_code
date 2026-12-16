@@ -342,3 +342,5 @@ header{background:var(--bg)}
 @media(max-width:680px){
  .library-home .library-hero,.library-shelf{grid-template-columns:minmax(0,1fr)}
 }
+
+.lesson-entry-description{flex-basis:100%;font-size:.875rem}

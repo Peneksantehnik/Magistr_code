@@ -10,10 +10,12 @@ const link=(href,label,i='ArrowUpRight')=>
   `<a class="btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${icon(i,16)}${esc(label)}</a>`
 export function sheetActions(m){
   return link(m.sheet.href,'Открыть материал')+
-    (m.sheet.solution?link(m.sheet.solution,'Открыть решение'):'')
+    (m.sheet.solution?link(m.sheet.solution,'Открыть решение'):'')+
+    (m.sheet.demo?link(m.sheet.demo,'Открыть демо','Play'):'')
 }
 
 function sectionOf(m){
+  if(m.editorSection)return m.editorSection
   if(m.sheet)return m.sheet.section
   if(['educational-game','trainer','simulation','interactive','external-guide'].includes(m.type))return 'resources'
   if(m.type==='mini-project'||m.type==='expandable-project')return 'projects'
@@ -24,12 +26,13 @@ function sectionOf(m){
 function entry(m){
   const archive=m.downloadFiles?.find(path=>path.endsWith('.zip'))
   const assets=m.sheet?sheetActions(m):
-    (m.taskPath?download(m.taskPath,'Скачать задание'):'')+
-    (archive?download(archive,'Скачать проект'):
+    (m.editorHref?link(m.editorHref,'Открыть файл'):m.editorBody===undefined&&m.taskPath?download(m.taskPath,'Скачать задание'):'')+
+    (m.editorSolution?link(m.editorSolution,'Открыть решение'):m.editorCode!==undefined||m.editorBody!==undefined?'':archive?download(archive,'Скачать проект'):
       m.solutionPaths?.length===1?download(m.solutionPaths[0],'Скачать решение'):'')+
-    (approved[m.id]?`<a class="btn" href="${address(m)}" data-start="1">${icon('Play',16)}Запустить демо</a>`:
+    (approved[m.id]&&!m.editorDemo&&m.editorCode===undefined&&m.editorBody===undefined?`<a class="btn" href="${address(m)}" data-start="1">${icon('Play',16)}Запустить демо</a>`:
       m.demo.type==='external'?link(m.demo.url,'Открыть ресурс'):'')
   return `<li><strong>${m.sheet?esc(m.title):`<a href="${address(m)}">${esc(m.title)}</a>`}</strong>
+    ${m.description?`<p class="lesson-entry-description">${esc(m.description)}</p>`:''}
     ${assets?`<div class="actions sheet-actions">${assets}</div>`:''}</li>`
 }
 

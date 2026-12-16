@@ -79,7 +79,7 @@ export function course(c,byCategory){
 }
 function card(m){
   if(m.sheet)return `<article class="panel item sheet-card"><div class="type">${esc(m.tags[0])}</div>
-    <h3>${esc(m.title)}</h3><div class="topic">${icon('BookOpen',16)}${topic(m)}</div>
+    <h3>${esc(m.title)}</h3>${m.description?`<p>${esc(m.description)}</p>`:''}<div class="topic">${icon('BookOpen',16)}${topic(m)}</div>
     <div class="actions sheet-actions">${sheetActions(m)}</div></article>`
   const pr=m.preview
   const label=approved[m.id]?'Запустить демо':m.taskPath?'Посмотреть результат':'Открыть материал'
