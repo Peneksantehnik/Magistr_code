@@ -1,5 +1,5 @@
 import {approved,db,lessonName,strong} from '../model.js'
-import {sections,findsName,editUrl,folderUrl,rootFolderUrl} from '../sheet.js'
+import {sections,findsName,editUrl,folderUrl,rootFolderUrl,categoriesFolderUrl} from '../sheet.js'
 import {createLessonPack} from './lesson-pack.js'
 import {address,courseUrl,crumbs,download,esc,icon} from './ui.js'
 
@@ -53,8 +53,9 @@ export function lessonPage(course,lesson,active){
   const first=Math.max(0,Math.min(lessonAt-3,lessons.length-7))
   const window=lessons.slice(first,first+7)
   const editor=folder||course.id==='python'?`<div class="actions sheet-tools">
-    ${current==='resources'?'':link(editUrl,'Добавить материал','FileText')}
-    ${link(folder||rootFolderUrl,folder?'Папка урока':'Google Диск','FolderOpen')}</div>`:''
+    ${current==='resources'&&course.id==='python'?link(categoriesFolderUrl,'Папки доп. материалов','FolderOpen'):
+      (current==='resources'?'':link(editUrl,'Добавить материал','FileText'))+
+      link(folder||rootFolderUrl,folder?'Папка урока':'Google Диск','FolderOpen')}</div>`:''
   return `${crumbs([[course.title,courseUrl(course)],[lessonName(lesson)]])}
     <div class="lesson-layout">
       <aside class="lesson-index" aria-label="Программа курса">

@@ -1,3 +1,4 @@
+import {categoriesFolderUrl} from '../sheet.js'
 import {lessonUrl,sheetActions} from './lesson.js'
 import {db,filter,levels,times,types,approved} from '../model.js'
 import {esc,icon,count,search,catalog,crumbs,address,courseUrl,topic} from './ui.js'
@@ -131,6 +132,7 @@ export function listing(p){
   const c=db.course.get(p.course)
   return `${crumbs([...(c?[[c.title,courseUrl(c)]]:[]),['Каталог']])}
     <h1 id="heading">${p.q?'Результаты поиска':'Каталог материалов'}</h1>
+    ${!c||c.id==='python'?`<p><a class="btn" href="${categoriesFolderUrl}" target="_blank" rel="noopener noreferrer">Папки доп. материалов</a></p>`:''}
     ${search(p.q,'',true)}
     <form class="panel filters">${controls(p,p.type||p.install)}</form>
     <section id="results">${results(p)}</section>`

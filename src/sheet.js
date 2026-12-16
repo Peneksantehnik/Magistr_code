@@ -14,6 +14,7 @@ export const folderUrl = (course,lesson) => {
   return id ? 'https://drive.google.com/drive/folders/'+id : ''
 }
 export const rootFolderUrl = 'https://drive.google.com/drive/folders/'+config.root
+export const categoriesFolderUrl = 'https://drive.google.com/drive/folders/15nxI_RZxEGbPwds9Cy-xjHfzm-_aR-61'
 export const findsName='Доп. материалы'
 export const managedResourceIds=new Set(config.managedResourceIds??[])
 const resourceHeader=normalize('Данные ресурса')
@@ -129,14 +130,14 @@ export function sheetRows(text,courses,lessons,{managed=managedResourceIds,regis
     if(row.length!==header.length && !(row.length===header.length-1 && metadata===header.length-1))continue
     const [course,lesson,section,title,material,solution]=columns.map(i=>(row[i]??'').trim())
     const matches=courses.filter(c=>[c.id,c.slug,c.title].some(v=>normalize(v)===normalize(course)))
-    if(matches.length!==1||!title||!lesson)continue
+    if(matches.length!==1||!title)continue
     const c=matches[0]
     const l=lessonFor(lesson,lessons.filter(l=>l.courseId===c.id))
     const label=normalize(section)
     const key=label===normalize(findsName)?'resources':Object.keys(sections).find(k=>normalize(sections[k])===label)
-    if(!l||!key)continue
+    if(!key)continue
     // Lesson 15 has projects only. Ignore retired rows during Sheets' publication lag.
-    if(l.id==='python-lesson-15' && (key!=='projects'||[
+    if(l?.id==='python-lesson-15' && (key!=='projects'||[
       'тренажер решений цифрового волонтера','пиксельный вирус: аркада в терминале','глитч-босс: битва за экран'
     ].includes(normalize(title))))continue
     const meta=metadata>=0?(row[metadata]??'').trim():''
@@ -144,6 +145,20 @@ export function sheetRows(text,courses,lessons,{managed=managedResourceIds,regis
       if(key!=='resources'||meta.length>45000)continue
       let record
       try{record=JSON.parse(meta)}catch{continue}
+      if(record?.schema===2){
+        const href=safeUrl(record.href)
+        const kinds={'games':'educational-game','trainers':'trainer','robotics':'simulation'}
+        if(c.id!=='python'||!href||!safeText(title,250)||!categorySet.has(record.categoryId)||(lesson&&!l))continue
+        const uid=JSON.stringify([c.id,l?.id,key,normalize(title),href,record.categoryId])
+        if(seen.has(uid))continue
+        seen.add(uid)
+        result.push({courseId:c.id,lessonIds:l?[l.id]:[],earliestLessonId:l?.id??'',title,
+          type:Object.hasOwn(kinds,record.categoryId)?kinds[record.categoryId]:'external-guide',
+          audience:[],categoryIds:[record.categoryId],tags:[findsName],prerequisites:[],
+          sheet:{section:'resources',href,solution:''}})
+        continue
+      }
+      if(!l)continue
       const value=record?.material
       if(record?.schema!==1||!value||!managed.has(value.id)||!Array.isArray(value.lessonIds)||!value.lessonIds.includes(l.id))continue
       const card=resourceCard(value,c,registry.get(value.id),categorySet)
@@ -161,6 +176,7 @@ export function sheetRows(text,courses,lessons,{managed=managedResourceIds,regis
       }
       continue
     }
+    if(!l)continue
     const href=safeUrl(material)
     if(!href)continue
     const sourceKey=JSON.stringify([c.id,l.id,key,normalize(title),href])

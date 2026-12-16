@@ -35,5 +35,6 @@ export function search(q='',course='',live=false,custom=''){
 export const download=(path,text)=>`<a class="btn" href="${esc(path)}" download>${icon('Download',17)}${esc(text)}</a>`
 export function topic(m){
   const l=db.lesson.get(m.earliestLessonId)
+  if(!l)return esc(db.course.get(m.courseId)?.title || "")
   return esc(lessonName(l))+(l.status==='provisional'?' (предварительно)':'')
 }

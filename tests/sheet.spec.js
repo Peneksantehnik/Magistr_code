@@ -68,7 +68,7 @@ test('All sections, live refresh, existing catalog and mobile layout',async({pag
   }
   await tabs.getByRole('link',{name:'Доп. материалы',exact:true}).click()
   await expect(page.getByRole('link',{name:'Добавить материал'})).toHaveCount(0)
-  await expect(page.getByRole('link',{name:'Папка урока'})).toBeVisible()
+  await expect(page.getByRole('link',{name:'Папки доп. материалов'})).toBeVisible()
   await expect(page.locator('.sheet-list').getByText('Строка вторая')).toBeVisible()
   await page.goto('./#/catalog?q='+encodeURIComponent('ночной проект'))
   await expect(page.locator('.sheet-card')).toHaveCount(1)
@@ -127,4 +127,21 @@ test('Managed resource deep links, catalog removal, and raw Drive file respond t
   await expect(page.locator('.item')).toHaveCount(0)
   await page.goto(lesson('13')+'?section=resources')
   await expect(page.getByRole('listitem').filter({hasText:'Контрольный файл с Диска'}).getByRole('link')).toHaveAttribute('href','https://example.test/drive-resource')
+})
+
+test('Category folder material needs no lesson; a numbered file keeps its lesson',async({page})=>{
+  const row=(lesson,title,href)=>'Python,'+lesson+',Ресурсы,'+title+',,,"'+
+    JSON.stringify({schema:2,categoryId:'trainers',href}).replaceAll('"','""')+'"'
+  await fill(page,fixtureCSV([
+    row('','Новый тренажёр из папки','https://example.test/central-trainer'),
+    row('14','Тренажёр для урока','https://example.test/lesson-trainer'),
+    row('15','Скрыт в пятнадцатом','https://example.test/excluded')
+  ]))
+  await page.goto('./#/catalog?category=trainers')
+  await expect(page.getByRole('link',{name:'Папки доп. материалов'})).toHaveAttribute('href',/drive\.google\.com\/drive\/folders\//)
+  await expect(page.getByRole('heading',{name:'Новый тренажёр из папки'})).toBeVisible()
+  await expect(page.getByRole('heading',{name:'Скрыт в пятнадцатом'})).toHaveCount(0)
+  await page.goto(lesson('14')+'?section=resources')
+  await expect(page.getByText('Тренажёр для урока',{exact:true})).toBeVisible()
+  await expect(page.getByText('Новый тренажёр из папки',{exact:true})).toHaveCount(0)
 })
