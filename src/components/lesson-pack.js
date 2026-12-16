@@ -5,8 +5,6 @@ const titleKey=value=>String(value??'').normalize('NFC').trim().toLowerCase().re
 const localPath=value=>typeof value==='string'&&value.startsWith('lesson-packs/')&&
   value.split('/').every(part=>/^[\p{L}\p{N}_-][\p{L}\p{N} ._-]*$/u.test(part))
 const file=(path,label)=>localPath(path)?download(path,label):''
-const link=(path,label)=>path?`<a class="btn" href="${esc(path)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`:''
-const editorActions=item=>link(item.editorHref,'Открыть материал')+link(item.editorSolution,'Открыть решение')+link(item.editorDemo,'Открыть демо')
 const entries=value=>Array.isArray(value)?value.filter(item=>item&&typeof item.title==='string'&&typeof item.body==='string'):[]
 const getPack=(packs,id)=>Object.hasOwn(packs,id)?packs[id]:null
 
@@ -27,10 +25,9 @@ export function createLessonPack(packs,id,section){
   const exerciseItems=entries(group?.exercises)
   const projects=section==='projects'?entries(pack.projects):[]
   const selfCheck=pack.check&&typeof pack.check.title==='string'&&typeof pack.check.body==='string'?pack.check:null
-  const resources=section==='resources'?entries(pack.editorResources):[]
   const check=selfCheck&&(section==='tasks'||(section==='resources'&&!entries(pack.tasks?.exercises).length))?selfCheck:null
   const titles=new Set([
-    ...(pack.editorOriginalTitles||[]), ...(exerciseItems.length?[group.taskTitle??(section==='tasks'?'Практические задания':'Дополнительные задания')]:[]),
+    ...(exerciseItems.length?[group.taskTitle??(section==='tasks'?'Практические задания':'Дополнительные задания')]:[]),
     ...(group?.assetsPath?[assetFiles[dlLabel]]:[]),
     ...(section==='tasks'&&exerciseItems.some(item=>item.previewPath)?['Образцы рисунков']:[]),
     ...projects.flatMap(project=>project.starterPath?[project.title,project.title+' — стартовый комплект']:[project.title]),...((check||(section==='resources'&&selfCheck))?[selfCheck.title]:[])
@@ -42,12 +39,10 @@ export function createLessonPack(packs,id,section){
     const preview=hasPreview&&(!animation||!matchMedia('(prefers-reduced-motion: reduce)').matches)
     const body=hasPreview?item.body.replace(/^!\[[^\]\n]*\]\((?:Изображения\/[^)\n]+|GIF\/[^)\n]+|Результат\.(?:png|gif))\) *$/gmu,''):item.body
     const lang=item.solutionLanguage==='bash'?'bash':'python'
-    controls+=editorActions(item)
     const token=`${section}-${key}`
     return `<details class="practice-card" name="lesson-pack-${esc(section)}" data-lesson-disclosure="card-${token}">
       <summary><span>${esc(item.title)}</span>${icon('ChevronDown',17)}</summary>
       <div class="practice-content">
-        ${item.description?`<p>${esc(item.description)}</p>`:''}
         <div class="markdown">${markdown(body)}</div>
         ${preview?`<img class="practice-preview" loading="lazy" src="${esc(item.previewPath)}" alt="Пример результата: ${esc(item.title)}">`:''}
         ${animation&&!preview?file(item.previewPath,'Скачать GIF'):''}
@@ -72,11 +67,6 @@ export function createLessonPack(packs,id,section){
   }else if(projects.length){
     html=`<section class="practice-pack panel" aria-label="Мини-проекты">
       ${projects.map((item,index)=>card(item,index,file(item.taskPath,'Скачать задание')+file(item.projectPath,'Скачать проект')+file(item.starterPath,'Скачать стартовый комплект'))).join('')}
-    </section>`
-  }else if(resources.length){
-    html=`<section class="practice-pack panel" aria-label="Дополнительные материалы">
-      ${resources.map((item,index)=>card(item,index,'')).join('')}
-      ${check?card(check,'check',file(check.path,'Скачать самопроверку'),false):''}
     </section>`
   }else if(check){
     html=`<section class="practice-pack panel" aria-label="Самопроверка">

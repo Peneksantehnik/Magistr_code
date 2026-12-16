@@ -1,6 +1,5 @@
 import {db,types,levels,approved,strong} from '../model.js'
 import {icon,esc,crumbs,download,topic,courseUrl,catalog} from './ui.js'
-import {markdown,highlight} from './render.js'
 import {consoleView,mount} from '../runner/controller.js'
 
 function demoPreview(m){
@@ -35,26 +34,21 @@ function external(m){
     <p class="hint">Перед занятием проверьте условия использования платформы в частном учебном центре.</p></section>`
 }
 const copy=(key,label)=>`<button class="btn" data-copy="${key}">${icon('Copy',17)}${label}</button>`
-const editorLink=(u,label)=>u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`:''
-const changedCode=m=>Object.hasOwn(m,'editorCode')
-const changedBody=m=>Object.hasOwn(m,'editorBody')
-const replaceDemo=m=>m.editorDemo||changedCode(m)||changedBody(m)
 function authored(m){
-  const downloads=changedCode(m)||changedBody(m)?[]:m.downloadFiles.filter(path=>!m.solutionPaths.includes(path))
+  const downloads=m.downloadFiles.filter(path=>!m.solutionPaths.includes(path))
   return `<section class="panel block" id="demo">
     <h2>Ожидаемый результат</h2><p>${esc(m.expectedResult)}</p>
     ${demoPreview(m)}
-    ${approved[m.id]&&!replaceDemo(m)?consoleView(m):`<p class="hint local">${icon('Monitor')}Запуск на компьютере · инструкция ниже</p>`}
+    ${approved[m.id]?consoleView(m):`<p class="hint local">${icon('Monitor')}Запуск на компьютере · инструкция ниже</p>`}
     </section>
     <section class="panel block" id="task">
       <h2>Задание для ученика</h2>
-      <div class="markdown" data-file="task">${changedBody(m)?markdown(m.editorBody):'Загружаем задание…'}</div>
-      <div class="actions">${editorLink(m.editorHref,'Открыть файл')||(!changedBody(m)?download(m.taskPath,'Скачать задание'):'')}${copy('task','Скопировать задание')}<button class="btn" id="print">${icon('Printer',17)}Печать</button></div>
+      <div class="markdown" data-file="task">Загружаем задание…</div>
+      <div class="actions">${download(m.taskPath,'Скачать задание')}${copy('task','Скопировать задание')}<button class="btn" id="print">${icon('Printer',17)}Печать</button></div>
     </section>
     <details class="panel block" id="solution">
       <summary>${icon('CodeXml',22)}<span class="closed">Показать решение</span><span class="opened">Скрыть решение</span>${icon('ChevronDown',20)}</summary>
-      ${editorLink(m.editorSolution,'Открыть файл решения')}
-      ${changedCode(m)?`<pre tabindex="0"><code>${highlight(m.editorCode,'python')}</code></pre>`:m.solutionPaths.map((path,i)=>`<div class="source"><h3>${esc(path.split('/').pop())}</h3>
+      ${m.solutionPaths.map((path,i)=>`<div class="source"><h3>${esc(path.split('/').pop())}</h3>
         <pre tabindex="0"><code data-file="code${i}">Загрузка…</code></pre>
         <div class="actions">${copy('code'+i,'Скопировать код')}${download(path,'Скачать решение')}</div></div>`).join('')}
     </details>
@@ -85,7 +79,7 @@ export function detail(m,back){
 export function bindDetail(m,auto){
   const container=document.querySelector('.detail')
   const controller=new AbortController()
-  const cleanup=approved[m.id]&&!replaceDemo(m)?mount(m,auto):null
+  const cleanup=approved[m.id]?mount(m,auto):null
   const sources=new Map()
   async function show(key,path,code=false){
     if(!path)return
@@ -102,13 +96,12 @@ export function bindDetail(m,auto){
       if(btn)btn.disabled=false
     }catch{el.textContent='Не удалось загрузить файл. Обновите страницу.'}
   }
-  if(changedBody(m))sources.set('task',m.editorBody)
-  else if(container.querySelector('[data-file=task]'))show('task',m.taskPath)
-  if(container.querySelector('[data-file=how]'))show('how',m.instructionsPath)
+  show('task',m.taskPath)
+  show('how',m.instructionsPath)
   show('rights0',m.license.path)
   show('rights1',m.license.mediaLicensePath)
   container.querySelector('details')?.addEventListener('toggle',()=>{
-    if(!changedCode(m))m.solutionPaths.forEach((path,i)=>show('code'+i,path,true))
+    m.solutionPaths.forEach((path,i)=>show('code'+i,path,true))
   },{once:true})
   container.addEventListener('click',async e=>{
     const btn=e.target.closest('button')

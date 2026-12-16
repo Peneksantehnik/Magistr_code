@@ -1,6 +1,4 @@
-import {fetchSheetText,sheetRows,folderUrl} from './sheet.js'
-import {editorCsv} from './editor-public-feed.js'
-import {applyEditorSnapshot,records,safeEditorUrl} from './editor-overlay.js'
+import {fetchSheet,folderUrl} from './sheet.js'
 export const approved = __DEMOS__
 export const types = {'educational-game':'Игра',exercise:'Задание',trainer:'Тренажёр',simulation:'Симулятор',
   interactive:'Интерактив',challenge:'Челлендж',experiment:'Эксперимент','mini-project':'Мини-проект','external-guide':'Руководство'}
@@ -32,32 +30,17 @@ export async function load(){
     if(!res.ok) throw new Error(name)
     return res.json()
   })),loadLessonPacks()])
-  base={courses,lessons,categories,items,packs}
-  data=base
   db.lessonPacks=packs
+  data={courses,lessons,categories,items}
   indexData([])
 }
-let base,data, previous='', inflight, editState=''
-async function refreshEditor(){
-  if(!editorCsv)return false
-  try{
-    const r=await fetch(editorCsv,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(6000)})
-    if(!r.ok)throw Error('catalog editor HTTP '+r.status)
-    const snapshot=await r.text()
-    if(snapshot===editState)return false
-    const next=applyEditorSnapshot(base,records(snapshot))
-    data=next
-    db.lessonPacks=next.packs
-    editState=snapshot
-    return true
-  }catch{return false}
-}
+let data, previous='', inflight
 function indexData(sheetItems){
   const {courses,lessons,categories}=data
-  const items=[...data.items,...sheetItems].sort((a,b)=>(a.editorOrder??1e6)-(b.editorOrder??1e6))
-  Object.assign(db,{courses:[...courses].sort((a,b)=>(a.sortOrder||0)-(b.sortOrder||0)),items,
+  const items=[...data.items,...sheetItems]
+  Object.assign(db,{courses:courses.filter(c=>items.some(m=>m.courseId===c.id)||lessons.some(l=>l.courseId===c.id&&folderUrl(c,l))),items,
     course:index(courses),lesson:index(lessons),category:index(categories)})
-  db.lessonPages=lessons.sort(byOrder).filter(l=>l.editorLesson||Object.hasOwn(db.lessonPacks,l.id)||folderUrl(db.course.get(l.courseId),l)||items.some(m=>m.lessonIds.includes(l.id)))
+  db.lessonPages=lessons.sort(byOrder).filter(l=>Object.hasOwn(db.lessonPacks,l.id)||folderUrl(db.course.get(l.courseId),l)||items.some(m=>m.lessonIds.includes(l.id)))
   for(const [name,field,rows] of [['lessons','lessonIds',lessons],['categories','categoryIds',categories]]){
     db[name]=rows.sort(byOrder).filter(row=>{
       row.count=items.filter(m=>m[field].includes(row.id)).length
@@ -83,44 +66,19 @@ export function filter(p){
     (!p.install||m.installRequired!==undefined&&String(m.installRequired)===p.install)&&query.every(t=>m.search.includes(t)))
 }
 
-function patchDrive(items){
-  const patches=new Map((data.editorRecords||[]).filter(r=>r.kind==='material'&&r.id.startsWith('drive:')).map(r=>[r.id,r]))
-  return items.flatMap(m=>{
-    const r=patches.get(m.id)
-    if(r?.action==='hide')return []
-    if(r?.action!=='upsert')return [m]
-    const f=r.fields, id=f.lessonId??m.earliestLessonId
-    const l=data.lessons.find(row=>row.id===id)
-    if(!l||l.courseId!==m.courseId)return [m]
-    const section=['tasks','extra','projects','resources'].includes(f.section)?f.section:m.sheet.section
-    return [{...m,title:f.title?.trim()||m.title,description:f.description??m.description,type:f.type||m.type,
-      lessonIds:[id],earliestLessonId:id,editorOrder:f.sortOrder,
-      audience:section==='extra'?['strong']:[],
-      sheet:{section,href:safeEditorUrl(f.href)||m.sheet.href,
-        solution:Object.hasOwn(f,'solutionUrl')?safeEditorUrl(f.solutionUrl):m.sheet.solution,demo:safeEditorUrl(f.demoUrl)}}]
-  })
-}
 export function refreshSheet(){
   if(!data)return Promise.resolve(false)
   if(inflight)return inflight
-  inflight=(async()=>{
-    const [changed,csv]=await Promise.all([refreshEditor(),fetchSheetText().catch(()=>null)])
-    try{
-      const names=base.lessons.map(l=>({...l,title:data.lessons.find(row=>row.id===l.id)?.title||l.title}))
-      if(csv===null)throw Error('sheet unavailable')
-      const sheetItems=sheetRows(csv,data.courses,names)
-      const active=patchDrive(sheetItems.filter(m=>data.lessons.some(l=>l.id===m.earliestLessonId)))
-      const fingerprint=JSON.stringify(active)
-      const update=changed || db.sheetError || (previous!==fingerprint && (previous!==''||active.length>0))
-      db.sheetError=false
-      if(changed||previous!==fingerprint){previous=fingerprint;indexData(active)}
-      return !!update
-    }catch{
-      const update=changed||!db.sheetError
-      db.sheetError=true
-      if(changed){previous='';indexData([])}
-      return update
-    }
-  })().finally(()=>{inflight=null})
+  inflight=fetchSheet(data.courses,data.lessons).then(sheetItems=>{
+    const fingerprint=JSON.stringify(sheetItems)
+    const changed=db.sheetError || (previous!==fingerprint && (previous!==''||sheetItems.length>0))
+    db.sheetError=false
+    if(previous!==fingerprint){previous=fingerprint;indexData(sheetItems)}
+    return !!changed
+  }).catch(()=>{
+    const changed=!db.sheetError
+    db.sheetError=true
+    return changed
+  }).finally(()=>{inflight=null})
   return inflight
 }

@@ -9,7 +9,6 @@ const normalize = s => String(s ?? '').normalize('NFKC').toLowerCase().replaceAl
 const number = s => normalize(s).replace(/^№\s*/,'').replace(/\s*([-.,])\s*/g,'$1')
   .replace(/(\d),(\d)/g,'$1.$2').replace(/\b0+(?=\d)/g,'').replace(/\.$/,'')
 export const folderUrl = (course,lesson) => {
-  if(Object.hasOwn(lesson,'folderUrl'))return lesson.folderUrl
   const id = config.folders[course.id]?.[lesson.displayNumber ? number(lesson.displayNumber) : 'beyond']
   return id ? 'https://drive.google.com/drive/folders/'+id : ''
 }
@@ -66,15 +65,6 @@ function lessonFor(value,lessons){
   if(ranges.length===1)return ranges[0]
 }
 
-function driveId(id){
-  // Stable for the existing Drive row even when its visible title changes.
-  let a=2166136261,b=3335557771
-  for(const char of id){
-    a=Math.imul(a^char.codePointAt(0),16777619)
-    b=Math.imul(b^char.codePointAt(0),2246822519)
-  }
-  return 'drive:'+(a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0')
-}
 export function sheetRows(text,courses,lessons){
   const [header,...rows]=parseCSV(text).filter(r=>r.some(v=>v.trim()))
   if(!header)return []
@@ -100,7 +90,7 @@ export function sheetRows(text,courses,lessons){
     const sourceKey=JSON.stringify([c.id,l.id,key,normalize(title),href])
     if(seen.has(sourceKey))continue
     seen.add(sourceKey)
-    items.push({id:driveId(JSON.stringify([c.id,l.id,key,href])),courseId:c.id,lessonIds:[l.id],earliestLessonId:l.id,title,
+    items.push({courseId:c.id,lessonIds:[l.id],earliestLessonId:l.id,title,
       type:key==='projects'?'mini-project':key==='resources'?'external-guide':'exercise',
       audience:key==='extra'?['strong']:[],categoryIds:[],tags:key==='resources'?[findsName,sections[key]]:[sections[key]],prerequisites:[],
       sheet:{section:key,href,solution:safeUrl(solution)}})
@@ -108,8 +98,8 @@ export function sheetRows(text,courses,lessons){
   return items
 }
 
-export async function fetchSheetText(){
+export async function fetchSheet(courses,lessons){
   const res=await fetch(config.csv,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(6000)})
   if(!res.ok)throw new Error('CSV HTTP '+res.status)
-  return res.text()
+  return sheetRows(await res.text(),courses,lessons)
 }
