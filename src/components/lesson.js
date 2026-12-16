@@ -48,10 +48,29 @@ export function lessonPage(course,lesson,active){
   const groupContent=({name,rows,pack})=>(pack?.html||'')+
     (rows.length?`<ul class="panel sheet-list" aria-label="${esc(name)}">${rows.map(entry).join('')}</ul>`:'')
   const folder=folderUrl(course,lesson)
+  const lessons=db.lessonPages.filter(row=>row.courseId===course.id)
+  const lessonAt=lessons.findIndex(row=>row.id===lesson.id)
+  const first=Math.max(0,Math.min(lessonAt-3,lessons.length-7))
+  const window=lessons.slice(first,first+7)
+  const editor=folder||course.id==='python'?`<div class="actions sheet-tools">
+    ${link(editUrl,'Добавить материал','FileText')}
+    ${link(folder||rootFolderUrl,folder?'Папка урока':'Google Диск','FolderOpen')}</div>`:''
   return `${crumbs([[course.title,courseUrl(course)],[lessonName(lesson)]])}
-    <h1>${esc(lessonName(lesson))}</h1>
-    ${folder?`<div class="actions sheet-tools">${link(editUrl,'Добавить материал','FileText')}${link(folder,'Папка урока','FolderOpen')}</div>`:
-      course.id==='python'?`<div class="actions sheet-tools">${link(editUrl,'Добавить материал','FileText')}${link(rootFolderUrl,'Google Диск','FolderOpen')}</div>`:''}
+    <div class="lesson-layout">
+      <aside class="lesson-index" aria-label="Программа курса">
+        <p class="library-kicker">Программа курса</p>
+        <h2>Уроки ${esc(course.title)}</h2>
+        <nav aria-label="Соседние уроки">${window.map(row=>`<a href="${esc(lessonUrl(course,row))}" ${row.id===lesson.id?'aria-current="page"':''}>
+          <span class="library-index">${esc(row.displayNumber?.padStart(2,'0')||'')} </span><span>${esc(row.title)}</span>
+        </a>`).join('')}</nav>
+        <a class="link lesson-all" href="${esc(courseUrl(course))}">Все уроки ${icon('ArrowRight',16)}</a>
+      </aside>
+      <div class="lesson-materials">
+        <div class="lesson-heading">
+          <div><p class="library-kicker">${esc(course.title)}${lesson.displayNumber?' / Урок '+esc(lesson.displayNumber.padStart(2,'0')):''}</p>
+          <h1>${esc(lesson.title)}</h1></div>
+          ${editor}
+        </div>
     ${db.sheetError?`<p class="sheet-notice" role="status">Не удалось загрузить Google Таблицу. Материалы сайта по-прежнему доступны. <button class="link" data-retry-sheet>Повторить</button></p>`:''}
     ${projectsOnly?`<h2>Проекты</h2>${groupContent(practice[0])}`:current?`<nav class="tabs sheet-tabs" aria-label="Материалы урока">${tabs.map(([key,name])=>
       `<a href="${esc(lessonUrl(course,lesson,key))}" ${key===current?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
@@ -59,5 +78,6 @@ export function lessonPage(course,lesson,active){
         <summary><span>${esc(group.name)}</span>${icon('ChevronDown',18)}</summary>
         <div class="practice-group-content">${groupContent(group)}</div>
       </details>`).join(''):groupContent({...finds,name:findsName})}`:
-      '<p class="sheet-notice">В этом уроке пока нет материалов.</p>'}`
+      '<p class="sheet-notice">В этом уроке пока нет материалов.</p>'}
+    </div></div>`
 }

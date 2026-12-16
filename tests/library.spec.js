@@ -20,9 +20,9 @@ test('Home, keyboard search, courses and restored catalog state',async({page})=>
   const requests=[]
   page.on('request',r=>requests.push(r.url()))
   await page.goto('./')
-  await expect(page.locator('h1')).toHaveText('Библиотека материалов')
+  await expect(page.locator('h1')).toHaveText(/Материалы\s*к урокам\./)
   await expect(page.getByText('14+',{exact:true})).toHaveCount(0)
-  await page.getByText('Открыть курс').click()
+  await page.getByRole('link',{name:'Открыть курс Python',exact:true}).click()
   await expect(page.getByText(/^(Подтверждённые темы|Предварительные темы|14\+)$/)).toHaveCount(0)
   await expect(page.locator('.topics')).toHaveCount(1)
   await expect(page.locator('.topics .entry').first()).toContainText('Знакомство с Python')
@@ -159,10 +159,10 @@ test('Every card, Markdown file, solution and download',async({page})=>{
 for(const width of [1440,1280,768,390,320])test('Viewport '+width,async({page})=>{
   await page.setViewportSize({width,height:850})
   await page.goto('./')
-  await expect(page.locator('.course-card')).toBeVisible()
+  await expect(page.locator('.library-course')).toBeVisible()
   for(const route of ['/', '/course/python','/course/python/categories','/catalog','/material/python/fair-split','/material/python/f09-double-pendulum']){
     await page.goto('./#'+route)
-    await expect(page.locator(route==='/catalog'?'.item':route==='/'?'.course-card':route.startsWith('/course')?'.entry':'.detail').first()).toBeVisible()
+    await expect(page.locator(route==='/catalog'?'.item':route==='/'?'.library-course':route.startsWith('/course')?'.entry':'.detail').first()).toBeVisible()
     if(route==='/material/python/fair-split'){
       await page.locator('summary').click()
       await expect(page.locator('code .hljs-keyword').first()).toBeVisible()

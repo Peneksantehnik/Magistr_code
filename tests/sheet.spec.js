@@ -44,7 +44,8 @@ test('All sections, live refresh, existing catalog and mobile layout',async({pag
   let body=csv
   await page.route(config.csv,r=>r.fulfill({contentType:'text/csv; charset=utf-8',headers:allow,body}))
   await page.goto(lesson('9–10'))
-  await expect(page.getByRole('heading',{level:1})).toContainText('9–10')
+  await expect(page.getByRole('heading',{level:1})).toContainText('Текстовая игра')
+  await expect(page.locator('.lesson-heading .library-kicker')).toContainText('9–10')
   const tabs=page.getByRole('navigation',{name:'Материалы урока'})
   await expect(tabs.getByRole('link')).toHaveCount(2)
   await expect(tabs.getByRole('link',{name:'Практика',exact:true})).toHaveAttribute('aria-current','page')

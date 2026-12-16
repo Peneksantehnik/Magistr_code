@@ -26,8 +26,8 @@ export function crumbs(list){
   return '<nav class="crumbs" aria-label="Путь страницы">'+[['Главная','#/'],...list].map(([title,url])=>
     url?`<a href="${esc(url)}">${esc(title)}</a>`:`<span>${esc(title)}</span>`).join(icon('ChevronRight',14))+'</nav>'
 }
-export function search(q='',course='',live=false){
-  const placeholder=course?'Поиск в курсе '+db.course.get(course).title:matchMedia('(max-width:680px)').matches?'Поиск материалов':'Поиск по названию, теме или ключевым словам'
+export function search(q='',course='',live=false,custom=''){
+  const placeholder=custom||(course?'Поиск в курсе '+db.course.get(course).title:matchMedia('(max-width:680px)').matches?'Поиск материалов':'Поиск по названию, теме или ключевым словам')
   return `<form role="search" class="search" data-course="${esc(course)}" data-live="${live}">
     ${icon('Search',23)}<input type="search" aria-label="${esc(placeholder)}" name="q" autocomplete="off" value="${esc(q)}" placeholder="${esc(placeholder)}">
     <button class="btn primary">Найти</button></form>`

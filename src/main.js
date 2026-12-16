@@ -23,10 +23,12 @@ function route({preserve=false}={}){
   const l=id==='lesson'&&db.lessons&&db.lessonPages.find(row=>encodeURIComponent(row.id)===lessonId||row.id===lessonId)
   const c=db.courses.find(x=>x.slug===slug)
   params=Object.fromEntries(new URLSearchParams(query))
-  nav.innerHTML=`<a href="#/" ${!page?'aria-current="page"':''}>${icon('House')}Главная</a>
-    <a href="#/catalog" ${page==='catalog'?'aria-current="page"':''}>${icon('LayoutGrid')}Каталог</a>`
+  nav.innerHTML=`<a href="#/" ${!page||page==='course'?'aria-current="page"':''}>Курсы</a>
+    <a href="#/catalog" ${page==='catalog'&&!params.q?'aria-current="page"':''}>Каталог</a>
+    <a href="#/catalog" class="top-search" data-search-jump>${icon('Search',15)}Поиск</a>`
   const m=page==='material'&&c&&db.items.find(row=>row.courseId===c.id&&row.slug===id)
-  main.style.setProperty('--accent',c?.accent||'#376BA5')
+  main.style.setProperty('--accent','#1751d0')
+  main.classList.toggle('lesson-view',page==='course'&&!!c&&l?.courseId===c.id)
   const back=(history.state?.from?.startsWith('#/catalog')&&history.state.from)||catalog({course:c?.id})
   if(!page)main.innerHTML=home()
   else if(page==='course'&&c&&l?.courseId===c.id)main.innerHTML=lessonPage(c,l,params.section)
@@ -58,6 +60,7 @@ document.addEventListener('click',e=>{
   else if(!from.startsWith('#/material/'))scrolls.delete(a.hash)
   history.pushState({from},'',a.hash)
   route()
+  if(a.hasAttribute('data-search-jump'))main.querySelector('[name=q]')?.focus()
 })
 function update(){
   clearTimeout(pending)

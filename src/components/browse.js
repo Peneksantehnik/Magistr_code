@@ -4,24 +4,50 @@ import {esc,icon,count,search,catalog,crumbs,address,courseUrl,topic} from './ui
 
 const art=c=>`<div class="art" aria-hidden="true">${c.icon?`<img src="${esc(c.icon)}" alt="">`:icon('BookOpen',62)}</div>`
 export function home(){
-  const shortcuts=[['tasks','Задания с решениями','FileText'],['run','Запуск в браузере','Play'],['strong','Для сильных учеников','Zap']]
-  return `<div class="home">
-    <h1>Библиотека материалов</h1>
-    <p class="lead">Дополнительные задания и ресурсы для преподавателей</p>
-    ${search()}
-    <section><h2>Доступные курсы</h2>
-      ${db.courses.map(c=>`<article class="course-card panel" style="--accent:${c.accent||'#376BA5'}">
-      ${art(c)}
-      <div><h3>${esc(c.title)}</h3>
-      <p>${esc(c.description)}</p>
-      <div class="amount">${icon('Layers',17)}${count(filter({course:c.id}).length)}</div></div>
-      <a class="btn primary stretch" href="${courseUrl(c)}">Открыть курс ${icon('ArrowRight')}</a></article>`).join('')}
+  const shortcuts=[['tasks','Задания с решениями'],['run','Запуск в браузере'],['strong','Для сильных учеников']]
+  return `<div class="home library-home">
+    <section class="library-hero" aria-labelledby="library-heading">
+      <div><p class="library-kicker">Библиотека преподавателя</p>
+        <h1 id="library-heading">Материалы<br><span>к урокам.</span></h1>
+        <p class="hero-description">Практика, готовые решения и проекты по курсам «Магистра Кода».</p>
+        ${search('', '', false, 'Найти урок или материал')}
+      </div>
+      <svg class="library-book" viewBox="0 0 550 365" role="img" aria-label="Раскрытая книга с вкладками заданий, решений и проектов">
+<defs><pattern id="book-gridlines" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0v23" fill="none" stroke="#d6d4cd"/></pattern><pattern id="book-tint" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#1751d0"/></pattern></defs>
+<rect x="25" y="28" width="496" height="309" rx="9" fill="url(#book-gridlines)" opacity=".69"/>
+<path d="M32 52V29h23m438 0h24v23M32 314v23h24m437 0h24v-23" stroke="#98958f" fill="none"/>
+<path d="M64 285L92 93l54 17 38 186Z" fill="#1c2130"/>
+<path d="M70 273l27-167 185 15 185-39 31 169-206 74Z" fill="#1c2130"/>
+<path d="M82 270l25-155 172 26 184-50 26 153-199 69Z" fill="#b7c5e7"/>
+<path d="M91 247l24-153c57-16 121 6 165 43l10 162c-63-35-133-62-199-52Z" fill="#fffefa" stroke="#1c2130" stroke-width="2.3"/>
+<path d="M280 137c43-48 118-70 174-63l26 156c-72 3-143 31-190 69Z" fill="#e0e9ff" stroke="#1c2130" stroke-width="2.3"/>
+<path d="M289 151c42-38 104-58 152-57l18 112c-54 10-116 35-165 73Z" fill="url(#book-tint)" opacity=".17"/>
+<path d="M137 127c37-2 76 11 112 35m-118-12c37 1 73 12 112 34m-116-11c24-1 57 7 81 19m-84 4c33 1 66 12 116 34" stroke="#a2b5df" stroke-width="2" fill="none"/>
+<g transform="rotate(-17 373 186)" font-family="monospace" font-size="77" font-weight="bold" fill="#1751d0"><text x="320" y="207">{ }</text></g>
+<g font-family="monospace" font-size="12" font-weight="bold">
+<rect x="342" y="65" width="104" height="27" rx="3" fill="#1c2130" transform="rotate(-9 342 65)"/><text x="352" y="79" fill="white" transform="rotate(-9 352 79)">02 РЕШЕНИЯ</text>
+<rect x="102" y="74" width="112" height="29" rx="3" fill="#1751d0" transform="rotate(5 102 74)"/><text x="111" y="92" fill="white" transform="rotate(5 111 92)">01 ЗАДАНИЯ</text>
+<rect x="419" y="249" width="106" height="28" rx="3" fill="#1751d0" transform="rotate(-13 419 249)"/><text x="431" y="265" fill="white" transform="rotate(-13 431 265)">03 ПРОЕКТЫ</text>
+</g>
+<path d="M60 174v17m-8-8h16m434-50v19m-9-10h18M341 314v14m-7-7h14" stroke="#1751d0" stroke-width="2" fill="none"/>
+</svg>
     </section>
-    <section><h2>Быстрый доступ</h2>
-    <div class="quick">${shortcuts.map(([key,label,i])=>{
-      const params={[key]:'1'}, n=filter(params).length
-      return n?`<a class="panel ${key}" href="${catalog(params)}"><span class="tile">${icon(i,22)}</span><span>${label}<small>${count(n)}</small></span>${icon('ChevronRight')}</a>`:''
-    }).join('')}</div></section></div>`
+    <div class="library-shelf">
+      <section aria-labelledby="library-courses"><h2 id="library-courses">Курсы</h2>
+        ${db.courses.map(c=>`<article class="library-course">
+          <span class="library-course-symbol">${icon(c.id==='python'?'Braces':'BookOpen',29)}</span>
+          <div><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p></div>
+          <a class="library-open stretch" href="${esc(courseUrl(c))}"><span class="visually-hidden">Открыть курс ${esc(c.title)}</span>${icon('ArrowUpRight',22)}</a>
+        </article>`).join('')}
+      </section>
+      <section aria-labelledby="library-quick"><h2 id="library-quick">Быстрый доступ</h2>
+        <div class="library-shortcuts">${shortcuts.map(([key,label],i)=>{
+          const params={[key]:'1'}, n=filter(params).length
+          return n?`<a href="${catalog(params)}"><span class="library-index">${String(i+1).padStart(2,'0')}</span><span>${label}</span>${icon('ArrowUpRight',17)}</a>`:''
+        }).join('')}</div>
+      </section>
+    </div>
+  </div>`
 }
 
 const symbols=['Gamepad2','Dumbbell','FolderOpen','Puzzle','Palette','Terminal','Braces','Trophy','FlaskConical','Cpu','Bot','Telescope']
