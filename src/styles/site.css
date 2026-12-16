@@ -294,7 +294,7 @@ header{background:var(--bg)}
 .library-open{color:var(--accent)}
 .library-shortcuts a{display:grid;grid-template-columns:24px minmax(0,1fr) 20px;align-items:center;gap:11px;padding:9px 0;min-height:44px;border-bottom:1px solid var(--line);color:var(--ink);font-weight:620}
 .library-shortcuts a:hover{color:var(--accent)}.library-shortcuts a svg{color:var(--accent)}
-.lesson-view .crumbs{margin-bottom:23px}
+.lesson-view .crumbs{margin-bottom:56px}
 .lesson-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px}
 .lesson-index{border-right:1px solid var(--line);padding-right:20px;align-self:start}
 .lesson-index h2{font-size:1.15rem;line-height:1.35;margin:8px 0 14px}
@@ -321,6 +321,7 @@ header{background:var(--bg)}
 @media(max-width:900px){
  .wrap{width:calc(100% - 44px)}.lesson-layout{grid-template-columns:206px minmax(0,1fr);gap:20px}
  .lesson-index{padding-right:14px}
+ .lesson-view .crumbs{margin-bottom:42px}
 }
 @media(max-width:680px){
  .wrap{width:calc(100% - 32px)}.bar{height:55px;gap:8px}.bar nav{gap:11px}
@@ -332,7 +333,7 @@ header{background:var(--bg)}
  .library-course{grid-template-columns:49px minmax(0,1fr) 22px;gap:9px;min-height:73px}
  .library-course-symbol{height:44px}.library-course p{font-size:.75rem}
  .lesson-layout{display:block}.lesson-index{display:none}
- .lesson-view .crumbs{margin-bottom:14px}
+ .lesson-view .crumbs{margin-bottom:30px}
  .lesson-heading h1{font-size:clamp(33px,10vw,48px)}
  .lesson-heading{margin-bottom:14px}
  .lesson-heading .sheet-tools{margin-top:12px}
