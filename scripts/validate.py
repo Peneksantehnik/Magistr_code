@@ -590,6 +590,16 @@ py=[m for m in materials if m['courseId']=='python']
 assert len(py)>=145 and len(archives)>=45 and sum(bool(m.get('taskPath')) for m in py)>=76
 if '--dist' in sys.argv:
     dist=Path('dist')
+    html=(dist/'index.html').read_text('utf8')
+    assert '<link rel="icon" type="image/svg+xml" href="./favicon.svg">' in html, 'Incorrect favicon link for GitHub Pages'
+    favicon=dist/'favicon.svg'
+    assert favicon.read_bytes()==Path('src/favicon.svg').read_bytes(), 'Favicon was not copied into build'
+    svg=ET.parse(favicon).getroot()
+    header=ET.fromstring(re.search(r'<svg class="brand-sign" .*?</svg>',html).group())
+    assert svg.tag=='{http://www.w3.org/2000/svg}svg' and svg.get('viewBox')==header.get('viewBox')
+    assert len(svg)==len(header)==2 and all(path.tag.endswith('}path') for path in svg)
+    assert [path.get('d') for path in svg]==[path.get('d') for path in header], 'Favicon differs from brand mark'
+    assert svg[0].get('fill')=='#20242c' and svg[1].get('stroke')=='#fff', 'Incorrect favicon colors'
     for f in dist.rglob('*'):
         assert not forbidden(f) and not f.is_symlink(),f
         if not f.is_file(): continue
@@ -597,7 +607,7 @@ if '--dist' in sys.argv:
         if src.exists():
             assert src.read_bytes()==f.read_bytes()
             continue
-        assert f.relative_to(dist).parts[0] in ('index.html','app','vendor','.nojekyll'),f
+        assert f.relative_to(dist).parts[0] in ('index.html','favicon.svg','app','vendor','.nojekyll'),f
         if f.suffix not in ('.wasm','.woff2','.zip'):
             check_text(f.name,f.read_bytes())
     for f in p.rglob('*'):

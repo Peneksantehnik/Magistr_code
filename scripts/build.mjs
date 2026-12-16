@@ -16,6 +16,7 @@ for (const m of JSON.parse(read('public-content/data/materials.json'))) {
 }
 rmSync('dist',{recursive:true,force:true})
 cpSync('public-content','dist',{recursive:true})
+cpSync('src/favicon.svg','dist/favicon.svg')
 mkdirSync('dist/vendor/python',{recursive:true})
 for (const name of ['pyodide.mjs','pyodide.asm.mjs','pyodide.asm.wasm','pyodide-lock.json','python_stdlib.zip']) {
   cpSync('node_modules/pyodide/'+name,'dist/vendor/python/'+name)
