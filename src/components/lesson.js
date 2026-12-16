@@ -1,5 +1,5 @@
 import {approved,db,lessonName,strong} from '../model.js'
-import {sections,findsName,editUrl,folderUrl,rootFolderUrl,categoriesFolderUrl} from '../sheet.js'
+import {sections,findsName,folderUrl,rootFolderUrl,categoriesFolderUrl} from '../sheet.js'
 import {createLessonPack} from './lesson-pack.js'
 import {address,courseUrl,crumbs,download,esc,icon} from './ui.js'
 
@@ -52,10 +52,9 @@ export function lessonPage(course,lesson,active){
   const lessonAt=lessons.findIndex(row=>row.id===lesson.id)
   const first=Math.max(0,Math.min(lessonAt-3,lessons.length-7))
   const window=lessons.slice(first,first+7)
-  const editor=folder||course.id==='python'?`<div class="actions sheet-tools">
-    ${current==='resources'&&course.id==='python'?link(categoriesFolderUrl,'Папки доп. материалов','FolderOpen'):
-      (current==='resources'?'':link(editUrl,'Добавить материал','FileText'))+
-      link(folder||rootFolderUrl,folder?'Папка урока':'Google Диск','FolderOpen')}</div>`:''
+  const folderTarget=current==='resources'&&course.id==='python'?categoriesFolderUrl:
+    folder||(course.id==='python'?rootFolderUrl:'')
+  const folderAction=folderTarget?`<div class="actions sheet-tools">${link(folderTarget,'Открыть папку','FolderOpen')}</div>`:''
   return `${crumbs([[course.title,courseUrl(course)],[lessonName(lesson)]])}
     <div class="lesson-layout">
       <aside class="lesson-index" aria-label="Программа курса">
@@ -70,7 +69,7 @@ export function lessonPage(course,lesson,active){
         <div class="lesson-heading">
           <div><p class="library-kicker">${esc(course.title)}${lesson.displayNumber?' / Урок '+esc(lesson.displayNumber.padStart(2,'0')):''}</p>
           <h1>${esc(lesson.title)}</h1></div>
-          ${editor}
+          ${folderAction}
         </div>
     ${db.sheetError?`<p class="sheet-notice" role="status">Не удалось загрузить Google Таблицу. Материалы сайта по-прежнему доступны. <button class="link" data-retry-sheet>Повторить</button></p>`:''}
     ${projectsOnly?`<h2>Проекты</h2>${groupContent(practice[0])}`:current?`<nav class="tabs sheet-tabs" aria-label="Материалы урока">${tabs.map(([key,name])=>

@@ -58,8 +58,8 @@ test('All sections, live refresh, existing catalog and mobile layout',async({pag
   await expect(first.getByRole('link',{name:'Открыть решение'})).toHaveAttribute('href','https://example.test/answer')
   await expect(tasks.getByText('<b>Текст без разметки</b>',{exact:true})).toBeVisible()
   await expect(tasks.locator('b')).toHaveCount(0)
-  await expect(page.getByRole('link',{name:'Добавить материал'})).toHaveAttribute('href',config.edit)
-  await expect(page.getByRole('link',{name:'Папка урока'})).toHaveAttribute('href','https://drive.google.com/drive/folders/'+config.folders.python['9-10'])
+  await expect(page.getByRole('link',{name:'Добавить материал'})).toHaveCount(0)
+  await expect(page.getByRole('link',{name:'Открыть папку'})).toHaveAttribute('href','https://drive.google.com/drive/folders/'+config.folders.python['9-10'])
   for(const [key,title] of [['extra','Дополнительный материал'],['projects','Ночной проект']]){
     const group=page.locator(`[data-lesson-disclosure=group-${key}]`)
     await group.locator(':scope>summary').click()
@@ -68,7 +68,7 @@ test('All sections, live refresh, existing catalog and mobile layout',async({pag
   }
   await tabs.getByRole('link',{name:'Доп. материалы',exact:true}).click()
   await expect(page.getByRole('link',{name:'Добавить материал'})).toHaveCount(0)
-  await expect(page.getByRole('link',{name:'Папки доп. материалов'})).toBeVisible()
+  await expect(page.getByRole('link',{name:'Открыть папку'})).toHaveAttribute('href',/\/folders\/15nxI_RZxEGbPwds9Cy-xjHfzm-_aR-61$/)
   await expect(page.locator('.sheet-list').getByText('Строка вторая')).toBeVisible()
   await page.goto('./#/catalog?q='+encodeURIComponent('ночной проект'))
   await expect(page.locator('.sheet-card')).toHaveCount(1)
@@ -95,7 +95,7 @@ test('Empty CSV, no empty tabs, network error and recovery',async({page})=>{
   await page.goto(lesson('51'))
   await expect(page.getByText('В этом уроке пока нет материалов.')).toBeVisible()
   await expect(page.getByRole('navigation',{name:'Материалы урока'})).toHaveCount(0)
-  await expect(page.getByRole('link',{name:'Папка урока'})).toBeVisible()
+  await expect(page.getByRole('link',{name:'Открыть папку'})).toBeVisible()
   await expect(page.getByRole('status')).toContainText('Не удалось загрузить')
   fail=false
   await page.getByRole('button',{name:'Повторить'}).click()
