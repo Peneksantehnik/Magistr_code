@@ -1,6 +1,8 @@
 import {test, expect} from '@playwright/test'
 import {readFileSync} from 'node:fs'
-import {sheetRows,parseCSV} from '../src/sheet.js'
+import {sheetRows as readSheetRows,parseCSV} from '../src/sheet.js'
+import {fixtureCSV,managedItems} from './sheet-fixture.js'
+const sheetRows=(text,courses,lessons)=>readSheetRows(text,courses,lessons,{managed:new Set()})
 import config from '../src/sheet-config.json' with {type:'json'}
 
 const data=name=>JSON.parse(readFileSync('public-content/data/'+name+'.json'))
@@ -41,7 +43,7 @@ test('Parse a real-style CSV: UTF-8 BOM, escaped quotes, CRLF, newlines and inva
 
 test('All sections, live refresh, existing catalog and mobile layout',async({page})=>{
   await page.setViewportSize({width:360,height:800})
-  let body=csv
+  let body=fixtureCSV([...rows,'',rows[0]])
   await page.route(config.csv,r=>r.fulfill({contentType:'text/csv; charset=utf-8',headers:allow,body}))
   await page.goto(lesson('9–10'))
   await expect(page.getByRole('heading',{level:1})).toContainText('Текстовая игра')
@@ -65,10 +67,12 @@ test('All sections, live refresh, existing catalog and mobile layout',async({pag
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
   }
   await tabs.getByRole('link',{name:'Доп. материалы',exact:true}).click()
+  await expect(page.getByRole('link',{name:'Добавить материал'})).toHaveCount(0)
+  await expect(page.getByRole('link',{name:'Папка урока'})).toBeVisible()
   await expect(page.locator('.sheet-list').getByText('Строка вторая')).toBeVisible()
   await page.goto('./#/catalog?q='+encodeURIComponent('ночной проект'))
   await expect(page.locator('.sheet-card')).toHaveCount(1)
-  body=headers
+  body=fixtureCSV()
   await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
   await expect(page.locator('.sheet-card')).toHaveCount(0)
   await page.goto('./#/catalog')
@@ -77,12 +81,12 @@ test('All sections, live refresh, existing catalog and mobile layout',async({pag
 
 test('Empty CSV, no empty tabs, network error and recovery',async({page})=>{
   let fail=true
-  await page.route(config.csv,r=>fail?r.abort():r.fulfill({body:headers,headers:allow}))
+  await page.route(config.csv,r=>fail?r.abort():r.fulfill({body:fixtureCSV(),headers:allow}))
   // The actual course can now have material in every folder. Simulate an empty lesson
   // without requiring a real empty lesson slot or changing any published content.
   const lessonId='python-lesson-51'
   expect(config.folders.python['51']).toBeTruthy()
-  const catalogWithoutLesson=data('materials').filter(m=>!m.lessonIds.includes(lessonId))
+  const catalogWithoutLesson=data('materials').filter(m=>!m.lessonIds.includes(lessonId)&&!config.managedResourceIds.includes(m.id))
   await page.route(url=>url.pathname.endsWith('/data/materials.json'),r=>r.fulfill({json:catalogWithoutLesson}))
   const fixture=JSON.parse(readFileSync('public-content/lesson-packs/block-09.json','utf8'))
   expect(fixture.lessons[lessonId]).toBeDefined()
@@ -100,8 +104,27 @@ test('Empty CSV, no empty tabs, network error and recovery',async({page})=>{
   await expect(page.locator('.sheet-list li').first()).toContainText('В каком году исполнится сто?')
 })
 
-test('Malformed header leaves the existing catalog intact',async({page})=>{
+test('Malformed header leaves the unmanaged catalog intact',async({page})=>{
   await fill(page,'wrong,header')
   await page.goto('./#/catalog')
-  await expect(page.locator('.item')).toHaveCount(data('materials').length)
+  await expect(page.locator('.item')).toHaveCount(data('materials').length-managedItems.length)
+})
+
+
+test('Managed resource deep links, catalog removal, and raw Drive file respond to snapshots',async({page})=>{
+  test.skip(!managedItems.some(m=>m.demo.type==='external'),'Migration switch is off')
+  const m=managedItems.find(m=>m.demo.type==='external')
+  let body=fixtureCSV()
+  await page.route(config.csv,r=>r.fulfill({contentType:'text/csv; charset=utf-8',headers:allow,body}))
+  await page.goto('./#/material/python/'+m.slug)
+  await expect(page.getByRole('heading',{level:1})).toHaveText(m.title)
+  await expect(page.locator('.block a[target=_blank]').first()).toHaveAttribute('href',m.demo.url)
+  body=fixtureCSV(['Python,13,Доп. материалы,Контрольный файл с Диска,https://example.test/drive-resource,'],
+    managedItems.filter(x=>x.id!==m.id))
+  await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Страница не найдена')
+  await page.goto('./#/catalog?q='+encodeURIComponent(m.title))
+  await expect(page.locator('.item')).toHaveCount(0)
+  await page.goto(lesson('13')+'?section=resources')
+  await expect(page.getByRole('listitem').filter({hasText:'Контрольный файл с Диска'}).getByRole('link')).toHaveAttribute('href','https://example.test/drive-resource')
 })

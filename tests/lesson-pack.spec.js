@@ -1,12 +1,12 @@
 import {test,expect} from '@playwright/test'
 import {readFileSync,readdirSync} from 'node:fs'
+import {fixtureCSV} from './sheet-fixture.js'
 import config from '../src/sheet-config.json' with {type:'json'}
 
 const pack=JSON.parse(readFileSync('public-content/lesson-packs/block-01.json','utf8')).lessons
 const lesson=(id,section='tasks')=>'./#/course/python/lesson/python-lesson-'+id+'?section='+section
-const headers='Курс,Урок,Раздел,Название,Ссылка на материал,Ссылка на решение'
 const mock=(page,...rows)=>page.route(config.csv,r=>r.fulfill({
-  headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:[headers,...rows].join('\n')
+  headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fixtureCSV(rows)
 }))
 const tabs=page=>page.getByRole('navigation',{name:'Материалы урока'})
 const disclosure=(page,key)=>page.locator(`[data-lesson-disclosure="group-${key}"]`)

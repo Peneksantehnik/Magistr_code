@@ -53,7 +53,7 @@ export function lessonPage(course,lesson,active){
   const first=Math.max(0,Math.min(lessonAt-3,lessons.length-7))
   const window=lessons.slice(first,first+7)
   const editor=folder||course.id==='python'?`<div class="actions sheet-tools">
-    ${link(editUrl,'Добавить материал','FileText')}
+    ${current==='resources'?'':link(editUrl,'Добавить материал','FileText')}
     ${link(folder||rootFolderUrl,folder?'Папка урока':'Google Диск','FolderOpen')}</div>`:''
   return `${crumbs([[course.title,courseUrl(course)],[lessonName(lesson)]])}
     <div class="lesson-layout">

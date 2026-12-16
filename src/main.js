@@ -5,8 +5,14 @@ import {detail,bindDetail} from './components/detail.js'
 import {icon,catalog} from './components/ui.js'
 const main=document.querySelector('main')
 const nav=document.querySelector('#nav')
-let cleanup,params={},pending,autorun
+let cleanup,params={},pending,autorun,shownMaterial
 const scrolls=new Map()
+function detailItem(hash){
+  const [page,course,slug]=(hash.split('?')[0]||'').slice(2).split('/')
+  if(page!=='material'||!slug)return
+  const courseId=db.courses?.find(c=>c.slug===course)?.id
+  return db.items?.find(row=>row.courseId===courseId&&row.slug===slug)
+}
 history.scrollRestoration='manual'
 
 function route({preserve=false}={}){
@@ -26,7 +32,8 @@ function route({preserve=false}={}){
   nav.innerHTML=`<a href="#/" ${!page||page==='course'?'aria-current="page"':''}>Курсы</a>
     <a href="#/catalog" ${page==='catalog'&&!params.q?'aria-current="page"':''}>Каталог</a>
     <a href="#/catalog" class="top-search" data-search-jump>${icon('Search',15)}Поиск</a>`
-  const m=page==='material'&&c&&db.items.find(row=>row.courseId===c.id&&row.slug===id)
+  const m=detailItem(hash)
+  shownMaterial=JSON.stringify(m)
   main.style.setProperty('--accent','#1751d0')
   main.classList.toggle('lesson-view',page==='course'&&!!c&&l?.courseId===c.id)
   const back=(history.state?.from?.startsWith('#/catalog')&&history.state.from)||catalog({course:c?.id})
@@ -105,7 +112,12 @@ window.addEventListener('pageshow',e=>{if(e.persisted)route()})
 async function syncSheet(){
   if(!await refreshSheet())return
   const h=location.hash
-  if(h.startsWith('#/material/'))return
+  if(h.startsWith('#/material/')){
+    // A changed snapshot can add or remove a deep-linked resource. Do not interrupt
+    // an open demo on refresh if its material is unchanged.
+    if(shownMaterial!==JSON.stringify(detailItem(h)))route({preserve:true})
+    return
+  }
   if(h.startsWith('#/catalog')&&main.querySelector('#results')){
     main.querySelector('#results').innerHTML=results(params)
     const form=main.querySelector('.filters')

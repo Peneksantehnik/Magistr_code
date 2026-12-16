@@ -2,12 +2,18 @@ import {build} from 'esbuild'
 import {cpSync, mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
+import {resourceSlots} from '../src/resource-slots.js'
 
 const read = p => readFileSync(p, 'utf8')
 const stage = process.argv.includes('--test-demos')
 const approved = JSON.parse(read('src/runner/approved.json'))
+const items=JSON.parse(read('public-content/data/materials.json'))
+const configured=JSON.parse(read('src/sheet-config.json')).managedResourceIds??[]
+const slots=resourceSlots(items,new Set(configured))
+if(slots.length!==configured.length)throw Error('Unknown, duplicate, or nonresource managed ID')
+const migrated=new Set(slots.map(m=>m.id))
 const demos = {}
-for (const m of JSON.parse(read('public-content/data/materials.json'))) {
+for (const m of items) {
   if (m.demo.type !== 'pyodide') continue
   const code = readFileSync('public-content/'+m.demo.path)
   const sha = createHash('sha256').update(code).digest('hex')
@@ -16,6 +22,7 @@ for (const m of JSON.parse(read('public-content/data/materials.json'))) {
 }
 rmSync('dist',{recursive:true,force:true})
 cpSync('public-content','dist',{recursive:true})
+if (slots.length)writeFileSync('dist/data/materials.json',JSON.stringify(items.filter(m=>!migrated.has(m.id))))
 cpSync('src/favicon.svg','dist/favicon.svg')
 mkdirSync('dist/vendor/python',{recursive:true})
 for (const name of ['pyodide.mjs','pyodide.asm.mjs','pyodide.asm.wasm','pyodide-lock.json','python_stdlib.zip']) {
@@ -33,7 +40,7 @@ for (const dep of ['@fontsource-variable/inter','lucide','markdown-it','highligh
 const result = await build({
   entryPoints: {main:'src/main.js',worker:'src/runner/worker.js',styles:'src/styles/site.css'},
   minify:true, bundle:true, splitting:true, format:'esm', target:'es2022',
-  outdir:'dist/app', entryNames:'[name]-[hash]', metafile:true, define:{__DEMOS__:JSON.stringify(demos)},
+  outdir:'dist/app', entryNames:'[name]-[hash]', metafile:true, define:{__DEMOS__:JSON.stringify(demos),__RESOURCE_SLOTS__:JSON.stringify(slots)},
   external:['../vendor/*'],legalComments:'eof'
 })
 let html=read('src/index.html')

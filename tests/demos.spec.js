@@ -1,5 +1,7 @@
 import {test,expect} from '@playwright/test'
 import {readFileSync} from 'node:fs'
+import config from '../src/sheet-config.json' with {type:'json'}
+import {fixtureCSV} from './sheet-fixture.js'
 const catalog=JSON.parse(readFileSync('public-content/data/materials.json'))
 const allowed=JSON.parse(readFileSync('src/runner/approved.json'))
 const demos=catalog.filter(m=>m.demo.type==='pyodide'&&(process.env.CANDIDATES||allowed[m.id]))
@@ -8,6 +10,7 @@ for(const m of demos)test(m.id+' · '+m.title,async({page})=>{
   const path='./#/material/'+m.courseId+'/'+m.slug
   const errors=[]
   page.on('pageerror',err=>errors.push(String(err)))
+  await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fixtureCSV()}))
   await page.goto(path)
   const start=page.locator('#start'), stop=page.locator('#stop'), status=page.locator('#status')
   const block='**/'+m.demo.path

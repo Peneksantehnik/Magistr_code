@@ -605,7 +605,10 @@ if '--dist' in sys.argv:
         if not f.is_file(): continue
         src=p/f.relative_to(dist)
         if src.exists():
-            assert src.read_bytes()==f.read_bytes()
+            if src == p/'data/materials.json' and (managed_ids:=set(json.loads(Path('src/sheet-config.json').read_text('utf8')).get('managedResourceIds',[]))):
+                assert json.loads(f.read_text('utf8'))==[m for m in materials if m['id'] not in managed_ids], 'Managed cards were not excluded from publication'
+            else:
+                assert src.read_bytes()==f.read_bytes()
             continue
         assert f.relative_to(dist).parts[0] in ('index.html','favicon.svg','app','vendor','.nojekyll'),f
         if f.suffix not in ('.wasm','.woff2','.zip'):

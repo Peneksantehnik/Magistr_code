@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test'
 import {readFileSync} from 'node:fs'
+import {fixtureCSV} from './sheet-fixture.js'
 const sheet=JSON.parse(readFileSync('src/sheet-config.json'))
 const items=JSON.parse(readFileSync('public-content/data/materials.json'))
 const allowed=JSON.parse(readFileSync('src/runner/approved.json'))
@@ -11,7 +12,7 @@ const errors=[]
 test.beforeEach(async({page})=>{
   errors.length=0
   await page.route(sheet.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',
-    body:'Курс,Урок,Раздел,Название,Ссылка на материал,Ссылка на решение'}))
+    body:fixtureCSV()}))
   page.on('pageerror',e=>errors.push(String(e)))
 })
 test.afterEach(()=>expect(errors).toEqual([]))

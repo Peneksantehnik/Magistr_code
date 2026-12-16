@@ -1,4 +1,5 @@
 import config from './sheet-config.json' with {type:'json'}
+import {resourceTypes} from './resource-slots.js'
 
 export const sections = {
   tasks:'Задания', extra:'Доп. задания', projects:'Проекты', resources:'Ресурсы'
@@ -14,6 +15,8 @@ export const folderUrl = (course,lesson) => {
 }
 export const rootFolderUrl = 'https://drive.google.com/drive/folders/'+config.root
 export const findsName='Доп. материалы'
+export const managedResourceIds=new Set(config.managedResourceIds??[])
+const resourceHeader=normalize('Данные ресурса')
 const headers = ['Курс','Урок','Раздел','Название','Ссылка на материал','Ссылка на решение'].map(normalize)
 
 // CSV supports Google Sheets' quoted commas, escaped quotes, CRLF and line breaks in cells.
@@ -42,7 +45,7 @@ export function parseCSV(text) {
 }
 
 function safeUrl(s){
-  if(!/^https?:\/\//i.test(s)||/[\x00-\x20\x7f]/.test(s)) return ''
+  if(typeof s!=='string'||!/^https?:\/\//i.test(s)||/[\x00-\x20\x7f]/.test(s)) return ''
   try{
     const url=new URL(s)
     return url.username||url.password?'':url.href
@@ -65,41 +68,120 @@ function lessonFor(value,lessons){
   if(ranges.length===1)return ranges[0]
 }
 
-export function sheetRows(text,courses,lessons){
+const safeText=(v,limit)=>typeof v==='string'&&v.length<=limit&&!/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/.test(v)
+const validStrings=(v,count,length)=>Array.isArray(v)&&v.length<=count&&v.every(s=>safeText(s,length))
+const durationBuckets=new Set(['up-to-5','5-15','15-30','30-60','one-lesson','multi-lesson'])
+const audiences=new Set(['strong','beginner','standard'])
+function resourceCard(value,c,base,categorySet){
+  if(!base||!resourceTypes.has(value.type)||value.type!==base.type||value.slug!==base.slug||
+     value.courseId!==c.id||base.courseId!==c.id||!safeText(value.title,250)||!value.title.trim()||
+     !safeText(value.description,4000))return
+  const source=safeUrl(value.source?.url)
+  if(!source)return
+  const {order,...runtime}=base
+  const dur=value.duration
+  if(!dur||!durationBuckets.has(dur.bucket)||!Number.isInteger(dur.minutes)||dur.minutes<1||dur.minutes>600||
+     !Number.isInteger(value.difficulty)||value.difficulty<1||value.difficulty>5||
+     !validStrings(value.audience,3,12)||!value.audience.every(a=>audiences.has(a)))return
+  const m={...runtime,title:value.title.trim(),description:value.description,source:{...base.source,url:source},lessonIds:[],
+    earliestLessonId:typeof value.earliestLessonId==='string'?value.earliestLessonId:'',
+    duration:{bucket:dur.bucket,minutes:dur.minutes,estimated:Boolean(dur.estimated)},
+    difficulty:value.difficulty,audience:value.audience,installRequired:Boolean(value.installRequired),
+    tags:[],prerequisites:[],categoryIds:[]}
+  if(safeText(value.license?.attribution,600))m.license={...base.license,attribution:value.license.attribution}
+  for(const key of ['restrictions','prerequisites','tags']){
+    if(value[key]!==undefined){
+      if(!validStrings(value[key],30,450))return
+      m[key]=value[key]
+    }
+  }
+  if(value.categoryIds!==undefined){
+    if(!validStrings(value.categoryIds,30,80)||value.categoryIds.some(id=>!categorySet.has(id)))return
+    m.categoryIds=[...new Set(value.categoryIds)]
+  }
+  if(value.expectedResult!==undefined){
+    if(!safeText(value.expectedResult,4000))return
+    m.expectedResult=value.expectedResult
+  }
+  if(base.preview?.path){
+    m.preview={...base.preview,alt:safeText(value.preview?.alt,250)?value.preview.alt:m.title}
+  }else{
+    m.preview={type:'text',text:value.preview?.type==='text'&&safeText(value.preview.text,4000)?value.preview.text:m.description}
+  }
+  // Never take a path, archive, markdown, code, license, or runnable demo from the public sheet.
+  if(base.demo.type==='external'){
+    const url=safeUrl(value.demo?.url)
+    if(value.demo?.type!=='external'||!url)return
+    m.demo={...base.demo,url}
+  }
+  return m
+}
+
+export function sheetRows(text,courses,lessons,{managed=managedResourceIds,registry=new Map(),categorySet=new Set()}={}){
   const [header,...rows]=parseCSV(text).filter(r=>r.some(v=>v.trim()))
-  if(!header)return []
-  const columns=headers.map(h=>header.findIndex(v=>normalize(v)===h))
+  if(!header && !managed.size)return []
+  const columns=headers.map(h=>header?.findIndex(v=>normalize(v)===h)??-1)
   if(columns.some(i=>i<0))throw new Error('Unexpected published catalog headers')
-  const seen=new Set()
-  const items=[]
+  const metadata=header.findIndex(v=>normalize(v)===resourceHeader)
+  if(managed.size&&metadata<0)throw new Error('Resource metadata column missing')
+  const seen=new Set(), marked=new Map(), result=[]
   for(const row of rows){
-    if(row.length!==header.length)continue
-    const [course,lesson,section,title,material,solution]=columns.map(i=>row[i].trim())
+    if(row.length!==header.length && !(row.length===header.length-1 && metadata===header.length-1))continue
+    const [course,lesson,section,title,material,solution]=columns.map(i=>(row[i]??'').trim())
     const matches=courses.filter(c=>[c.id,c.slug,c.title].some(v=>normalize(v)===normalize(course)))
     if(matches.length!==1||!title||!lesson)continue
     const c=matches[0]
     const l=lessonFor(lesson,lessons.filter(l=>l.courseId===c.id))
     const label=normalize(section)
     const key=label===normalize(findsName)?'resources':Object.keys(sections).find(k=>normalize(sections[k])===label)
-    const href=safeUrl(material)
-    if(!l||!key||!href)continue
+    if(!l||!key)continue
     // Lesson 15 has projects only. Ignore retired rows during Sheets' publication lag.
     if(l.id==='python-lesson-15' && (key!=='projects'||[
       'тренажер решений цифрового волонтера','пиксельный вирус: аркада в терминале','глитч-босс: битва за экран'
     ].includes(normalize(title))))continue
+    const meta=metadata>=0?(row[metadata]??'').trim():''
+    if(meta){
+      if(key!=='resources'||meta.length>45000)continue
+      let record
+      try{record=JSON.parse(meta)}catch{continue}
+      const value=record?.material
+      if(record?.schema!==1||!value||!managed.has(value.id)||!Array.isArray(value.lessonIds)||!value.lessonIds.includes(l.id))continue
+      const card=resourceCard(value,c,registry.get(value.id),categorySet)
+      if(!card)continue
+      const existing=marked.get(value.id)
+      if(existing){
+        // A duplicated marker must describe the same card; ignore conflicting placements.
+        const {lessonIds,...fields}=existing
+        const {lessonIds:unused,...current}=card
+        if(JSON.stringify(fields)!==JSON.stringify(current))continue
+        if(!lessonIds.includes(l.id))lessonIds.push(l.id)
+      }else{
+        card.lessonIds.push(l.id)
+        marked.set(card.id,card)
+      }
+      continue
+    }
+    const href=safeUrl(material)
+    if(!href)continue
     const sourceKey=JSON.stringify([c.id,l.id,key,normalize(title),href])
     if(seen.has(sourceKey))continue
     seen.add(sourceKey)
-    items.push({courseId:c.id,lessonIds:[l.id],earliestLessonId:l.id,title,
+    result.push({courseId:c.id,lessonIds:[l.id],earliestLessonId:l.id,title,
       type:key==='projects'?'mini-project':key==='resources'?'external-guide':'exercise',
       audience:key==='extra'?['strong']:[],categoryIds:[],tags:key==='resources'?[findsName,sections[key]]:[sections[key]],prerequisites:[],
       sheet:{section:key,href,solution:safeUrl(solution)}})
   }
-  return items
+  for(const card of marked.values()){
+    const sorted=new Map(lessons.map(l=>[l.id,l.sortOrder]))
+    card.lessonIds.sort((a,b)=>(sorted.get(a)??0)-(sorted.get(b)??0))
+    if(!card.lessonIds.includes(card.earliestLessonId))card.earliestLessonId=card.lessonIds[0]
+    result.push(card)
+  }
+  return result
 }
 
-export async function fetchSheet(courses,lessons){
+export async function fetchSheet(courses,lessons,options){
   const res=await fetch(config.csv,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(6000)})
   if(!res.ok)throw new Error('CSV HTTP '+res.status)
-  return sheetRows(await res.text(),courses,lessons)
+  return sheetRows(await res.text(),courses,lessons,options)
 }

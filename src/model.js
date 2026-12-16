@@ -1,4 +1,4 @@
-import {fetchSheet,folderUrl} from './sheet.js'
+import {fetchSheet,folderUrl,managedResourceIds} from './sheet.js'
 export const approved = __DEMOS__
 export const types = {'educational-game':'Игра',exercise:'Задание',trainer:'Тренажёр',simulation:'Симулятор',
   interactive:'Интерактив',challenge:'Челлендж',experiment:'Эксперимент','mini-project':'Мини-проект','external-guide':'Руководство'}
@@ -31,13 +31,19 @@ export async function load(){
     return res.json()
   })),loadLessonPacks()])
   db.lessonPacks=packs
-  data={courses,lessons,categories,items}
+  const slots=__RESOURCE_SLOTS__
+  const registry=index(slots)
+  const reserved=new Set(slots.map(m=>m.order))
+  const order=new Map(slots.map(m=>[m.id,m.order]))
+  let rank=0
+  for(const item of items){while(reserved.has(rank))rank++;order.set(item.id,rank++)}
+  data={courses,lessons,categories,items,order,sheetOptions:{managed:managedResourceIds,registry,categorySet:new Set(categories.map(c=>c.id))}}
   indexData([])
 }
 let data, previous='', inflight
 function indexData(sheetItems){
   const {courses,lessons,categories}=data
-  const items=[...data.items,...sheetItems]
+  const items=[...data.items,...sheetItems].sort((a,b)=>(data.order.get(a.id)??Infinity)-(data.order.get(b.id)??Infinity))
   Object.assign(db,{courses:courses.filter(c=>items.some(m=>m.courseId===c.id)||lessons.some(l=>l.courseId===c.id&&folderUrl(c,l))),items,
     course:index(courses),lesson:index(lessons),category:index(categories)})
   db.lessonPages=lessons.sort(byOrder).filter(l=>Object.hasOwn(db.lessonPacks,l.id)||folderUrl(db.course.get(l.courseId),l)||items.some(m=>m.lessonIds.includes(l.id)))
@@ -69,7 +75,7 @@ export function filter(p){
 export function refreshSheet(){
   if(!data)return Promise.resolve(false)
   if(inflight)return inflight
-  inflight=fetchSheet(data.courses,data.lessons).then(sheetItems=>{
+  inflight=fetchSheet(data.courses,data.lessons,data.sheetOptions).then(sheetItems=>{
     const fingerprint=JSON.stringify(sheetItems)
     const changed=db.sheetError || (previous!==fingerprint && (previous!==''||sheetItems.length>0))
     db.sheetError=false

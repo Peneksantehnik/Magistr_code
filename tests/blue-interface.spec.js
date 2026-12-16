@@ -1,10 +1,11 @@
 import {test,expect} from '@playwright/test'
 import {readFileSync} from 'node:fs'
+import {fixtureCSV} from './sheet-fixture.js'
 const sheet=JSON.parse(readFileSync('src/sheet-config.json'))
 const path='./#/course/python/lesson/python-lesson-2?section=tasks'
 test.beforeEach(async({page})=>{
   await page.route(sheet.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',
-    body:'Курс,Урок,Раздел,Название,Ссылка на материал,Ссылка на решение'}))
+    body:fixtureCSV()}))
 })
 test('Blue homepage and keyboard-accessible entry points without emoji',async({page})=>{
   await page.goto('./')
