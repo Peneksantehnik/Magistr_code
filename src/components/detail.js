@@ -17,6 +17,14 @@ function demoPreview(m){
   return `<figure><${pr.type} controls preload="none" aria-label="${alt}" src="${path}"></${pr.type}>
     ${download(pr.path,pr.type==='audio'?'Скачать аудио':'Скачать видео')}</figure>`
 }
+function russianGuide(m){
+  if(!m.guide)return ''
+  return `<div class="resource-guide">
+    <div><h2>Задание ученику</h2><p>${esc(m.guide.task)}</p></div>
+    <div class="resource-outcome"><h3>Как проверить результат</h3><p>${esc(m.guide.result)}</p></div>
+    ${m.guide.hint?`<details class="resource-hint"><summary>Подсказка или усложнение</summary><p>${esc(m.guide.hint)}</p></details>`:''}
+  </div>`
+}
 function external(m){
   const label=m.type==='simulation'?'Открыть симулятор':m.type==='external-guide'||m.demo.launchMode==='open-guide'?'Открыть руководство':'Открыть упражнение'
   const host=new URL(m.demo.url).hostname
@@ -24,6 +32,16 @@ function external(m){
   const info=restrictions.join(' ')
   const language=/английск|язык|русском|французск/i.test(info)?'':'<li>Язык интерфейса не подтверждён.</li>'
   const registration=/вход|аккаунт|гост[еья]|регистрац|учётн/i.test(info)?'':'<li>Необходимость регистрации не уточнена.</li>'
+  const action=`<a class="btn primary" href="${esc(m.demo.url)}" target="_blank" rel="noopener noreferrer">${label}${icon('ExternalLink')}</a>`
+  if(m.guide)return `<section class="panel block resource-detail">
+    <div class="resource-primary"><span class="library-kicker">Практика на русском</span>${action}</div>
+    ${russianGuide(m)}
+    ${m.preview.type==='text'?'':demoPreview(m)}
+    <details class="resource-access"><summary>Язык и условия доступа</summary>
+      <ul>${restrictions.map(r=>`<li>${esc(r)}</li>`).join('')}${language}${registration}
+      ${m.installRequired?'<li>Для полной практики нужна локальная установка.</li>':''}</ul>
+    </details>
+  </section>`
   return `<section class="panel block">
     <h2>Что попробовать</h2><p>${esc(m.description)}</p>
     ${demoPreview(m)}
@@ -37,7 +55,7 @@ const copy=(key,label)=>`<button class="btn" data-copy="${key}">${icon('Copy',17
 function authored(m){
   const downloads=m.downloadFiles.filter(path=>!m.solutionPaths.includes(path))
   return `<section class="panel block" id="demo">
-    <h2>Ожидаемый результат</h2><p>${esc(m.expectedResult)}</p>
+    ${m.guide?russianGuide(m):`<h2>Ожидаемый результат</h2><p>${esc(m.expectedResult)}</p>`}
     ${demoPreview(m)}
     ${approved[m.id]?consoleView(m):`<p class="hint local">${icon('Monitor')}Запуск на компьютере · инструкция ниже</p>`}
     </section>
@@ -62,7 +80,7 @@ export function detail(m,back){
   return `<div class="detail">${crumbs([[c.title,courseUrl(c)],['Каталог',back]])}
     <div class="type">${esc(types[m.type]||m.type)}${strong(m)?' · Для сильных учеников':''}</div>
     <h1>${esc(m.title)}</h1>
-    ${externalLink?'':`<p class="desc">${esc(m.description)}</p>`}
+    ${externalLink||m.guide?'':`<p class="desc">${esc(m.description)}</p>`}
     <div class="info">${icon('ChartNoAxesColumn')}${levels[m.difficulty]} ${icon('Clock')}≈ ${m.duration.minutes} мин</div>
     <div class="knowledge"><p><b>Тема</b> <a href="${catalog({course:c.id,lesson:m.earliestLessonId})}">${topic(m)}</a></p>
     <p><b>Нужные знания</b> ${esc(m.prerequisites.join(', '))}</p></div>
@@ -100,7 +118,7 @@ export function bindDetail(m,auto){
   show('how',m.instructionsPath)
   show('rights0',m.license.path)
   show('rights1',m.license.mediaLicensePath)
-  container.querySelector('details')?.addEventListener('toggle',()=>{
+  container.querySelector('#solution')?.addEventListener('toggle',()=>{
     m.solutionPaths.forEach((path,i)=>show('code'+i,path,true))
   },{once:true})
   container.addEventListener('click',async e=>{

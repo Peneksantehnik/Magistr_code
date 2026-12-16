@@ -29,6 +29,9 @@ function entry(m){
       m.solutionPaths?.length===1?download(m.solutionPaths[0],'Скачать решение'):'')+
     (approved[m.id]?`<a class="btn" href="${address(m)}" data-start="1">${icon('Play',16)}Запустить демо</a>`:
       m.demo.type==='external'?link(m.demo.url,'Открыть ресурс'):'')
+  if(m.guide)return `<li class="resource-row"><div><strong><a href="${address(m)}">${esc(m.title)}</a></strong>
+    <p class="resource-summary">${esc(m.guide.result)}</p></div>
+    <a class="btn" href="${address(m)}">Открыть карточку${icon('ArrowRight',16)}</a></li>`
   return `<li><strong>${m.sheet?esc(m.title):`<a href="${address(m)}">${esc(m.title)}</a>`}</strong>
     ${assets?`<div class="actions sheet-actions">${assets}</div>`:''}</li>`
 }

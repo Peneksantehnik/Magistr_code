@@ -1,0 +1,30 @@
+import {test,expect} from '@playwright/test'
+import config from '../src/sheet-config.json' with {type:'json'}
+import guides from '../src/resource-guides.json' with {type:'json'}
+import {fixtureCSV,managedItems} from './sheet-fixture.js'
+
+for(const width of [1440,390])test('Russian supplemental guide at '+width,async({page})=>{
+  await page.setViewportSize({width,height:820})
+  await page.route(config.csv,r=>r.fulfill({body:fixtureCSV(),contentType:'text/csv; charset=utf-8',headers:{'access-control-allow-origin':'*'}}))
+  const relight=managedItems.find(m=>m.id==='python-0001')
+  await page.goto('./#/course/python/lesson/'+relight.lessonIds[0]+'?section=resources')
+  const row=page.locator('.resource-row').filter({hasText:guides[relight.id].title})
+  await expect(row).toContainText('Робот доходит до конца')
+  await row.getByRole('link',{name:'Открыть карточку'}).click()
+  await expect(page.getByRole('heading',{level:1})).toHaveText(guides[relight.id].title)
+  await expect(page.getByRole('heading',{name:'Как проверить результат'})).toBeVisible()
+  await expect(page.getByRole('link',{name:'Открыть упражнение'})).toHaveAttribute('href',relight.demo.url)
+  await expect(page.getByText('Loop Line → The Stairway',{exact:false})).toBeVisible()
+  const hint=page.locator('.resource-hint')
+  await expect(hint.locator('p')).toBeHidden()
+  await hint.locator('summary').click()
+  await expect(hint.locator('p')).toBeVisible()
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+  await page.screenshot({path:'/tmp/mag-resource-card-'+width+'.png'})
+  const local=managedItems.find(m=>m.id==='python-0134')
+  await page.goto('./#/material/python/'+local.slug)
+  await expect(page.getByRole('heading',{name:guides[local.id].title})).toBeVisible()
+  await expect(page.locator('figure img')).toBeVisible()
+  await page.locator('#solution summary').click()
+  await expect(page.locator('#solution pre code').first()).not.toContainText('Загрузка…')
+})

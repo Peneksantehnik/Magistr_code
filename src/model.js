@@ -56,7 +56,7 @@ function indexData(sheetItems){
   for(const m of items){
     const topics=m.lessonIds.map(id=>db.lesson.get(id).title)
     const cats=m.categoryIds.map(id=>db.category.get(id).title)
-    m.search=norm([m.title,m.description,db.course.get(m.courseId).title,...topics,...cats,...m.tags,
+    m.search=norm([m.title,m.description,m.guide?.task,m.guide?.originalTitle,db.course.get(m.courseId).title,...topics,...cats,...m.tags,
       ...m.prerequisites,m.expectedResult,types[m.type],strong(m)?'для сильных учеников':'',
       approved[m.id]?'запуск в браузере':'',(m.taskPath||m.sheet?.solution)?'задания с решениями':'',
       topics.some(t=>t.includes('Цикл '))?'циклы':''].join(' '))

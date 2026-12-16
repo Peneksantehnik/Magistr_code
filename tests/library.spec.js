@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test'
 import {readFileSync} from 'node:fs'
+import guides from '../src/resource-guides.json' with {type:'json'}
 import {fixtureCSV} from './sheet-fixture.js'
 const sheet=JSON.parse(readFileSync('src/sheet-config.json'))
 const items=JSON.parse(readFileSync('public-content/data/materials.json'))
@@ -126,7 +127,7 @@ test('Every card, Markdown file, solution and download',async({page})=>{
   await expect(page.locator('.item')).toHaveCount(items.length)
   const cards=await page.locator('.item').allTextContents()
   for(const [i,m] of items.entries()){
-    for(const v of [m.title,m.description,levels[m.difficulty],String(m.duration.minutes)])expect(cards[i]).toContain(v)
+    for(const v of guides[m.id]?[guides[m.id].title,guides[m.id].result]:[m.title,m.description,levels[m.difficulty],String(m.duration.minutes)])expect(cards[i]).toContain(v)
   }
   const bad=await page.evaluate(async list=>{
     const bad=[]
@@ -139,22 +140,23 @@ test('Every card, Markdown file, solution and download',async({page})=>{
     }
     for(const m of list){
       location.hash='/material/python/'+m.slug
-      await wait(()=>document.querySelector('.detail h1')?.textContent===m.title)
+      await wait(()=>document.querySelector('.detail h1')?.textContent===m.displayTitle)
       if(document.documentElement.scrollWidth>innerWidth)bad.push([m.id,'width'])
       if(m.taskPath){
-        document.querySelector('summary').click()
+        document.querySelector('#solution summary').click()
         await wait(()=>document.querySelector('#task h3')&&document.querySelector('code[data-file=code0]').textContent!=='Загрузка…'&&document.querySelector('[data-file=how] p'))
         if(document.querySelector('#task h3').textContent!==m.title)bad.push([m.id,'task'])
         if(document.querySelector('code[data-file=code0]').textContent!==(await (await fetch(m.solutionPaths[0])).text()))bad.push([m.id,'code'])
         for(const path of [m.taskPath,...m.solutionPaths,...m.downloadFiles]){
           if(!document.querySelector('a[download][href="'+path+'"]'))bad.push([m.id,path])
         }
-      }else if(document.querySelector('.block a[target=_blank]')?.getAttribute('href')!==m.demo.url)bad.push([m.id,'link'])
+      }else if(document.querySelector('.block a[target=_blank]')?.getAttribute('href')!==m.demoUrl)bad.push([m.id,'link'])
       const img=document.querySelector('figure img')
       if(img)await img.decode()
     }
     return bad
-  },items)
+  },items.map(m=>({...m,displayTitle:guides[m.id]?.title||m.title,
+    demoUrl:guides[m.id]?.correctedSource||m.demo.url})))
   expect(bad).toEqual([])
 })
 for(const width of [1440,1280,768,390,320])test('Viewport '+width,async({page})=>{

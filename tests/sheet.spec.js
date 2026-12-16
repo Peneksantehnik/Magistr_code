@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs'
 import {sheetRows as readSheetRows,parseCSV} from '../src/sheet.js'
 import {fixtureCSV,managedItems} from './sheet-fixture.js'
 const sheetRows=(text,courses,lessons)=>readSheetRows(text,courses,lessons,{managed:new Set()})
+import guides from '../src/resource-guides.json' with {type:'json'}
 import config from '../src/sheet-config.json' with {type:'json'}
 
 const data=name=>JSON.parse(readFileSync('public-content/data/'+name+'.json'))
@@ -101,7 +102,7 @@ test('Empty CSV, no empty tabs, network error and recovery',async({page})=>{
   await page.getByRole('button',{name:'Повторить'}).click()
   await expect(page.getByText('Не удалось загрузить')).toHaveCount(0)
   await page.goto(lesson('2')+'?section=resources')
-  await expect(page.locator('.sheet-list li').first()).toContainText('В каком году исполнится сто?')
+  await expect(page.locator('.sheet-list li').first()).toContainText(guides['python-0167'].title)
 })
 
 test('Malformed header leaves the unmanaged catalog intact',async({page})=>{
@@ -117,7 +118,7 @@ test('Managed resource deep links, catalog removal, and raw Drive file respond t
   let body=fixtureCSV()
   await page.route(config.csv,r=>r.fulfill({contentType:'text/csv; charset=utf-8',headers:allow,body}))
   await page.goto('./#/material/python/'+m.slug)
-  await expect(page.getByRole('heading',{level:1})).toHaveText(m.title)
+  await expect(page.getByRole('heading',{level:1})).toHaveText(guides[m.id]?.title||m.title)
   await expect(page.locator('.block a[target=_blank]').first()).toHaveAttribute('href',m.demo.url)
   body=fixtureCSV(['Python,13,Доп. материалы,Контрольный файл с Диска,https://example.test/drive-resource,'],
     managedItems.filter(x=>x.id!==m.id))

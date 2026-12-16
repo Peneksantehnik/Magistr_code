@@ -1,5 +1,6 @@
 import config from './sheet-config.json' with {type:'json'}
 import {resourceTypes} from './resource-slots.js'
+import resourceGuides from './resource-guides.json' with {type:'json'}
 
 export const sections = {
   tasks:'Задания', extra:'Доп. задания', projects:'Проекты', resources:'Ресурсы'
@@ -114,6 +115,18 @@ function resourceCard(value,c,base,categorySet){
     const url=safeUrl(value.demo?.url)
     if(value.demo?.type!=='external'||!url)return
     m.demo={...base.demo,url}
+  }
+  // Editorial guidance only enriches a published Drive row. It cannot create a card.
+  // An intentional change of title, instructions, or source in Drive supersedes the bundled guide.
+  const guide=resourceGuides[m.id]
+  if(guide?.originalSource===source&&guide.originalTitle===m.title&&guide.originalDescription===m.description){
+    m.guide=guide
+    m.title=guide.title
+    m.expectedResult=guide.result
+    if(guide.correctedSource&&m.demo.type==='external'){
+      m.source.url=guide.correctedSource
+      if(m.demo.url===source)m.demo.url=guide.correctedSource
+    }
   }
   return m
 }

@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import guides from '../src/resource-guides.json' with {type:'json'}
 import config from '../src/sheet-config.json' with {type:'json'}
 import {resourceSlots} from '../src/resource-slots.js'
 
@@ -95,4 +96,25 @@ test('trusted build slots contain no public copies of removed resources',()=>{
     assert(!Object.hasOwn(m,'lessonIds'))
     assert(!Object.hasOwn(m,'title'))
   }
+})
+
+test('every managed item has distinct teaching guidance, but edits and deletions still come from Drive',()=>{
+  const configIDs=materials.filter(m=>Object.hasOwn(guides,m.id)).map(m=>m.id).sort()
+  assert.equal(configIDs.length,73)
+  assert.deepEqual(configIDs,Object.keys(guides).sort())
+  const allSlots=resourceSlots(materials,new Set(configIDs))
+  const allOptions={...opts,managed:new Set(configIDs),registry:new Map(allSlots.map(m=>[m.id,m]))}
+  const linked=sheetRows([extended,...materials.filter(m=>allOptions.managed.has(m.id)).map(m=>marker(m))].join('\n'),courses,lessons,allOptions)
+  assert.equal(linked.length,73)
+  for(const item of materials.filter(m=>Object.hasOwn(guides,m.id))){
+    assert.equal(linked.find(m=>m.id===item.id)?.guide,guides[item.id],item.id)
+    const guide=guides[item.id]
+    for(const key of ['title','task','result','hint'])assert(guide[key].trim().length>10,[item.id,key])
+    assert.notEqual(guide.task,guide.result,item.id)
+    assert.equal(guide.originalTitle,item.title,item.id)
+    assert.equal(guide.originalDescription,item.description,item.id)
+  }
+  assert.equal(rows(marker(ext))[0].title,guides[ext.id].title)
+  assert.equal(rows(marker({...ext,description:'Моя новая инструкция'}))[0].guide,undefined)
+  assert.equal(rows().length,0)
 })

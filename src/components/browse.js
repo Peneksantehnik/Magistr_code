@@ -82,6 +82,13 @@ function card(m){
   if(m.sheet)return `<article class="panel item sheet-card"><div class="type">${esc(m.tags[0])}</div>
     <h3>${esc(m.title)}</h3><div class="topic">${icon('BookOpen',16)}${topic(m)}</div>
     <div class="actions sheet-actions">${sheetActions(m)}</div></article>`
+  if(m.guide)return `<article class="panel item resource-card">
+    <div class="type">${esc(types[m.type]||m.type)}</div>
+    <h3><a href="${address(m)}">${esc(m.title)}</a></h3>
+    <p class="resource-summary">${esc(m.guide.result)}</p>
+    <div class="topic">${icon('BookOpen',16)}${topic(m)}</div>
+    <a class="view" href="${address(m)}">${icon('ArrowRight',16)}Открыть карточку</a>
+  </article>`
   const pr=m.preview
   const label=approved[m.id]?'Запустить демо':m.taskPath?'Посмотреть результат':'Открыть материал'
   const img=pr.type==='image'&&(!pr.path.endsWith('.gif')||!matchMedia('(prefers-reduced-motion: reduce)').matches)
