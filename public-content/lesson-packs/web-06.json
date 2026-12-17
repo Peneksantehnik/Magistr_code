@@ -10,13 +10,13 @@
           {
             "title": "01. Афиша в консоли",
             "body": "Выведи название «Ночь науки» и время «19:00» двумя вызовами console.log.\n\n**Проверка:** Две строки в заданном порядке.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconsole.log(\"Ночь науки\"); console.log(\"19:00\");\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconsole.log('Ночь науки');\nconsole.log('19:00');\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "02. Два кадра монтажа",
             "body": "Сначала выведи выражение 24 * 5 как текст, затем его числовой результат.\n\n**Проверка:** Строки: 24 * 5 и 120.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconsole.log(\"24 * 5\"); console.log(24 * 5);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconsole.log('24 * 5');\nconsole.log(24 * 5);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
@@ -34,13 +34,13 @@
           {
             "title": "05. Исправление опечатки",
             "body": "Почини строку consle.log(\"Связь есть\"); так, чтобы сообщение выводилось.\n\n**Проверка:** Нет ошибки, напечатано «Связь есть».",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconsole.log(\"Связь есть\");\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconsole.log('Связь есть');\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "06. Сигнал оператору",
             "body": "Запиши комментарий о проверке камеры и выведи «Камера готова».\n\n**Проверка:** Сообщение видно, комментарий не выводится.",
-            "solution": "**Файл `main.js`**\n\n```javascript\n// Проверяем камеру перед эфиром.\nconsole.log(\"Камера готова\");\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\n// Проверяем камеру перед эфиром.\nconsole.log('Камера готова');\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
@@ -52,11 +52,52 @@
           {
             "title": "08. Три строки одним вызовом",
             "body": "Одним console.log выведи отчёт «Свет», «Звук», «Старт» на отдельных строках. Используй \\n в строке.\n\n**Проверка:** Три непустые строки.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconsole.log(\"Свет\\nЗвук\\nСтарт\");\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconsole.log('Свет\\nЗвук\\nСтарт');\n```\n",
             "solutionLanguage": "plaintext"
           }
         ]
-      }
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/web-06/26/extras.md",
+        "solutionPath": "lesson-packs/web-06/26/extras-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Рамка вокруг фотографии",
+            "body": "Исходная фотография 24 × 18 см. Вокруг неё добавляют полоску шириной 2 см с каждой стороны. В двух строках выведи исходную площадь и площадь фото с рамкой. Запиши числа через выражения, а не готовыми ответами.\n\n**Самопроверка:** Строки: «Фото: 432 см²» и «С рамкой: 616 см²».",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconsole.log('Фото: ' + 24 * 18 + ' см²');\nconsole.log('С рамкой: ' + (24 + 2 + 2) * (18 + 2 + 2) + ' см²');\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Индикатор прогресса без сюрприза",
+            "body": "Код `console.log(8 + 4 + \"/\" + 20)` печатает правильную строку, а после переноса подписи в начало результат становится «Снято: 84/20». Напиши один вызов с подписью «Снято: » и расставь скобки так, чтобы числа 8 и 4 сложились, а не склеились.\n\n**Самопроверка:** В консоли «Снято: 12/20»; замени 4 на 6 и получи «Снято: 14/20».",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconsole.log('Снято: ' + (8 + 4) + '/' + 20);\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Штрихкод из текста",
+            "body": "Выведи в одну строку обозначение места: сначала метку «Полка», потом табуляцию (последовательность `\\t` внутри строки), затем литерал «07». Не записывай 07 как число: оба символа должны сохраниться. Следующей строкой выведи число 7 + 1.\n\n**Самопроверка:** Между «Полка» и «07» один символ табуляции, следующая строка — «8».",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconsole.log('Полка\\t07');\nconsole.log(7 + 1);\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Целые стопки и хвост",
+            "body": "На столе 38 карточек, в полную стопку кладут 6. Посчитай число оставшихся карточек через оператор `%` (остаток от деления), выведи его, затем посчитай из этих же чисел количество полных стопок. Для числа стопок вычти остаток и раздели на 6.\n\n**Самопроверка:** Вывод: «Остаток: 2», затем «Стопки: 6». Если заменить все 38 на 42, результаты — 0 и 7.",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconsole.log('Остаток: ' + (38 % 6));\nconsole.log('Стопки: ' + (38 - (38 % 6)) / 6);\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Смета для печатной мастерской",
+          "body": "## Что сделать\n\nНапиши консольную смету для вымышленного школьного фестиваля. Распечатали 18 плакатов по 30 ₽ и 40 карточек по 8 ₽; доставка стоит 120 ₽. Есть бюджет 1100 ₽. Выведи пять строк: заголовок «Смета», две суммы за тиражи, итог с доставкой и остаток бюджета. Используй арифметические выражения. Оставь комментарий, зачем нужны скобки в строке с остатком.\n\n## Как проверить результат\n\nПлакатный тираж — 540 ₽, карточки — 320 ₽, итог — 980 ₽, в запасе — 120 ₽. Если заменить 40 карточек на 45 во всех расчётах, итог — 1020 ₽, остаток — 80 ₽. Сам комментарий не выводится.",
+          "taskPath": "lesson-packs/web-06/26/project.md",
+          "projectPath": "lesson-packs/web-06/26/project-solutions.zip",
+          "solution": "**Файл `main.js`**\n\n```javascript\nconsole.log('Смета');\nconsole.log('Плакаты: ' + 18 * 30 + ' ₽');\nconsole.log('Карточки: ' + 40 * 8 + ' ₽');\nconsole.log('Итого: ' + (18 * 30 + 40 * 8 + 120) + ' ₽');\n// Скобки заставляют сначала посчитать остаток, а затем приклеить к подписи.\nconsole.log('В запасе: ' + (1100 - (18 * 30 + 40 * 8 + 120)) + ' ₽');\n```\n",
+          "solutionLanguage": "plaintext"
+        }
+      ]
     },
     "web-development-lesson-27": {
       "tasks": {
@@ -68,53 +109,94 @@
           {
             "title": "01. Билет с подписью",
             "body": "Храни название зала и номер места в отдельных константах. Собери одну строку с помощью шаблонной строки.\n\n**Проверка:** При значениях «Север» и 12 выводится «Зал Север, место 12».",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst hall = \"Север\"; const seat = 12; console.log(`Зал ${hall}, место ${seat}`);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst hall = 'Север';\nconst seat = 12;\nconsole.log(`Зал ${hall}, место ${seat}`);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "02. Текущий остаток",
             "body": "Сохрани 30 комплектов в изменяемой переменной. Выдай 7, затем ещё 4, показывай остаток после каждой выдачи.\n\n**Проверка:** 23, затем 19; при начальном запасе 40 — 33 и 29.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nlet kits = 30; kits -= 7; console.log(kits); kits -= 4; console.log(kits);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nlet kits = 30;\nkits -= 7;\nconsole.log(kits);\nkits -= 4;\nconsole.log(kits);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "03. Архив и рабочая копия",
             "body": "Запиши «Черновик» в текущий статус. Сохрани значение в другую переменную, затем измени только текущий статус на «Готово».\n\n**Проверка:** В консоли «Черновик», затем «Готово».",
-            "solution": "**Файл `main.js`**\n\n```javascript\nlet current = \"Черновик\"; const saved = current; current = \"Готово\"; console.log(saved); console.log(current);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nlet current = 'Черновик';\nconst saved = current;\ncurrent = 'Готово';\nconsole.log(saved);\nconsole.log(current);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "04. Цена в текстовом поле",
             "body": "Строка \"150\" представляет цену. Преобразуй её в число и прибавь 40 за доставку.\n\n**Проверка:** 190, а после замены \"150\" на \"200\" — 240.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst input = \"150\"; const delivery = 40; console.log(Number(input) + delivery);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst input = '150';\nconst delivery = 40;\nconsole.log(Number(input) + delivery);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "05. Объём выпуска",
             "body": "Вынеси 3 дорожки и 24 МБ каждой в константы. Вычисли суммарный размер и выведи число вместе с единицей.\n\n**Проверка:** «72 МБ»; для 4 дорожек — «96 МБ».",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst tracks = 3; const mbPerTrack = 24; console.log(`${tracks * mbPerTrack} МБ`);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst tracks = 3;\nconst mbPerTrack = 24;\nconsole.log(`${tracks * mbPerTrack} МБ`);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "06. Проверка типов",
             "body": "Задай число 7, строку \"7\" и логическое значение true. Выведи тип каждого через typeof.\n\n**Проверка:** number, string, boolean.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst amount = 7; const text = \"7\"; const active = true; console.log(typeof amount, typeof text, typeof active);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst amount = 7;\nconst text = '7';\nconst active = true;\nconsole.log(typeof amount, typeof text, typeof active);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "07. Минута и остаток",
             "body": "Из общего времени 137 секунд вычисли полные минуты и оставшиеся секунды (Math.floor и остаток от деления).\n\n**Проверка:** 2 минуты, 17 секунд. Для 60 — 1 минута и 0 секунд.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst seconds = 137; const minutes = Math.floor(seconds / 60); const remainder = seconds % 60; console.log(minutes, remainder);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst seconds = 137;\nconst minutes = Math.floor(seconds / 60);\nconst remainder = seconds % 60;\nconsole.log(minutes, remainder);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "08. Обмен коробок",
             "body": "В первой коробке 4 книги, во второй 11. Поменяй значения переменных местами с помощью третьей, не записывая исходные числа повторно.\n\n**Проверка:** После обмена значения 11 и 4.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nlet left = 4; let right = 11; const temporary = left; left = right; right = temporary; console.log(left, right);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nlet left = 4;\nlet right = 11;\nconst temporary = left;\nleft = right;\nright = temporary;\nconsole.log(left, right);\n```\n",
             "solutionLanguage": "plaintext"
           }
         ]
-      }
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/web-06/27/extras.md",
+        "solutionPath": "lesson-packs/web-06/27/extras-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Из градусов в термометр",
+            "body": "Вынеси исходную температуру в цельсиях в константу `celsius`. Переведи её в градусы Фаренгейта по формуле «цельсии × 9 / 5 + 32». Храни результат отдельно и выведи одно сообщение со значениями обеих шкал.\n\n**Самопроверка:** 20 °C → 68 °F; если заменить только исходное число на −40, программа напечатает −40 °C → −40 °F.",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst celsius = 20;\nconst fahrenheit = (celsius * 9) / 5 + 32;\nconsole.log(`${celsius} °C → ${fahrenheit} °F`);\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Показания из двух полей",
+            "body": "В двух полях формы записаны строки «007» и «08». Сохрани их как исходный текст, отдельно вычисли числовую сумму через `Number` и выведи сначала исходную запись со знаками, затем вычисленную сумму.\n\n**Самопроверка:** «007 + 08» и «15» в двух строках. Замена только «08» на «010» даёт «007 + 010» и «17».",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst firstField = '007';\nconst secondField = '08';\nconst sum = Number(firstField) + Number(secondField);\nconsole.log(`${firstField} + ${secondField}`);\nconsole.log(sum);\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Стикер с размером коробки",
+            "body": "У прямоугольной коробки ширина 16 см, длина 25 см и высота 12 см. Дай этим входным числам отдельные имена; получи площадь дна и объём через выражения. Оформи две подписанные строки. Сделай так, чтобы при изменении одной исходной константы не пришлось редактировать формулы.\n\n**Самопроверка:** Площадь дна — 400 см², объём — 4800 см³. При высоте 10 площадь та же, объём — 4000 см³.",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst width = 16;\nconst length = 25;\nconst height = 12;\nconst baseArea = width * length;\nconst volume = baseArea * height;\nconsole.log(`Дно: ${baseArea} см²`);\nconsole.log(`Объём: ${volume} см³`);\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Надпись можно сменить, номер нельзя",
+            "body": "В заготовке номер заказа и текст ярлыка объявили через `const`: номер «A12», ярлык «На столе». Попытка заменить ярлык на «У курьера» вызывает ошибку. Перепиши объявление только той переменной, которая меняется. Выведи номер с ярлыком до и после изменения.\n\n**Самопроверка:** Две строки: «A12: На столе» и «A12: У курьера». Номер по-прежнему объявлен через const.",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst orderId = 'A12';\nlet label = 'На столе';\nconsole.log(`${orderId}: ${label}`);\nlabel = 'У курьера';\nconsole.log(`${orderId}: ${label}`);\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Таймер показа без таймера",
+          "body": "## Что сделать\n\nДля трёх сцен фестиваля отдельно задай имя события «Вечер двора», длительность заставки (12 секунд), репортажа (83) и титров (20). Вычисли начало каждой сцены от нуля и общую длительность. Выведи понятное расписание из четырёх строк после названия. Выражай начало через суммы; рассчитанное время начала титров используй и в общей длительности. Оставь исходные настройки вверху файла.\n\n## Как проверить результат\n\nНачала: 0, 12, 95 секунд; конец — 115 секунд. При замене только длительности репортажа на 60 начало титров — 72, конец — 92.",
+          "taskPath": "lesson-packs/web-06/27/project.md",
+          "projectPath": "lesson-packs/web-06/27/project-solutions.zip",
+          "solution": "**Файл `main.js`**\n\n```javascript\nconst eventName = 'Вечер двора';\nconst introDuration = 12;\nconst storyDuration = 83;\nconst creditsDuration = 20;\nconst introStart = 0;\nconst storyStart = introStart + introDuration;\nconst creditsStart = storyStart + storyDuration;\nconst endTime = creditsStart + creditsDuration;\nconsole.log(eventName);\nconsole.log(`Заставка: ${introStart} с`);\nconsole.log(`Репортаж: ${storyStart} с`);\nconsole.log(`Титры: ${creditsStart} с`);\nconsole.log(`Конец: ${endTime} с`);\n```\n",
+          "solutionLanguage": "plaintext"
+        }
+      ]
     },
     "web-development-lesson-28": {
       "tasks": {
@@ -126,53 +208,94 @@
           {
             "title": "01. Билет на выставку",
             "body": "Если возраст не меньше 14, выведи «Самостоятельно», иначе «С сопровождающим».\n\n**Проверка:** 14 → «Самостоятельно»; 13 → «С сопровождающим».",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst age = 14; if (age >= 14) console.log(\"Самостоятельно\"); else console.log(\"С сопровождающим\");\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst age = 14;\nif (age >= 14) console.log('Самостоятельно');\nelse console.log('С сопровождающим');\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "02. Три шкалы заряда",
             "body": "От 70 включительно заряд «Высокий», от 30 включительно — «Средний», ниже — «Низкий».\n\n**Проверка:** 70 → высокий, 30 → средний, 29 → низкий.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst battery = 70; if (battery >= 70) console.log(\"Высокий\"); else if (battery >= 30) console.log(\"Средний\"); else console.log(\"Низкий\");\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst battery = 70;\nif (battery >= 70) console.log('Высокий');\nelse if (battery >= 30) console.log('Средний');\nelse console.log('Низкий');\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "03. Открытая мастерская",
             "body": "Вход возможен одновременно при наличии билета и свободного места. Другие случаи отклоняй.\n\n**Проверка:** true и true → «Вход открыт»; true и false → «Нет доступа».",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst ticket = true; const seat = true; if (ticket && seat) console.log(\"Вход открыт\"); else console.log(\"Нет доступа\");\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst ticket = true;\nconst seat = true;\nif (ticket && seat) console.log('Вход открыт');\nelse console.log('Нет доступа');\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "04. Инвентарь на выбор",
             "body": "Для участия нужен фонарь или налобный светильник. Если есть хотя бы один, выведи «Готово».\n\n**Проверка:** false и true → «Готово»; false и false → «Возьми свет».",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst lamp = false; const headlamp = true; if (lamp || headlamp) console.log(\"Готово\"); else console.log(\"Возьми свет\");\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst lamp = false;\nconst headlamp = true;\nif (lamp || headlamp) console.log('Готово');\nelse console.log('Возьми свет');\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "05. Скидка без отрицательной суммы",
             "body": "При цене меньше 0 сообщи «Некорректная цена». От 1000 включительно уменьши цену на 100, иначе оставь как есть.\n\n**Проверка:** −1 → сообщение, 999 → 999, 1000 → 900.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst price = 1000; if (price < 0) console.log(\"Некорректная цена\"); else if (price >= 1000) console.log(price - 100); else console.log(price);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst price = 1000;\nif (price < 0) console.log('Некорректная цена');\nelse if (price >= 1000) console.log(price - 100);\nelse console.log(price);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "06. Расписание на границе",
             "body": "В целых часах студия работает с 10 включительно до 17 не включительно. Укажи, открыта ли она.\n\n**Проверка:** 9 и 17 → «Закрыто», 10 и 16 → «Открыто».",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst hour = 10; if (hour >= 10 && hour < 17) console.log(\"Открыто\"); else console.log(\"Закрыто\");\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst hour = 10;\nif (hour >= 10 && hour < 17) console.log('Открыто');\nelse console.log('Закрыто');\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "07. Флажки по рядам",
             "body": "При чётном номере ряда выведи «Синий», при нечётном — «Зелёный». Определи чётность через остаток.\n\n**Проверка:** 2 → «Синий»; 3 → «Зелёный».",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst row = 2; if (row % 2 === 0) console.log(\"Синий\"); else console.log(\"Зелёный\");\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst row = 2;\nif (row % 2 === 0) console.log('Синий');\nelse console.log('Зелёный');\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "08. Сравнение времени команд",
             "body": "По двум результатам в секундах назови более быструю команду либо сообщи о равенстве.\n\n**Проверка:** 12 и 15 → «Первая»; 15 и 12 → «Вторая»; 12 и 12 → «Равно».",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst first = 12; const second = 15; if (first < second) console.log(\"Первая\"); else if (second < first) console.log(\"Вторая\"); else console.log(\"Равно\");\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst first = 12;\nconst second = 15;\nif (first < second) console.log('Первая');\nelse if (second < first) console.log('Вторая');\nelse console.log('Равно');\n```\n",
             "solutionLanguage": "plaintext"
           }
         ]
-      }
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/web-06/28/extras.md",
+        "solutionPath": "lesson-packs/web-06/28/extras-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Режим мастерской по погоде",
+            "body": "Программа получает осадки в переменной `rain` и порывы ветра в `gust` (м/с). Сильный ветер от 15 всегда отменяет показ, даже если сухо. При более слабом ветре дождь переносит показ в зал; без дождя показ остаётся во дворе. Расположи проверки по приоритету.\n\n**Самопроверка:** Дождь и 15 → «Отменено»; дождь и 14 → «В зале»; сухо и 14 → «Во дворе».",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst rain = true;\nconst gust = 15;\nif (gust >= 15) {\n  console.log('Отменено');\n} else if (rain) {\n  console.log('В зале');\n} else {\n  console.log('Во дворе');\n}\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Шкафчик: поиск двух ошибок",
+            "body": "Проверь код: `if (slot >= 1 || slot <= 20) console.log(\"Открыт\");`. Номера шкафчиков должны быть от 1 до 20 включительно. Кроме неверного оператора есть второе требование: шкафчик не открывается, если переменная `isReserved` равна true. Выведи «Открыт» или «Не открывается».\n\n**Самопроверка:** 1, не занят → «Открыт»; 20, не занят → «Открыт»; 0 или 21 → «Не открывается»; 4, занят → «Не открывается».",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst slot = 1;\nconst isReserved = false;\nif (slot >= 1 && slot <= 20 && !isReserved) {\n  console.log('Открыт');\n} else {\n  console.log('Не открывается');\n}\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Лампы переключились вместе?",
+            "body": "У двух ламп есть логические значения `leftOn` и `rightOn`. Ровно одна горит — «Одна лампа»; обе горят — «Обе лампы»; обе погашены — «Темно». Попробуй проверять «ровно одну» сравнением двух логических значений через `!==`.\n\n**Самопроверка:** true/false и false/true → «Одна лампа»; true/true → «Обе лампы»; false/false → «Темно».",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst leftOn = true;\nconst rightOn = false;\nif (leftOn !== rightOn) {\n  console.log('Одна лампа');\n} else if (leftOn) {\n  console.log('Обе лампы');\n} else {\n  console.log('Темно');\n}\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Размер заказа без разрывов",
+            "body": "Нужно выбрать коробку для целого положительного числа деталей: по 1–8 деталей в малую коробку, по 9–16 в среднюю, по 17–24 в большую. Ноль и отрицательные числа дают «Пустой заказ», свыше 24 — «Разделить заказ». Сделай цепочку так, чтобы каждое число попадало ровно в один вариант.\n\n**Самопроверка:** 0 → «Пустой заказ», 8 → «Малая», 9 и 16 → «Средняя», 17 и 24 → «Большая», 25 → «Разделить заказ».",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst pieces = 8;\nif (pieces <= 0) console.log('Пустой заказ');\nelse if (pieces <= 8) console.log('Малая');\nelse if (pieces <= 16) console.log('Средняя');\nelse if (pieces <= 24) console.log('Большая');\nelse console.log('Разделить заказ');\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Комплектовщик медиатеки",
+          "body": "## Что сделать\n\nКонсольная программа выбирает способ выдачи камер для школьного события. Сохрани число запрошенных камер, запас и флаг «допустимы телефоны» в начале. Если запрос равен нулю или отрицательный, выдача отменена. Если камер хватает, выдай запрошенное число. Если не хватает, но телефоны допустимы, выдай весь запас и укажи, сколько нужно телефонов. В остальных случаях сообщи, сколько камер не хватает. Сделай так, чтобы программа печатала только одно решение.\n\n## Как проверить результат\n\nЗапрос 6, запас 4 и телефоны допустимы → «Камер: 4; телефонов: 2». С теми же числами без телефонов → «Не хватает камер: 2». Для запроса 4 → «Камер: 4». Для 0 → «Выдача отменена».",
+          "taskPath": "lesson-packs/web-06/28/project.md",
+          "projectPath": "lesson-packs/web-06/28/project-solutions.zip",
+          "solution": "**Файл `main.js`**\n\n```javascript\nconst requested = 6;\nconst available = 4;\nconst phonesAllowed = true;\nif (requested <= 0) {\n  console.log('Выдача отменена');\n} else if (requested <= available) {\n  console.log(`Камер: ${requested}`);\n} else if (phonesAllowed) {\n  console.log(`Камер: ${available}; телефонов: ${requested - available}`);\n} else {\n  console.log(`Не хватает камер: ${requested - available}`);\n}\n```\n",
+          "solutionLanguage": "plaintext"
+        }
+      ]
     },
     "web-development-lesson-29": {
       "tasks": {
@@ -190,7 +313,7 @@
           {
             "title": "02. Отсчёт перед эфиром",
             "body": "Циклом while напечатай 3, 2, 1, потом «Эфир» вне цикла.\n\n**Проверка:** 4 строки, нуля нет.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nlet count = 3; while (count > 0) { console.log(count); count--; } console.log(\"Эфир\");\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nlet count = 3;\nwhile (count > 0) {\n  console.log(count);\n  count--;\n}\nconsole.log('Эфир');\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
@@ -202,35 +325,76 @@
           {
             "title": "04. Монтаж по минутам",
             "body": "Первый фрагмент длится 2 минуты, второй 4, и так далее до пятого. Накопи общую длительность циклом.\n\n**Проверка:** 30 минут; для трёх фрагментов — 12.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst clips = 5; let total = 0; for (let i = 1; i <= clips; i++) total += i * 2; console.log(total);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst clips = 5;\nlet total = 0;\nfor (let i = 1; i <= clips; i++) total += i * 2;\nconsole.log(total);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "05. Заряд партиями",
             "body": "Начни с 40%. Каждая итерация добавляет 15 процентных пунктов, пока заряд меньше 85. После каждого шага выведи новый заряд.\n\n**Проверка:** 55, 70, 85. При стартовых 85 нет вывода.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nlet battery = 40; while (battery < 85) { battery += 15; console.log(battery); }\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nlet battery = 40;\nwhile (battery < 85) {\n  battery += 15;\n  console.log(battery);\n}\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "06. Выход без кратных трём",
             "body": "Перебери числа 1–9, но выведи только числа, не кратные трём.\n\n**Проверка:** 1, 2, 4, 5, 7, 8.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nfor (let i = 1; i <= 9; i++) { if (i % 3 !== 0) console.log(i); }\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nfor (let i = 1; i <= 9; i++) {\n  if (i % 3 !== 0) console.log(i);\n}\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "07. Сколько нужно коробок",
             "body": "В одну коробку помещается 6 листов. С помощью цикла прибавляй коробки, пока общая вместимость меньше 20.\n\n**Проверка:** 4 коробки; для 0 листов — 0 коробок.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst sheets = 20; let boxes = 0; while (boxes * 6 < sheets) boxes++; console.log(boxes);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst sheets = 20;\nlet boxes = 0;\nwhile (boxes * 6 < sheets) boxes++;\nconsole.log(boxes);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "08. Ряды кресел",
             "body": "Два вложенных цикла печатают номера мест: в каждом из двух рядов три места. Строка имеет вид «ряд-место».\n\n**Проверка:** От «1-1» до «2-3», всего шесть строк.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nfor (let row = 1; row <= 2; row++) { for (let seat = 1; seat <= 3; seat++) console.log(`${row}-${seat}`); }\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nfor (let row = 1; row <= 2; row++) {\n  for (let seat = 1; seat <= 3; seat++) console.log(`${row}-${seat}`);\n}\n```\n",
             "solutionLanguage": "plaintext"
           }
         ]
-      }
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/web-06/29/extras.md",
+        "solutionPath": "lesson-packs/web-06/29/extras-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Рамка настраиваемой длины",
+            "body": "Создай переменную `width` со значением 6. Циклом дополни строку до `width` символов, используя `+` на первом и последнем шаге и `−` на остальных. Печатай готовую строку только после цикла. Для ширины 1 выведи единственный «+», для ширины 0 — пустую строку.\n\n**Самопроверка:** 6 → «+−−−−+»; 2 → «++»; 1 → «+»; 0 → пустая строка.",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst width = 6;\nlet border = '';\nfor (let i = 0; i < width; i++) {\n  if (i === 0 || i === width - 1) border += '+';\n  else border += '−';\n}\nconsole.log(border);\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. День первого результата",
+            "body": "В копилке 0 жетонов, цель — 15. В первый день добавляют 2 жетона, во второй — 3, в третий — 4, и так далее. Циклом while определи день, когда жетонов впервые хотя бы столько, сколько нужно. Выведи также сумму в этот день. Если цель равна 0, цикл не должен выполняться.\n\n**Самопроверка:** Для цели 15 вывод «Дней: 5; собрано: 20»; для 14 — «Дней: 4; собрано: 14»; для 0 — «Дней: 0; собрано: 0».",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst goal = 15;\nlet total = 0;\nlet day = 0;\nwhile (total < goal) {\n  day += 1;\n  total += day + 1;\n}\nconsole.log(`Дней: ${day}; собрано: ${total}`);\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Кадры до первого совпадения",
+            "body": "Просматривай номера кадров от 10 до 30. Нужен первый номер, который делится одновременно на 3 и 4. Сохрани найденный номер и выходи из цикла с помощью `break`, чтобы не переписать его позже. Если подходящего номера нет, выведи «Кадра нет».\n\n**Самопроверка:** Диапазон 10–30 → 12 (не 24); 13–30 → 24; 13–20 → «Кадра нет».",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst start = 10;\nconst end = 30;\nlet found = 0;\nfor (let frame = start; frame <= end; frame++) {\n  if (frame % 3 === 0 && frame % 4 === 0) {\n    found = frame;\n    break;\n  }\n}\nif (found === 0) console.log('Кадра нет');\nelse console.log(found);\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Сколько раз прервалась серия",
+            "body": "Имитация проверки звука длится 12 секунд. Сигнал пропадает каждые 4 секунды; при пропуске сбрасывай длину текущей серии непрерывного сигнала. В остальных итерациях увеличивай текущую серию на единицу и запоминай самый длинный отрезок. В конце выведи число отключений и длину лучшей серии.\n\n**Самопроверка:** При 12 секундах «Отключений: 3; лучшая серия: 3». При 3 секундах «Отключений: 0; лучшая серия: 3». При нуле оба результата равны 0.",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst seconds = 12;\nlet interruptions = 0;\nlet streak = 0;\nlet longest = 0;\nfor (let second = 1; second <= seconds; second++) {\n  if (second % 4 === 0) {\n    interruptions += 1;\n    streak = 0;\n  } else {\n    streak += 1;\n    if (streak > longest) longest = streak;\n  }\n}\nconsole.log(`Отключений: ${interruptions}; лучшая серия: ${longest}`);\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Симулятор воды для теплицы",
+          "body": "## Что сделать\n\nУ школьной теплицы бак на 25 литров, изначально в нём 10. Утром каждый день полив тратит 4 литра. Вечером в дни, кратные 3, доливают 9 литров, но не больше вместимости бака. Сделай цикл на 6 дней. Если утром воды не хватает, выведи «День N: воды не хватило» и сразу заверши цикл: доливать воду в этот день нельзя. Иначе после вечернего долива (если он был) выведи остаток дня. Затем вне цикла выведи число успешно завершённых дней. Используй такие начальное значение и вместимость только как настройки, не жёстко в теле цикла.\n\n## Как проверить результат\n\nПри 10 литрах остаток за дни 1 и 2 — 6 и 2, день 3 останавливается, завершено 2 дня. При начале с 18 литров остатки по дням — 14, 10, 15, 11, 7 и 12, завершено 6 дней. При начале с 25 и лимите 25 проверка ограничения срабатывает, если доливать по 18 литров: день 3 заканчивается на 25, а не 31.",
+          "taskPath": "lesson-packs/web-06/29/project.md",
+          "projectPath": "lesson-packs/web-06/29/project-solutions.zip",
+          "solution": "**Файл `main.js`**\n\n```javascript\nconst initial = 10;\nconst capacity = 25;\nconst dailyUse = 4;\nconst delivery = 9;\nconst days = 6;\nlet remaining = initial;\nlet completed = 0;\nfor (let day = 1; day <= days; day++) {\n  if (remaining < dailyUse) {\n    console.log(`День ${day}: воды не хватило`);\n    break;\n  }\n  remaining -= dailyUse;\n  if (day % 3 === 0) {\n    remaining += delivery;\n    if (remaining > capacity) remaining = capacity;\n  }\n  completed += 1;\n  console.log(`День ${day}: ${remaining} л`);\n}\nconsole.log(`Завершено: ${completed}`);\n```\n",
+          "solutionLanguage": "plaintext"
+        }
+      ]
     },
     "web-development-lesson-30": {
       "tasks": {
@@ -242,53 +406,94 @@
           {
             "title": "01. Начало и конец маршрута",
             "body": "Создай массив «Вход», «Галерея», «Выход». Напечатай первый и последний элементы, последний найди через длину.\n\n**Проверка:** «Вход» и «Выход»; добавление «Кафе» меняет последний результат.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst stops = [\"Вход\", \"Галерея\", \"Выход\"]; console.log(stops[0], stops[stops.length - 1]);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst stops = ['Вход', 'Галерея', 'Выход'];\nconsole.log(stops[0], stops[stops.length - 1]);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "02. Подмена афиши",
             "body": "В массиве из трёх объявлений замени только второе и выведи весь массив.\n\n**Проверка:** Первый и последний элементы остались прежними, второй обновился.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst posts = [\"Открытие\", \"Танцы\", \"Финал\"]; posts[1] = \"Концерт\"; console.log(posts);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst posts = ['Открытие', 'Танцы', 'Финал'];\nposts[1] = 'Концерт';\nconsole.log(posts);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "03. Стопка заявок",
             "body": "Создай массив из «Фото» и «Карта». Добавь «Плакат» в конец через push, затем сними последний через pop. Выведи снятый элемент и остаток.\n\n**Проверка:** Снятый элемент «Плакат», осталось два начальных.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst requests = [\"Фото\", \"Карта\"]; requests.push(\"Плакат\"); const cancelled = requests.pop(); console.log(cancelled, requests);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst requests = ['Фото', 'Карта'];\nrequests.push('Плакат');\nconst cancelled = requests.pop();\nconsole.log(cancelled, requests);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "04. Номера на афише",
             "body": "С помощью цикла пронумеруй названия трёх фильмов с 1, не меняя сами значения массива.\n\n**Проверка:** «1. Тени», «2. Ветер», «3. Свет»; новые названия получают новые номера автоматически.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst films = [\"Тени\", \"Ветер\", \"Свет\"]; for (let i = 0; i < films.length; i++) console.log(`${i + 1}. ${films[i]}`);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst films = ['Тени', 'Ветер', 'Свет'];\nfor (let i = 0; i < films.length; i++) console.log(`${i + 1}. ${films[i]}`);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "05. Сколько минут займёт программа",
             "body": "Для массива длительностей 9, 12, 5 минут вычисли сумму циклом.\n\n**Проверка:** 26; если убрать 12, получится 14; пустой массив даёт 0.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst times = [9, 12, 5]; let total = 0; for (const time of times) total += time; console.log(total);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst times = [9, 12, 5];\nlet total = 0;\nfor (const time of times) total += time;\nconsole.log(total);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "06. Отбор фото",
             "body": "Собери новый массив из оценок не ниже 7. Исходные оценки: 4, 7, 9, 5. Не удаляй элементы из старого массива.\n\n**Проверка:** Новый массив [7, 9], исходная длина 4.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst scores = [4, 7, 9, 5]; const selected = []; for (const score of scores) { if (score >= 7) selected.push(score); } console.log(selected, scores.length);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst scores = [4, 7, 9, 5];\nconst selected = [];\nfor (const score of scores) {\n  if (score >= 7) selected.push(score);\n}\nconsole.log(selected, scores.length);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "07. Поиск кабеля",
             "body": "Узнай индекс слова «кабель» в массиве «ключ», «кабель», «блокнот». Если его нет, выведи «Не найдено».\n\n**Проверка:** Индекс 1; при поиске «мышь» появляется сообщение.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst things = [\"ключ\", \"кабель\", \"блокнот\"]; const wanted = \"кабель\"; const at = things.indexOf(wanted); if (at === -1) console.log(\"Не найдено\"); else console.log(at);\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst things = ['ключ', 'кабель', 'блокнот'];\nconst wanted = 'кабель';\nconst at = things.indexOf(wanted);\nif (at === -1) console.log('Не найдено');\nelse console.log(at);\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "08. Самый длинный выпуск",
             "body": "Найди максимальную длительность в массиве [12, 7, 20, 15] циклом, без сортировки. Для пустого массива выведи «Нет выпусков».\n\n**Проверка:** 20; для [−5, −2] получится −2; для [] — сообщение.",
-            "solution": "**Файл `main.js`**\n\n```javascript\nconst lengths = [12, 7, 20, 15]; if (lengths.length === 0) console.log(\"Нет выпусков\"); else { let longest = lengths[0]; for (const x of lengths) { if (x > longest) longest = x; } console.log(longest); }\n```\n",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst lengths = [12, 7, 20, 15];\nif (lengths.length === 0) console.log('Нет выпусков');\nelse {\n  let longest = lengths[0];\n  for (const x of lengths) {\n    if (x > longest) longest = x;\n  }\n  console.log(longest);\n}\n```\n",
             "solutionLanguage": "plaintext"
           }
         ]
-      }
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/web-06/30/extras.md",
+        "solutionPath": "lesson-packs/web-06/30/extras-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Дежурный уходит в конец очереди",
+            "body": "Массив дежурных: «Лина», «Миша», «Эля». Переставь первого дежурного в конец. Используй `shift()` (забирает и возвращает первый элемент) и `push()` (добавляет в конец). Если массив пуст, не добавляй ничего. Выведи `join(\" → \")` или «Нет дежурных».\n\n**Самопроверка:** При трёх именах → «Миша → Эля → Лина»; при одном → то же имя; при пустом массиве → «Нет дежурных».",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst duty = ['Лина', 'Миша', 'Эля'];\nif (duty.length === 0) {\n  console.log('Нет дежурных');\n} else {\n  const previous = duty.shift();\n  duty.push(previous);\n  console.log(duty.join(' → '));\n}\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Билеты без повторных сканов",
+            "body": "Сканер записал коды [41, 52, 41, 63, 52, 11]. Собери новый массив уникальных кодов в порядке первого появления. Пройди исходный массив циклом; перед добавлением проверь `includes(код)` на новом массиве. Выведи оба списка, чтобы убедиться, что исходные данные не изменились.\n\n**Самопроверка:** Две строки: «Исходные: 41, 52, 41, 63, 52, 11» и «Уникальные: 41, 52, 63, 11». Пустой массив даёт пустые списки.",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst scans = [41, 52, 41, 63, 52, 11];\nconst unique = [];\nfor (let i = 0; i < scans.length; i++) {\n  if (!unique.includes(scans[i])) unique.push(scans[i]);\n}\nconsole.log('Исходные: ' + scans.join(', '));\nconsole.log('Уникальные: ' + unique.join(', '));\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Лестница показаний",
+            "body": "В массиве показания датчика: [5, 5, 8, 2, 4]. Собери новый массив изменений между соседями: «следующее минус предыдущее». Начни проход с индекса 1, чтобы у каждого значения было предыдущее. Выведи изменения через пробел или «Нет пар».\n\n**Самопроверка:** [5, 5, 8, 2, 4] → «0 3 -6 2»; [5, 2] → «-3»; [5] или [] → «Нет пар».",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst readings = [5, 5, 8, 2, 4];\nconst deltas = [];\nfor (let i = 1; i < readings.length; i++) {\n  deltas.push(readings[i] - readings[i - 1]);\n}\nif (deltas.length === 0) console.log('Нет пар');\nelse console.log(deltas.join(' '));\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Зеркальные титры без порчи исходника",
+            "body": "Для трёх строк «Съёмка», «Монтаж», «Цвет» сделай копию с помощью `slice()`, разверни копию методом `reverse()`. Выведи исходный список и перевёрнутый. По очереди замени исходный массив на одно значение и на пустой массив: решение не должно обращаться к несуществующим индексам.\n\n**Самопроверка:** Первый список — «Съёмка · Монтаж · Цвет», второй — «Цвет · Монтаж · Съёмка». Для пустого массива остаются подписи без значений.",
+            "solution": "**Файл `main.js`**\n\n```javascript\nconst credits = ['Съёмка', 'Монтаж', 'Цвет'];\nconst backward = credits.slice();\nbackward.reverse();\nconsole.log('Порядок: ' + credits.join(' · '));\nconsole.log('Назад: ' + backward.join(' · '));\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Подбор программы для короткого показа",
+          "body": "## Что сделать\n\nУ школьного кинозала принцип отбора: иди по списку по порядку, бери сеансы, которые целиком помещаются в оставшееся время. Пропущенный сеанс не должен обрывать дальнейший поиск. Используй два массива одинаковой длины: названия «Дождь», «Ночной автобус», «Ключ», «Линия» и длительности [7, 15, 6, 4]. Выведи отдельно принятые и пропущенные названия, а затем остаток времени. Для пустого списка в обеих строках напиши «нет». Не меняй исходные массивы.\n\n## Как проверить результат\n\nПри лимите 17 минут приняты «Дождь, Ключ, Линия», пропущен «Ночной автобус», остаток 0. При лимите 5 принят «Линия», остаток 1. При лимите 0 принятых нет, перечислены все пропущенные.",
+          "taskPath": "lesson-packs/web-06/30/project.md",
+          "projectPath": "lesson-packs/web-06/30/project-solutions.zip",
+          "solution": "**Файл `main.js`**\n\n```javascript\nconst names = ['Дождь', 'Ночной автобус', 'Ключ', 'Линия'];\nconst durations = [7, 15, 6, 4];\nconst limit = 17;\nconst chosen = [];\nconst skipped = [];\nlet timeLeft = limit;\nfor (let i = 0; i < names.length; i++) {\n  if (durations[i] <= timeLeft) {\n    chosen.push(names[i]);\n    timeLeft -= durations[i];\n  } else {\n    skipped.push(names[i]);\n  }\n}\nconsole.log('В программе: ' + (chosen.length > 0 ? chosen.join(', ') : 'нет'));\nconsole.log('Не поместились: ' + (skipped.length > 0 ? skipped.join(', ') : 'нет'));\nconsole.log(`Остаток: ${timeLeft} мин`);\n```\n",
+          "solutionLanguage": "plaintext"
+        }
+      ]
     }
   }
 }
