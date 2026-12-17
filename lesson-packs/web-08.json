@@ -1,0 +1,294 @@
+{
+  "lessons": {
+    "web-development-lesson-36": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-08/36/tasks.md",
+        "solutionPath": "lesson-packs/web-08/36/tasks-solutions.zip",
+        "intro": "Итоговая практика на примере сайта вымышленной учебной студии. Не публикуй сайт и не собирай настоящие данные.",
+        "exercises": [
+          {
+            "title": "01. Объявления для открытой студии",
+            "body": "Выдели потребность посетителя сайта учебной студии. Выбери три функции, без которых он не решит задачу.\n\n**Проверка:** Другой человек по критериям понимает, что считать работающей версией.",
+            "solution": "# Объявления для открытой студии\n\nПосетитель хочет найти ближайшую мастерскую. Нужно: прочитать список, отфильтровать по теме, увидеть время и место. Готово, если по слову «звук» видна одна запись «Запись подкаста» с временем 17:00, а при сбросе снова видны все три. Регистрация и платежи не входят.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Каркас стартового экрана",
+            "body": "Сверстай главную сайта студии: название, пояснение, навигацию и карточки трёх мастерских. Пока без фильтра.\n\n**Проверка:** На странице один h1, три карточки и рабочая ссылка на список.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Каркас стартового экрана</title></head><body><header><h1>Открытая студия</h1><p>Бесплатные учебные мастерские</p><nav><a href=\"#events\">Мастерские</a></nav></header><main id=\"events\"><h2>Ближайшие занятия</h2><article><h3>Запись подкаста</h3><p>17:00 · студия 2</p></article><article><h3>Плакат в Figma</h3><p>18:00 · зал А</p></article><article><h3>Первая веб-страница</h3><p>19:00 · зал Б</p></article></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Отдели данные от разметки",
+            "body": "Запиши три занятия в массив объектов. Для каждого храни отдельные поля названия, времени и места. Выведи список из массива, не дублируя его в HTML.\n\n**Проверка:** Изменение места во втором объекте изменяет вторую строку после обновления.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Отдели данные от разметки</title></head><body><h1>Мастерские</h1><ul id=\"out\"></ul><script>const items=[{title:\"Запись подкаста\",time:\"17:00\",place:\"студия 2\"},{title:\"Плакат в Figma\",time:\"18:00\",place:\"зал А\"},{title:\"Первая веб-страница\",time:\"19:00\",place:\"зал Б\"}];const out=document.querySelector(\"#out\");for(const a of items){const li=document.createElement(\"li\");li.textContent=a.title+\" · \"+a.time+\" · \"+a.place;out.append(li)}</script></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Фильтр по теме",
+            "body": "Добавь строку поиска для короткого списка занятий. Игнорируй начальные пробелы и регистр. Если ничего нет, покажи понятное сообщение.\n\n**Проверка:** Запрос «  ЗвУк» оставляет подкаст; запрос «танцы» показывает отсутствие результатов.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Фильтр по теме</title></head><body><h1>Мастерские</h1><label>Тема <input id=\"q\"></label><ul id=\"out\"></ul><p id=\"status\" role=\"status\"></p><script>const db=[[\"звук\",\"Запись подкаста\"],[\"дизайн\",\"Плакат в Figma\"],[\"веб\",\"Первая веб-страница\"]];const input=document.querySelector(\"#q\"),out=document.querySelector(\"#out\"),status=document.querySelector(\"#status\");function render(){const q=input.value.trim().toLowerCase();const found=db.filter(x=>x[0].includes(q));out.replaceChildren();for(const x of found){const li=document.createElement(\"li\");li.textContent=x[1];out.append(li)}status.textContent=found.length?\"Найдено: \"+found.length:\"Совпадений нет\"}input.addEventListener(\"input\",render);render();</script></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Сетка без горизонтальной прокрутки",
+            "body": "Расположи три карточки в адаптивной сетке. Сделай длинный заголовок, который не раздвигает экран.\n\n**Проверка:** При 320 px одна колонка без горизонтальной прокрутки, при 900 px карточки помещаются в ряд.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Сетка без горизонтальной прокрутки</title><style>main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem}article{padding:1rem;background:#e8f0fa;overflow-wrap:anywhere}</style></head><body><h1>Расписание</h1><main><article>Подкаст для начинающих</article><article>Мастерская бумажных механизмов</article><article>Создание веб-страницы</article></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Пустой результат и сброс",
+            "body": "Сделай кнопку сброса рядом с фильтром. После сброса возвращай список и фокус в поисковое поле.\n\n**Проверка:** После несуществующего запроса сброс показывает обе записи, курсор в input.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Пустой результат и сброс</title></head><body><h1>Темы</h1><label>Поиск <input id=\"q\"></label> <button type=\"button\" id=\"reset\">Сбросить</button><ul id=\"out\"></ul><p id=\"state\" role=\"status\"></p><script>const q=document.querySelector(\"#q\"),out=document.querySelector(\"#out\"),state=document.querySelector(\"#state\");const list=[\"Дизайн\",\"Звук\"];function render(){const found=list.filter(s=>s.toLowerCase().includes(q.value.trim().toLowerCase()));out.replaceChildren();for(const s of found){const li=document.createElement(\"li\");li.textContent=s;out.append(li)}state.textContent=found.length?\"Найдено: \"+found.length:\"Ничего не найдено\"}q.addEventListener(\"input\",render);document.querySelector(\"#reset\").addEventListener(\"click\",()=>{q.value=\"\";render();q.focus()});render();</script></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Проверка перед передачей",
+            "body": "Прогони три сценария фильтра вручную. Запиши исходные данные, ожидаемое и наблюдаемое поведение; не ставь «прошло», если не запускала или не запускал.\n\n**Проверка:** Есть три сценария с конкретным результатом, включая пустой запрос и запрос без совпадений.",
+            "solution": "# Проверка перед передачей\n\nПример ожидаемых результатов: пустая строка → 3 карточки; «ЗВУК» → только «Запись подкаста»; «танцы» → 0 карточек и «Совпадений нет». Добавь колонку «Наблюдалось» после собственного прогона.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Папка на передачу",
+            "body": "Подготовь только то, что нужно для локального запуска сайта. Напиши инструкцию для проверяющего и укажи одно ограничение.\n\n**Проверка:** Другой человек распаковывает и открывает указанный файл без установки и поиска ресурсов.",
+            "solution": "# Папка на передачу\n\nСостав: `index.html`, `styles.css`, `app.js`, `README.md`. Инструкция: распаковать целиком, открыть `index.html` в браузере, ввести «звук», нажать сброс. Ограничение: данные примерные и не сохраняются после правки исходника без перезагрузки.\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-37": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-08/37/tasks.md",
+        "solutionPath": "lesson-packs/web-08/37/tasks-solutions.zip",
+        "intro": "Практика защиты: подготовь проверяемую демонстрацию локального сайта и материалы для передачи.",
+        "exercises": [
+          {
+            "title": "01. Объясни задачу за полминуты",
+            "body": "Подготовь вступление к защите сайта мастерских: для кого он и какую конкретную задачу решает.\n\n**Проверка:** Есть целевая аудитория, действие и результат; нет перечня технологий вместо цели.",
+            "solution": "# Объясни задачу за полминуты\n\nУченику нужно выбрать мастерскую. Поиск по теме оставляет подходящие занятия, а карточка показывает время и зал. За минуту я покажу поиск и сброс.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Маршрут демонстрации",
+            "body": "Подготовь демонстрацию из четырёх шагов: исходное состояние, удачный поиск, нулевой результат, возврат к началу.\n\n**Проверка:** По каждому шагу заранее ясно, что должно измениться на экране.",
+            "solution": "# Маршрут демонстрации\n\n1. Открыть список → 3 карточки. 2. Ввести «звук» → 1 карточка. 3. Ввести «танцы» → «Совпадений нет». 4. Сбросить → 3 карточки и фокус в поле.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Свяжи решение с требованием",
+            "body": "Выбери одно требование проекта и найди конкретное место в исходнике, которое его выполняет. Рядом запиши проверку.\n\n**Проверка:** Ссылка ведёт к функции или правилу, а проверка описывает действия пользователя.",
+            "solution": "# Свяжи решение с требованием\n\nТребование: фильтр игнорирует пробелы и регистр. Реализация: `render()`, выражение `input.value.trim().toLowerCase()`. Проверка: запрос `  ЗвУк` возвращает одну мастерскую.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Разбор замечания коллеги",
+            "body": "Коллега пишет: «При пустом результате непонятно, работает ли фильтр». Составь исправление и способ повторной проверки.\n\n**Проверка:** Предложение не изменяет поиск, а только делает состояние понятным.",
+            "solution": "# Разбор замечания коллеги\n\nИсправление: выводить «Совпадений нет», когда фильтр возвращает пустой массив. Повторный тест: «танцы» → сообщение видно; затем очистить запрос → сообщение исчезает.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Репетиция с клавиатуры",
+            "body": "Запиши маршрут просмотра без мыши: перейти к фильтру, ввести запрос, сбросить его. Отметь, где важен заметный фокус.\n\n**Проверка:** Есть последовательность клавиш и проверяемые состояния.",
+            "solution": "# Репетиция с клавиатуры\n\nTab → фокус поля, ввести «звук» → одна карточка, Tab → кнопка сброса, Enter → исходный список; фокус возвращается к полю. У каждого интерактивного элемента видна рамка.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Ответ на неудобный вопрос",
+            "body": "Напиши ответ на вопрос: «Зачем не сохраняете поисковый запрос после закрытия страницы?» Предложи развитие без обещания готовой функции.\n\n**Проверка:** Ответ честно различает текущие возможности и будущие.",
+            "solution": "# Ответ на неудобный вопрос\n\nСейчас фильтр предназначен для одного просмотра. После открытия показывается полный список. Сохранение запроса можно отдельно добавить и протестировать; этой функции сейчас нет.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Результат не на словах",
+            "body": "Подготовь подписи к двум собственным скриншотам: состояние до фильтра и после фильтра. Не используй нарисованные или чужие экраны.\n\n**Проверка:** Из каждой подписи понятно, что вводили и что увидели.",
+            "solution": "# Результат не на словах\n\nПодпись 1: «До фильтра: на экране три мастерские, поле пустое». Подпись 2: «Запрос „звук“: отображается только „Запись подкаста“». Приложи реальные скриншоты после собственной проверки.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Передача после защиты",
+            "body": "Оставь следующему ученику карточку передачи: что работает, где исходник, как проверить, что делать дальше.\n\n**Проверка:** По карточке можно открыть проект и повторить один сценарий без устных подсказок.",
+            "solution": "# Передача после защиты\n\nРаботает: список, фильтр, сброс. Запуск: открыть `index.html` из распакованной папки. Проверка: «звук» → 1 карточка. Следующая задача: добавить фильтр по времени. Сохранение и публикация в сеть не делались.\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-38": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-08/38/tasks.md",
+        "solutionPath": "lesson-packs/web-08/38/tasks-solutions.zip",
+        "intro": "Внеконкурсная практика интерфейса в 8-bit эстетике. Никаких соревнований, регистрации или публикации.",
+        "exercises": [
+          {
+            "title": "01. Палитра пиксельной панели",
+            "body": "Сделай панель открытой студии в эстетике 8-bit: четыре цвета, прямые углы, текст не из изображения.\n\n**Проверка:** Текст выделяется на фоне, стиль меняется через CSS-переменные.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Палитра пиксельной панели</title><style>:root{--ink:#17274b;--sky:#d7e8ff;--light:#fff1b7}body{font:1rem monospace;color:var(--ink);background:var(--sky);padding:1rem}button:focus-visible,a:focus-visible{outline:3px solid #17274b;outline-offset:3px}main{padding:1rem;background:var(--light);border:4px solid var(--ink);box-shadow:4px 4px #627ea8}</style></head><body><main><h1>Студия 08</h1><p>Двери открыты</p></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Пиксельный значок",
+            "body": "Собери квадратный значок из сетки 3×3. Значок декоративный; оставь его текстовое название рядом.\n\n**Проверка:** Смысл понятен без значка; пять заполненных блоков образуют крест.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Пиксельный значок</title><style>:root{--ink:#17274b;--sky:#d7e8ff;--light:#fff1b7}body{font:1rem monospace;color:var(--ink);background:var(--sky);padding:1rem}button:focus-visible,a:focus-visible{outline:3px solid #17274b;outline-offset:3px}.icon{display:grid;grid-template-columns:repeat(3,12px);grid-auto-rows:12px}.icon i:nth-child(2n){background:#17274b}.icon i:nth-child(5){background:#17274b}</style></head><body><h1>Точка встречи</h1><div aria-hidden=\"true\" class=\"icon\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Кнопка, видимая с клавиатуры",
+            "body": "Сделай две кнопки в ретро-стиле. Добавь отчётливую рамку фокуса, не скрывай её.\n\n**Проверка:** Tab переводит фокус с одной кнопки на другую, рамка видна на обеих.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Кнопка, видимая с клавиатуры</title><style>:root{--ink:#17274b;--sky:#d7e8ff;--light:#fff1b7}body{font:1rem monospace;color:var(--ink);background:var(--sky);padding:1rem}button:focus-visible,a:focus-visible{outline:3px solid #17274b;outline-offset:3px}button{border:3px solid #17274b;background:#fff1b7;padding:.5rem}</style></head><body><h1>Панель выставки</h1><button type=\"button\">Зал 1</button> <button type=\"button\">Зал 2</button></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Два состояния без цвета",
+            "body": "Добавь кнопку, которая показывает состояние «Звук выключен» или «Звук включён». Никакой звук воспроизводить не нужно.\n\n**Проверка:** Клавиши Enter или Space меняют и подпись, и aria-pressed.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Два состояния без цвета</title><style>:root{--ink:#17274b;--sky:#d7e8ff;--light:#fff1b7}body{font:1rem monospace;color:var(--ink);background:var(--sky);padding:1rem}button:focus-visible,a:focus-visible{outline:3px solid #17274b;outline-offset:3px}</style></head><body><h1>Макет панели звука</h1><button id=\"s\" aria-pressed=\"false\" type=\"button\">Звук выключен</button><script>const b=document.querySelector(\"#s\");b.addEventListener(\"click\",()=>{const on=b.getAttribute(\"aria-pressed\")!==\"true\";b.setAttribute(\"aria-pressed\",String(on));b.textContent=on?\"Звук включён\":\"Звук выключен\"});</script></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Шкала заряда без мигания",
+            "body": "Покажи условный заряд 60% через progress и явную подпись рядом. Не анимируй шкалу.\n\n**Проверка:** Даже при отключённых стилях числовое значение остаётся видимым.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Шкала заряда без мигания</title><style>:root{--ink:#17274b;--sky:#d7e8ff;--light:#fff1b7}body{font:1rem monospace;color:var(--ink);background:var(--sky);padding:1rem}button:focus-visible,a:focus-visible{outline:3px solid #17274b;outline-offset:3px}</style></head><body><h1>Ретро-панель</h1><label for=\"p\">Доступное питание: 60%</label> <progress id=\"p\" max=\"100\" value=\"60\">60%</progress></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Мягкий переход",
+            "body": "Добавь небольшой одноразовый переход при открытии страницы. Уважай настройку уменьшенного движения.\n\n**Проверка:** Нет циклического мигания, в reduced motion анимация отсутствует.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Мягкий переход</title><style>:root{--ink:#17274b;--sky:#d7e8ff;--light:#fff1b7}body{font:1rem monospace;color:var(--ink);background:var(--sky);padding:1rem}button:focus-visible,a:focus-visible{outline:3px solid #17274b;outline-offset:3px}@keyframes arrive{from{transform:translateY(4px)}to{transform:none}}main{animation:arrive .2s ease-out}@media(prefers-reduced-motion:reduce){main{animation:none}}</style></head><body><main><h1>Станция 08</h1><p>Маршрут готов.</p></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Переключатели с понятным результатом",
+            "body": "Сделай две кнопки переключения условного вида: схема и список. Сообщай новый вид текстом.\n\n**Проверка:** Любая кнопка работает мышью и клавиатурой; в области статуса меняется название.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Переключатели с понятным результатом</title><style>:root{--ink:#17274b;--sky:#d7e8ff;--light:#fff1b7}body{font:1rem monospace;color:var(--ink);background:var(--sky);padding:1rem}button:focus-visible,a:focus-visible{outline:3px solid #17274b;outline-offset:3px}</style></head><body><h1>Ретро-каталог</h1><button type=\"button\" data-mode=\"Схема\">Схема</button> <button type=\"button\" data-mode=\"Список\">Список</button><p id=\"view\" role=\"status\">Вид: Список</p><script>const status=document.querySelector(\"#view\");for(const b of document.querySelectorAll(\"button[data-mode]\"))b.addEventListener(\"click\",()=>{status.textContent=\"Вид: \"+b.dataset.mode});</script></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Ретро на узком экране",
+            "body": "Покажи три ретро-плитки и длинный заголовок. Сделай сетку, которая складывается на узком экране.\n\n**Проверка:** При 320 px все подписи читаются и нет горизонтальной прокрутки.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Ретро на узком экране</title><style>:root{--ink:#17274b;--sky:#d7e8ff;--light:#fff1b7}body{font:1rem monospace;color:var(--ink);background:var(--sky);padding:1rem}button:focus-visible,a:focus-visible{outline:3px solid #17274b;outline-offset:3px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem}main div{border:4px solid var(--ink);background:var(--light);padding:.75rem}h1{overflow-wrap:anywhere}</style></head><body><h1>Пиксельная экспозиция городской студии</h1><main><div>Галерея</div><div>Карта</div><div>Расписание</div></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-74": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-08/74/tasks.md",
+        "solutionPath": "lesson-packs/web-08/74/tasks-solutions.zip",
+        "intro": "Восстанови, проверь и передай статический сайт как отдельную локальную папку.",
+        "exercises": [
+          {
+            "title": "01. Восстанови стартовую страницу",
+            "body": "У тебя остались карточка и текст, но нет шапки документа. Восстанови UTF-8, русский язык, заголовок вкладки и заголовок страницы.\n\n**Проверка:** Обычный браузер показывает кириллицу; имя вкладки отличается от текста h1.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Восстанови стартовую страницу</title></head><body><h1>Открытая студия сегодня</h1><p>Мастерская откроется в 17:00.</p></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Верни потерянный стиль",
+            "body": "Свяжи index.html и локальный файл стилей из папки assets, исправив ошибку в относительном пути.\n\n**Проверка:** После переноса корневой папки панель остаётся голубой без интернета.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Верни потерянный стиль</title><link rel=\"stylesheet\" href=\"assets/site.css\"></head><body><main class=\"panel\"><h1>Студия</h1><p>Версия для передачи.</p></main></body></html>\n```\n\n**Файл `assets/site.css`**\n\n```css\n.panel{background:#e8f0fb;padding:1rem}\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Восстанови обратную ссылку",
+            "body": "На главной должна открываться страница в папке pages. Исправь возврат на главную из этой подпапки.\n\n**Проверка:** Можно пройти туда и обратно после перемещения всего каталога.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Восстанови обратную ссылку</title></head><body><h1>Афиша</h1><a href=\"pages/hall.html\">Посмотреть зал</a></body></html>\n```\n\n**Файл `pages/hall.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Зал</title></head><body><h1>Зал</h1><a href=\"../index.html\">Назад к афише</a></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Проверка без сети",
+            "body": "Распакуй рабочий набор в новую папку. Выключи интернет, открой стартовую страницу и пройди по важным ссылкам.\n\n**Проверка:** Записаны название файла, два проверяемых действия и результат собственного прогона.",
+            "solution": "# Проверка без сети\n\nСтарт `index.html`. Шаг 1: «Посмотреть зал» → страница `pages/hall.html`. Шаг 2: «Назад к афише» → `index.html`. Введи «получилось / не получилось» после проверки; это не предположение.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Состав поставки",
+            "body": "Разбери вымышленную папку: index.html, pages/hall.html, styles.css, README.md, draft.txt, личный скриншот. Что отдашь на проверку?\n\n**Проверка:** Сохранились рабочие зависимости, не включены личные и временные файлы.",
+            "solution": "# Состав поставки\n\nОтдать: index.html, pages/hall.html, styles.css, README.md. Черновик и личный скриншот не копировать. Перед передачей открыть копию и проверить ссылки.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Проверка с телефона",
+            "body": "Выбери узкую ширину 320 px и проверь чтение, переходы и отсутствие горизонтальной прокрутки.\n\n**Проверка:** Есть три наблюдения по разным свойствам, а не только «работает».",
+            "solution": "# Проверка с телефона\n\nШаблон: 320 px; заголовок переносится / нет; ссылки доступны / нет; горизонтальная прокрутка отсутствует / есть. Для найденного дефекта укажи страницу и действие, которое его показывает.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Один конкретный вывод",
+            "body": "Заполни короткую ретроспективу: чему научилась или научился, где было трудно, что в следующий раз сделаешь иначе. Опирайся на один дефект или тест.\n\n**Проверка:** Пример привязан к действию и наблюдаемому результату.",
+            "solution": "# Один конкретный вывод\n\nНаучился проверять относительные пути. После переноса папки обратная ссылка открывала отсутствующий файл. В следующий раз проверю распакованную копию до передачи.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Инструкция без устных подсказок",
+            "body": "Напиши README на четыре пункта: стартовый файл, проверка, ограничения, что изменить дальше.\n\n**Проверка:** Один человек по инструкции может пройти сценарий без дополнительных объяснений.",
+            "solution": "# Инструкция без устных подсказок\n\n1. Распакуйте архив целиком. 2. Откройте index.html; перейдите «Посмотреть зал», затем «Назад к афише». 3. Информация вымышленная, доступа к сети не требуется. 4. Чтобы добавить зал, создайте новую страницу в pages и добавьте ссылку на главной.\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-40": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-08/40/tasks.md",
+        "solutionPath": "lesson-packs/web-08/40/tasks-solutions.zip",
+        "intro": "Работа по ролям на вымышленной школьной выставке. Совместимость проверяй локально, без аккаунтов и публикации.",
+        "exercises": [
+          {
+            "title": "01. Роли для веб-афиши",
+            "body": "Для сайта школьной выставки раздай роли: автор данных, верстальщик, автор логики и проверяющий. Определи, кто принимает спор об интерфейсе.\n\n**Проверка:** У каждого указан самостоятельный результат и вход от коллеги.",
+            "solution": "# Роли для веб-афиши\n\nАвтор данных отдаёт таблицу трёх событий. Верстальщик отдаёт index.html и CSS. Автор логики реализует фильтр. Проверяющий ведёт сценарии и принимает интеграцию. Если контракт не подходит, участники изменяют его совместно до сборки.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Согласуй поля карточки",
+            "body": "Опиши контракт одной записи между данными и интерфейсом. Приведи валидный пример и пример с отсутствующим временем.\n\n**Проверка:** Имена и типы полей точные; поведение при пропуске определено.",
+            "solution": "# Согласуй поля карточки\n\n`id`, `title`, `time`, `room` — непустые строки. Пример: `{\"id\":\"paper\",\"title\":\"Бумажные механизмы\",\"time\":\"17:00\",\"room\":\"Зал 2\"}`. Запись без `time` не публикуется в списке; проверяющий фиксирует её как ошибку данных.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Собери основу без данных",
+            "body": "Сверстай основу афиши для коллеги: контейнер списка `events`, поле поиска с label и сообщение `status`.\n\n**Проверка:** Во всём документе каждый id встречается ровно один раз; у поля есть доступная подпись.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Собери основу без данных</title></head><body><h1>Афиша выставки</h1><label for=\"query\">Поиск по названию</label> <input id=\"query\"><ul id=\"events\"><li>Пример карточки</li></ul><p id=\"status\" role=\"status\">Показан пример</p></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Отдай модуль отображения",
+            "body": "Согласуй с верстальщиком ID `events`. Напиши отображение двух записей; выводи названия через textContent.\n\n**Проверка:** Два объекта дают две строки; изменение данных не требует менять HTML списка.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Отдай модуль отображения</title></head><body><h1>Список залов</h1><ul id=\"events\"></ul><script>const data=[{title:\"Кружок света\",room:\"Зал 1\"},{title:\"Плакат\",room:\"Зал 2\"}];const container=document.querySelector(\"#events\");for(const item of data){const li=document.createElement(\"li\");li.textContent=item.title+\" · \"+item.room;container.append(li)}</script></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Проверяющий без исходника",
+            "body": "Опиши три теста общего сайта: поиск, пустой результат и управление клавиатурой. Не меняй реализацию.\n\n**Проверка:** Коллега может повторить тесты по шагам и сравнить ожидаемые результаты.",
+            "solution": "# Проверяющий без исходника\n\nВвести «плакат» → одна запись; ввести «неизвестно» → пустой список и сообщение; Tab → заметный фокус, поле принимает ввод. Прохождение отметь только после выполнения.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Передай дефект с примером",
+            "body": "На мобильном шириной 320 px поле поиска вылезло за рамку. Составь сообщение команде с ожидаемым и фактическим результатом.\n\n**Проверка:** Описаны страница, ширина, действие и видимый дефект без догадок о причине.",
+            "solution": "# Передай дефект с примером\n\nСтартовая страница, 320 px. Открыть, ввести «плакат». Ожидаю: поле целиком в колонке. Факт по условию: правый край поля за пределами панели. Приложи свой скриншот при реальном повторении.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Интеграция ролей",
+            "body": "Собери HTML, стили, набор данных и фильтр в одну папку. Проверь совместимость имён DOM и полей данных.\n\n**Проверка:** Открытие index.html офлайн даёт две записи; «плакат» — одну; «танцы» — ни одной и понятное сообщение.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Интеграция ролей</title><link rel=\"stylesheet\" href=\"styles.css\"></head><body><h1>Школьная выставка</h1><label for=\"query\">Поиск по названию</label> <input id=\"query\"><ul id=\"events\"></ul><p id=\"status\" role=\"status\"></p><script src=\"data.js\"></script><script src=\"app.js\"></script></body></html>\n```\n\n**Файл `data.js`**\n\n```javascript\nconst eventsData=[{id:\"poster\",title:\"Плакат\",time:\"17:00\",room:\"Зал 2\"},{id:\"light\",title:\"Кружок света\",time:\"18:00\",room:\"Зал 1\"}];\n```\n\n**Файл `app.js`**\n\n```javascript\nconst q=document.querySelector(\"#query\"), events=document.querySelector(\"#events\"), statusEl=document.querySelector(\"#status\");function show(){const value=q.value.trim().toLowerCase();const result=eventsData.filter(e=>e.title.toLowerCase().includes(value));events.replaceChildren();for(const e of result){const li=document.createElement(\"li\");li.textContent=e.title+\" · \"+e.time+\" · \"+e.room;events.append(li)}statusEl.textContent=result.length?\"Найдено: \"+result.length:\"Совпадений нет\"}q.addEventListener(\"input\",show);show();\n```\n\n**Файл `styles.css`**\n\n```css\nbody{padding:1rem;font:1rem system-ui}input{max-width:100%;box-sizing:border-box}input:focus-visible{outline:3px solid #234f90}\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Общая приёмка",
+            "body": "Напиши короткий отчёт от команды: принятые проверки, кто отвечал за какую часть, один нерешённый вопрос на следующую встречу.\n\n**Проверка:** Имена ролей и проверяемые результаты совпадают с контрактом; нет выдачи ожидаемого за выполненное.",
+            "solution": "# Общая приёмка\n\nФорма: данные — автор данных; структура — верстальщик; поиск — автор логики; тесты — проверяющий. Для каждого сценария запиши фактическое «прошёл / нет». Открытый вопрос: добавлять ли фильтр по времени в следующей версии?\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    }
+  }
+}
