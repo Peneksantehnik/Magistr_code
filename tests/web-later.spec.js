@@ -8,7 +8,7 @@ const dir = 'public-content/lesson-packs'
 const blocks = readdirSync(dir).filter(name=>/^web-0[2-8]\.json$/.test(name))
 const fixtures=Object.fromEntries(blocks.flatMap(name=>Object.entries(JSON.parse(readFileSync(join(dir,name),'utf8')).lessons)))
 const config=JSON.parse(readFileSync('src/sheet-config.json','utf8'))
-for(const [id,{tasks}] of Object.entries(fixtures)){
+for(const [id,{tasks,extra,projects}] of Object.entries(fixtures)){
   test(`${id} renders all cards and has working downloads and local HTML`, async({page})=>{
     const n=id.split('-').at(-1)
     const csv=['Курс,Урок,Раздел,Название,Ссылка на материал,Ссылка на решение,Данные ресурса',
@@ -16,7 +16,7 @@ for(const [id,{tasks}] of Object.entries(fixtures)){
     await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:csv}))
     await page.goto('./#/course/web-development/lesson/'+id)
     const group=page.locator('[data-lesson-disclosure="group-tasks"]')
-    await expect(page.locator('.practice-group > summary')).toHaveText(['Задания'])
+    await expect(page.locator('.practice-group > summary')).toHaveText(extra?['Задания','Доп. задания','Проекты']:['Задания'])
     await group.locator(':scope > summary').click()
     const cards=group.locator('[data-lesson-disclosure^=card-tasks-]')
     await expect(cards).toHaveCount(tasks.exercises.length)
@@ -24,7 +24,13 @@ for(const [id,{tasks}] of Object.entries(fixtures)){
     await cards.first().locator(':scope > summary').click()
     await expect(cards.first().getByText('Проверка:',{exact:true})).toBeVisible()
     await cards.first().locator('.practice-answer summary').click()
-    await expect(cards.first().locator('.practice-answer .markdown')).toBeVisible()
+    const answer=cards.first().locator('.practice-answer .markdown')
+    await expect(answer).toBeVisible()
+    const htmlInAnswer=answer.locator('pre code.language-html').first()
+    if(await htmlInAnswer.count()){
+      expect((await htmlInAnswer.textContent()).trim().split('\n').length).toBeGreaterThan(5)
+      expect(await htmlInAnswer.evaluate(el=>getComputedStyle(el.parentElement).whiteSpace)).toBe('pre')
+    }
     await expect(group.locator('.sheet-list')).toHaveCount(0)
     for(const [label,suffix] of [['Скачать все задания','.md'],['Скачать решения','.zip']]){
       const href=await group.getByRole('link',{name:label,exact:true}).getAttribute('href')
@@ -32,6 +38,28 @@ for(const [id,{tasks}] of Object.entries(fixtures)){
       expect(resource.ok()).toBe(true)
       if(suffix==='.md')expect(await resource.text()).toContain('## Практические задания')
       else expect((await resource.body()).subarray(0,2).toString()).toBe('PK')
+    }
+    for(const [section,rows,labels] of [
+      ['extra',extra?.exercises,['Скачать все задания','Скачать решения']],
+      ['projects',projects,['Скачать задание','Скачать проект']]
+    ]){
+      if(!rows)continue
+      const group=page.locator('[data-lesson-disclosure="group-'+section+'"]')
+      await group.locator(':scope > summary').click()
+      const cards=group.locator('.practice-card')
+      await expect(cards).toHaveCount(rows.length)
+      await expect(cards.locator(':scope > summary span')).toHaveText(rows.map(x=>x.title))
+      for(const card of await cards.all()){
+        await card.locator(':scope > summary').click()
+        await card.locator('.practice-answer summary').click()
+        await expect(card.locator('.practice-answer .markdown')).toBeVisible()
+      }
+      for(const label of labels){
+        const href=await group.getByRole('link',{name:label,exact:true}).getAttribute('href')
+        const response=await page.request.get(new URL(href,page.url()).href)
+        expect(response.ok()).toBe(true)
+        expect(await response.body()).toEqual(readFileSync('public-content/'+href.replace(/^\.\//,'')))
+      }
     }
     const root=mkdtempSync(join(tmpdir(),'magistr-web-later-'))
     const errors=[]

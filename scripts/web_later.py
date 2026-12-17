@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 BLOCKS = {f'web-{group:02}': list(range(5*group-4,5*group+1)) for group in range(2,8)}
 BLOCKS['web-08'] = [36,37,38,74,40]
 EXTENSIONS = {'.html':'html', '.css':'css', '.js':'javascript', '.json':'json',
-              '.svg':'xml', '.md':'markdown', '.txt':'text'}
+              '.svg':'xml', '.md':'markdown', '.txt':'text', '.sh':'bash'}
 
 
 def solution_view(files):
@@ -109,15 +109,84 @@ def validate_later_web(manifest,lessons,public,pack_file,check_text,counts,archi
     groups=raw['lessons']
     assert list(groups)==[f'web-development-lesson-{n}' for n in BLOCKS[block]]
     for n,(lessonid,pack) in zip(BLOCKS[block],groups.items()):
-        assert lessonid in lessons and set(pack)=={'tasks'}
+        assert lessonid in lessons and set(pack) in ({'tasks'}, {'tasks','extra','projects'})
         task=pack['tasks']
         assert set(task)=={'taskTitle','taskPath','solutionPath','intro','exercises'}
         assert task['taskTitle']=='Практические задания' and task['intro'].strip()
         stem=f'lesson-packs/{block}/{n}/'
         assert (task['taskPath'],task['solutionPath'])==(stem+'tasks.md',stem+'tasks-solutions.zip')
         validate_one(n,lessons[lessonid],task,pack_file,check_text,archives)
+        if 'extra' in pack:
+            validate_supplement(n,pack,stem,pack_file,check_text,archives)
+            counts['exercises']+=len(pack['extra']['exercises'])
+            counts['projects']+=len(pack['projects'])
         counts['lessons']+=1
         counts['exercises']+=len(task['exercises'])
+
+
+def supplemental_worksheet(group):
+    return '# Дополнительные задания\n\n'+'\n\n'.join(
+        f'### {x["title"]}\n\n{x["body"]}' for x in group['exercises'])+'\n'
+
+
+def project_worksheet(item):
+    return f'# {item["title"]}\n\n{item["body"]}\n'
+
+
+def validate_supplement(n,pack,stem,pack_file,check_text,archives):
+    group=pack['extra']
+    assert set(group)=={'taskTitle','taskPath','solutionPath','exercises'}
+    assert group['taskTitle']=='Дополнительные задания'
+    assert (group['taskPath'],group['solutionPath'])==(stem+'extras.md',stem+'extras-solutions.zip')
+    worksheet=pack_file(group['taskPath'],'.md').read_text('utf-8')
+    assert worksheet==supplemental_worksheet(group)
+    assert len(group['exercises'])==4 and len({row['title'] for row in group['exercises']})==4
+    files=supplement_files(n,group['solutionPath'],pack_file,check_text,archives)
+    prefixes=tuple(f'{j:02}/' for j in range(1,5))
+    assert all(name=='README.md' or name.startswith(prefixes) or (n==35 and name in {'vendor/bootstrap.min.css','vendor/LICENSE.txt'}) for name in files),n
+    for j,item in enumerate(group['exercises'],1):
+        assert set(item)=={'title','body','solution','solutionLanguage'}
+        assert item['title'].startswith(f'{j:02}. ') and '**Самопроверка:**' in item['body']
+        prefix=f'{j:02}/'
+        subset={name.removeprefix(prefix):data for name,data in files.items() if name.startswith(prefix) and not name.startswith(prefix+'vendor/')}
+        assert subset and item['solution']==solution_view(subset) and item['solutionLanguage']=='plaintext',(n,j)
+        assert item['solution'].strip() not in worksheet
+    project,=pack['projects']
+    assert set(project)=={'title','body','taskPath','projectPath','solution','solutionLanguage'}
+    assert (project['taskPath'],project['projectPath'])==(stem+'project.md',stem+'project-solutions.zip')
+    worksheet=pack_file(project['taskPath'],'.md').read_text('utf-8')
+    assert worksheet==project_worksheet(project) and '## Как проверить результат' in worksheet
+    files=supplement_files(n,project['projectPath'],pack_file,check_text,archives)
+    if project['solution']!=solution_view({k:v for k,v in files.items() if not k.startswith('vendor/')}):
+        assert project['solution']==solution_view({k:v for k,v in files.items() if k!='README.md' and not k.startswith('vendor/')}),n
+    assert project['solutionLanguage']=='plaintext' and project['solution'].strip() not in worksheet
+
+
+def supplement_files(n,archive,pack_file,check_text,archives):
+    f=pack_file(archive,'.zip')
+    archives.add(f)
+    with ZipFile(f) as z:
+        names=z.namelist()
+        assert z.testzip() is None and 'README.md' in names and len(set(k.lower() for k in names))==len(names),n
+        assert all(sane_path(name) for name in names),n
+        files={}
+        pages={}
+        for name in names:
+            value=z.read(name)
+            check_text(name,value)
+            files[name]=value.decode('utf-8')
+            if name.endswith('.html'):
+                code=files[name]
+                assert re.match(r'<!doctype html>',code,re.I) and re.search(r'charset=["\']?utf-8',code,re.I),(n,name)
+                parser=ExampleHtml()
+                parser.feed(code)
+                pages[name]=parser
+        for name,page in pages.items():
+            for ref in page.refs:
+                rel,sep,frag=ref.partition('#')
+                dst=posixpath.normpath(posixpath.join(posixpath.dirname(name),rel.split('?')[0])) if rel else name
+                assert dst in files and (not sep or not frag or (dst in pages and frag in pages[dst].ids)),(n,name,ref)
+        return files
 
 
 def validate_one(num,lesson,task,pack_file,check_text,archives):
