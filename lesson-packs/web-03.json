@@ -1,0 +1,294 @@
+{
+  "lessons": {
+    "web-development-lesson-11": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-03/11/tasks.md",
+        "solutionPath": "lesson-packs/web-03/11/tasks-solutions.zip",
+        "intro": "Работай в браузере с отдельным HTML-файлом для каждого задания. Меняй ширину окна и прокручивай страницу там, где это указано.",
+        "exercises": [
+          {
+            "title": "01. Печать в углу афиши",
+            "body": "Напиши карточку «Кинозал» с меткой «Премьера». Закрепи метку в 8 px от правого верхнего угла самой карточки.\n\n**Проверка:** При изменении ширины окна метка остаётся внутри карточки.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Печать в углу афиши</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} article{position:relative;max-width:22rem;padding:2rem 1rem 1rem;background:#eef4ff}span{position:absolute;top:8px;right:8px}</style></head><body><article><h2>Кинозал</h2><span>Премьера</span><p>Сеанс в 19:00</p></article></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Бирка не занимает место",
+            "body": "Поставь бирку «А» справа от слова «Чертёж» через относительный сдвиг на 12 px. Рядом оставь «Б» без сдвига, чтобы было видно исходный зазор.\n\n**Проверка:** Бирка визуально сместилась, а положение «Б» не меняется при выключении position через инструменты браузера.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Бирка не занимает место</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} strong{position:relative;left:12px;background:#aee2fc}span{margin-left:24px}</style></head><body><p>Чертёж <strong>А</strong><span>Б</span></p></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Две независимые карточки",
+            "body": "На двух блоках «Зал А» и «Зал Б» по метке вместимости. Размести метки абсолютным позиционированием так, чтобы обе относились к своей карточке.\n\n**Проверка:** При удлинении текста зала А метка зала Б остаётся в его собственном углу.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Две независимые карточки</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} article{position:relative;padding:1.6rem 1rem 1rem;margin-bottom:1rem;background:#eef4ff}b{position:absolute;right:8px;top:8px}</style></head><body><article><h2>Зал А</h2><b>45 мест</b><p>Выставка работ</p></article><article><h2>Зал Б</h2><b>18 мест</b><p>Разбор макетов</p></article></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Шапка главы остаётся на экране",
+            "body": "Создай длинную страницу дневника фестиваля. Закрепи заголовок наверху после прокрутки, но сохрани его место в потоке.\n\n**Проверка:** Заголовок остаётся у верхней границы, текст прокручивается под ним.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Шапка главы остаётся на экране</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} header{position:sticky;top:0;padding:12px;background:#17233b;color:white}main{min-height:180vh}</style></head><body><header>Дневник фестиваля</header><main><p>Монтаж сцены начался.</p><p>Открытие в 16:00.</p></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Плавающая кнопка «К началу»",
+            "body": "Добавь на длинную страницу ссылку «К началу», закреплённую в правом нижнем углу окна. Оставь место, чтобы ссылка не закрыла последний абзац.\n\n**Проверка:** После прокрутки ссылка остаётся в углу, а Enter переводит к заголовку.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Плавающая кнопка «К началу»</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} main{min-height:150vh}body{padding-bottom:4rem}a{position:fixed;right:12px;bottom:12px;background:#e9f2ff;padding:.6rem}</style></head><body><h1 id='start'>Мастерская</h1><main><p>Содержание мастерской</p></main><p>Последняя строка</p><a href='#start'>К началу</a></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Что выше: маршрут или метка?",
+            "body": "Собери две перекрывающиеся карточки в общей рамке. С помощью z-index выведи метку «Маршрут» поверх «Фона», не меняя порядок HTML.\n\n**Проверка:** На участке перекрытия виден синий блок «Маршрут». Если поменять значения z-index местами, сверху будет фон.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Что выше: маршрут или метка?</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} section{position:relative;height:10rem}.route,.back{position:absolute;padding:1rem}.route{top:12px;left:12px;z-index:2;background:#a8d7ff}.back{top:30px;left:36px;z-index:1;background:#e6d9fc}</style></head><body><section><div class='route'>Маршрут</div><div class='back'>Фон</div></section></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Метка по центру области",
+            "body": "В прямоугольнике помести маркер «Вы здесь» по центру через позиционирование и transform. Не задавай маркеру фиксированную ширину.\n\n**Проверка:** Даже после замены текста на «Здесь вход в большой зал» центр маркера совпадает с центром области.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Метка по центру области</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} div{position:relative;width:min(100%,30rem);height:12rem;background:#e4f1fc}b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap}</style></head><body><div><b>Вы здесь</b></div></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Ремонт забытого родителя",
+            "body": "В строке с карточкой организатора размести значок «На месте» у нижней границы карточки, а не у окна. Начни с ошибочного размещения без position у родителя и исправь.\n\n**Проверка:** После исправления значок движется вместе с карточкой при прокрутке.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Ремонт забытого родителя</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} main{padding-top:2rem;min-height:130vh}article{position:relative;background:#e8f4ec;padding:1rem 1rem 2rem}small{position:absolute;bottom:.4rem;left:1rem}</style></head><body><main><article><h2>Организатор выставки</h2><small>На месте</small></article></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-12": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-03/12/tasks.md",
+        "solutionPath": "lesson-packs/web-03/12/tasks-solutions.zip",
+        "intro": "Используй бумагу или локальный редактор текста/рисунка. Во всех заданиях проектируй для вымышленного сервиса; не публикуй макеты и не собирай персональные сведения.",
+        "exercises": [
+          {
+            "title": "01. Один посетитель, одна цель",
+            "body": "В школьную мастерскую приходят новички, у двери записаться нельзя. Опиши одного посетителя, его вопрос и главное действие на странице.\n\n**Проверка:** Названы аудитория, вопрос и одно действие, которое отличается от простой темы страницы.",
+            "solution": "# Один посетитель, одна цель\n\nПосетитель: ученик, впервые пришедший в мастерскую. Вопрос: где зарезервировать место на четверг? Действие: выбрать ближайшее занятие и перейти к записи.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Отсей украшения от информации",
+            "body": "Для страницы кинопоказа отсортируй: время, место, вход, логотип, фон, история команды. Выбери три пункта для первого экрана и объясни выбор.\n\n**Проверка:** Сначала перечислены данные, которые помогают решить, идти ли на показ; необязательное вынесено ниже.",
+            "solution": "# Отсей украшения от информации\n\nНа первом экране показываю время, место и условия входа. Логотип допустим как маленькая подпись, историю команды помещаю ниже расписания, фон не подменяет ни один факт.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Каркас для афиши",
+            "body": "Нарисуй каркас афиши из четырёх прямоугольников: название, дата и место, основное действие, подробности. Пока без цветов и шрифтов.\n\n**Проверка:** Название и действие однозначно различимы по расположению. В каркасе ровно четыре функциональных блока.",
+            "solution": "# Каркас для афиши\n\nСверху крупное название; сразу под ним дата и место; затем кнопка «Посмотреть программу»; ниже зона подробностей. Проверяю, что по одному каркасу видно, где начать читать.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Два способа пройти к цели",
+            "body": "Набросай две композиции страницы библиотеки: единый столбец и две колонки. В обоих вариантах оставь «Найти книгу» главным действием. Сравни на узком экране.\n\n**Проверка:** Записана конкретная причина выбора, связанная с шириной окна или порядком чтения.",
+            "solution": "# Два способа пройти к цели\n\nПри ширине 360 px удобнее один столбец: заголовок, поиск, подборки. В двух колонках боковую подборку на широком экране помещаю справа, на узком переношу под поиск.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Сделай кнопку понятной",
+            "body": "Замени подписи «Далее», «Клик» и «Подробнее» на точные глагольные названия для сайта школьной выставки. Опиши место, куда ведёт каждая.\n\n**Проверка:** По каждой подписи можно предсказать результат до нажатия.",
+            "solution": "# Сделай кнопку понятной\n\n«Посмотреть расписание» ведёт к часам посещения, «Как найти вход» — к схеме прохода, «Открыть список экспонатов» — к каталогу.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Один экран, разные рамки",
+            "body": "Сделай бумажные рамки шириной 360 и 960 условных единиц. Разложи в обеих четыре секции: заголовок, действие, карточка занятия, адрес. Не выкидывай информацию на узком экране.\n\n**Проверка:** На широкой версии допустимы две колонки, на узкой ничего не налезает и порядок действий остаётся читаемым.",
+            "solution": "# Один экран, разные рамки\n\n960: заголовок на всю ширину, карточка и адрес ниже в двух колонках, действие рядом с заголовком. 360: заголовок → действие → карточка → адрес, в одном столбце.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Проверка без объяснений",
+            "body": "Возьми каркас афиши и попроси напарника показать, где посмотреть расписание и где найти адрес. Без напарника пройдись по макету через пять минут и отметь первый замеченный элемент.\n\n**Проверка:** Записаны отдельные наблюдения, а затем одно изменение макета, привязанное к одному наблюдению.",
+            "solution": "# Проверка без объяснений\n\nПример записи, не готовое наблюдение: «Расписание нашёл, адрес принял за подпись к фото». Правка: поставить адрес отдельной строкой рядом с датой. Повторить проверку.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Три критерия готовности",
+            "body": "Преврати бриф «Красивая страница кружка» в три проверяемых критерия. Добавь один пункт, который сознательно не входит в первый вариант.\n\n**Проверка:** Другой ученик может проверить три результата без слов «красиво» и «удобно».",
+            "solution": "# Три критерия готовности\n\nНа первом экране название и дата; ссылка «Посмотреть занятия» ведёт к расписанию; в макете 360 px текст и кнопка не перекрываются. Онлайн-запись в первый вариант не входит.\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-13": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-03/13/tasks.md",
+        "solutionPath": "lesson-packs/web-03/13/tasks-solutions.zip",
+        "intro": "Интернет и аккаунт не нужны. Ответы нейросети в заданиях вымышлены специально для проверки; не подставляй личные данные.",
+        "exercises": [
+          {
+            "title": "01. Задача вместо пожелания",
+            "body": "Офлайн-ответ на «Сделай красиво»: «Добавим видео, анимацию и розовый фон». Перепиши запрос для простой страницы кружка так, чтобы появились цель, структура и ограничения.\n\n**Проверка:** Запрос называет аудиторию, три части страницы и запрещает внешние зависимости.",
+            "solution": "# Задача вместо пожелания\n\nДля начинающего посетителя кружка составь текст афиши: название, дата и место, одно действие. Выведи Markdown до 80 слов. Не требуй видео, внешних ссылок и аккаунтов.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Поймай выдуманное расписание",
+            "body": "Факты от организатора: 21 марта, 16:00, зал 3. Синтетический ответ: «22 марта в 16:00, зал 3. Вход бесплатный». Найди ошибку и неподтверждённое утверждение.\n\n**Проверка:** В дате исправлена ошибка, стоимость либо не указана, либо помечена неизвестной.",
+            "solution": "# Поймай выдуманное расписание\n\nПроверенный текст: «21 марта, 16:00, зал 3». 22 марта противоречит исходнику. Условия входа не переданы, не пишу «бесплатно».\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Разметка под проверку",
+            "body": "Синтетический ответ: заголовок «Программа» сделан тегом div; два раздела начинаются сразу с h3. Исправь структуру и выпиши правило, которое дал бы помощнику.\n\n**Проверка:** В документе один h1, ниже два h2. Правило объясняет структуру, а не размер шрифта.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Разметка под проверку</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} /* Заголовки обозначают уровни, а не визуальные размеры. */</style></head><body><h1>Программа</h1><h2>Открытие</h2><p>16:00</p><h2>Выставка</h2><p>17:00</p></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Не отдавай таблицу учеников",
+            "body": "Синтетическая подсказка просит реальные имена, телефоны и даты рождения для красивого макета. Сохрани задачу, но составь безопасный запрос с вымышленными данными.\n\n**Проверка:** В новом запросе нет персональных данных, но формат результата остаётся понятным.",
+            "solution": "# Не отдавай таблицу учеников\n\nСоставь две вымышленные строки расписания: «Группа А, вторник 15:00, зал 2» и «Группа Б, четверг 16:00, зал 3». Не добавляй имена, контакты и даты рождения.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Ограничь предсказуемый результат",
+            "body": "Синтетический ответ на «Дай меню сайта» содержит семь ссылок и рекламный абзац. Перепиши запрос так, чтобы получить ровно три строки с подписями и якорями.\n\n**Проверка:** Есть ровно три полезные строки формата «Название — #id»; никакой рекламы и чужих URL.",
+            "solution": "# Ограничь предсказуемый результат\n\nЗапрос: «Верни ровно три строки: Программа — #schedule; Место — #location; Посещение — #visit. Без пояснений и внешних адресов». На сайте проверю, что все три id существуют.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Один ответ, две проверки",
+            "body": "Синтетический ответ предлагает «кнопка посещения» как img с alt «синяя», вложенную в ссылку #start, но id отсутствует. Исправь оба недостатка и проверь клавиатурой.\n\n**Проверка:** Tab выделяет ссылку, Enter приводит к разделу; имя ссылки объясняет действие.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Один ответ, две проверки</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} a:focus-visible{outline:2px solid #175abb}</style></head><body><p><a href='#visit'>Как посетить выставку</a></p><h2 id='visit'>Посещение</h2><p>Вход со двора.</p></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Принимай правку по одной",
+            "body": "Из синтетического ответа возьми варианты: «сократить заголовок», «убрать адрес», «добавить адрес», «заменить дату». Исходник содержит верную дату, но не содержит адреса. Определи, какие правки нужны и какие данные надо запросить.\n\n**Проверка:** Не придуманы дата и адрес, записана одна обратимая редакторская правка.",
+            "solution": "# Принимай правку по одной\n\nСохраняю дату, уточняю адрес у организатора. До уточнения добавляю строку «Место уточняется»; после получения заменяю только её. Сокращение названия проверяю отдельно.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Ревью второго ответа",
+            "body": "Сравни А: «Новое пространство возможностей» и Б: «Занятие по макетам · 21 марта, 16:00». Оба являются синтетическими черновиками. Выбери вариант для афиши, назови сильную сторону второго варианта и один недостающий факт.\n\n**Проверка:** Выбор связан с задачей новичка; недостающий факт не выдуман.",
+            "solution": "# Ревью второго ответа\n\nВыбираю Б: он объясняет тему и время. В А можно сохранить лаконичность, но не расплывчатый смысл. Не хватает места; запрашиваю его отдельно.\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-14": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-03/14/tasks.md",
+        "solutionPath": "lesson-packs/web-03/14/tasks-solutions.zip",
+        "intro": "Проверяй анимации в браузере. Для решений с движением предусмотрен режим уменьшенного движения; не используй мигание или бесконечные запуски.",
+        "exercises": [
+          {
+            "title": "01. Кнопка меняет цвет",
+            "body": "При наведении и при фокусе с клавиатуры плавно измени цвет кнопки за 250 мс.\n\n**Проверка:** При Tab доступен заметный фокус, а цвет меняется плавно.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Кнопка меняет цвет</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} button{background:#e8f3ff;color:#17233b;padding:.6rem;transition:background-color .25s}button:hover,button:focus-visible{background:#afd3fb}@media(prefers-reduced-motion:reduce){button{transition:none}}</style></head><body><button>Посмотреть афишу</button></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Один вход для уведомления",
+            "body": "Покажи уведомление «Сохранено»: при загрузке оно появляется один раз, сдвинувшись вверх не более чем на 8 px.\n\n**Проверка:** Через полсекунды текст остаётся читаемым, а эффект не повторяется.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Один вход для уведомления</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} p{animation:appear .45s ease-out}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){p{animation:none}}</style></head><body><p>Сохранено</p></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Полоса заполняется один раз",
+            "body": "Покажи условный прогресс проверки 70% анимацией заполнения. Точное число должно быть видно текстом.\n\n**Проверка:** Не позднее секунды полоса заполняется на 70%, остаётся в этом положении и не крутится бесконечно.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Полоса заполняется один раз</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} .track{background:#eee;width:min(22rem,100%);height:1rem}.fill{background:#2471b9;width:70%;height:100%;transform-origin:left;animation:fill .7s both}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media(prefers-reduced-motion:reduce){.fill{animation:none}}</style></head><body><p>Проверено 70%</p><div class='track'><div class='fill'></div></div></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Подсказка появляется по запросу",
+            "body": "В блок details добавь подсказку, которая плавно появляется, когда его открывают.\n\n**Проверка:** Содержимое открывается даже при отключённой анимации, а клавиатура работает.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Подсказка появляется по запросу</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} details[open] p{animation:appear .3s ease-out}@keyframes appear{from{opacity:.3}to{opacity:1}}@media(prefers-reduced-motion:reduce){p{animation:none}}</style></head><body><details><summary>Как проверить?</summary><p>Сравни ширину блока до и после.</p></details></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Последовательный показ карточек",
+            "body": "Покажи три строки так, чтобы они появлялись с паузой 100 мс между строками. Не скрывай их навсегда, если анимации выключены.\n\n**Проверка:** Первая начинает раньше третьей; в конце видны все три.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Последовательный показ карточек</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} p{animation:appear .35s both}p:nth-child(2){animation-delay:.1s}p:nth-child(3){animation-delay:.2s}@keyframes appear{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){p{animation:none}}</style></head><body><p>Вступление</p><p>Мастерская</p><p>Финал</p></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Появление без скачка соседей",
+            "body": "При наведении приподними карточку на 4 px, не сдвигая следующую строку. Используй transform вместо изменения отступа.\n\n**Проверка:** При наведении соседний абзац не прыгает, а карточка возвращается на место.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Появление без скачка соседей</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} article{padding:.75rem;background:#edf5ff;transition:transform .2s}article:hover{transform:translateY(-4px)}@media(prefers-reduced-motion:reduce){article{transform:none!important;transition:none}}</style></head><body><article>Образец экспоната</article><p>Следующий текст на прежнем месте.</p></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Найди причину лишнего движения",
+            "body": "У опытного образца эффект медленно воспроизводится снова и снова. Исправь поведение на один запуск длительностью 400 мс. Сохрани финальное состояние.\n\n**Проверка:** После 400 мс метка на месте и спустя ещё 2 секунды не перезапускается.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Найди причину лишнего движения</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} p{animation:appear .4s ease-out 1 both}@keyframes appear{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){p{animation:none}}</style></head><body><p>Выставка открыта</p></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Проверь уменьшенное движение",
+            "body": "Сделай демонстрацию: штамп «Готово» плавно появляется в обычном режиме и отображается сразу при prefers-reduced-motion: reduce. Проверь через настройки или инструменты браузера.\n\n**Проверка:** В обоих режимах слово видно; в уменьшенном режиме нет перехода или анимации.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Проверь уменьшенное движение</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} strong{padding:.6rem;background:#d3f0e2;animation:stamp .5s both}@keyframes stamp{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){strong{animation:none}}</style></head><body><strong>Готово</strong></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-15": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-03/15/tasks.md",
+        "solutionPath": "lesson-packs/web-03/15/tasks-solutions.zip",
+        "intro": "Собирай решения отдельными HTML-файлами. Для проверки меняй ширину окна; не задавай положение карточек пикселями там, где их должен раскладывать Flexbox.",
+        "exercises": [
+          {
+            "title": "01. Три карточки в ряд",
+            "body": "Поставь три карточки «Свет», «Звук», «Сцена» в горизонтальный ряд с одинаковыми промежутками 12 px.\n\n**Проверка:** В широком окне карточки в одном ряду; между каждой парой один и тот же промежуток.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Три карточки в ряд</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} section{display:flex;gap:12px}p{margin:0;padding:1rem;background:#edf5ff}</style></head><body><section><p>Свет</p><p>Звук</p><p>Сцена</p></section></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Края панели",
+            "body": "Размести «Архив» слева, а ссылку «К афише» справа в панели. Не используй абсолютное позиционирование.\n\n**Проверка:** При увеличении ширины растёт пустое место между элементами, а края панели остаются заняты.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Края панели</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} header{display:flex;justify-content:space-between;gap:12px;background:#edf5ff;padding:.75rem}</style></head><body><header><strong>Архив</strong><a href='#afisha'>К афише</a></header><h2 id='afisha'>Афиша</h2></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Метка и высокая подпись",
+            "body": "Поставь маленький круглый знак перед текстом, который может занимать две строки. Выровняй знак по вертикальному центру строки блока.\n\n**Проверка:** У центра значка и центра всей подписи одинаковая высота на широком и узком экранах.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Метка и высокая подпись</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} div{display:flex;align-items:center;gap:10px;max-width:16rem}p{margin:0}</style></head><body><div><span aria-hidden='true'>●</span><p>Вход в выставочный зал со стороны внутреннего двора.</p></div></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Карточки переносятся сами",
+            "body": "Оформи четыре тега тем. Контейнер может быть узким, а теги должны переноситься целиком на следующую строку.\n\n**Проверка:** В узком окне целые теги переходят вниз, горизонтальной прокрутки нет.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Карточки переносятся сами</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} div{display:flex;flex-wrap:wrap;gap:8px;max-width:16rem}b{background:#edf5ff;padding:.5rem}</style></head><body><div><b>Кино</b><b>Звук</b><b>Мастерская</b><b>Выставка</b></div></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Свободное место одной карточке",
+            "body": "Сделай ряд «Название события» и «17:00». Плашка времени должна сохранить свою ширину, а длинное название может занять остаток и перенестись.\n\n**Проверка:** Узкое окно не обрезает время, название переносится на несколько строк.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Свободное место одной карточке</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} div{display:flex;align-items:flex-start;gap:8px;max-width:18rem}p{flex:1;min-width:0;margin:0}time{flex:none;padding:0 .4rem;background:#e8f4ff}</style></head><body><div><p>Открытие мастерской бумажных механизмов</p><time>17:00</time></div></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Горизонтально и вертикально",
+            "body": "Собери панель из «Кино», «Съёмка», «Эфир». При ширине меньше 520 px подписи должны стать колонкой в прежнем порядке.\n\n**Проверка:** Проверь 360 и 800 px: одна колонка на узком, один ряд на широком; порядок не изменился.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Горизонтально и вертикально</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} section{display:flex;gap:12px}b{padding:.75rem;background:#edf5ff}@media(max-width:519px){section{flex-direction:column}}</style></head><body><section><b>Кино</b><b>Съёмка</b><b>Эфир</b></section></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Одинаковые кнопки разного текста",
+            "body": "Сделай две кнопки «Далее» и «Посмотреть программу» в одном ряду одинаковой ширины. Длинный текст должен переноситься, если тесно.\n\n**Проверка:** Ширина кнопок одинакова на 320 и 800 px, текст не перекрывает соседнюю кнопку.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Одинаковые кнопки разного текста</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} div{display:flex;gap:8px;max-width:32rem}button{flex:1 1 0;min-width:0;padding:.6rem;overflow-wrap:anywhere}</style></head><body><div><button>Далее</button><button>Посмотреть программу</button></div></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Нижний край карточек",
+            "body": "Сделай две карточки с описаниями разной длины. В каждой ссылка должна быть у нижней границы, а в широком окне нижние края ссылок совпадают.\n\n**Проверка:** Удлинение текста в первой карточке не сдвигает её ссылку выше ссылки соседней карточки.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Нижний край карточек</title><style>body{font:1rem/1.5 system-ui;margin:1rem;color:#17233b} section{display:flex;flex-wrap:wrap;gap:12px}article{display:flex;flex:1 1 11rem;flex-direction:column;background:#edf5ff;padding:.75rem}a{margin-top:auto}</style></head><body><section><article><h2>Кино</h2><p>Вечерний показ.</p><a href='#schedule'>Расписание</a></article><article><h2>Звук</h2><p>Два занятия по записи аудио и встреча с ведущим.</p><a href='#schedule'>Расписание</a></article></section><h2 id='schedule'>Расписание</h2></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    }
+  }
+}
