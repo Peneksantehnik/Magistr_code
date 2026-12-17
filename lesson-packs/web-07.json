@@ -1,0 +1,294 @@
+{
+  "lessons": {
+    "web-development-lesson-31": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-07/31/tasks.md",
+        "solutionPath": "lesson-packs/web-07/31/tasks-solutions.zip",
+        "intro": "Создавай для каждой задачи отдельную папку, а внутри index.html и main.js. Подключи файл скрипта с defer. Открой HTML в браузере и сверяй видимый результат с условием.",
+        "exercises": [
+          {
+            "title": "01. Рейс сменил статус",
+            "body": "Создай абзац с идентификатором `status` и исходным текстом «Ожидается». Из отдельного JS-файла найди абзац по идентификатору и замени текст на «Посадка открыта». Подключи скрипт с `defer`.\n\n**Проверка:** После открытия страницы видно «Посадка открыта». В HTML до запуска скрипта по-прежнему написано «Ожидается».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Рейс сменил статус</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Рейс сменил статус</h1>\n    <p id=\"status\">Ожидается</p>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst status = document.getElementById('status');\n   status.textContent = 'Посадка открыта';\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Три ярлыка киноархива",
+            "body": "Сверстай список из трёх элементов с классом `genre`: «Фантастика», «Комедия», «Детектив». Выбери их одним DOM-запросом и допиши к каждому « / доступен». Сам заголовок списка не меняй.\n\n**Проверка:** Все три пункта содержат суффикс ровно один раз; заголовок не поменялся.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Три ярлыка киноархива</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Три ярлыка киноархива</h1>\n    <h2>Жанры в архиве</h2>\n       <ul>\n         <li class=\"genre\">Фантастика</li>\n         <li class=\"genre\">Комедия</li>\n         <li class=\"genre\">Детектив</li>\n       </ul>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst labels = document.querySelectorAll('.genre');\n   for (const label of labels) {\n     label.textContent += ' / доступен';\n   }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Метка на афише",
+            "body": "Сверстай два сеанса: «14:00 — сбор», «16:00 — финал». Финал пометь CSS-классом из JavaScript. Стиль класса задаёт рамку; цвет не должен быть единственным способом отличить финал.\n\n**Проверка:** Рамка появляется только у финала; в исходном HTML класс на нём ещё не задан.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Метка на афише</title>\n  <script src=\"main.js\" defer></script>\n  <style>\n       .featured { border: 2px solid #264aa0; padding: 8px; font-weight: 700; }\n     </style>\n</head>\n<body>\n  <main>\n    <h1>Метка на афише</h1>\n       <p>14:00 — сбор</p>\n       <p id=\"final\">16:00 — финал</p>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst final = document.getElementById('final');\n   final.classList.add('featured');\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Обнови указатель",
+            "body": "Сделай раздел «Расписание» с идентификатором `schedule` на заголовке. Ссылка «Расписание» в начальной разметке ведёт на верх страницы (`#`). Обнови `href` через DOM так, чтобы ссылка работала. Не меняй исходное значение непосредственно в HTML.\n\n**Проверка:** При нажатии адрес завершается на #schedule; фокусируемый заголовок раздела находится по этому идентификатору.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Обнови указатель</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Обнови указатель</h1>\n    <p><a id=\"shortcut\" href=\"#\">Перейти к расписанию</a></p>\n       <h2 id=\"schedule\" tabindex=\"-1\">Расписание</h2>\n       <p>17:30 — открытие выставки.</p>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst shortcut = document.getElementById('shortcut');\n   shortcut.setAttribute('href', '#schedule');\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Контейнер для музейных подписей",
+            "body": "В исходном HTML оставь пустой список. Из массива «Метеорит», «Керамика», «Старинная карта» создай три пункта через `createElement`. Добавь их по порядку, без `innerHTML`.\n\n**Проверка:** В списке ровно три пункта. Если поменять порядок в массиве, меняется порядок на странице.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Контейнер для музейных подписей</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Контейнер для музейных подписей</h1>\n    <ul id=\"exhibits\"></ul>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst names = ['Метеорит', 'Керамика', 'Старинная карта'];\n   const exhibits = document.getElementById('exhibits');\n   for (const name of names) {\n     const item = document.createElement('li');\n     item.textContent = name;\n     exhibits.append(item);\n   }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Сними отменённый рейс",
+            "body": "В списке рейсов оставь три пункта, один пометь `data-status=\"cancelled\"`. Найди его по атрибуту и удали из DOM. Затем покажи число оставшихся пунктов в отдельном абзаце.\n\n**Проверка:** Отображаются два рейса и надпись «Рейсов: 2». Если поменять метку отмены на другом рейсе, исчезает именно он.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Сними отменённый рейс</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Сними отменённый рейс</h1>\n    <ul id=\"departures\">\n         <li>Рейс 14</li>\n         <li data-status=\"cancelled\">Рейс 18</li>\n         <li>Рейс 23</li>\n       </ul>\n       <p id=\"counter\"></p>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst departures = document.getElementById('departures');\n   const cancelled = departures.querySelector('[data-status=\"cancelled\"]');\n   if (cancelled) cancelled.remove();\n   const counter = document.getElementById('counter');\n   counter.textContent = 'Рейсов: ' + departures.querySelectorAll('li').length;\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Сколько мест осталось",
+            "body": "Разметь три строки: «Зал А», «Зал Б», «Зал В»; сохрани свободные места в `data-free` (8, 0, 3). Прочитай числа через `dataset`, сложи их и допиши результат под списком.\n\n**Проверка:** Показано «Свободных мест: 11», а не склеенная строка «803». При замене 8 на 10 итог станет 13.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Сколько мест осталось</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Сколько мест осталось</h1>\n    <ul id=\"halls\">\n         <li data-free=\"8\">Зал А</li>\n         <li data-free=\"0\">Зал Б</li>\n         <li data-free=\"3\">Зал В</li>\n       </ul>\n       <p id=\"total\"></p>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst halls = document.querySelectorAll('#halls [data-free]');\n   let total = 0;\n   for (const hall of halls) total += Number(hall.dataset.free);\n   document.getElementById('total').textContent = 'Свободных мест: ' + total;\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Собери витрину из шаблона",
+            "body": "Сделай `template` с карточкой: заголовок `h2` и описание `p`. Клонируй шаблон для пар «Луна / Макет кратера» и «Марс / Атлас равнин», заполни текст и вставь карточки в витрину.\n\n**Проверка:** Видны ровно две карточки с правильными титулами и подписями; пустой шаблон на странице не виден.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Собери витрину из шаблона</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Собери витрину из шаблона</h1>\n    <section id=\"showcase\" aria-label=\"Витрина\"></section>\n       <template id=\"card\">\n         <article>\n           <h2></h2>\n           <p></p>\n         </article>\n       </template>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst exhibits = [['Луна', 'Макет кратера'], ['Марс', 'Атлас равнин']];\n   const template = document.getElementById('card');\n   const showcase = document.getElementById('showcase');\n   for (const [title, description] of exhibits) {\n     const fragment = template.content.cloneNode(true);\n     fragment.querySelector('h2').textContent = title;\n     fragment.querySelector('p').textContent = description;\n     showcase.append(fragment);\n   }\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-32": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-07/32/tasks.md",
+        "solutionPath": "lesson-packs/web-07/32/tasks-solutions.zip",
+        "intro": "Вызывай функции с несколькими наборами данных. Для вывода можно создать в HTML <pre id=\"result\"></pre> и использовать textContent; достаточно и консоли браузера. Каждую функцию пиши в отдельной папке.",
+        "exercises": [
+          {
+            "title": "01. Сколько секунд до старта",
+            "body": "Напиши функцию `toSeconds(minutes, seconds)`: она возвращает общую длительность в секундах. Снаружи вызови её для пар 2 и 15, 0 и 59, 1 и 0 и выведи результаты по строкам.\n\n**Проверка:** Три строки: 135, 59, 60. Функция возвращает число и сама ничего не выводит.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Сколько секунд до старта</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Сколько секунд до старта</h1>\n    <pre id=\"result\" aria-label=\"Результаты\"></pre>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nfunction show(value) {\n  document.getElementById('result').textContent += String(value) + '\\n';\n}\n\nfunction toSeconds(minutes, seconds) {\n     return minutes * 60 + seconds;\n   }\n\n   show(toSeconds(2, 15));\n   show(toSeconds(0, 59));\n   show(toSeconds(1, 0));\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Один формат для всех карточек",
+            "body": "Напиши `formatPrice(amount, currency = \"₽\")`, чтобы не повторять форматирование цен. Между суммой и валютой должен быть пробел. Проверь вызовы с одним параметром, с явной валютой и с нулевой ценой.\n\n**Проверка:** В выводе строки «120 ₽», «7 €», «0 ₽».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Один формат для всех карточек</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Один формат для всех карточек</h1>\n    <pre id=\"result\" aria-label=\"Результаты\"></pre>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nfunction show(value) {\n  document.getElementById('result').textContent += String(value) + '\\n';\n}\n\nfunction formatPrice(amount, currency = '₽') {\n     return amount + ' ' + currency;\n   }\n\n   show(formatPrice(120));\n   show(formatPrice(7, '€'));\n   show(formatPrice(0));\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Микшер громкости",
+            "body": "Напиши функцию `clampVolume(volume)`, которая возвращает 0 для отрицательного числа, 100 для числа больше 100 и само число иначе. Отдельно проверь обе границы.\n\n**Проверка:** На входах -8, 0, 47, 100 и 120 выходы 0, 0, 47, 100 и 100 соответственно.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Микшер громкости</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Микшер громкости</h1>\n    <pre id=\"result\" aria-label=\"Результаты\"></pre>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nfunction show(value) {\n  document.getElementById('result').textContent += String(value) + '\\n';\n}\n\nfunction clampVolume(volume) {\n     if (volume < 0) return 0;\n     if (volume > 100) return 100;\n     return volume;\n   }\n\n   for (const value of [-8, 0, 47, 100, 120]) show(clampVolume(value));\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Заказ без двойной бухгалтерии",
+            "body": "Напиши `subtotal(price, quantity)` и `totalWithFee(price, quantity, fee)`. Вторая функция должна вызывать первую, а затем прибавлять фиксированный сбор. Не повторяй умножение во второй функции.\n\n**Проверка:** Для 120, 3 и 40 выводятся 360 без сбора и 400 со сбором. При сборе 0 итог 360.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Заказ без двойной бухгалтерии</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Заказ без двойной бухгалтерии</h1>\n    <pre id=\"result\" aria-label=\"Результаты\"></pre>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nfunction show(value) {\n  document.getElementById('result').textContent += String(value) + '\\n';\n}\n\nfunction subtotal(price, quantity) {\n     return price * quantity;\n   }\n\n   function totalWithFee(price, quantity, fee) {\n     return subtotal(price, quantity) + fee;\n   }\n\n   show(subtotal(120, 3));\n   show(totalWithFee(120, 3, 40));\n   show(totalWithFee(120, 3, 0));\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Две независимые сметы",
+            "body": "Объяви вне функции `let total = 999`. Внутри `sumItems(items)` создай свою локальную переменную `total`, сложи цены и верни сумму. Вызови функцию для двух смет, затем выведи внешнюю переменную.\n\n**Проверка:** Сначала получаются 100 и 25; внешняя переменная остаётся 999.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Две независимые сметы</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Две независимые сметы</h1>\n    <pre id=\"result\" aria-label=\"Результаты\"></pre>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nfunction show(value) {\n  document.getElementById('result').textContent += String(value) + '\\n';\n}\n\nlet total = 999;\n\n   function sumItems(items) {\n     let total = 0;\n     for (const amount of items) total += amount;\n     return total;\n   }\n\n   show(sumItems([40, 60]));\n   show(sumItems([15, 10]));\n   show(total);\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Лимит проката и локальный порог",
+            "body": "Напиши `canBorrow(bookCount, maxBooks)`, чтобы сравнивать выданные книги с лимитом через параметр. В блоке `if` заведи локальный `maxBooks = 6`; снаружи используй внешний `const maxBooks = 3`. Проверь количество 4 в обеих областях.\n\n**Проверка:** Внутри результат true, после блока — false. Вне блока виден прежний лимит 3.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Лимит проката и локальный порог</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Лимит проката и локальный порог</h1>\n    <pre id=\"result\" aria-label=\"Результаты\"></pre>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nfunction show(value) {\n  document.getElementById('result').textContent += String(value) + '\\n';\n}\n\nconst maxBooks = 3;\n\n   function canBorrow(bookCount, maxBooks) {\n     return bookCount < maxBooks;\n   }\n\n   if (true) {\n     const maxBooks = 6;\n     show(canBorrow(4, maxBooks));\n   }\n   show(canBorrow(4, maxBooks));\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Итог из неправильной области",
+            "body": "Исправь фрагмент функции `{ if (isMember) { let price = 80; } else { let price = 100; } return price; }`. Переменную цены нельзя читать из-за границы блока. Исправь без глобальной переменной и проверь оба тарифа.\n\n**Проверка:** Участник клуба платит 80, обычный посетитель 100; ошибок ReferenceError нет.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Итог из неправильной области</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Итог из неправильной области</h1>\n    <pre id=\"result\" aria-label=\"Результаты\"></pre>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nfunction show(value) {\n  document.getElementById('result').textContent += String(value) + '\\n';\n}\n\nfunction getPrice(isMember) {\n     if (isMember) return 80;\n     return 100;\n   }\n\n   show(getPrice(true));\n   show(getPrice(false));\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. График выдачи самокатов",
+            "body": "Напиши `availableSlots(capacity, bookings)`: функция возвращает число свободных мест. При перегрузе верни 0. Отдельная функция `describeSlots` использует результат и возвращает «Мест нет» или «Свободно: N».\n\n**Проверка:** Для пар 5/3, 5/5, 5/8 получаются «Свободно: 2», «Мест нет», «Мест нет».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>График выдачи самокатов</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>График выдачи самокатов</h1>\n    <pre id=\"result\" aria-label=\"Результаты\"></pre>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nfunction show(value) {\n  document.getElementById('result').textContent += String(value) + '\\n';\n}\n\nfunction availableSlots(capacity, bookings) {\n     return Math.max(0, capacity - bookings);\n   }\n\n   function describeSlots(capacity, bookings) {\n     const free = availableSlots(capacity, bookings);\n     if (free === 0) return 'Мест нет';\n     return 'Свободно: ' + free;\n   }\n\n   show(describeSlots(5, 3));\n   show(describeSlots(5, 5));\n   show(describeSlots(5, 8));\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-33": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-07/33/tasks.md",
+        "solutionPath": "lesson-packs/web-07/33/tasks-solutions.zip",
+        "intro": "Все примеры работают локально и ничего не отправляют. Подключай JS с defer, используй addEventListener, проверяй и мышь, и клавиатуру. Имена в примерах вымышленные.",
+        "exercises": [
+          {
+            "title": "01. Место в очереди",
+            "body": "Сделай кнопку «Следующий» и номер, который начинается с нуля. На событии `click` увеличивай номер; не задавай обработчик атрибутом `onclick` в HTML.\n\n**Проверка:** До первого нажатия показано 0, после трёх — 3. Пробел на кнопке с фокусом добавляет ещё 1.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Место в очереди</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Место в очереди</h1>\n    <button type=\"button\" id=\"next\">Следующий</button>\n       <p id=\"number\" aria-live=\"polite\">0</p>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst next = document.getElementById('next');\n   const number = document.getElementById('number');\n   let place = 0;\n   next.addEventListener('click', () => {\n     place += 1;\n     number.textContent = place;\n   });\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Живая длина заголовка",
+            "body": "Создай поле для заголовка и счётчик длины. Событие `input` должно обновлять его после ввода, вставки и удаления. Не жди ухода из поля.\n\n**Проверка:** «Луна» даёт 4, «Луна!» — 5, очищенное поле — 0.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Живая длина заголовка</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Живая длина заголовка</h1>\n    <label for=\"headline\">Заголовок</label>\n       <input id=\"headline\" maxlength=\"70\">\n       <p>Символов: <output id=\"count\" for=\"headline\">0</output></p>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst headline = document.getElementById('headline');\n   const count = document.getElementById('count');\n   headline.addEventListener('input', () => {\n     count.textContent = headline.value.length;\n   });\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Выбери длительность сеанса",
+            "body": "В списке выбери короткий (20 минут) или длинный (45 минут) сеанс. На событии `change` обнови заметный вывод времени. Покажи актуальный результат и при первом открытии.\n\n**Проверка:** Сразу видно 20 минут; после выбора длинного сеанса — 45 минут; возврат снова показывает 20.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Выбери длительность сеанса</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Выбери длительность сеанса</h1>\n    <label for=\"session\">Сеанс</label>\n       <select id=\"session\">\n         <option value=\"20\">Короткий</option>\n         <option value=\"45\">Длинный</option>\n       </select>\n       <p><output id=\"duration\" for=\"session\"></output></p>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst session = document.getElementById('session');\n   const duration = document.getElementById('duration');\n\n   function updateDuration() {\n     duration.textContent = session.value + ' минут';\n   }\n\n   session.addEventListener('change', updateDuration);\n   updateDuration();\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Предпросмотр бейджа без отправки",
+            "body": "Сделай форму с вымышленным псевдонимом участника. При отправке отменяй стандартное действие, убирай краевые пробелы и показывай бейдж. Пустое значение и строку из пробелов не принимай.\n\n**Проверка:** «  Лис  » становится «Бейдж: Лис», пробелы дают подсказку. Enter работает; URL и страница не меняются.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Предпросмотр бейджа без отправки</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Предпросмотр бейджа без отправки</h1>\n    <form id=\"badge-form\">\n         <label for=\"alias\">Вымышленный псевдоним</label>\n         <input id=\"alias\" maxlength=\"30\" autocomplete=\"off\">\n         <button type=\"submit\">Предпросмотр</button>\n       </form>\n       <p id=\"badge\" aria-live=\"polite\"></p>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst form = document.getElementById('badge-form');\n   const alias = document.getElementById('alias');\n   const badge = document.getElementById('badge');\n\n   form.addEventListener('submit', (event) => {\n     event.preventDefault();\n     const name = alias.value.trim();\n     badge.textContent = name ? 'Бейдж: ' + name : 'Введите псевдоним.';\n   });\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Проверка пакета наклеек",
+            "body": "Собери форму калькулятора, где число наклеек должно быть целым от 1 до 10. Посчитай цену по 25 ₽ за штуку. Сделай обработку пустого, дробного и слишком большого значения. Данные не отправляй.\n\n**Проверка:** Для 3 получаешь «75 ₽»; для пустого поля, 2.5 и 11 показывается одно понятное сообщение об ограничении.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Проверка пакета наклеек</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Проверка пакета наклеек</h1>\n    <form id=\"stickers\" novalidate>\n         <label for=\"quantity\">Количество, от 1 до 10</label>\n         <input id=\"quantity\" type=\"number\" min=\"1\" max=\"10\" step=\"1\" required>\n         <button type=\"submit\">Рассчитать</button>\n       </form>\n       <p id=\"sum\" role=\"status\"></p>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst form = document.getElementById('stickers');\n   const quantity = document.getElementById('quantity');\n   const sum = document.getElementById('sum');\n\n   form.addEventListener('submit', (event) => {\n     event.preventDefault();\n     if (!quantity.validity.valid) {\n       sum.textContent = 'Введите целое число от 1 до 10.';\n       quantity.focus();\n       return;\n     }\n     sum.textContent = quantity.valueAsNumber * 25 + ' ₽';\n   });\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Собери свой набор стикеров",
+            "body": "Сделай три флажка набора: «Луна», «Ракета», «Планета». Когда любой флажок меняется, пересчитай количество выбранных и перечисли их. Не полагайся на порядок кликов.\n\n**Проверка:** При отмеченных «Планета», затем «Луна» показано «2: Луна, Планета». После снятия обоих — «Нет выбранных».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Собери свой набор стикеров</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Собери свой набор стикеров</h1>\n    <fieldset id=\"stickers\">\n         <legend>Стикеры</legend>\n         <label><input type=\"checkbox\" value=\"Луна\"> Луна</label>\n         <label><input type=\"checkbox\" value=\"Ракета\"> Ракета</label>\n         <label><input type=\"checkbox\" value=\"Планета\"> Планета</label>\n       </fieldset>\n       <p id=\"kit\" aria-live=\"polite\">Нет выбранных</p>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst group = document.getElementById('stickers');\n   const kit = document.getElementById('kit');\n\n   group.addEventListener('change', () => {\n     const checked = group.querySelectorAll('input:checked');\n     const names = [];\n     for (const item of checked) names.push(item.value);\n     kit.textContent = names.length ? names.length + ': ' + names.join(', ') : 'Нет выбранных';\n   });\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Очисти локальную записку",
+            "body": "Сделай форму заметки с предпросмотром во время ввода и кнопкой `type=\"reset\"`. По событию `reset` верни подсказку, чтобы старый текст не остался в предпросмотре.\n\n**Проверка:** После ввода видно текст заметки. «Очистить» стирает поле и возвращает «Заметка пуста».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Очисти локальную записку</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Очисти локальную записку</h1>\n    <form id=\"notepad\">\n         <label for=\"note\">Заметка</label>\n         <textarea id=\"note\"></textarea>\n         <button type=\"reset\">Очистить</button>\n       </form>\n       <p id=\"preview\" aria-live=\"polite\">Заметка пуста</p>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst form = document.getElementById('notepad');\n   const note = document.getElementById('note');\n   const preview = document.getElementById('preview');\n\n   note.addEventListener('input', () => {\n     preview.textContent = note.value.trim() ? note.value : 'Заметка пуста';\n   });\n   form.addEventListener('reset', () => {\n     preview.textContent = 'Заметка пуста';\n   });\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Мини-заявка на время студии",
+            "body": "Сверстай форму локального бронирования: выбери время 14:00 или 16:00 и число мест 1–3. После валидной отправки обновляй итог на той же странице. Если значение неверное, старый итог должен исчезнуть. Не спрашивай контактные данные.\n\n**Проверка:** 16:00 и 2 показывают «16:00 · мест: 2». Попытка с 4 вместо итога показывает понятную ошибку. Страница не перезагружается.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Мини-заявка на время студии</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Мини-заявка на время студии</h1>\n    <form id=\"booking\" novalidate>\n         <label for=\"slot\">Время</label>\n         <select id=\"slot\">\n           <option value=\"14:00\">14:00</option>\n           <option value=\"16:00\">16:00</option>\n         </select>\n         <label for=\"seats\">Места, от 1 до 3</label>\n         <input id=\"seats\" type=\"number\" min=\"1\" max=\"3\" step=\"1\" required>\n         <button type=\"submit\">Проверить</button>\n       </form>\n       <p id=\"summary\" role=\"status\"></p>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst form = document.getElementById('booking');\n   const slot = document.getElementById('slot');\n   const seats = document.getElementById('seats');\n   const summary = document.getElementById('summary');\n\n   form.addEventListener('submit', (event) => {\n     event.preventDefault();\n     if (!seats.validity.valid) {\n       summary.textContent = 'Укажите целое число мест от 1 до 3.';\n       seats.focus();\n       return;\n     }\n     summary.textContent = slot.value + ' · мест: ' + seats.valueAsNumber;\n   });\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-34": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-07/34/tasks.md",
+        "solutionPath": "lesson-packs/web-07/34/tasks-solutions.zip",
+        "intro": "Используй только учебные данные. Для задач с фиксированным результатом достаточно консоли или pre на странице; для интерактивных задач открой index.html. JSON разбирай через JSON.parse, не выполняй строку как код.",
+        "exercises": [
+          {
+            "title": "01. Паспорт экспоната",
+            "body": "Создай объект экспоната с названием «Метеорит», годом 1912 и признаком `onDisplay` со значением true. Выведи строку из свойств и понятный статус.\n\n**Проверка:** Видны «Метеорит, 1912» и «На витрине». Изменение флага на false меняет вторую строку на «В фондах».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Паспорт экспоната</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Паспорт экспоната</h1>\n    <pre id=\"result\" aria-label=\"Результаты\"></pre>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nfunction show(value) {\n  document.getElementById('result').textContent += String(value) + '\\n';\n}\n\nconst exhibit = { title: 'Метеорит', year: 1912, onDisplay: true };\n   show(exhibit.title + ', ' + exhibit.year);\n   show(exhibit.onDisplay ? 'На витрине' : 'В фондах');\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Карточка реставрации",
+            "body": "Создай изменяемый объект с названием «Плакат» и числом повреждений 3. Функция `repairOne(item)` уменьшает число повреждений на 1, но не ниже нуля. Покажи четыре последовательных вызова.\n\n**Проверка:** На экране 2, 1, 0, 0. Название «Плакат» не изменяется.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Карточка реставрации</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Карточка реставрации</h1>\n    <pre id=\"result\" aria-label=\"Результаты\"></pre>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nfunction show(value) {\n  document.getElementById('result').textContent += String(value) + '\\n';\n}\n\nconst item = { title: 'Плакат', defects: 3 };\n\n   function repairOne(item) {\n     if (item.defects > 0) item.defects -= 1;\n     return item.defects;\n   }\n   for (let i = 0; i < 4; i += 1) show(repairOne(item));\n   show(item.title);\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Два хранилища, одна схема",
+            "body": "Создай массив объектов с названием зала и вложенным объектом `stock` (полки и коробки): «Север» — 3 и 12, «Юг» — 2 и 7. Для каждого зала покажи число коробок; в конце их сумму.\n\n**Проверка:** Строки: «Север: 12», «Юг: 7», «Всего: 19». Число полок в итог не попадает.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Два хранилища, одна схема</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Два хранилища, одна схема</h1>\n    <pre id=\"result\" aria-label=\"Результаты\"></pre>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nfunction show(value) {\n  document.getElementById('result').textContent += String(value) + '\\n';\n}\n\nconst halls = [\n     { title: 'Север', stock: { shelves: 3, boxes: 12 } },\n     { title: 'Юг', stock: { shelves: 2, boxes: 7 } },\n   ];\n   let total = 0;\n   for (const hall of halls) {\n     show(hall.title + ': ' + hall.stock.boxes);\n     total += hall.stock.boxes;\n   }\n   show('Всего: ' + total);\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Отбери доступные экспонаты",
+            "body": "Собери массив из трёх объектов: «Компас» доступен, «Глобус» нет, «Секстант» доступен. Напиши функцию, которая возвращает только названия доступных записей, сохраняя исходный порядок.\n\n**Проверка:** Для полного массива вывод «Компас, Секстант»; для пустого — «Нет»; исходный массив остался длины 3.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Отбери доступные экспонаты</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Отбери доступные экспонаты</h1>\n    <pre id=\"result\" aria-label=\"Результаты\"></pre>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nfunction show(value) {\n  document.getElementById('result').textContent += String(value) + '\\n';\n}\n\nconst tools = [\n     { title: 'Компас', available: true },\n     { title: 'Глобус', available: false },\n     { title: 'Секстант', available: true },\n   ];\n\n   function availableTitles(items) {\n     const names = [];\n     for (const item of items) {\n       if (item.available) names.push(item.title);\n     }\n     return names;\n   }\n\n   show(availableTitles(tools).join(', ') || 'Нет');\n   show(availableTitles([]).join(', ') || 'Нет');\n   show(tools.length);\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Прочитай сообщение из JSON",
+            "body": "Возьми строку JSON `{\"room\":\"Лаборатория\",\"open\":true,\"places\":6}`. Разбери её через `JSON.parse` и выведи название комнаты, число мест и тип одного числового поля.\n\n**Проверка:** На экране «Лаборатория: 6» и «number». Поле `places` после разбора является числом, а не строкой.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Прочитай сообщение из JSON</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Прочитай сообщение из JSON</h1>\n    <pre id=\"result\" aria-label=\"Результаты\"></pre>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nfunction show(value) {\n  document.getElementById('result').textContent += String(value) + '\\n';\n}\n\nconst payload = '{\"room\":\"Лаборатория\",\"open\":true,\"places\":6}';\n   const room = JSON.parse(payload);\n   show(room.room + ': ' + room.places);\n   show(typeof room.places);\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Запиши настройки и прочитай их обратно",
+            "body": "Создай объект настроек `theme: \"dark\"`, `volume: 0`, `captions: false`. Преврати его в красиво отформатированный JSON с отступом 2, затем разбери обратно и проверь, что 0 и false сохранились как значения.\n\n**Проверка:** В JSON ключи в двойных кавычках; после обратного разбора «0 / number» и «false / boolean».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Запиши настройки и прочитай их обратно</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Запиши настройки и прочитай их обратно</h1>\n    <pre id=\"result\" aria-label=\"Результаты\"></pre>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nfunction show(value) {\n  document.getElementById('result').textContent += String(value) + '\\n';\n}\n\nconst settings = { theme: 'dark', volume: 0, captions: false };\n   const json = JSON.stringify(settings, null, 2);\n   show(json);\n\n   const restored = JSON.parse(json);\n   show(restored.volume + ' / ' + typeof restored.volume);\n   show(restored.captions + ' / ' + typeof restored.captions);\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Редактор учебного JSON",
+            "body": "Создай поле с тестовой строкой JSON и кнопку разбора. Отдельно обрабатывай синтаксическую ошибку и случай, когда JSON корректен, но поле `title` отсутствует или не является непустой строкой. Печатай полученное название как обычный текст.\n\n**Проверка:** Для `{\"title\":\"Атлас\"}` видно «Атлас»; `{title:\"Атлас\"}` даёт сообщение о синтаксисе, `{\"title\":12}` и `null` — сообщение о поле title.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Редактор учебного JSON</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Редактор учебного JSON</h1>\n    <label for=\"json\">Учебные данные</label>\n       <textarea id=\"json\">{\"title\":\"Атлас\"}</textarea>\n       <button id=\"read\" type=\"button\">Разобрать</button>\n       <p id=\"message\" aria-live=\"polite\"></p>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst input = document.getElementById('json');\n   const button = document.getElementById('read');\n   const message = document.getElementById('message');\n\n   button.addEventListener('click', () => {\n     let data;\n     try {\n       data = JSON.parse(input.value);\n     } catch (error) {\n       message.textContent = 'Проверьте синтаксис JSON.';\n       return;\n     }\n\n     if (data === null || typeof data.title !== 'string' || !data.title.trim()) {\n       message.textContent = 'Нужно непустое текстовое поле title.';\n       return;\n     }\n     message.textContent = data.title.trim();\n   });\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Импорт витрины по кнопке",
+            "body": "Подготовь строку JSON с двумя объектами, каждый содержит название и цену. По кнопке «Импортировать» разбирай строку, заново выводи список и считай сумму. Повторный запуск не должен добавлять дубликаты.\n\n**Проверка:** Видны «Атлас: 150 ₽» и «Плакат: 70 ₽», итог 220 ₽; после второго нажатия строк по-прежнему две.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Импорт витрины по кнопке</title>\n  <script src=\"main.js\" defer></script>\n</head>\n<body>\n  <main>\n    <h1>Импорт витрины по кнопке</h1>\n    <button id=\"import\" type=\"button\">Импортировать</button>\n       <ul id=\"display\"></ul>\n       <p id=\"total\" role=\"status\"></p>\n  </main>\n</body>\n</html>\n```\n\n**Файл `main.js`**\n\n```javascript\nconst dataset = '[{\"title\":\"Атлас\",\"price\":150},{\"title\":\"Плакат\",\"price\":70}]';\n   const button = document.getElementById('import');\n   const display = document.getElementById('display');\n   const total = document.getElementById('total');\n\n   button.addEventListener('click', () => {\n     const items = JSON.parse(dataset);\n     display.replaceChildren();\n     let sum = 0;\n     for (const item of items) {\n       const row = document.createElement('li');\n       row.textContent = item.title + ': ' + item.price + ' ₽';\n       display.append(row);\n       sum += item.price;\n     }\n     total.textContent = 'Итого: ' + sum + ' ₽';\n   });\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-35": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-07/35/tasks.md",
+        "solutionPath": "lesson-packs/web-07/35/tasks-solutions.zip",
+        "intro": "Bootstrap 5.3.9 (MIT): https://getbootstrap.com/docs/5.3/getting-started/download/. В архиве решений настоящая библиотека лежит в vendor/bootstrap.min.css. Для практики помести vendor рядом с папками заданий 01–08 и подключай ../vendor/bootstrap.min.css. Интернет и Bootstrap JS для этих задач не нужны. Не меняй файл библиотеки.",
+        "exercises": [
+          {
+            "title": "01. Подключи Bootstrap без CDN",
+            "body": "Используй `bootstrap.min.css` из общей папки `vendor`. Оставь файл без изменений и подключи относительным путём. Заверни страницу в `container` и добавь ссылку «К афише» с классами кнопки.\n\n**Проверка:** С отключённой сетью у ссылки видна синяя заливка. Ссылка ведёт к заголовку афиши на той же странице.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Подключи Bootstrap без CDN</title>\n  <link rel=\"stylesheet\" href=\"../vendor/bootstrap.min.css\">\n</head>\n<body>\n  <main class=\"container py-4\">\n    <h1>Подключи Bootstrap без CDN</h1>\n    <p><a href=\"#poster\" class=\"btn btn-primary\">К афише</a></p>\n       <h2 id=\"poster\" tabindex=\"-1\">Афиша</h2>\n       <p>В субботу показываем учебные работы.</p>\n  </main>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Один контейнер, две ширины",
+            "body": "Сделай две демонстрационные полосы одинакового вида. В первой используй `container`, во второй `container-fluid`. Чтобы сравнение было честным, помести обе под одну общую область на всю ширину окна.\n\n**Проверка:** При ширине окна 1200 px контейнер с максимальной шириной заметно уже растянутого контейнера. На узком экране обе полосы читаются.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Один контейнер, две ширины</title>\n  <link rel=\"stylesheet\" href=\"../vendor/bootstrap.min.css\">\n</head>\n<body>\n  <main class=\"py-4\">\n    <h1 class=\"container\">Один контейнер, две ширины</h1>\n    <div class=\"container\"><h2>Ограниченная и полная ширина</h2></div>\n    <div class=\"container bg-primary-subtle p-3 mb-3\">Ограниченная ширина</div>\n    <div class=\"container-fluid bg-success-subtle p-3\">Вся доступная ширина</div>\n  </main>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Расписание без ручных отступов",
+            "body": "Собери две панели с текстом «16:00 — открытие» и «17:00 — экскурсия». Используй классы Bootstrap для внешнего и внутреннего отступов, границы и скругления. Не подключай собственный CSS.\n\n**Проверка:** У обеих панелей одинаковый внутренний отступ; между панелями есть промежуток, рамки не сливаются.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Расписание без ручных отступов</title>\n  <link rel=\"stylesheet\" href=\"../vendor/bootstrap.min.css\">\n</head>\n<body>\n  <main class=\"container py-4\">\n    <h1>Расписание без ручных отступов</h1>\n    <p class=\"border rounded p-3 mb-3\">16:00 — открытие</p>\n       <p class=\"border rounded p-3 mb-0\">17:00 — экскурсия</p>\n  </main>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Сетка выставки в двух режимах",
+            "body": "Покажи три раздела выставки равной ширины в одной строке начиная с точки `md`. На меньшем экране пусть каждый занимает целую строку. Используй `row`, колонки и промежутки Bootstrap.\n\n**Проверка:** При 390 px три блока друг под другом; при 900 px они стоят рядом без горизонтальной прокрутки.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Сетка выставки в двух режимах</title>\n  <link rel=\"stylesheet\" href=\"../vendor/bootstrap.min.css\">\n</head>\n<body>\n  <main class=\"container py-4\">\n    <h1>Сетка выставки в двух режимах</h1>\n    <div class=\"row g-3\">\n         <div class=\"col-12 col-md-4\"><div class=\"border p-3\">Фотографии</div></div>\n         <div class=\"col-12 col-md-4\"><div class=\"border p-3\">Эскизы</div></div>\n         <div class=\"col-12 col-md-4\"><div class=\"border p-3\">Модели</div></div>\n       </div>\n  </main>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Карточка школьной мастерской",
+            "body": "Создай компонент `card` с названием мастерской, текстом и ссылкой «Смотреть программу». Ссылка должна вести к реальному разделу этой же страницы. Оформи ссылку классами Bootstrap.\n\n**Проверка:** Видны рамка, заголовок и текст карточки. По ссылке открывается раздел «Программа».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Карточка школьной мастерской</title>\n  <link rel=\"stylesheet\" href=\"../vendor/bootstrap.min.css\">\n</head>\n<body>\n  <main class=\"container py-4\">\n    <h1>Карточка школьной мастерской</h1>\n    <article class=\"card\">\n         <div class=\"card-body\">\n           <h2 class=\"card-title\">Мастерская световых коробок</h2>\n           <p class=\"card-text\">Собираем сцену из двух прозрачных слоёв.</p>\n           <a href=\"#program\" class=\"btn btn-outline-primary\">Смотреть программу</a>\n         </div>\n       </article>\n       <h2 id=\"program\" class=\"mt-4\" tabindex=\"-1\">Программа</h2>\n       <p>Макет, подсветка, проверка результата.</p>\n  </main>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Состояния, которые можно прочитать",
+            "body": "Добавь уведомление «Время изменилось: 17:00» и два пункта программы со статусами «Идёт запись» и «Мест нет». Используй `alert` и `badge`, но не зашифровывай состояния только цветом.\n\n**Проверка:** Уведомление визуально отделено; каждый статус можно понять по тексту без цвета.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Состояния, которые можно прочитать</title>\n  <link rel=\"stylesheet\" href=\"../vendor/bootstrap.min.css\">\n</head>\n<body>\n  <main class=\"container py-4\">\n    <h1>Состояния, которые можно прочитать</h1>\n    <p class=\"alert alert-warning\">Время изменилось: 17:00</p>\n       <ul class=\"list-group\">\n         <li class=\"list-group-item\">Свет <span class=\"badge text-bg-success\">Идёт запись</span></li>\n         <li class=\"list-group-item\">Звук <span class=\"badge text-bg-secondary\">Мест нет</span></li>\n       </ul>\n  </main>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Таблица сметы мастерской",
+            "body": "Оформи таблицу сметы классами `table` и `table-striped`, помести её в `table-responsive`. Дай таблице подпись, а столбцам заголовки; суммы укажи явно в рублях.\n\n**Проверка:** У таблицы три строки данных, чередуется фон, видна подпись. На 390 px вся страница не прокручивается по горизонтали.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Таблица сметы мастерской</title>\n  <link rel=\"stylesheet\" href=\"../vendor/bootstrap.min.css\">\n</head>\n<body>\n  <main class=\"container py-4\">\n    <h1>Таблица сметы мастерской</h1>\n    <div class=\"table-responsive\">\n         <table class=\"table table-striped\">\n           <caption>Смета материалов</caption>\n           <thead><tr><th scope=\"col\">Материал</th><th scope=\"col\">Сумма, ₽</th></tr></thead>\n           <tbody>\n             <tr><td>Бумага</td><td>100</td></tr>\n             <tr><td>Картон</td><td>220</td></tr>\n             <tr><td>Маркеры</td><td>180</td></tr>\n           </tbody>\n         </table>\n       </div>\n  </main>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Два компонента в адаптивном макете",
+            "body": "Сверстай экран «Городская лаборатория»: слева список из трёх тем, справа карточка выбранной темы. На широком экране раздели строку в пропорции 4/8, на узком поставь карточку под списком. Добавь настоящий якорь на карточку, не имитируй переключение тем.\n\n**Проверка:** При 390 px карточка ниже, при 900 px она справа и шире списка. Ссылка «Оптика» ведёт к заголовку карточки.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Два компонента в адаптивном макете</title>\n  <link rel=\"stylesheet\" href=\"../vendor/bootstrap.min.css\">\n</head>\n<body>\n  <main class=\"container py-4\">\n    <h1>Два компонента в адаптивном макете</h1>\n    <div class=\"row g-3\">\n         <div class=\"col-12 col-md-4\">\n           <h2>Темы</h2>\n           <ul class=\"list-group\">\n             <li class=\"list-group-item\"><a href=\"#optics\">Оптика</a></li>\n             <li class=\"list-group-item\">Акустика</li>\n             <li class=\"list-group-item\">Механика</li>\n           </ul>\n         </div>\n         <div class=\"col-12 col-md-8\">\n           <article class=\"card\">\n             <div class=\"card-body\">\n               <h2 id=\"optics\" class=\"card-title\" tabindex=\"-1\">Оптика</h2>\n               <p class=\"card-text\">Сравниваем три рассеивателя на макете фонаря.</p>\n             </div>\n           </article>\n         </div>\n       </div>\n  </main>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    }
+  }
+}
