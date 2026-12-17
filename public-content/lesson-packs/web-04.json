@@ -1,0 +1,294 @@
+{
+  "lessons": {
+    "web-development-lesson-16": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-04/16/tasks.md",
+        "solutionPath": "lesson-packs/web-04/16/tasks-solutions.zip",
+        "intro": "Практика CSS Grid. Сохраняй каждую попытку отдельно и меняй ширину окна браузера.",
+        "exercises": [
+          {
+            "title": "01. Полка из трёх колонок",
+            "body": "Размести шесть названий кружков в трёх равных колонках. Задай расстояние между карточками 12 px.\n\n**Проверка:** При ширине 900 px в каждом ряду ровно три карточки одной ширины.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}.g{display:grid;gap:12px}.g>*{padding:10px;background:#dcecff}.g{grid-template-columns:repeat(3,1fr)}</style></head><body><main class=\"g\"><article>Афиша</article><article>Студия</article><article>Клуб</article><article>Библиотека</article><article>Музей</article><article>Архив</article></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Афиша с боковой панелью",
+            "body": "Левую колонку сделай шириной 10rem, правой отдай остаток. Помести в них расписание и объявление.\n\n**Проверка:** При увеличении окна меняется только ширина объявления.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}.g{display:grid;gap:12px}.g>*{padding:10px;background:#dcecff}.g{grid-template-columns:10rem 1fr}</style></head><body><main class=\"g\"><aside>Расписание</aside><article>Киноклуб открыт</article></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Заголовок на всю сетку",
+            "body": "Поставь объявления в две колонки, а общий заголовок растяни на обе.\n\n**Проверка:** Добавление третьей карточки не меняет ширину заголовка.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}.g{display:grid;gap:12px}.g>*{padding:10px;background:#dcecff}.g{grid-template-columns:1fr 1fr}.g h1{grid-column:1/-1}</style></head><body><main class=\"g\"><h1>Новости школы</h1><article>Кино</article><article>Выставка</article><article>Чтение</article></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Два размера экрана",
+            "body": "Карточки должны образовывать столько колонок, сколько помещается, но не быть уже 12rem в обычном окне.\n\n**Проверка:** При 320 px одна колонка без прокрутки, при 900 px их больше двух.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}.g{display:grid;gap:12px}.g>*{padding:10px;background:#dcecff}.g{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}</style></head><body><main class=\"g\"><article>Афиша</article><article>Студия</article><article>Клуб</article><article>Библиотека</article><article>Музей</article><article>Архив</article></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Этажи по именам",
+            "body": "Сверстай лист фестиваля из шапки, списка залов, основной афиши и подвала, используя именованные области Grid.\n\n**Проверка:** Шапка и подвал шире каждого из двух средних блоков.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}.g{display:grid;gap:12px}.g>*{padding:10px;background:#dcecff}.g{grid-template-columns:12rem 1fr;grid-template-areas:\"head head\" \"hall body\" \"foot foot\"}.g header{grid-area:head}.g aside{grid-area:hall}.g article{grid-area:body}.g footer{grid-area:foot}</style></head><body><main class=\"g\"><header>Фестиваль</header><aside>Зал А / Зал Б</aside><article>Сегодня музыка</article><footer>Вход свободный</footer></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Большая карточка",
+            "body": "Создай сетку из четырёх одинаковых колонок; первая карточка занимает две соседние колонки. Не задавай ей ширину вручную.\n\n**Проверка:** В первом ряду видны три карточки, первая визуально примерно вдвое шире следующей.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}.g{display:grid;gap:12px}.g>*{padding:10px;background:#dcecff}.g{grid-template-columns:repeat(4,1fr)}.g>:first-child{grid-column:span 2}</style></head><body><main class=\"g\"><article>Афиша</article><article>Студия</article><article>Клуб</article><article>Библиотека</article><article>Музей</article><article>Архив</article></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Часы на табло",
+            "body": "Размести текст «19:00» в геометрическом центре панели с заданной высотой. Используй Grid без абсолютных координат.\n\n**Проверка:** При изменении ширины панели время остаётся по центру.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}.panel{display:grid;place-items:center;min-height:180px;background:#dcecff;font-size:2rem}</style></head><body><main class=\"panel\">19:00</main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Непредвиденный третий ряд",
+            "body": "Пусть сетка сама добавляет ряды высотой не меньше 4rem. Помести шесть объявлений в две колонки.\n\n**Проверка:** Получается три ряда; длинное объявление не вылезает из ячейки.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}.g{display:grid;gap:12px}.g>*{padding:10px;background:#dcecff}.g{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(4rem,auto)}</style></head><body><main class=\"g\"><article>Афиша</article><article>Студия</article><article>Клуб</article><article>Библиотека</article><article>Музей</article><article>Архив</article></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-17": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-04/17/tasks.md",
+        "solutionPath": "lesson-packs/web-04/17/tasks-solutions.zip",
+        "intro": "Практика HTML/CSS. Дела можно отмечать штатными флажками; JavaScript и хранение данных пока не нужны.",
+        "exercises": [
+          {
+            "title": "01. Не просто три строки",
+            "body": "Разметь три независимых дела списком. Добавь название страницы и один главный заголовок.\n\n**Проверка:** В исходнике один h1, а в списке три li.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}</style></head><body><h1>Подготовка студии</h1><ul><li>Проверить микрофон</li><li>Забрать ключ</li><li>Обновить афишу</li></ul></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Большая область нажатия",
+            "body": "Добавь два независимых флажка. По клику на подпись должен переключаться её флажок.\n\n**Проверка:** Клик по тексту «Обновить афишу» не меняет первый флажок.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}label{display:block;padding:.5rem}</style></head><body><fieldset><legend>Подготовка</legend><label><input type=\"checkbox\"> Проверить микрофон</label><label><input type=\"checkbox\"> Обновить афишу</label></fieldset></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Выдели приоритет",
+            "body": "Отметь одно дело видимой подписью «Срочно». Сделай подпись контрастной, но не полагайся только на цвет.\n\n**Проверка:** Даже в чёрно-белом виде понятно, какое дело срочное.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}.badge{font-weight:bold;border:2px solid #6f2a05;padding:.15rem .4rem}</style></head><body><ul><li>Проверить звук <span class=\"badge\">Срочно</span></li><li>Разложить листы</li></ul></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Готово по образцу",
+            "body": "Покажи два состояния флажка: один отмечен в исходнике, второй нет. Добавь читаемые подписи.\n\n**Проверка:** При первом открытии отмечен только микрофон; кнопки нажимаются независимо.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}label{display:block}</style></head><body><fieldset><legend>Состояние на начало урока</legend><label><input type=\"checkbox\" checked> Микрофон проверен</label><label><input type=\"checkbox\"> Свет проверен</label></fieldset></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Дела по комнатам",
+            "body": "Раздели дела на два блока с заголовками «Сцена» и «Гардероб». На широком экране поставь блоки рядом, на узком друг под другом.\n\n**Проверка:** На ширине 360 px нет горизонтальной прокрутки; разделы различаются заголовками.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}section{border:1px solid;padding:1rem}</style></head><body><h1>Дела перед показом</h1><main><section><h2>Сцена</h2><ul><li>Проверить свет</li></ul></section><section><h2>Гардероб</h2><ul><li>Подготовить номерки</li></ul></section></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Плашка не сдвигает уборку",
+            "body": "Размести подпись «До 17:00» справа от названия дела. Длинное название должно переноситься без наложения.\n\n**Проверка:** При сужении экрана срок остаётся читаемым.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;border-bottom:1px solid}li span:last-child{white-space:nowrap}</style></head><body><ul><li><span>Перенести оборудование в студию звукозаписи</span><span>До 17:00</span></li></ul></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Группы с клавиатуры",
+            "body": "Объедини связанные флажки в fieldset с общим legend. Покажи заметный фокус клавиатуры.\n\n**Проверка:** Tab проходит по двум флажкам, Space переключает текущий, рамка показывает фокус.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}label{display:block;margin:.5rem}input:focus-visible{outline:3px solid #284686;outline-offset:3px}</style></head><body><fieldset><legend>Подготовка</legend><label><input type=\"checkbox\"> Проверить микрофон</label><label><input type=\"checkbox\"> Обновить афишу</label></fieldset></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Честный статический список",
+            "body": "Собери небольшой список из трёх подготовительных дел. Добавь подсказку, что флажки нужны только для текущего просмотра и сохранение не реализовано.\n\n**Проверка:** Три флажка нажимаются независимо, на странице нет обещания сохранять данные.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}label{display:block;padding:.25rem}</style></head><body><h1>Перед встречей</h1><p>Флажки для текущего просмотра. Сохранение не предусмотрено.</p><fieldset><legend>Дела</legend><label><input type=\"checkbox\">Подготовить зал</label><label><input type=\"checkbox\">Проверить свет</label><label><input type=\"checkbox\">Распечатать план</label></fieldset></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-18": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-04/18/tasks.md",
+        "solutionPath": "lesson-packs/web-04/18/tasks-solutions.zip",
+        "intro": "Сравни поведение мыши и клавиатуры. Для упражнений с движением проверь режим уменьшенной анимации.",
+        "exercises": [
+          {
+            "title": "01. Наведение без единственного сигнала",
+            "body": "Добавь подчёркивание ссылке при наведении мыши и заметную рамку при фокусе клавиатуры.\n\n**Проверка:** Tab выделяет ссылку даже без мыши.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}a:hover{text-decoration-thickness:3px}a:focus-visible{outline:3px solid #184589;outline-offset:3px}</style></head><body><a href=\"#hall\">К залу</a><h1 id=\"hall\">Зал</h1></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Завершённое дело",
+            "body": "При отметке флажка зачёркивай только его соседний текст через :checked; не используй JavaScript.\n\n**Проверка:** Клик по первому флажку не меняет вид второго.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}label{display:block}input:checked+span{text-decoration:line-through}</style></head><body><label><input type=\"checkbox\"><span>Проверить зал</span></label><label><input type=\"checkbox\"><span>Открыть двери</span></label></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Недоступная кнопка",
+            "body": "Оформи активную и отключённую кнопки. Явно подпиши отключённую и исключи эффект наведения для неё.\n\n**Проверка:** Клавиатура не фокусирует отключённую кнопку; наведение меняет только активную.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}button:not(:disabled):hover{background:#dcecff}button:disabled{border-style:dashed;color:#555}</style></head><body><button type=\"button\">Сохранить</button> <button type=\"button\" disabled>Недоступно</button></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Полосы в расписании",
+            "body": "Раскрась через :nth-child(even) только чётные пункты в списке.\n\n**Проверка:** После добавления нового пункта в начало полосы пересчитываются автоматически.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}li:nth-child(even){background:#e8f0fb}li{padding:.4rem}</style></head><body><ul><li>Проверить микрофон</li><li>Забрать ключ</li><li>Обновить афишу</li></ul></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Разница pressed и selected",
+            "body": "Сделай кнопку, которая чуть смещается вниз только в момент нажатия через :active.\n\n**Проверка:** После отпускания мыши кнопка возвращается сразу; постоянного состояния нет.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}button:active{transform:translateY(2px)}</style></head><body><button type=\"button\">Посмотреть афишу</button></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Плавное выделение",
+            "body": "Добавь переход цвета фона кнопки на 200 ms, а в reduced motion отключи переход.\n\n**Проверка:** При наведении фон меняется, в режиме уменьшенного движения меняется сразу.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}button{background:#fff;transition:background-color .2s}button:hover,button:focus-visible{background:#dcecff}@media(prefers-reduced-motion:reduce){button{transition:none}}</style></head><body><button type=\"button\">Сохранить</button> <button type=\"button\" disabled>Недоступно</button></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Появление объявления",
+            "body": "В обычном режиме сделай однократное мягкое появление объявления, без мигания. При reduced motion сразу видна финальная версия.\n\n**Проверка:** После пересчёта анимация не повторяется бесконечно; сообщение всегда читаемо.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}@keyframes reveal{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}article{animation:reveal .4s ease-out}@media(prefers-reduced-motion:reduce){article{animation:none}}</style></head><body><article>Вход открыт с 17:00.</article></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Развернуть подробности",
+            "body": "С помощью details сделай раскрываемый блок. Оформление переключай через [open], а фокус summary через :focus-visible.\n\n**Проверка:** Enter раскрывает блок, подсветка сохраняется, пока он открыт.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Практика</title><style>body{font:1rem system-ui;max-width:60rem;margin:1rem auto;padding:0 1rem}*{box-sizing:border-box}details[open]{background:#e8f0fb}summary:focus-visible{outline:3px solid #284686}details{padding:.5rem}</style></head><body><details><summary>Когда открывается выставка</summary><p>В субботу в полдень.</p></details></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-19": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-04/19/tasks.md",
+        "solutionPath": "lesson-packs/web-04/19/tasks-solutions.zip",
+        "intro": "Практика визуальной иерархии на CSS; советы нейросети даны как вымышленные примеры, аккаунт не нужен.",
+        "exercises": [
+          {
+            "title": "01. Лестница заголовков",
+            "body": "Оформи один главный заголовок 2rem, подзаголовок 1.4rem и абзац 1rem. Сохрани правильный порядок HTML-тегов.\n\n**Проверка:** В инспекторе размеры различаются; документ содержит ровно один h1.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Лестница заголовков</title><style>body{max-width:60rem;margin:1rem auto;padding:0 1rem;font:1rem system-ui;box-sizing:border-box}h1{font-size:2rem}h2{font-size:1.4rem}p{font-size:1rem}</style></head><body><h1>Гаражные изобретения</h1><h2>Где проходит встреча</h2><p>Мастерская на первом этаже.</p></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Абзац для чтения",
+            "body": "Оформи текст так, чтобы строка не была слишком длинной, а между строками оставалось пространство. Используй max-width в ch и line-height без единицы.\n\n**Проверка:** На широком экране текст ограничен примерно 55 символами на строку, при 320 px не появляется горизонтальная прокрутка.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Абзац для чтения</title><style>body{max-width:60rem;margin:1rem auto;padding:0 1rem;font:1rem system-ui;box-sizing:border-box}p{max-width:55ch;line-height:1.6}</style></head><body><h1>Заметка о тишине</h1><p>Утром двор звучит иначе, чем вечером. Днём во дворе слышны шаги, двери, разговоры и работа мастерской. После заката остаются редкие звуки, и знакомое место кажется новым.</p></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Один источник акцента",
+            "body": "Выдели заголовок, рамку карточки и ссылку одним оттенком через CSS-переменную. Затем измени оттенок в одном месте.\n\n**Проверка:** Меняются все три элемента, CSS не содержит ещё двух копий значения оттенка.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Один источник акцента</title><style>body{max-width:60rem;margin:1rem auto;padding:0 1rem;font:1rem system-ui;box-sizing:border-box}:root{--accent:#265795}h1,a{color:var(--accent)}article{border:2px solid var(--accent);padding:1rem}</style></head><body><h1>Студия</h1><article id=\"time\">Работаем до 18:00</article><a href=\"#time\">К расписанию</a></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Тема одного блока",
+            "body": "Задай базовую переменную акцента и переопредели её внутри одного из двух одинаковых блоков.\n\n**Проверка:** Цвет второго блока меняется, у первого остаётся исходное значение.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Тема одного блока</title><style>body{max-width:60rem;margin:1rem auto;padding:0 1rem;font:1rem system-ui;box-sizing:border-box}:root{--accent:#265795}.card{border:2px solid var(--accent);padding:1rem;margin:.5rem 0}.card h2{color:var(--accent)}.special{--accent:#773061}</style></head><body><h1>Студии</h1><section class=\"card\"><h2>Звук</h2></section><section class=\"card special\"><h2>Свет</h2></section></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Запасное значение",
+            "body": "Напиши правило с var и запасным цветом. Оставь переменную неопределённой снаружи, но задай её внутри карточки.\n\n**Проверка:** Обычный заголовок использует запасной цвет; заголовок внутри карточки использует заданный.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Запасное значение</title><style>body{max-width:60rem;margin:1rem auto;padding:0 1rem;font:1rem system-ui;box-sizing:border-box}h2{color:var(--accent,#253149)}.card{--accent:#235744}</style></head><body><h1>Расписание</h1><h2>Понедельник</h2><section class=\"card\"><h2>Вторник</h2></section></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Шрифты без загрузок",
+            "body": "Для заголовка выбери запасной системный шрифт с засечками, для основного текста — без засечек, для фрагмента команды — моноширинный.\n\n**Проверка:** При выключенном интернете внешний вид сохраняется; никакие шрифты или CSS не загружаются.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Шрифты без загрузок</title><style>body{max-width:60rem;margin:1rem auto;padding:0 1rem;font:1rem system-ui;box-sizing:border-box}h1{font-family:Georgia,serif}code{font-family:Consolas,monospace}</style></head><body><h1>Афиша студии</h1><p>Файл афиши называется <code>index.html</code>.</p></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Исправь совет нейросети",
+            "body": "Дан вымышленный совет: «Поставь основной текст 11px светло-серым, чтобы дизайн выглядел лёгким». Сделай читаемую альтернативу: не уменьшай текст относительно базового размера и подбери тёмный цвет на светлом фоне.\n\n**Проверка:** Текст читается при 100% масштабе. Запиши, какую часть совета ты отвергла или отверг.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Исправь совет нейросети</title><style>body{max-width:60rem;margin:1rem auto;padding:0 1rem;font:1rem system-ui;box-sizing:border-box}article{font-size:1rem;line-height:1.6;color:#17233b;background:#f4f7fc;padding:1rem}</style></head><body><article><h1>Новости студии</h1><p>Посещение по записи, вход со двора.</p></article><p>Отвергнуты мелкий размер и бледный цвет.</p></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Отступы как система",
+            "body": "Установи базовый отступ 8 px через переменную. Между карточками сделай один базовый отступ, внутри карточки два.\n\n**Проверка:** Изменение базы на 10 px даёт зазор 10 px и внутренний отступ 20 px.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Отступы как система</title><style>body{max-width:60rem;margin:1rem auto;padding:0 1rem;font:1rem system-ui;box-sizing:border-box}:root{--space:8px}main{display:grid;gap:var(--space)}article{padding:calc(var(--space)*2);background:#e8f0fb}</style></head><body><h1>Подборка</h1><main><article>Запись эфира</article><article>План репетиции</article></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-20": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-04/20/tasks.md",
+        "solutionPath": "lesson-packs/web-04/20/tasks-solutions.zip",
+        "intro": "Работай в Git Bash. Используй только новые локальные учебные папки с вымышленными файлами. Удалённый репозиторий и аккаунт не нужны.",
+        "exercises": [
+          {
+            "title": "01. Репозиторий в отдельной папке",
+            "body": "Инициализируй локальный учебный репозиторий. Создай текстовый файл и проверь его статус до добавления в индекс.\n\n**Проверка:** git status --short показывает ?? plan.txt.",
+            "solution": "# Репозиторий в отдельной папке\n\nКоманды рассчитаны на Git Bash. Запускай их из своей рабочей папки, а не внутри чужого репозитория. Первая строка создаёт новую уникальную учебную папку, повторный запуск не затрагивает предыдущую.\n\n```bash\nwork=$(mktemp -d ./git-lesson-1-XXXXXX)\ncd \"$work\" || exit 1\ngit init -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\nprintf '%s\\n' 'План студии' > plan.txt\ngit status --short\n```\n\n**Ожидаемый результат:** git status --short показывает ?? plan.txt.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Первый снимок",
+            "body": "Добавь учебный файл в индекс, посмотри статус, создай коммит и проверь историю.\n\n**Проверка:** До коммита видно A, после коммита статус пуст, в истории одна запись.",
+            "solution": "# Первый снимок\n\nКоманды рассчитаны на Git Bash. Запускай их из своей рабочей папки, а не внутри чужого репозитория. Первая строка создаёт новую уникальную учебную папку, повторный запуск не затрагивает предыдущую.\n\n```bash\nwork=$(mktemp -d ./git-lesson-2-XXXXXX)\ncd \"$work\" || exit 1\ngit init -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\nprintf '%s\\n' 'План студии' > plan.txt\ngit add plan.txt\ngit status --short\ngit commit -m \"Add studio plan\"\ngit status --short\ngit log --oneline\n```\n\n**Ожидаемый результат:** До коммита видно A, после коммита статус пуст, в истории одна запись.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Изменение под лупой",
+            "body": "Запиши новое время в файл и сравни содержимое с сохранённой версией через git diff до индексации.\n\n**Проверка:** В сравнении появляется строка «Начало в 17:00», в истории всё ещё один коммит.",
+            "solution": "# Изменение под лупой\n\nКоманды рассчитаны на Git Bash. Запускай их из своей рабочей папки, а не внутри чужого репозитория. Первая строка создаёт новую уникальную учебную папку, повторный запуск не затрагивает предыдущую.\n\n```bash\nwork=$(mktemp -d ./git-lesson-3-XXXXXX)\ncd \"$work\" || exit 1\ngit init -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\nprintf '%s\\n' 'План студии' > plan.txt\ngit add plan.txt\ngit commit -m \"Add studio plan\"\nprintf '%s\\n' 'Начало в 17:00' >> plan.txt\ngit diff\ngit log --oneline\n```\n\n**Ожидаемый результат:** В сравнении появляется строка «Начало в 17:00», в истории всё ещё один коммит.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Индекс против черновика",
+            "body": "Добавь одно изменение в индекс, затем допиши ещё строку без повторного git add. Сравни git diff и git diff --cached.\n\n**Проверка:** «Зал 2» находится в индексе, «Проверить дверь» только в рабочем файле.",
+            "solution": "# Индекс против черновика\n\nКоманды рассчитаны на Git Bash. Запускай их из своей рабочей папки, а не внутри чужого репозитория. Первая строка создаёт новую уникальную учебную папку, повторный запуск не затрагивает предыдущую.\n\n```bash\nwork=$(mktemp -d ./git-lesson-4-XXXXXX)\ncd \"$work\" || exit 1\ngit init -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\nprintf '%s\\n' 'План студии' > plan.txt\ngit add plan.txt\ngit commit -m \"Add studio plan\"\nprintf '%s\\n' 'Зал 2' >> plan.txt\ngit add plan.txt\nprintf '%s\\n' 'Проверить дверь' >> plan.txt\ngit diff --cached\ngit diff\n```\n\n**Ожидаемый результат:** «Зал 2» находится в индексе, «Проверить дверь» только в рабочем файле.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Не сохраняем печатный черновик",
+            "body": "В созданной тобой учебной папке запиши правило для файлов *.tmp и создай рядом plan.txt и draft.tmp.\n\n**Проверка:** Статус показывает .gitignore и plan.txt; draft.tmp помечается !! при запросе игнорируемых файлов.",
+            "solution": "# Не сохраняем печатный черновик\n\nКоманды рассчитаны на Git Bash. Запускай их из своей рабочей папки, а не внутри чужого репозитория. Первая строка создаёт новую уникальную учебную папку, повторный запуск не затрагивает предыдущую.\n\n```bash\nwork=$(mktemp -d ./git-lesson-5-XXXXXX)\ncd \"$work\" || exit 1\ngit init -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\nprintf '%s\\n' '*.tmp' > .gitignore\nprintf '%s\\n' 'План' > plan.txt\nprintf '%s\\n' 'Черновик' > draft.tmp\ngit status --short --ignored\n```\n\n**Ожидаемый результат:** Статус показывает .gitignore и plan.txt; draft.tmp помечается !! при запросе игнорируемых файлов.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Два параллельных плана",
+            "body": "Создай ветку evening. Добавь файл вечерней программы только там, затем вернись на main и сравни список файлов.\n\n**Проверка:** evening.txt есть в evening, но отсутствует на main; plan.txt есть в обеих ветках.",
+            "solution": "# Два параллельных плана\n\nКоманды рассчитаны на Git Bash. Запускай их из своей рабочей папки, а не внутри чужого репозитория. Первая строка создаёт новую уникальную учебную папку, повторный запуск не затрагивает предыдущую.\n\n```bash\nwork=$(mktemp -d ./git-lesson-6-XXXXXX)\ncd \"$work\" || exit 1\ngit init -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\nprintf '%s\\n' 'План студии' > plan.txt\ngit add plan.txt\ngit commit -m \"Add studio plan\"\ngit switch -c evening\nprintf '%s\\n' 'Вечерний показ' > evening.txt\ngit add evening.txt\ngit commit -m \"Add evening bulletin\"\ngit ls-files\ngit switch main\ngit ls-files\n```\n\n**Ожидаемый результат:** evening.txt есть в evening, но отсутствует на main; plan.txt есть в обеих ветках.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Что изменилось между снимками",
+            "body": "Сделай второй коммит с добавленным временем. Посмотри историю и сравни два ближайших коммита.\n\n**Проверка:** В истории два сообщения, в разнице видна строка со временем.",
+            "solution": "# Что изменилось между снимками\n\nКоманды рассчитаны на Git Bash. Запускай их из своей рабочей папки, а не внутри чужого репозитория. Первая строка создаёт новую уникальную учебную папку, повторный запуск не затрагивает предыдущую.\n\n```bash\nwork=$(mktemp -d ./git-lesson-7-XXXXXX)\ncd \"$work\" || exit 1\ngit init -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\nprintf '%s\\n' 'План студии' > plan.txt\ngit add plan.txt\ngit commit -m \"Add studio plan\"\nprintf '%s\\n' 'Начало в 17:00' >> plan.txt\ngit add plan.txt\ngit commit -m \"Set starting time\"\ngit log --oneline\ngit diff HEAD~1 HEAD\n```\n\n**Ожидаемый результат:** В истории два сообщения, в разнице видна строка со временем.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Доставить готовую ветку",
+            "body": "Создай ветку bulletin с новым файлом, сделай коммит и перенеси готовую работу в main через fast-forward.\n\n**Проверка:** После объединения в main доступен bulletin.txt, история содержит обе записи.",
+            "solution": "# Доставить готовую ветку\n\nКоманды рассчитаны на Git Bash. Запускай их из своей рабочей папки, а не внутри чужого репозитория. Первая строка создаёт новую уникальную учебную папку, повторный запуск не затрагивает предыдущую.\n\n```bash\nwork=$(mktemp -d ./git-lesson-8-XXXXXX)\ncd \"$work\" || exit 1\ngit init -b main\ngit config --local user.name \"Student\"\ngit config --local user.email \"student@example.invalid\"\nprintf '%s\\n' 'План студии' > plan.txt\ngit add plan.txt\ngit commit -m \"Add studio plan\"\ngit switch -c bulletin\nprintf '%s\\n' 'Новый выпуск' > bulletin.txt\ngit add bulletin.txt\ngit commit -m \"Add bulletin\"\ngit switch main\ngit merge --ff-only bulletin\ngit log --oneline\ngit ls-files\n```\n\n**Ожидаемый результат:** После объединения в main доступен bulletin.txt, история содержит обе записи.\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    }
+  }
+}
