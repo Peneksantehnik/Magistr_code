@@ -35,7 +35,7 @@ def attachments(data):
     for path,text in data.get('files',{}).items():
         assert okpath(path) and len(PurePosixPath(path).parts)>=2
         assert path.split('/')[0] in ('starter','solution')
-        assert PurePosixPath(path).suffix.lower() in {'.txt','.md','.csv','.tsv','.html','.css','.js','.json','.svg','.py','.lua','.xml','.yaml','.yml'}
+        assert PurePosixPath(path).suffix.lower() in {'.txt','.md','.csv','.tsv','.html','.css','.js','.json','.svg','.py','.lua','.xml','.yaml','.yml','.srt'}
         ans[path]=clean(text)+'\n'
     return ans
 
