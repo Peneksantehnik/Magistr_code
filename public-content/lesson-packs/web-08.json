@@ -16,31 +16,31 @@
           {
             "title": "02. Каркас стартового экрана",
             "body": "Сверстай главную сайта студии: название, пояснение, навигацию и карточки трёх мастерских. Пока без фильтра.\n\n**Проверка:** На странице один h1, три карточки и рабочая ссылка на список.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Каркас стартового экрана</title></head><body><header><h1>Открытая студия</h1><p>Бесплатные учебные мастерские</p><nav><a href=\"#events\">Мастерские</a></nav></header><main id=\"events\"><h2>Ближайшие занятия</h2><article><h3>Запись подкаста</h3><p>17:00 · студия 2</p></article><article><h3>Плакат в Figma</h3><p>18:00 · зал А</p></article><article><h3>Первая веб-страница</h3><p>19:00 · зал Б</p></article></main></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Каркас стартового экрана</title>\n  </head>\n  <body>\n    <header>\n      <h1>Открытая студия</h1>\n      <p>Бесплатные учебные мастерские</p>\n      <nav><a href=\"#events\">Мастерские</a></nav>\n    </header>\n    <main id=\"events\">\n      <h2>Ближайшие занятия</h2>\n      <article>\n        <h3>Запись подкаста</h3>\n        <p>17:00 · студия 2</p>\n      </article>\n      <article>\n        <h3>Плакат в Figma</h3>\n        <p>18:00 · зал А</p>\n      </article>\n      <article>\n        <h3>Первая веб-страница</h3>\n        <p>19:00 · зал Б</p>\n      </article>\n    </main>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "03. Отдели данные от разметки",
             "body": "Запиши три занятия в массив объектов. Для каждого храни отдельные поля названия, времени и места. Выведи список из массива, не дублируя его в HTML.\n\n**Проверка:** Изменение места во втором объекте изменяет вторую строку после обновления.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Отдели данные от разметки</title></head><body><h1>Мастерские</h1><ul id=\"out\"></ul><script>const items=[{title:\"Запись подкаста\",time:\"17:00\",place:\"студия 2\"},{title:\"Плакат в Figma\",time:\"18:00\",place:\"зал А\"},{title:\"Первая веб-страница\",time:\"19:00\",place:\"зал Б\"}];const out=document.querySelector(\"#out\");for(const a of items){const li=document.createElement(\"li\");li.textContent=a.title+\" · \"+a.time+\" · \"+a.place;out.append(li)}</script></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Отдели данные от разметки</title>\n  </head>\n  <body>\n    <h1>Мастерские</h1>\n    <ul id=\"out\"></ul>\n    <script>\n      const items = [\n        { title: 'Запись подкаста', time: '17:00', place: 'студия 2' },\n        { title: 'Плакат в Figma', time: '18:00', place: 'зал А' },\n        { title: 'Первая веб-страница', time: '19:00', place: 'зал Б' },\n      ];\n      const out = document.querySelector('#out');\n      for (const a of items) {\n        const li = document.createElement('li');\n        li.textContent = a.title + ' · ' + a.time + ' · ' + a.place;\n        out.append(li);\n      }\n    </script>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "04. Фильтр по теме",
             "body": "Добавь строку поиска для короткого списка занятий. Игнорируй начальные пробелы и регистр. Если ничего нет, покажи понятное сообщение.\n\n**Проверка:** Запрос «  ЗвУк» оставляет подкаст; запрос «танцы» показывает отсутствие результатов.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Фильтр по теме</title></head><body><h1>Мастерские</h1><label>Тема <input id=\"q\"></label><ul id=\"out\"></ul><p id=\"status\" role=\"status\"></p><script>const db=[[\"звук\",\"Запись подкаста\"],[\"дизайн\",\"Плакат в Figma\"],[\"веб\",\"Первая веб-страница\"]];const input=document.querySelector(\"#q\"),out=document.querySelector(\"#out\"),status=document.querySelector(\"#status\");function render(){const q=input.value.trim().toLowerCase();const found=db.filter(x=>x[0].includes(q));out.replaceChildren();for(const x of found){const li=document.createElement(\"li\");li.textContent=x[1];out.append(li)}status.textContent=found.length?\"Найдено: \"+found.length:\"Совпадений нет\"}input.addEventListener(\"input\",render);render();</script></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Фильтр по теме</title>\n  </head>\n  <body>\n    <h1>Мастерские</h1>\n    <label>Тема <input id=\"q\" /></label>\n    <ul id=\"out\"></ul>\n    <p id=\"status\" role=\"status\"></p>\n    <script>\n      const db = [\n        ['звук', 'Запись подкаста'],\n        ['дизайн', 'Плакат в Figma'],\n        ['веб', 'Первая веб-страница'],\n      ];\n      const input = document.querySelector('#q'),\n        out = document.querySelector('#out'),\n        status = document.querySelector('#status');\n      function render() {\n        const q = input.value.trim().toLowerCase();\n        const found = db.filter((x) => x[0].includes(q));\n        out.replaceChildren();\n        for (const x of found) {\n          const li = document.createElement('li');\n          li.textContent = x[1];\n          out.append(li);\n        }\n        status.textContent = found.length\n          ? 'Найдено: ' + found.length\n          : 'Совпадений нет';\n      }\n      input.addEventListener('input', render);\n      render();\n    </script>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "05. Сетка без горизонтальной прокрутки",
             "body": "Расположи три карточки в адаптивной сетке. Сделай длинный заголовок, который не раздвигает экран.\n\n**Проверка:** При 320 px одна колонка без горизонтальной прокрутки, при 900 px карточки помещаются в ряд.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Сетка без горизонтальной прокрутки</title><style>main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem}article{padding:1rem;background:#e8f0fa;overflow-wrap:anywhere}</style></head><body><h1>Расписание</h1><main><article>Подкаст для начинающих</article><article>Мастерская бумажных механизмов</article><article>Создание веб-страницы</article></main></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Сетка без горизонтальной прокрутки</title>\n    <style>\n      main {\n        display: grid;\n        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));\n        gap: 1rem;\n      }\n      article {\n        padding: 1rem;\n        background: #e8f0fa;\n        overflow-wrap: anywhere;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>Расписание</h1>\n    <main>\n      <article>Подкаст для начинающих</article>\n      <article>Мастерская бумажных механизмов</article>\n      <article>Создание веб-страницы</article>\n    </main>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "06. Пустой результат и сброс",
             "body": "Сделай кнопку сброса рядом с фильтром. После сброса возвращай список и фокус в поисковое поле.\n\n**Проверка:** После несуществующего запроса сброс показывает обе записи, курсор в input.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Пустой результат и сброс</title></head><body><h1>Темы</h1><label>Поиск <input id=\"q\"></label> <button type=\"button\" id=\"reset\">Сбросить</button><ul id=\"out\"></ul><p id=\"state\" role=\"status\"></p><script>const q=document.querySelector(\"#q\"),out=document.querySelector(\"#out\"),state=document.querySelector(\"#state\");const list=[\"Дизайн\",\"Звук\"];function render(){const found=list.filter(s=>s.toLowerCase().includes(q.value.trim().toLowerCase()));out.replaceChildren();for(const s of found){const li=document.createElement(\"li\");li.textContent=s;out.append(li)}state.textContent=found.length?\"Найдено: \"+found.length:\"Ничего не найдено\"}q.addEventListener(\"input\",render);document.querySelector(\"#reset\").addEventListener(\"click\",()=>{q.value=\"\";render();q.focus()});render();</script></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Пустой результат и сброс</title>\n  </head>\n  <body>\n    <h1>Темы</h1>\n    <label>Поиск <input id=\"q\" /></label>\n    <button type=\"button\" id=\"reset\">Сбросить</button>\n    <ul id=\"out\"></ul>\n    <p id=\"state\" role=\"status\"></p>\n    <script>\n      const q = document.querySelector('#q'),\n        out = document.querySelector('#out'),\n        state = document.querySelector('#state');\n      const list = ['Дизайн', 'Звук'];\n      function render() {\n        const found = list.filter((s) =>\n          s.toLowerCase().includes(q.value.trim().toLowerCase()),\n        );\n        out.replaceChildren();\n        for (const s of found) {\n          const li = document.createElement('li');\n          li.textContent = s;\n          out.append(li);\n        }\n        state.textContent = found.length\n          ? 'Найдено: ' + found.length\n          : 'Ничего не найдено';\n      }\n      q.addEventListener('input', render);\n      document.querySelector('#reset').addEventListener('click', () => {\n        q.value = '';\n        render();\n        q.focus();\n      });\n      render();\n    </script>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
@@ -56,7 +56,48 @@
             "solutionLanguage": "plaintext"
           }
         ]
-      }
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/web-08/36/extras.md",
+        "solutionPath": "lesson-packs/web-08/36/extras-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Что успеет команда за час?",
+            "body": "Для сайта «Обмен настолками» есть час. Раздели функции «список игр», «выбор времени», «онлайн-оплата», «профиль» на текущую версию и отложенные. Напиши критерий приёмки текущей версии.\n\n**Самопроверка:** Список и время входят в текущую версию; оплату и профиль не обещаешь.",
+            "solution": "# Один час\n\nТекущая версия: список из трёх игр и выбор удобного времени. Отложено: оплата и профиль. Приёмка: выбрать 15:30 и увидеть «Вы выбрали 15:30», при этом ничего не отправляется.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Объявление меняется, вёрстка остаётся",
+            "body": "Задай статус одной игры атрибутом data-available. В CSS сделай два явных ярлыка с текстом «Есть в наличии» и «На руках». Не полагайся только на цвет и не дублируй карточку.\n\n**Самопроверка:** Значение yes показывает «Есть в наличии», no показывает «На руках».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Статус игры</title>\n    <style>\n      [data-available='yes'] .no,\n      [data-available='no'] .yes {\n        display: none;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>Пункт обмена</h1>\n    <article data-available=\"no\">\n      <h2>Лисий лес</h2>\n      <p class=\"yes\">Есть в наличии</p>\n      <p class=\"no\">На руках</p>\n    </article>\n  </body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Длинное название не выталкивает кнопки",
+            "body": "Добавь в карточку тестовое название из 60 букв без пробелов. Сохрани отступы и кнопку «Выбрать» на экране 320 px, не обрезая текст.\n\n**Самопроверка:** Название переносится, кнопка остаётся видимой, горизонтальной прокрутки нет.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Длинное название</title>\n    <style>\n      main {\n        max-width: 32rem;\n        margin: auto;\n        padding: 1rem;\n      }\n      h2 {\n        overflow-wrap: anywhere;\n      }\n    </style>\n  </head>\n  <body>\n    <main>\n      <h1>Пункт обмена</h1>\n      <h2>Самаядлиннаянастольнаяиграиспытаниедлямакетанаузкомтелефоне2026</h2>\n      <button type=\"button\">Выбрать</button>\n    </main>\n  </body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Что произойдёт при двойном клике?",
+            "body": "Сделай кнопку предварительного выбора игры, которая меняет текст статуса. Повторный клик не должен создавать вторую запись; это локальная демонстрация, а не бронирование.\n\n**Самопроверка:** После двух кликов ровно одна строка «Выбрано: Лисий лес».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Повторный клик</title>\n  </head>\n  <body>\n    <h1>Предварительный выбор</h1>\n    <button id=\"pick\" type=\"button\">Выбрать «Лисий лес»</button>\n    <p id=\"status\" role=\"status\">Ничего не выбрано</p>\n    <script>\n      const button = document.querySelector('#pick');\n      const status = document.querySelector('#status');\n      button.addEventListener('click', () => {\n        status.textContent = 'Выбрано: Лисий лес';\n      });\n    </script>\n  </body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Локальный планировщик обмена настолками",
+          "body": "## Что сделать\n\nСделай страницу пункта обмена: два доступных времени 15:30 и 16:00, одну понятную кнопку сброса и итоговую строку. Ничего не отправляй и не обещай бронь; это локальный выбор для посетителя.\n\n## Как проверить результат\n\nПосле выбора 16:00 виден именно этот вариант; после выбора 15:30 первая строка заменяется; кнопка сброса очищает выбор. С клавиатуры Tab достигает всех кнопок.",
+          "taskPath": "lesson-packs/web-08/36/project.md",
+          "projectPath": "lesson-packs/web-08/36/project-solutions.zip",
+          "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Настолки на обмен</title>\n    <style>\n      main {\n        max-width: 40rem;\n        margin: auto;\n        padding: 1rem;\n      }\n      button {\n        margin: 0.25rem;\n        padding: 0.5rem;\n      }\n    </style>\n  </head>\n  <body>\n    <main>\n      <h1>Настолки на обмен</h1>\n      <p>Пункт 2 · Возьми одну игру, принеси одну игру.</p>\n      <fieldset>\n        <legend>Время визита</legend>\n        <button type=\"button\" data-time=\"15:30\">15:30</button>\n        <button type=\"button\" data-time=\"16:00\">16:00</button>\n        <button id=\"reset\" type=\"button\">Сбросить выбор</button>\n      </fieldset>\n      <p id=\"status\" role=\"status\">Время ещё не выбрано.</p>\n    </main>\n    <script>\n      const status = document.querySelector('#status');\n      for (const button of document.querySelectorAll('[data-time]')) {\n        button.addEventListener('click', () => {\n          status.textContent = `Вы выбрали ${button.dataset.time}. Это не бронь.`;\n        });\n      }\n      document.querySelector('#reset').addEventListener('click', () => {\n        status.textContent = 'Время ещё не выбрано.';\n      });\n    </script>\n  </body>\n</html>\n```\n",
+          "solutionLanguage": "plaintext"
+        }
+      ]
     },
     "web-development-lesson-37": {
       "tasks": {
@@ -114,7 +155,48 @@
             "solutionLanguage": "plaintext"
           }
         ]
-      }
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/web-08/37/extras.md",
+        "solutionPath": "lesson-packs/web-08/37/extras-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Уложись в два слайда",
+            "body": "Представь обмен настолками на двух слайдах. Первый посвящён проблеме посетителя, второй показывает конкретное действие и результат. Добавь реплику перехода.\n\n**Самопроверка:** Если скрыть название проекта, по слайдам всё равно понятно, кто и что делает.",
+            "solution": "# Два слайда\n\n1. Ученик не знает, в какое окно успеет прийти за настолкой.\n2. Нажатие «16:00» показывает «Вы выбрали 16:00». Переход: «Покажу, как выбор времени выглядит на экране».\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Факт, который можно доказать",
+            "body": "Фраза «Наш сайт работает на любом экране» слишком широкая. Замени её проверяемым утверждением об одном сценарии и отметь границу проверки.\n\n**Самопроверка:** Названы минимум две реальные контрольные ширины, действие и граница вывода.",
+            "solution": "# Факт вместо обещания\n\nВ браузере на 320 и 1280 px все три кнопки доступны без горизонтальной прокрутки. Другие размеры и устройства отдельно не проверялись.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. План Б на случай пустого экрана",
+            "body": "Подготовь запасной сценарий, если в момент защиты браузер не откроется. Сделай две текстовые карточки «до/после», не выдавая запасной сценарий за живую демонстрацию.\n\n**Самопроверка:** На карточках есть начальное состояние, шаг пользователя и итог, а способ показа назван честно.",
+            "solution": "# Запасные карточки\n\n**До:** «Время ещё не выбрано».\n\n**Действие:** нажать 15:30.\n\n**После:** «Вы выбрали 15:30. Это не бронь». Это подготовленный пример, не live-прогон.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Разбери совет без спора",
+            "body": "Зритель предлагает отключить сброс, потому что его редко используют. Запиши сильную сторону совета, риск и один способ проверить предпочтение, не снимая функцию заранее.\n\n**Самопроверка:** В проверке сравниваются два способа сменить решение.",
+            "solution": "# Обсуждение сброса\n\nСильная сторона: экран проще. Риск: непонятно, как вернуться в состояние «ничего не выбрано». Проверка: дать 3 одноклассникам сначала выбрать, а затем передумать; сравнить время и ошибки с явным сбросом и без него.\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Короткая защита «До, действие, после»",
+          "body": "## Что сделать\n\nСобери папку из трёх файлов: короткий сценарий на 90 секунд, карточка для запасной демонстрации и таблица приёмки. Выбери один пользовательский путь, зафиксируй ограничения и приготовь вопрос слушателю.\n\n## Как проверить результат\n\nДругой человек за две минуты может отрепетировать по файлам. В таблице не менее трёх сценариев: обычный путь, изменение выбора и сброс. Не выдумывай результаты фактического прогона.",
+          "taskPath": "lesson-packs/web-08/37/project.md",
+          "projectPath": "lesson-packs/web-08/37/project-solutions.zip",
+          "solution": "**Файл `Запасная демонстрация.md`**\n\n# Кадры на случай сбоя\n\nДо: время не выбрано.\nДействие: нажимаю 16:00.\nПосле: «Вы выбрали 16:00. Это не бронь».\n\n**Файл `Приёмка.md`**\n\n# Что прогнать при репетиции\n\n| Шаг | Ожидание | Статус |\n| --- | --- | --- |\n| Нажать 16:00 | Видно 16:00 | Проверить |\n| Нажать 15:30 | Видно только 15:30 | Проверить |\n| Нажать сброс | Время не выбрано | Проверить |\n\n**Файл `Сценарий.md`**\n\n# Сценарий на 90 секунд\n\n0–20: посетитель хочет выбрать время обмена.\n20–55: выбираю 16:00, затем 15:30 и показываю, что запись одна.\n55–75: сбрасываю выбор. Время никуда не отправляется.\n75–90: где вы ожидали найти сброс?\n",
+          "solutionLanguage": "plaintext"
+        }
+      ]
     },
     "web-development-lesson-38": {
       "tasks": {
@@ -126,53 +208,94 @@
           {
             "title": "01. Палитра пиксельной панели",
             "body": "Сделай панель открытой студии в эстетике 8-bit: четыре цвета, прямые углы, текст не из изображения.\n\n**Проверка:** Текст выделяется на фоне, стиль меняется через CSS-переменные.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Палитра пиксельной панели</title><style>:root{--ink:#17274b;--sky:#d7e8ff;--light:#fff1b7}body{font:1rem monospace;color:var(--ink);background:var(--sky);padding:1rem}button:focus-visible,a:focus-visible{outline:3px solid #17274b;outline-offset:3px}main{padding:1rem;background:var(--light);border:4px solid var(--ink);box-shadow:4px 4px #627ea8}</style></head><body><main><h1>Студия 08</h1><p>Двери открыты</p></main></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Палитра пиксельной панели</title>\n    <style>\n      :root {\n        --ink: #17274b;\n        --sky: #d7e8ff;\n        --light: #fff1b7;\n      }\n      body {\n        font: 1rem monospace;\n        color: var(--ink);\n        background: var(--sky);\n        padding: 1rem;\n      }\n      button:focus-visible,\n      a:focus-visible {\n        outline: 3px solid #17274b;\n        outline-offset: 3px;\n      }\n      main {\n        padding: 1rem;\n        background: var(--light);\n        border: 4px solid var(--ink);\n        box-shadow: 4px 4px #627ea8;\n      }\n    </style>\n  </head>\n  <body>\n    <main>\n      <h1>Студия 08</h1>\n      <p>Двери открыты</p>\n    </main>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "02. Пиксельный значок",
             "body": "Собери квадратный значок из сетки 3×3. Значок декоративный; оставь его текстовое название рядом.\n\n**Проверка:** Смысл понятен без значка; пять заполненных блоков образуют крест.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Пиксельный значок</title><style>:root{--ink:#17274b;--sky:#d7e8ff;--light:#fff1b7}body{font:1rem monospace;color:var(--ink);background:var(--sky);padding:1rem}button:focus-visible,a:focus-visible{outline:3px solid #17274b;outline-offset:3px}.icon{display:grid;grid-template-columns:repeat(3,12px);grid-auto-rows:12px}.icon i:nth-child(2n){background:#17274b}.icon i:nth-child(5){background:#17274b}</style></head><body><h1>Точка встречи</h1><div aria-hidden=\"true\" class=\"icon\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Пиксельный значок</title>\n    <style>\n      :root {\n        --ink: #17274b;\n        --sky: #d7e8ff;\n        --light: #fff1b7;\n      }\n      body {\n        font: 1rem monospace;\n        color: var(--ink);\n        background: var(--sky);\n        padding: 1rem;\n      }\n      button:focus-visible,\n      a:focus-visible {\n        outline: 3px solid #17274b;\n        outline-offset: 3px;\n      }\n      .icon {\n        display: grid;\n        grid-template-columns: repeat(3, 12px);\n        grid-auto-rows: 12px;\n      }\n      .icon i:nth-child(2n) {\n        background: #17274b;\n      }\n      .icon i:nth-child(5) {\n        background: #17274b;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>Точка встречи</h1>\n    <div aria-hidden=\"true\" class=\"icon\">\n      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>\n    </div>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "03. Кнопка, видимая с клавиатуры",
             "body": "Сделай две кнопки в ретро-стиле. Добавь отчётливую рамку фокуса, не скрывай её.\n\n**Проверка:** Tab переводит фокус с одной кнопки на другую, рамка видна на обеих.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Кнопка, видимая с клавиатуры</title><style>:root{--ink:#17274b;--sky:#d7e8ff;--light:#fff1b7}body{font:1rem monospace;color:var(--ink);background:var(--sky);padding:1rem}button:focus-visible,a:focus-visible{outline:3px solid #17274b;outline-offset:3px}button{border:3px solid #17274b;background:#fff1b7;padding:.5rem}</style></head><body><h1>Панель выставки</h1><button type=\"button\">Зал 1</button> <button type=\"button\">Зал 2</button></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Кнопка, видимая с клавиатуры</title>\n    <style>\n      :root {\n        --ink: #17274b;\n        --sky: #d7e8ff;\n        --light: #fff1b7;\n      }\n      body {\n        font: 1rem monospace;\n        color: var(--ink);\n        background: var(--sky);\n        padding: 1rem;\n      }\n      button:focus-visible,\n      a:focus-visible {\n        outline: 3px solid #17274b;\n        outline-offset: 3px;\n      }\n      button {\n        border: 3px solid #17274b;\n        background: #fff1b7;\n        padding: 0.5rem;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>Панель выставки</h1>\n    <button type=\"button\">Зал 1</button> <button type=\"button\">Зал 2</button>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "04. Два состояния без цвета",
             "body": "Добавь кнопку, которая показывает состояние «Звук выключен» или «Звук включён». Никакой звук воспроизводить не нужно.\n\n**Проверка:** Клавиши Enter или Space меняют и подпись, и aria-pressed.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Два состояния без цвета</title><style>:root{--ink:#17274b;--sky:#d7e8ff;--light:#fff1b7}body{font:1rem monospace;color:var(--ink);background:var(--sky);padding:1rem}button:focus-visible,a:focus-visible{outline:3px solid #17274b;outline-offset:3px}</style></head><body><h1>Макет панели звука</h1><button id=\"s\" aria-pressed=\"false\" type=\"button\">Звук выключен</button><script>const b=document.querySelector(\"#s\");b.addEventListener(\"click\",()=>{const on=b.getAttribute(\"aria-pressed\")!==\"true\";b.setAttribute(\"aria-pressed\",String(on));b.textContent=on?\"Звук включён\":\"Звук выключен\"});</script></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Два состояния без цвета</title>\n    <style>\n      :root {\n        --ink: #17274b;\n        --sky: #d7e8ff;\n        --light: #fff1b7;\n      }\n      body {\n        font: 1rem monospace;\n        color: var(--ink);\n        background: var(--sky);\n        padding: 1rem;\n      }\n      button:focus-visible,\n      a:focus-visible {\n        outline: 3px solid #17274b;\n        outline-offset: 3px;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>Макет панели звука</h1>\n    <button id=\"s\" aria-pressed=\"false\" type=\"button\">Звук выключен</button>\n    <script>\n      const b = document.querySelector('#s');\n      b.addEventListener('click', () => {\n        const on = b.getAttribute('aria-pressed') !== 'true';\n        b.setAttribute('aria-pressed', String(on));\n        b.textContent = on ? 'Звук включён' : 'Звук выключен';\n      });\n    </script>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "05. Шкала заряда без мигания",
             "body": "Покажи условный заряд 60% через progress и явную подпись рядом. Не анимируй шкалу.\n\n**Проверка:** Даже при отключённых стилях числовое значение остаётся видимым.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Шкала заряда без мигания</title><style>:root{--ink:#17274b;--sky:#d7e8ff;--light:#fff1b7}body{font:1rem monospace;color:var(--ink);background:var(--sky);padding:1rem}button:focus-visible,a:focus-visible{outline:3px solid #17274b;outline-offset:3px}</style></head><body><h1>Ретро-панель</h1><label for=\"p\">Доступное питание: 60%</label> <progress id=\"p\" max=\"100\" value=\"60\">60%</progress></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Шкала заряда без мигания</title>\n    <style>\n      :root {\n        --ink: #17274b;\n        --sky: #d7e8ff;\n        --light: #fff1b7;\n      }\n      body {\n        font: 1rem monospace;\n        color: var(--ink);\n        background: var(--sky);\n        padding: 1rem;\n      }\n      button:focus-visible,\n      a:focus-visible {\n        outline: 3px solid #17274b;\n        outline-offset: 3px;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>Ретро-панель</h1>\n    <label for=\"p\">Доступное питание: 60%</label>\n    <progress id=\"p\" max=\"100\" value=\"60\">60%</progress>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "06. Мягкий переход",
             "body": "Добавь небольшой одноразовый переход при открытии страницы. Уважай настройку уменьшенного движения.\n\n**Проверка:** Нет циклического мигания, в reduced motion анимация отсутствует.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Мягкий переход</title><style>:root{--ink:#17274b;--sky:#d7e8ff;--light:#fff1b7}body{font:1rem monospace;color:var(--ink);background:var(--sky);padding:1rem}button:focus-visible,a:focus-visible{outline:3px solid #17274b;outline-offset:3px}@keyframes arrive{from{transform:translateY(4px)}to{transform:none}}main{animation:arrive .2s ease-out}@media(prefers-reduced-motion:reduce){main{animation:none}}</style></head><body><main><h1>Станция 08</h1><p>Маршрут готов.</p></main></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Мягкий переход</title>\n    <style>\n      :root {\n        --ink: #17274b;\n        --sky: #d7e8ff;\n        --light: #fff1b7;\n      }\n      body {\n        font: 1rem monospace;\n        color: var(--ink);\n        background: var(--sky);\n        padding: 1rem;\n      }\n      button:focus-visible,\n      a:focus-visible {\n        outline: 3px solid #17274b;\n        outline-offset: 3px;\n      }\n      @keyframes arrive {\n        from {\n          transform: translateY(4px);\n        }\n        to {\n          transform: none;\n        }\n      }\n      main {\n        animation: arrive 0.2s ease-out;\n      }\n      @media (prefers-reduced-motion: reduce) {\n        main {\n          animation: none;\n        }\n      }\n    </style>\n  </head>\n  <body>\n    <main>\n      <h1>Станция 08</h1>\n      <p>Маршрут готов.</p>\n    </main>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "07. Переключатели с понятным результатом",
             "body": "Сделай две кнопки переключения условного вида: схема и список. Сообщай новый вид текстом.\n\n**Проверка:** Любая кнопка работает мышью и клавиатурой; в области статуса меняется название.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Переключатели с понятным результатом</title><style>:root{--ink:#17274b;--sky:#d7e8ff;--light:#fff1b7}body{font:1rem monospace;color:var(--ink);background:var(--sky);padding:1rem}button:focus-visible,a:focus-visible{outline:3px solid #17274b;outline-offset:3px}</style></head><body><h1>Ретро-каталог</h1><button type=\"button\" data-mode=\"Схема\">Схема</button> <button type=\"button\" data-mode=\"Список\">Список</button><p id=\"view\" role=\"status\">Вид: Список</p><script>const status=document.querySelector(\"#view\");for(const b of document.querySelectorAll(\"button[data-mode]\"))b.addEventListener(\"click\",()=>{status.textContent=\"Вид: \"+b.dataset.mode});</script></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Переключатели с понятным результатом</title>\n    <style>\n      :root {\n        --ink: #17274b;\n        --sky: #d7e8ff;\n        --light: #fff1b7;\n      }\n      body {\n        font: 1rem monospace;\n        color: var(--ink);\n        background: var(--sky);\n        padding: 1rem;\n      }\n      button:focus-visible,\n      a:focus-visible {\n        outline: 3px solid #17274b;\n        outline-offset: 3px;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>Ретро-каталог</h1>\n    <button type=\"button\" data-mode=\"Схема\">Схема</button>\n    <button type=\"button\" data-mode=\"Список\">Список</button>\n    <p id=\"view\" role=\"status\">Вид: Список</p>\n    <script>\n      const status = document.querySelector('#view');\n      for (const b of document.querySelectorAll('button[data-mode]'))\n        b.addEventListener('click', () => {\n          status.textContent = 'Вид: ' + b.dataset.mode;\n        });\n    </script>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "08. Ретро на узком экране",
             "body": "Покажи три ретро-плитки и длинный заголовок. Сделай сетку, которая складывается на узком экране.\n\n**Проверка:** При 320 px все подписи читаются и нет горизонтальной прокрутки.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Ретро на узком экране</title><style>:root{--ink:#17274b;--sky:#d7e8ff;--light:#fff1b7}body{font:1rem monospace;color:var(--ink);background:var(--sky);padding:1rem}button:focus-visible,a:focus-visible{outline:3px solid #17274b;outline-offset:3px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem}main div{border:4px solid var(--ink);background:var(--light);padding:.75rem}h1{overflow-wrap:anywhere}</style></head><body><h1>Пиксельная экспозиция городской студии</h1><main><div>Галерея</div><div>Карта</div><div>Расписание</div></main></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Ретро на узком экране</title>\n    <style>\n      :root {\n        --ink: #17274b;\n        --sky: #d7e8ff;\n        --light: #fff1b7;\n      }\n      body {\n        font: 1rem monospace;\n        color: var(--ink);\n        background: var(--sky);\n        padding: 1rem;\n      }\n      button:focus-visible,\n      a:focus-visible {\n        outline: 3px solid #17274b;\n        outline-offset: 3px;\n      }\n      main {\n        display: grid;\n        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));\n        gap: 0.75rem;\n      }\n      main div {\n        border: 4px solid var(--ink);\n        background: var(--light);\n        padding: 0.75rem;\n      }\n      h1 {\n        overflow-wrap: anywhere;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>Пиксельная экспозиция городской студии</h1>\n    <main>\n      <div>Галерея</div>\n      <div>Карта</div>\n      <div>Расписание</div>\n    </main>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           }
         ]
-      }
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/web-08/38/extras.md",
+        "solutionPath": "lesson-packs/web-08/38/extras-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Пиксельный спрайт без размытия",
+            "body": "Нарисуй символ батареи в SVG с сеткой 8×8. Увеличь до 128 px, не сглаживая углы. Добавь текстовую подпись снаружи картинки.\n\n**Самопроверка:** Батарея без размытия и смысл понятен по подписи.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Индикатор батареи</title>\n  </head>\n  <body>\n    <h1>Станция связи</h1>\n    <svg\n      width=\"128\"\n      height=\"128\"\n      viewBox=\"0 0 8 8\"\n      shape-rendering=\"crispEdges\"\n      aria-hidden=\"true\"\n    >\n      <path d=\"M1 2h5v1h1v2H6v1H1z\" fill=\"#171c39\" />\n      <path d=\"M2 3h3v2H2z\" fill=\"#b9f4a1\" />\n    </svg>\n    <p>Батарея заряжена</p>\n  </body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Два режима яркости",
+            "body": "Сделай две пиксельные панели с общими переменными цвета. Во второй через класс замени только фон и текст. В обеих должна читаться одна и та же надпись.\n\n**Самопроверка:** При переносе класса dark первая панель становится тёмной, остальное не меняется.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Два экрана</title>\n    <style>\n      .panel {\n        --bg: #fff3ac;\n        --fg: #171d3a;\n        background: var(--bg);\n        color: var(--fg);\n        border: 4px solid;\n        padding: 1rem;\n        font-family: monospace;\n      }\n      .panel.dark {\n        --bg: #171d3a;\n        --fg: #fff3ac;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>Режимы дисплея</h1>\n    <p class=\"panel\">Сигнал найден</p>\n    <p class=\"panel dark\">Сигнал найден</p>\n  </body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Комната открыта не только цветом",
+            "body": "Сверстай две ретро-таблички. У закрытой комнаты напиши «Закрыто» и добавь пунктирный контур, у открытой — «Открыто» и сплошной контур. Оба состояния должны различаться в чёрно-белом виде.\n\n**Самопроверка:** В оттенках серого текст и контур всё равно различают состояния.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Доступ в комнаты</title>\n    <style>\n      .room {\n        border: 4px solid #12304a;\n        padding: 1rem;\n        font: bold 1rem monospace;\n      }\n      .room.locked {\n        border-style: dashed;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>Карта комнат</h1>\n    <p class=\"room\">Открыто: Лаборатория</p>\n    <p class=\"room locked\">Закрыто: Северный шлюз</p>\n  </body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Счётчик без выхода за границы",
+            "body": "В пиксельной панели сделай кнопку перезарядки до трёх единиц. После достижения 3 кнопка недоступна, число остаётся 3. Покажи число текстом.\n\n**Самопроверка:** Первое нажатие даёт 1, третье — 3; четвёртое не меняет счёт.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Перезарядка</title>\n    <style>\n      button,\n      p {\n        font-family: monospace;\n        border: 3px solid;\n        padding: 0.5rem;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>Запас энергии</h1>\n    <button id=\"add\" type=\"button\">Зарядить</button>\n    <p id=\"total\" role=\"status\">Энергия: 0 из 3</p>\n    <script>\n      let energy = 0;\n      const add = document.querySelector('#add');\n      const total = document.querySelector('#total');\n      add.addEventListener('click', () => {\n        if (energy >= 3) return;\n        energy += 1;\n        total.textContent = `Энергия: ${energy} из 3`;\n        add.disabled = energy === 3;\n      });\n    </script>\n  </body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Пиксельная приборная панель «Маяк»",
+          "body": "## Что сделать\n\nСделай ретро-панель резервного маяка: две станции, одна строка статуса, индикатор режима из четырёх квадратных сегментов. Север включает один сегмент, Юг — три. Состояние должно быть видно текстом и доступно с клавиатуры.\n\n## Как проверить результат\n\nTab достигает обеих кнопок. Enter на «Юг» показывает «Юг: 3 из 4», три сегмента заполнены. После «Север» заполнен один. Пиксельный стиль читается без фоновых картинок.",
+          "taskPath": "lesson-packs/web-08/38/project.md",
+          "projectPath": "lesson-packs/web-08/38/project-solutions.zip",
+          "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Маяк</title>\n    <style>\n      body {\n        font-family: monospace;\n        background: #e8f1ff;\n        color: #17213a;\n      }\n      main {\n        max-width: 28rem;\n        margin: auto;\n        padding: 1rem;\n        border: 4px solid;\n      }\n      button {\n        padding: 0.5rem 1rem;\n        border: 3px solid;\n        background: #fff3ac;\n      }\n      button:focus-visible {\n        outline: 3px dashed;\n        outline-offset: 3px;\n      }\n      .meter {\n        display: flex;\n        gap: 0.25rem;\n        margin-top: 1rem;\n      }\n      .meter i {\n        width: 1.25rem;\n        height: 1.25rem;\n        border: 2px solid;\n      }\n      .meter .lit {\n        background: #17213a;\n      }\n    </style>\n  </head>\n  <body>\n    <main>\n      <h1>Резервный маяк</h1>\n      <button type=\"button\" data-sector=\"Север\" data-power=\"1\">Север</button>\n      <button type=\"button\" data-sector=\"Юг\" data-power=\"3\">Юг</button>\n      <div class=\"meter\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i></div>\n      <p id=\"mode\" role=\"status\">Станция не выбрана</p>\n    </main>\n    <script>\n      const mode = document.querySelector('#mode');\n      const bars = [...document.querySelectorAll('.meter i')];\n      for (const button of document.querySelectorAll('[data-sector]')) {\n        button.addEventListener('click', () => {\n          const power = Number(button.dataset.power);\n          bars.forEach((bar, index) => bar.classList.toggle('lit', index < power));\n          mode.textContent = `${button.dataset.sector}: ${power} из 4`;\n        });\n      }\n    </script>\n  </body>\n</html>\n```\n",
+          "solutionLanguage": "plaintext"
+        }
+      ]
     },
     "web-development-lesson-74": {
       "tasks": {
@@ -184,19 +307,19 @@
           {
             "title": "01. Восстанови стартовую страницу",
             "body": "У тебя остались карточка и текст, но нет шапки документа. Восстанови UTF-8, русский язык, заголовок вкладки и заголовок страницы.\n\n**Проверка:** Обычный браузер показывает кириллицу; имя вкладки отличается от текста h1.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Восстанови стартовую страницу</title></head><body><h1>Открытая студия сегодня</h1><p>Мастерская откроется в 17:00.</p></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Восстанови стартовую страницу</title>\n  </head>\n  <body>\n    <h1>Открытая студия сегодня</h1>\n    <p>Мастерская откроется в 17:00.</p>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "02. Верни потерянный стиль",
             "body": "Свяжи index.html и локальный файл стилей из папки assets, исправив ошибку в относительном пути.\n\n**Проверка:** После переноса корневой папки панель остаётся голубой без интернета.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Верни потерянный стиль</title><link rel=\"stylesheet\" href=\"assets/site.css\"></head><body><main class=\"panel\"><h1>Студия</h1><p>Версия для передачи.</p></main></body></html>\n```\n\n**Файл `assets/site.css`**\n\n```css\n.panel{background:#e8f0fb;padding:1rem}\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Верни потерянный стиль</title>\n    <link rel=\"stylesheet\" href=\"assets/site.css\" />\n  </head>\n  <body>\n    <main class=\"panel\">\n      <h1>Студия</h1>\n      <p>Версия для передачи.</p>\n    </main>\n  </body>\n</html>\n```\n\n**Файл `assets/site.css`**\n\n```css\n.panel {\n  background: #e8f0fb;\n  padding: 1rem;\n}\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "03. Восстанови обратную ссылку",
             "body": "На главной должна открываться страница в папке pages. Исправь возврат на главную из этой подпапки.\n\n**Проверка:** Можно пройти туда и обратно после перемещения всего каталога.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Восстанови обратную ссылку</title></head><body><h1>Афиша</h1><a href=\"pages/hall.html\">Посмотреть зал</a></body></html>\n```\n\n**Файл `pages/hall.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Зал</title></head><body><h1>Зал</h1><a href=\"../index.html\">Назад к афише</a></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Восстанови обратную ссылку</title>\n  </head>\n  <body>\n    <h1>Афиша</h1>\n    <a href=\"pages/hall.html\">Посмотреть зал</a>\n  </body>\n</html>\n```\n\n**Файл `pages/hall.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Зал</title>\n  </head>\n  <body>\n    <h1>Зал</h1>\n    <a href=\"../index.html\">Назад к афише</a>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
@@ -230,7 +353,48 @@
             "solutionLanguage": "plaintext"
           }
         ]
-      }
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/web-08/74/extras.md",
+        "solutionPath": "lesson-packs/web-08/74/extras-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Верни подпись содержательной картинке",
+            "body": "Добавь в папку SVG-схему, где отмечено, что выдача в зале 2. Напиши осмысленный alt и короткую подпись, учитывая, что файл могут переместить или удалить.\n\n**Самопроверка:** Даже без картинки читатель знает номер зала.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Зал выдачи</title>\n  </head>\n  <body>\n    <h1>Выдача настолок</h1>\n    <img src=\"room.svg\" alt=\"На схеме зал 2 отмечен справа\" width=\"160\" height=\"72\" />\n    <p>Выдача в зале 2.</p>\n  </body>\n</html>\n```\n\n**Файл `room.svg`**\n\n```xml\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"160\" height=\"72\" viewBox=\"0 0 160 72\"><rect width=\"160\" height=\"72\" fill=\"#edf2ff\"/><rect x=\"95\" y=\"12\" width=\"48\" height=\"48\" fill=\"#153d8a\"/><text x=\"116\" y=\"41\" fill=\"white\">2</text></svg>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Открой сайт из папки с пробелами",
+            "body": "Сделай точный сценарий приёмки для локального сайта после переноса в папку «Мой проект». Укажи различие между стартовым файлом и ссылкой внутри сайта.\n\n**Самопроверка:** Есть два пошаговых теста и команды Git или локальный сервер не нужны.",
+            "solution": "# Папка с пробелами\n\n1. В «Мой проект» открыть index.html → видны заголовок и стили.\n2. На странице нажать «Условия» → открывается rules.html из той же папки. Нажать «Назад» → снова index.html.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Что проверяет новый владелец",
+            "body": "Напиши файл CHANGELOG для двух версий. Во второй внеси факт о правке цены и отдельный сценарий перепроверки. Не записывай личные данные.\n\n**Самопроверка:** Коллеге не надо читать код, чтобы узнать старое и новое число.",
+            "solution": "**Файл `CHANGELOG.md`**\n\n# Изменения\n\n## 1.1\n\nЦена аренды исправлена с 80 ₽ на 60 ₽. Проверка: на карточке «Большая игра» видно 60 ₽.\n\n## 1.0\n\nПервый локальный выпуск.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Найди конфликт двух версий",
+            "body": "В условии одна редакция пишет «14:00», другая «15:00». Подготовь сообщение о расхождении и временный нейтральный текст сайта, не выбирая время наугад.\n\n**Самопроверка:** В сообщении есть оба времени; на странице нет неподтверждённого обещания.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Время уточняется</title>\n  </head>\n  <body>\n    <h1>Пункт обмена</h1>\n    <p>Время открытия уточняется.</p>\n  </body>\n</html>\n```\n\n**Файл `solution.md`**\n\n# Запрос на сверку\n\nВ черновиках указано 14:00 и 15:00. Какое время подтверждено? До ответа на сайте оставляем «Время открытия уточняется».\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Передай каталог «Школьный реквизит»",
+          "body": "## Что сделать\n\nСобери готовую к передаче локальную папку: стартовый файл, страницу правил, внешний CSS и README. Выдели один ручной приёмочный тест. Укажи, что сайт не отправляет заявки.\n\n## Как проверить результат\n\nПосле распаковки в новую папку открывается index.html, переход «Правила» работает, на странице правил кнопка «К каталогу» возвращает назад. Фон одинаковый на обеих страницах.",
+          "taskPath": "lesson-packs/web-08/74/project.md",
+          "projectPath": "lesson-packs/web-08/74/project-solutions.zip",
+          "solution": "**Файл `README.md`**\n\n# Передача каталога\n\nРаспакуй папку. Открой index.html. Нажми «Правила», затем «К каталогу». На обеих страницах фон голубой. Сайт только для просмотра.\n\n**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Реквизит</title>\n    <link rel=\"stylesheet\" href=\"site.css\" />\n  </head>\n  <body>\n    <main>\n      <h1>Школьный реквизит</h1>\n      <p>Склад: фонарь, ткань, картонные звёзды.</p>\n      <a href=\"rules.html\">Правила</a>\n    </main>\n  </body>\n</html>\n```\n\n**Файл `rules.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Правила выдачи</title>\n    <link rel=\"stylesheet\" href=\"site.css\" />\n  </head>\n  <body>\n    <main>\n      <h1>Правила выдачи</h1>\n      <p>Список справочный. Заявки не отправляются.</p>\n      <a href=\"index.html\">К каталогу</a>\n    </main>\n  </body>\n</html>\n```\n\n**Файл `site.css`**\n\n```css\nbody {\n  background: #e9f1fb;\n  color: #182b44;\n  font: 1rem system-ui;\n}\nmain {\n  max-width: 35rem;\n  margin: auto;\n  padding: 1rem;\n}\n```\n",
+          "solutionLanguage": "plaintext"
+        }
+      ]
     },
     "web-development-lesson-40": {
       "tasks": {
@@ -254,13 +418,13 @@
           {
             "title": "03. Собери основу без данных",
             "body": "Сверстай основу афиши для коллеги: контейнер списка `events`, поле поиска с label и сообщение `status`.\n\n**Проверка:** Во всём документе каждый id встречается ровно один раз; у поля есть доступная подпись.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Собери основу без данных</title></head><body><h1>Афиша выставки</h1><label for=\"query\">Поиск по названию</label> <input id=\"query\"><ul id=\"events\"><li>Пример карточки</li></ul><p id=\"status\" role=\"status\">Показан пример</p></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Собери основу без данных</title>\n  </head>\n  <body>\n    <h1>Афиша выставки</h1>\n    <label for=\"query\">Поиск по названию</label> <input id=\"query\" />\n    <ul id=\"events\">\n      <li>Пример карточки</li>\n    </ul>\n    <p id=\"status\" role=\"status\">Показан пример</p>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
             "title": "04. Отдай модуль отображения",
             "body": "Согласуй с верстальщиком ID `events`. Напиши отображение двух записей; выводи названия через textContent.\n\n**Проверка:** Два объекта дают две строки; изменение данных не требует менять HTML списка.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Отдай модуль отображения</title></head><body><h1>Список залов</h1><ul id=\"events\"></ul><script>const data=[{title:\"Кружок света\",room:\"Зал 1\"},{title:\"Плакат\",room:\"Зал 2\"}];const container=document.querySelector(\"#events\");for(const item of data){const li=document.createElement(\"li\");li.textContent=item.title+\" · \"+item.room;container.append(li)}</script></body></html>\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Отдай модуль отображения</title>\n  </head>\n  <body>\n    <h1>Список залов</h1>\n    <ul id=\"events\"></ul>\n    <script>\n      const data = [\n        { title: 'Кружок света', room: 'Зал 1' },\n        { title: 'Плакат', room: 'Зал 2' },\n      ];\n      const container = document.querySelector('#events');\n      for (const item of data) {\n        const li = document.createElement('li');\n        li.textContent = item.title + ' · ' + item.room;\n        container.append(li);\n      }\n    </script>\n  </body>\n</html>\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
@@ -278,7 +442,7 @@
           {
             "title": "07. Интеграция ролей",
             "body": "Собери HTML, стили, набор данных и фильтр в одну папку. Проверь совместимость имён DOM и полей данных.\n\n**Проверка:** Открытие index.html офлайн даёт две записи; «плакат» — одну; «танцы» — ни одной и понятное сообщение.",
-            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Интеграция ролей</title><link rel=\"stylesheet\" href=\"styles.css\"></head><body><h1>Школьная выставка</h1><label for=\"query\">Поиск по названию</label> <input id=\"query\"><ul id=\"events\"></ul><p id=\"status\" role=\"status\"></p><script src=\"data.js\"></script><script src=\"app.js\"></script></body></html>\n```\n\n**Файл `data.js`**\n\n```javascript\nconst eventsData=[{id:\"poster\",title:\"Плакат\",time:\"17:00\",room:\"Зал 2\"},{id:\"light\",title:\"Кружок света\",time:\"18:00\",room:\"Зал 1\"}];\n```\n\n**Файл `app.js`**\n\n```javascript\nconst q=document.querySelector(\"#query\"), events=document.querySelector(\"#events\"), statusEl=document.querySelector(\"#status\");function show(){const value=q.value.trim().toLowerCase();const result=eventsData.filter(e=>e.title.toLowerCase().includes(value));events.replaceChildren();for(const e of result){const li=document.createElement(\"li\");li.textContent=e.title+\" · \"+e.time+\" · \"+e.room;events.append(li)}statusEl.textContent=result.length?\"Найдено: \"+result.length:\"Совпадений нет\"}q.addEventListener(\"input\",show);show();\n```\n\n**Файл `styles.css`**\n\n```css\nbody{padding:1rem;font:1rem system-ui}input{max-width:100%;box-sizing:border-box}input:focus-visible{outline:3px solid #234f90}\n```\n",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Интеграция ролей</title>\n    <link rel=\"stylesheet\" href=\"styles.css\" />\n  </head>\n  <body>\n    <h1>Школьная выставка</h1>\n    <label for=\"query\">Поиск по названию</label> <input id=\"query\" />\n    <ul id=\"events\"></ul>\n    <p id=\"status\" role=\"status\"></p>\n    <script src=\"data.js\"></script>\n    <script src=\"app.js\"></script>\n  </body>\n</html>\n```\n\n**Файл `data.js`**\n\n```javascript\nconst eventsData = [\n  { id: 'poster', title: 'Плакат', time: '17:00', room: 'Зал 2' },\n  { id: 'light', title: 'Кружок света', time: '18:00', room: 'Зал 1' },\n];\n```\n\n**Файл `app.js`**\n\n```javascript\nconst q = document.querySelector('#query'),\n  events = document.querySelector('#events'),\n  statusEl = document.querySelector('#status');\nfunction show() {\n  const value = q.value.trim().toLowerCase();\n  const result = eventsData.filter((e) => e.title.toLowerCase().includes(value));\n  events.replaceChildren();\n  for (const e of result) {\n    const li = document.createElement('li');\n    li.textContent = e.title + ' · ' + e.time + ' · ' + e.room;\n    events.append(li);\n  }\n  statusEl.textContent = result.length ? 'Найдено: ' + result.length : 'Совпадений нет';\n}\nq.addEventListener('input', show);\nshow();\n```\n\n**Файл `styles.css`**\n\n```css\nbody {\n  padding: 1rem;\n  font: 1rem system-ui;\n}\ninput {\n  max-width: 100%;\n  box-sizing: border-box;\n}\ninput:focus-visible {\n  outline: 3px solid #234f90;\n}\n```\n",
             "solutionLanguage": "plaintext"
           },
           {
@@ -288,7 +452,48 @@
             "solutionLanguage": "plaintext"
           }
         ]
-      }
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/web-08/40/extras.md",
+        "solutionPath": "lesson-packs/web-08/40/extras-solutions.zip",
+        "exercises": [
+          {
+            "title": "01. Стыкуем данные без встречи",
+            "body": "Опиши маленький словарь четырёх ключей для станции радиокружка: идентификатор, название, уровень громкости и видимость. Дай валидный пример и пример с неверным типом.\n\n**Самопроверка:** Все имена и типы согласованы, 0 не считается пропуском.",
+            "solution": "# Контракт станции\n\n`id` и `title` — непустые строки; `level` — число 0–10; `visible` — boolean. Валидно: `{\"id\":\"a\",\"title\":\"Эфир\",\"level\":0,\"visible\":true}`. Ошибка: `\"level\":\"0\"`.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Раздели конфликт стилей",
+            "body": "Один участник пишет стиль .card, другой тоже .card для разных карточек. Сохрани общий отступ, но введи два уточняющих класса: .card--signal и .card--news.\n\n**Самопроверка:** Обе карточки имеют отступ, их фоны различаются; одно правило не перетирает другое.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Два модуля</title>\n    <style>\n      .card {\n        padding: 1rem;\n      }\n      .card--signal {\n        background: #d7edff;\n      }\n      .card--news {\n        background: #fff0ae;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>Станции</h1>\n    <article class=\"card card--signal\">Сигнал принят</article>\n    <article class=\"card card--news\">Новости студии</article>\n  </body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Заявка на изменение без переделки",
+            "body": "Команда хочет добавить значок «Запись» к станции. Напиши короткую заявку: зачем, кого предупредить, что не меняем и один тест.\n\n**Самопроверка:** Не требуется менять контракт данных, если значок декоративный.",
+            "solution": "# Заявка на значок\n\nЗачем: быстрее заметить станцию записи. Согласовать подпись с автором контента, стиль с верстальщиком. Не меняем идентификаторы станций и логику. Проверка: при скрытых картинках слово «Запись» остаётся.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Две поломки, разные владельцы",
+            "body": "В журнале два наблюдения: карточку не видно после фильтра; названия выходят за пределы. Раздели замечания и предложи минимальные сценарии воспроизведения для коллег.\n\n**Самопроверка:** У одного замечания есть ожидаемый результат поиска, у другого — размеры экрана.",
+            "solution": "# Журнал интеграции\n\n1. Логика: поиск «эфир» не находит «Ночной эфир»; ожидается одна карточка.\n2. Вёрстка: при 320 px длинное имя вылезает; ожидается перенос без прокрутки.\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Командный стенд радиокружка",
+          "body": "## Что сделать\n\nСоберите локальный стенд из трёх частей: файл данных, шаблон страницы и модуль отображения. Добавьте двух ведущих и один скрытый черновик. Для приёмки приложите README с распределением ролей и проверками.\n\n## Как проверить результат\n\nВ браузере видно две станции, черновик отсутствует. Изменение имени в файле данных меняет карточку после обновления. При удалении всех видимых станций есть сообщение «Эфиров пока нет».",
+          "taskPath": "lesson-packs/web-08/40/project.md",
+          "projectPath": "lesson-packs/web-08/40/project-solutions.zip",
+          "solution": "**Файл `README.md`**\n\n# Роли и проверка\n\nРедактор: data.js; верстальщик: index.html; разработчик: render.js. Проверяющий открывает index.html и считает две строки. Затем меняет имя, проверяет обновление и в пробной копии делает записи скрытыми, чтобы проверить сообщение.\n\n**Файл `data.js`**\n\n```javascript\nconst stations = [\n  { title: 'Вечерний эфир', visible: true },\n  { title: 'Запись интервью', visible: true },\n  { title: 'Черновик', visible: false },\n];\n```\n\n**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Радиокружок</title>\n  </head>\n  <body>\n    <h1>Эфиры радиокружка</h1>\n    <ul id=\"stations\"></ul>\n    <p id=\"empty\" hidden>Эфиров пока нет.</p>\n    <script src=\"data.js\"></script>\n    <script src=\"render.js\"></script>\n  </body>\n</html>\n```\n\n**Файл `render.js`**\n\n```javascript\nconst list = document.querySelector('#stations');\nconst visible = stations.filter((station) => station.visible);\nfor (const station of visible) {\n  const item = document.createElement('li');\n  item.textContent = station.title;\n  list.append(item);\n}\ndocument.querySelector('#empty').hidden = visible.length > 0;\n```\n",
+          "solutionLanguage": "plaintext"
+        }
+      ]
     }
   }
 }
