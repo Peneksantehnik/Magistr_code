@@ -1,0 +1,294 @@
+{
+  "lessons": {
+    "web-development-lesson-21": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-05/21/tasks.md",
+        "solutionPath": "lesson-packs/web-05/21/tasks-solutions.zip",
+        "intro": "Работаем по небольшим требованиям макета. Все решения открываются в браузере локально; сравнивай не только внешний вид, но и поведение при изменении ширины.",
+        "exercises": [
+          {
+            "title": "01. Точные поля макета",
+            "body": "Сверстай блок «Городской лекторий»: контейнер шириной не более 960 px с внутренними полями 24 px, одна белая карточка.\n\n**Проверка:** На широком экране контейнер по центру; при ширине 360 px текст не прижат к краям.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Точные поля макета</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#142a45;background:#f2f6fc;margin:0}main{max-width:60rem;margin:auto;padding:1rem}.card{background:white;border:1px solid #bccde1;padding:1rem;border-radius:.75rem}a{color:#16477d}a:focus-visible,button:focus-visible{outline:3px solid #7e2700;outline-offset:3px}img,svg{max-width:100%;height:auto}main{box-sizing:border-box;max-width:960px;padding:24px}</style></head><body><main><h1>Городской лекторий</h1><p class=\"card\">Лекции каждую субботу</p></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Главный экран по размерам",
+            "body": "Сделай первый экран мастерской: заголовок 36 px, описание 18 px и ссылка «Расписание». Отдели описание от ссылки на 24 px.\n\n**Проверка:** В инструментах разработчика видны 36, 18 и 24 px; ссылка открывает расписание на той же странице.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Главный экран по размерам</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#142a45;background:#f2f6fc;margin:0}main{max-width:60rem;margin:auto;padding:1rem}.card{background:white;border:1px solid #bccde1;padding:1rem;border-radius:.75rem}a{color:#16477d}a:focus-visible,button:focus-visible{outline:3px solid #7e2700;outline-offset:3px}img,svg{max-width:100%;height:auto}h1{font-size:36px}.lead{font-size:18px;margin:0 0 24px}</style></head><body><main><h1>Мастерская печати</h1><p class=\"lead\">Делаем плакаты вручную</p><a href=\"#schedule\">Расписание</a><h2 id=\"schedule\">Суббота, 12:00</h2></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Две карточки из повторяющегося блока",
+            "body": "Сверстай два тарифа вымышленного кружка по одному образцу: название, цена, одно отличие. Используй общий класс, а не оформление каждого элемента отдельно.\n\n**Проверка:** Обе рамки и внутренние отступы одинаковы; изменение общего класса влияет на обе карточки.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Две карточки из повторяющегося блока</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#142a45;background:#f2f6fc;margin:0}main{max-width:60rem;margin:auto;padding:1rem}.card{background:white;border:1px solid #bccde1;padding:1rem;border-radius:.75rem}a{color:#16477d}a:focus-visible,button:focus-visible{outline:3px solid #7e2700;outline-offset:3px}img,svg{max-width:100%;height:auto}article+article{margin-top:12px}</style></head><body><main><h1>Кружок фотографии</h1><article class=\"card\"><h2>Разовое занятие</h2><p>500 ₽</p><p>Введение в свет</p></article><article class=\"card\"><h2>Абонемент</h2><p>1600 ₽</p><p>Четыре занятия</p></article></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Мобильная перестройка афиши",
+            "body": "На ширине 700 px и больше выведи «Кино» и «Лекции» в две колонки, на меньшей ширине в одну; порядок не меняй.\n\n**Проверка:** При 768 px две колонки, при 390 px одна; «Кино» всегда первым.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Мобильная перестройка афиши</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#142a45;background:#f2f6fc;margin:0}main{max-width:60rem;margin:auto;padding:1rem}.card{background:white;border:1px solid #bccde1;padding:1rem;border-radius:.75rem}a{color:#16477d}a:focus-visible,button:focus-visible{outline:3px solid #7e2700;outline-offset:3px}img,svg{max-width:100%;height:auto}.grid{display:grid;gap:12px}@media(min-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}</style></head><body><main><h1>Афиша</h1><div class=\"grid\"><article class=\"card\">Кино</article><article class=\"card\">Лекции</article></div></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Длинный заголовок новости",
+            "body": "В карточке шириной до 260 px размести заголовок «Лаборатория интерактивных выставок: открытый день» без фиксированной высоты и без обрезания.\n\n**Проверка:** На ширине окна 320 px надпись видна целиком в несколько строк; карточке не нужен горизонтальный скролл.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Длинный заголовок новости</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#142a45;background:#f2f6fc;margin:0}main{max-width:60rem;margin:auto;padding:1rem}.card{background:white;border:1px solid #bccde1;padding:1rem;border-radius:.75rem}a{color:#16477d}a:focus-visible,button:focus-visible{outline:3px solid #7e2700;outline-offset:3px}img,svg{max-width:100%;height:auto}article{max-width:260px;overflow-wrap:anywhere}</style></head><body><main><h1>Новости музея</h1><article class=\"card\"><h2>Лаборатория интерактивных выставок: открытый день</h2><p>Воскресенье, 11:00</p></article></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Согласованный отступ между секциями",
+            "body": "Оформи три раздела студии одинаковыми панелями. Между панелями 16 px, внутри каждой 16 px. У заголовка панели не оставляй лишнего верхнего поля.\n\n**Проверка:** Три панели разделены одинаково; у каждого заголовка одинаковое расстояние до рамки.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Согласованный отступ между секциями</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#142a45;background:#f2f6fc;margin:0}main{max-width:60rem;margin:auto;padding:1rem}.card{background:white;border:1px solid #bccde1;padding:1rem;border-radius:.75rem}a{color:#16477d}a:focus-visible,button:focus-visible{outline:3px solid #7e2700;outline-offset:3px}img,svg{max-width:100%;height:auto}.sections{display:grid;gap:16px}.sections h2{margin-top:0}</style></head><body><main><h1>Студия</h1><div class=\"sections\"><section class=\"card\"><h2>Команда</h2><p>Два дизайнера</p></section><section class=\"card\"><h2>Работы</h2><p>Шесть афиш</p></section><section class=\"card\"><h2>Время</h2><p>По будням</p></section></div></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Две кнопки, разные приоритеты",
+            "body": "По одному макету сделай две ссылки: основная «Программа» с заливкой и вторичная «Контакты» с рамкой. Обе ведут к секциям и показывают фокус.\n\n**Проверка:** Tab выделяет обе ссылки; Enter открывает нужный фрагмент; заливка только у основной.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Две кнопки, разные приоритеты</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#142a45;background:#f2f6fc;margin:0}main{max-width:60rem;margin:auto;padding:1rem}.card{background:white;border:1px solid #bccde1;padding:1rem;border-radius:.75rem}a{color:#16477d}a:focus-visible,button:focus-visible{outline:3px solid #7e2700;outline-offset:3px}img,svg{max-width:100%;height:auto}a{display:inline-block;padding:.5rem 1rem;border:2px solid #225080;border-radius:.5rem}.primary{background:#225080;color:white}</style></head><body><main><h1>Пикник</h1><a class=\"primary\" href=\"#program\">Программа</a> <a class=\"secondary\" href=\"#contacts\">Контакты</a><h2 id=\"program\">Программа</h2><p>Общий завтрак</p><h2 id=\"contacts\">Контакты</h2><p>Стойка у входа</p></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Правка цвета по спецификации",
+            "body": "Уведомление «Дождь: встреча в зале» оформи фоном #fff3d4, текстом #523300 и акцентной полосой слева 4 px. Не окрашивай весь сайт.\n\n**Проверка:** Три значения совпадают в Computed; соседний текст остаётся обычным.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Правка цвета по спецификации</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#142a45;background:#f2f6fc;margin:0}main{max-width:60rem;margin:auto;padding:1rem}.card{background:white;border:1px solid #bccde1;padding:1rem;border-radius:.75rem}a{color:#16477d}a:focus-visible,button:focus-visible{outline:3px solid #7e2700;outline-offset:3px}img,svg{max-width:100%;height:auto}.notice{background:#fff3d4;color:#523300;border-left:4px solid #94640a;padding:.7rem}</style></head><body><main><h1>Встреча двора</h1><p class=\"notice\">Дождь: встреча в зале</p><p>Начало в 16:00.</p></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-22": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-05/22/tasks.md",
+        "solutionPath": "lesson-packs/web-05/22/tasks-solutions.zip",
+        "intro": "Тема — первые действия в конструкторе. Если у тебя уже есть доступ к учебному пространству Tilda, используй только черновик и доступный там предпросмотр. Без доступа выполняй локальный HTML-вариант. Не регистрируйся и ничего не публикуй.",
+        "exercises": [
+          {
+            "title": "01. Пустая страница для студии",
+            "body": "В доступном черновике создай страницу студии «Точка», либо в HTML создай index.html. Дай странице понятное название, добавь заголовок и предложение о занятиях.\n\n**Проверка:** В предпросмотре видны «Студия Точка» и «Практикумы по плакату».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Пустая страница для студии</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#142a45;background:#f2f6fc;margin:0}main{max-width:60rem;margin:auto;padding:1rem}.card{background:white;border:1px solid #bccde1;padding:1rem;border-radius:.75rem}a{color:#16477d}a:focus-visible,button:focus-visible{outline:3px solid #7e2700;outline-offset:3px}img,svg{max-width:100%;height:auto}</style></head><body><main><h1>Студия Точка</h1><p>Практикумы по плакату.</p></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Обложка из трёх частей",
+            "body": "Добавь блок обложки с названием, коротким описанием и главным действием «К расписанию». Локально собери такой же блок с обычным HTML.\n\n**Проверка:** На первом экране видны три части; ссылка ведёт к «Расписанию».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Обложка из трёх частей</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#142a45;background:#f2f6fc;margin:0}main{max-width:60rem;margin:auto;padding:1rem}.card{background:white;border:1px solid #bccde1;padding:1rem;border-radius:.75rem}a{color:#16477d}a:focus-visible,button:focus-visible{outline:3px solid #7e2700;outline-offset:3px}img,svg{max-width:100%;height:auto}</style></head><body><main><section class=\"card\"><h1>Мастерская бумаги</h1><p>Печатаем открытки своими руками.</p><a href=\"#plan\">К расписанию</a></section><h2 id=\"plan\">Расписание</h2><p>Пятница, 17:00.</p></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Порядок блоков",
+            "body": "Собери элементы страницы в неверном порядке: «Где мы», «Кто мы», «Что делаем». Переставь целые блоки так, чтобы адрес был последним.\n\n**Проверка:** Сверху вниз: «Кто мы», «Что делаем», «Где мы». Не меняй тексты местами внутри блоков.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Порядок блоков</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#142a45;background:#f2f6fc;margin:0}main{max-width:60rem;margin:auto;padding:1rem}.card{background:white;border:1px solid #bccde1;padding:1rem;border-radius:.75rem}a{color:#16477d}a:focus-visible,button:focus-visible{outline:3px solid #7e2700;outline-offset:3px}img,svg{max-width:100%;height:auto}</style></head><body><main><h1>Лаборатория звука</h1><section><h2>Кто мы</h2><p>Клуб звукозаписи</p></section><section><h2>Что делаем</h2><p>Пишем звуки города</p></section><section><h2>Где мы</h2><p>Комната 12</p></section></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Повтор блока без копии текста",
+            "body": "Сделай два блока одного вида для самостоятельных занятий по рисованию. В конструкторе можно дублировать доступный блок, в HTML используйте один класс.\n\n**Проверка:** У карточек одинаковое оформление, но «Линия» и «Пятно» имеют разные описания.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Повтор блока без копии текста</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#142a45;background:#f2f6fc;margin:0}main{max-width:60rem;margin:auto;padding:1rem}.card{background:white;border:1px solid #bccde1;padding:1rem;border-radius:.75rem}a{color:#16477d}a:focus-visible,button:focus-visible{outline:3px solid #7e2700;outline-offset:3px}img,svg{max-width:100%;height:auto}</style></head><body><main><h1>Рисование</h1><article class=\"card\"><h2>Линия</h2><p>Рисуем одним непрерывным движением.</p></article><article class=\"card\"><h2>Пятно</h2><p>Собираем силуэт из двух цветов.</p></article></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Ссылка на нижний блок",
+            "body": "На верхней кнопке «Как найти» настрой переход внутри страницы. В HTML используй якорь.\n\n**Проверка:** После клика открыт раздел с адресом; не появилась новая вкладка.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Ссылка на нижний блок</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#142a45;background:#f2f6fc;margin:0}main{max-width:60rem;margin:auto;padding:1rem}.card{background:white;border:1px solid #bccde1;padding:1rem;border-radius:.75rem}a{color:#16477d}a:focus-visible,button:focus-visible{outline:3px solid #7e2700;outline-offset:3px}img,svg{max-width:100%;height:auto}</style></head><body><main><h1>Зал настольных игр</h1><a href=\"#where\">Как найти</a><h2>Время встреч</h2><p>12:00–15:00</p><h2 id=\"where\">Адрес</h2><p>Зал 2, за библиотекой</p></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Общие цвета страницы",
+            "body": "Выбери один тёмно-синий для двух заголовков и один светло-синий фон карточек. В черновике измени параметры блоков, в HTML можно переиспользовать CSS.\n\n**Проверка:** Обе карточки одного оттенка, текст легко прочитать, цвет задан не только одной секции.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Общие цвета страницы</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#142a45;background:#f2f6fc;margin:0}main{max-width:60rem;margin:auto;padding:1rem}.card{background:white;border:1px solid #bccde1;padding:1rem;border-radius:.75rem}a{color:#16477d}a:focus-visible,button:focus-visible{outline:3px solid #7e2700;outline-offset:3px}img,svg{max-width:100%;height:auto}h2{color:#173967}.card{background:#e8f1ff}</style></head><body><main><h1>Маршруты</h1><article class=\"card\"><h2>По реке</h2><p>2 км</p></article><article class=\"card\"><h2>По парку</h2><p>1 км</p></article></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Проверка в узком окне",
+            "body": "Открой черновик в доступном мобильном предпросмотре либо HTML при ширине 360 px. Убери жёсткую ширину из блока с длинной фразой, если она вызывает прокрутку.\n\n**Проверка:** Вся фраза «Вечер городской фотографии: от замысла до выставки» читается, горизонтальной прокрутки нет.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Проверка в узком окне</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#142a45;background:#f2f6fc;margin:0}main{max-width:60rem;margin:auto;padding:1rem}.card{background:white;border:1px solid #bccde1;padding:1rem;border-radius:.75rem}a{color:#16477d}a:focus-visible,button:focus-visible{outline:3px solid #7e2700;outline-offset:3px}img,svg{max-width:100%;height:auto}h1{overflow-wrap:anywhere}</style></head><body><main><h1>Вечер городской фотографии: от замысла до выставки</h1><p class=\"card\">Вход в зал открыт с 17:30.</p></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Удаление чернового дубля",
+            "body": "Изначально предложены три блока: «Часы работы», «Наша мастерская», ещё раз «Часы работы». Удали только лишний блок в копии черновика или учебном HTML.\n\n**Проверка:** «Часы работы» показаны один раз, «Наша мастерская» сохранилась, страница не опубликована.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Удаление чернового дубля</title><style>body{font:1rem/1.5 system-ui,sans-serif;color:#142a45;background:#f2f6fc;margin:0}main{max-width:60rem;margin:auto;padding:1rem}.card{background:white;border:1px solid #bccde1;padding:1rem;border-radius:.75rem}a{color:#16477d}a:focus-visible,button:focus-visible{outline:3px solid #7e2700;outline-offset:3px}img,svg{max-width:100%;height:auto}</style></head><body><main><h1>Мастерская</h1><section><h2>Наша мастерская</h2><p>Открытое пространство для печати.</p></section><section><h2>Часы работы</h2><p>14:00–19:00</p></section></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-23": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-05/23/tasks.md",
+        "solutionPath": "lesson-packs/web-05/23/tasks-solutions.zip",
+        "intro": "Перенеси требования макета в доступный черновик Tilda без публикации или реализуй эквивалентный локальный HTML. Примеры решений ниже — локальные версии, не инструкция по тарифам конструктора.",
+        "exercises": [
+          {
+            "title": "01. Три блока выставки",
+            "body": "Собери страницу по порядку макета: обложка, список экспонатов, адрес. Заголовок страницы «Город на стекле».\n\n**Проверка:** Ровно три блока в заданном порядке; в каждом есть содержательный текст.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Три блока выставки</title><style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#162946}section,article{margin-block:1rem}a{color:#154a88}button:focus-visible,a:focus-visible{outline:3px solid #663900}img,svg{max-width:100%;height:auto}</style></head><body><main><section><h1>Город на стекле</h1><p>Выставка витражей</p></section><section><h2>Экспонаты</h2><ul><li>Синий трамвай</li><li>Окно в сад</li></ul></section><section><h2>Адрес</h2><p>Музей, зал 3</p></section></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Обложка с правой иллюстрацией",
+            "body": "В верхнем блоке поставь заголовок и текст слева, декоративное изображение солнца справа. Можно собрать его простыми фигурами без загрузки фото.\n\n**Проверка:** В широком окне текст левее рисунка; на 360 px оба видны без бокового скролла.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Обложка с правой иллюстрацией</title><style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#162946}section,article{margin-block:1rem}a{color:#154a88}button:focus-visible,a:focus-visible{outline:3px solid #663900}img,svg{max-width:100%;height:auto}.cover{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}</style></head><body><main><section class=\"cover\"><div><h1>Солнечная печать</h1><p>Выставка отпечатков на бумаге.</p></div><svg aria-hidden=\"true\" viewBox=\"0 0 120 90\" width=\"120\" height=\"90\"><rect width=\"120\" height=\"90\" fill=\"#dcefff\"/><circle cx=\"60\" cy=\"45\" r=\"24\" fill=\"#d7681d\"/></svg></section></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Карточки по сетке макета",
+            "body": "Размести «Утро», «День», «Вечер» в трёх равных карточках на широком экране и одной колонке на узком.\n\n**Проверка:** При 780 px три карточки в ряд; при 360 px идут сверху вниз в прежнем порядке.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Карточки по сетке макета</title><style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#162946}section,article{margin-block:1rem}a{color:#154a88}button:focus-visible,a:focus-visible{outline:3px solid #663900}img,svg{max-width:100%;height:auto}.row{display:grid;gap:1rem}.row article{background:#edf4ff;padding:1rem;margin:0}@media(min-width:700px){.row{grid-template-columns:repeat(3,1fr)}}</style></head><body><main><h1>Фестиваль света</h1><div class=\"row\"><article><h2>Утро</h2><p>Открытие</p></article><article><h2>День</h2><p>Мастерская</p></article><article><h2>Вечер</h2><p>Показ</p></article></div></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Обнови заявку без формы",
+            "body": "По макету у обложки есть кнопка «Записаться». Для учебного макета направь её к блоку с временем очной записи, не собирай персональные данные.\n\n**Проверка:** Клик приводит к «Очная запись»; на странице нет полей, отправляющих данные.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Обнови заявку без формы</title><style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#162946}section,article{margin-block:1rem}a{color:#154a88}button:focus-visible,a:focus-visible{outline:3px solid #663900}img,svg{max-width:100%;height:auto}a{display:inline-block;background:#174987;color:white;padding:.5rem 1rem;border-radius:.5rem}</style></head><body><main><h1>Студия комиксов</h1><a href=\"#registration\">Записаться</a><section><h2 id=\"registration\">Очная запись</h2><p>У стойки в среду с 16:00 до 18:00.</p></section></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Новый вариант таблички",
+            "body": "Собери акцентный блок с короткой фразой «Новые работы в пятницу» и фоном #e8f2ff; обычный абзац после него оставь без цветной заливки.\n\n**Проверка:** Цвет фона только у отмеченного блока; текст не теряется на его фоне.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Новый вариант таблички</title><style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#162946}section,article{margin-block:1rem}a{color:#154a88}button:focus-visible,a:focus-visible{outline:3px solid #663900}img,svg{max-width:100%;height:auto}aside{background:#e8f2ff;color:#183962;padding:1rem;border-radius:.5rem}</style></head><body><main><h1>Галерея</h1><aside>Новые работы в пятницу</aside><p>Первый этаж, вход со двора.</p></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Разгрузи плотный макет",
+            "body": "Между двумя соседними блоками оставь не менее 24 px, а внутри каждого блока не менее 16 px. Сохрани заголовки «Подготовка» и «Показ».\n\n**Проверка:** На ширине 360 px границы обоих блоков различимы, отступы видны и заголовки не обрезаются.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Разгрузи плотный макет</title><style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#162946}section,article{margin-block:1rem}a{color:#154a88}button:focus-visible,a:focus-visible{outline:3px solid #663900}img,svg{max-width:100%;height:auto}.blocks{display:grid;gap:24px}.blocks section{margin:0;padding:16px;border:1px solid #7d93ad}.blocks h2{margin-top:0}</style></head><body><main><h1>Киношкола</h1><div class=\"blocks\"><section><h2>Подготовка</h2><p>Распечатать раскадровку.</p></section><section><h2>Показ</h2><p>За пять минут проверить звук.</p></section></div></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Лишняя кнопка или полезная?",
+            "body": "Убери неработающую «Подробнее» из макета и оставь одну понятную ссылку «К программе». Сохрани заголовок и текст обложки.\n\n**Проверка:** В обложке ровно одна ссылка; она открывает заголовок «Программа».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Лишняя кнопка или полезная?</title><style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#162946}section,article{margin-block:1rem}a{color:#154a88}button:focus-visible,a:focus-visible{outline:3px solid #663900}img,svg{max-width:100%;height:auto}</style></head><body><main><section><h1>Ночь науки</h1><p>Три демонстрации физических опытов.</p><a href=\"#events\">К программе</a></section><section><h2 id=\"events\">Программа</h2><p>18:30 — оптика.</p></section></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Приёмка страницы по макету",
+            "body": "Собери страницу «Три звука города» с тремя карточками, видимым разделом «О выставке» и рабочей ссылкой из обложки. Проверь два размера окна.\n\n**Проверка:** На 390 и 900 px есть все три названия и ссылка; клик открывает раздел «О выставке», по горизонтали ничего не вылезает.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Приёмка страницы по макету</title><style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#162946}section,article{margin-block:1rem}a{color:#154a88}button:focus-visible,a:focus-visible{outline:3px solid #663900}img,svg{max-width:100%;height:auto}.sounds{display:grid;gap:12px}.sounds article{margin:0;background:#edf4ff;padding:12px}@media(min-width:700px){.sounds{grid-template-columns:repeat(3,1fr)}}</style></head><body><main><h1>Три звука города</h1><a href=\"#about\">О выставке</a><div class=\"sounds\"><article>Трамвай</article><article>Фонтан</article><article>Вокзал</article></div><section><h2 id=\"about\">О выставке</h2><p>Три зарисовки городской среды.</p></section></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-24": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-05/24/tasks.md",
+        "solutionPath": "lesson-packs/web-05/24/tasks-solutions.zip",
+        "intro": "Основная практика планирования самостоятельной работы: восемь коротких законченных упражнений. Не требуется отдельный проект, аккаунты или публикация.",
+        "exercises": [
+          {
+            "title": "01. Одна задача сайта",
+            "body": "Сделай первый экран для читателя, который хочет узнать время встречи книжного клуба. Название, день, время и одно действие.\n\n**Проверка:** Без прокрутки видно «Суббота, 15:00»; действие ведёт к месту встречи.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Одна задача сайта</title><style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#162946}section,article{margin-block:1rem}a{color:#154a88}button:focus-visible,a:focus-visible{outline:3px solid #663900}img,svg{max-width:100%;height:auto}</style></head><body><main><h1>Книжный клуб</h1><p>Суббота, 15:00</p><a href=\"#place\">Узнать место</a><h2 id=\"place\">Место встречи</h2><p>Переговорная библиотеки.</p></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Скелет страницы до дизайна",
+            "body": "Разметь без декоративных деталей три блока о кружке: «О кружке», «Расписание», «Место». Заголовок страницы «Кружок робототехники».\n\n**Проверка:** Ровно один h1, три h2 в заданном порядке; в каждом блоке хотя бы одна строка содержания.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Скелет страницы до дизайна</title><style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#162946}section,article{margin-block:1rem}a{color:#154a88}button:focus-visible,a:focus-visible{outline:3px solid #663900}img,svg{max-width:100%;height:auto}</style></head><body><main><h1>Кружок робототехники</h1><section><h2>О кружке</h2><p>Изучаем датчики и механизмы.</p></section><section><h2>Расписание</h2><p>Среда, 16:00.</p></section><section><h2>Место</h2><p>Кабинет 7.</p></section></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Минимум для первого релиза",
+            "body": "Из пожеланий «программа», «дата», «обои сайта», «анимация значка» реализуй только первые два. Напиши короткое объяснение в HTML-комментарии.\n\n**Проверка:** На странице есть дата и программа; объяснение видно только в коде; анимации и обоев нет.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Минимум для первого релиза</title><style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#162946}section,article{margin-block:1rem}a{color:#154a88}button:focus-visible,a:focus-visible{outline:3px solid #663900}img,svg{max-width:100%;height:auto}</style></head><body><main><!-- Дата и программа помогают решить, идти ли на встречу; декор откладываем. --><h1>День мультфильмов</h1><p>12 апреля</p><h2>Программа</h2><ul><li>Монтаж</li><li>Обсуждение</li></ul></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Макет для незнакомого читателя",
+            "body": "Замени подписи «Инфа», «Сюда» и «Это» на понятные «О показе», «К расписанию» и «Расписание», не меняя смысл разделов.\n\n**Проверка:** Пользователь понимает назначение ссылки без контекста; после клика адрес показывает `#schedule`.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Макет для незнакомого читателя</title><style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#162946}section,article{margin-block:1rem}a{color:#154a88}button:focus-visible,a:focus-visible{outline:3px solid #663900}img,svg{max-width:100%;height:auto}</style></head><body><main><h1>Кинопоказ</h1><h2>О показе</h2><p>Короткие научные фильмы.</p><a href=\"#schedule\">К расписанию</a><h2 id=\"schedule\">Расписание</h2><p>18:00 — первый сеанс.</p></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Резерв вместо пустого блока",
+            "body": "Пока расписание не готово, вместо пустого контейнера оставь честное сообщение и дату следующего обновления по условию — 20 марта.\n\n**Проверка:** В секции «Расписание» есть фраза «Пока готовится» и дата 20 марта. Нет выдуманных событий.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Резерв вместо пустого блока</title><style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#162946}section,article{margin-block:1rem}a{color:#154a88}button:focus-visible,a:focus-visible{outline:3px solid #663900}img,svg{max-width:100%;height:auto}</style></head><body><main><h1>Открытые лекции</h1><section><h2>Расписание</h2><p>Пока готовится. Обновим 20 марта.</p></section></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Контент с запасом длины",
+            "body": "Сравни две карточки: «Лето» и «Большая летняя лаборатория театрального света». Не сокращай второй заголовок и не ставь карточкам фиксированную высоту.\n\n**Проверка:** При ширине 340 px видны оба заголовка; ничего не перекрывает описания.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Контент с запасом длины</title><style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#162946}section,article{margin-block:1rem}a{color:#154a88}button:focus-visible,a:focus-visible{outline:3px solid #663900}img,svg{max-width:100%;height:auto}article{padding:1rem;border:1px solid #96aac5;overflow-wrap:anywhere}</style></head><body><main><h1>Летние занятия</h1><article><h2>Лето</h2><p>Однодневная проба</p></article><article><h2>Большая летняя лаборатория театрального света</h2><p>Встречи в течение месяца</p></article></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Самопроверка своей навигации",
+            "body": "Добавь к лендингу две ссылки: «Расписание» и «Место». Проверь мышью и клавиатурой, что у каждой свой существующий адрес-якорь.\n\n**Проверка:** При Tab виден фокус, Enter переводит к соответствующему разделу, `id` не повторяются.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Самопроверка своей навигации</title><style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#162946}section,article{margin-block:1rem}a{color:#154a88}button:focus-visible,a:focus-visible{outline:3px solid #663900}img,svg{max-width:100%;height:auto}</style></head><body><main><h1>День бумаги</h1><nav aria-label=\"Разделы\"><a href=\"#time\">Расписание</a> <a href=\"#map\">Место</a></nav><h2 id=\"time\">Расписание</h2><p>13:00–15:00</p><h2 id=\"map\">Место</h2><p>Зал А</p></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Проверяемая готовность версии",
+            "body": "Подготовь короткий экран выставки: название, дата и секция с программой. Внизу укажи «Версия 1» и сохрани ссылку к программе.\n\n**Проверка:** Дата читается без поиска; ссылка работает; внизу видно «Версия 1».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Проверяемая готовность версии</title><style>body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#162946}section,article{margin-block:1rem}a{color:#154a88}button:focus-visible,a:focus-visible{outline:3px solid #663900}img,svg{max-width:100%;height:auto}</style></head><body><main><h1>Выставка миниатюр</h1><p>16 мая</p><a href=\"#program\">К программе</a><section><h2 id=\"program\">Программа</h2><p>11:00 — открытие; 12:00 — обзор работ.</p></section><footer>Версия 1</footer></main></body></html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-25": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-05/25/tasks.md",
+        "solutionPath": "lesson-packs/web-05/25/tasks-solutions.zip",
+        "intro": "Практика агентской разработки: переводим запрос клиента в понятные задания, принимаем исправления и согласуем изменения. Все клиенты и запросы вымышленные; ничего никому не отправляем.",
+        "exercises": [
+          {
+            "title": "01. Расшифруй запрос клиента",
+            "body": "Клиент студенческой выставки написал: «Хочу как у больших музеев». Запиши три коротких вопроса, ответы на которые изменят устройство страницы.\n\n**Проверка:** Вопросы выясняют аудиторию, основное действие и обязательную информацию.",
+            "solution": "# Расшифруй запрос клиента\n\n1. Кто прежде всего открывает сайт: школьники, родители или преподаватели?\n2. Что посетитель должен сделать в первую очередь: найти адрес, посмотреть работы или записаться на экскурсию?\n3. Какие даты, правила входа и сведения об экскурсиях уже подтверждены?\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Преврати пожелание в критерий",
+            "body": "Заказчик говорит: «Сайт должен хорошо открываться на телефоне». Запиши три проверяемых критерия для страницы с карточками, меню и кнопкой.\n\n**Проверка:** По каждому пункту можно принять работу или вернуть на доработку; указан размер экрана.",
+            "solution": "# Преврати пожелание в критерий\n\nНа ширине 360 px: 1) нет горизонтальной прокрутки; 2) названия всех карточек читаются целиком; 3) кнопка «Расписание» видна, её нажатие приводит к одноимённому разделу.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Разложи работу по ролям",
+            "body": "Команда из дизайнера, верстальщика и проверяющего делает афишу. Распредели три результата и укажи, что следующая роль получает от предыдущей.\n\n**Проверка:** У каждого свой проверяемый результат, и понятно, какие файлы нужны для передачи.",
+            "solution": "# Разложи работу по ролям\n\n| Роль | Что передаёт |\n|---|---|\n| Дизайнер | Схему обложки и карточек на ширинах 360 и 960 px, отступы и цвета |\n| Верстальщик | `index.html`, локальные файлы и команду/способ открытия |\n| Проверяющий | Список проверенных экранов и ошибок с шагами воспроизведения |\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Собери задание на исправление",
+            "body": "На 360 px адрес обрезается, на 960 px виден. Напиши карточку дефекта, которой сможет воспользоваться коллега.\n\n**Проверка:** Есть шаги, фактическое поведение, ожидаемое поведение и размер экрана.",
+            "solution": "# Собери задание на исправление\n\nОткрыть страницу «Адрес». В инструментах разработчика задать ширину 360 px. Факт: строка «Проспект Художников, 14» обрезается справа. Ожидание: адрес виден полностью, при необходимости переносится; боковой прокрутки нет. При 960 px дефект не воспроизводится.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Оцени новую просьбу",
+            "body": "Первая версия уже согласована: афиша, расписание, адрес. Клиент просит добавить регистрацию. Ответь в черновике так, чтобы отделить новую работу от прежней и не обещать сроки без оценки.\n\n**Проверка:** Указаны прежний объём, новое изменение и вопрос о способе или данных регистрации.",
+            "solution": "# Оцени новую просьбу\n\nАфиша, расписание и адрес остаются в первой версии. Регистрация — новое изменение. Уточните, достаточно ли ссылки на готовую форму или нужна своя, и какие данные действительно необходимы. Когда понятен вариант, отдельно согласуем объём и сроки.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Сверь правки с заказом",
+            "body": "По согласованному списку «поменять дату» и «обновить адрес» подрядчик также убрал кнопку «Расписание». Реши, что принять и что вернуть; укажи как перепроверить.\n\n**Проверка:** Два нужных изменения не теряются, несогласованное удаление не принимается.",
+            "solution": "# Сверь правки с заказом\n\nДату и адрес сверяем с подтверждёнными значениями и принимаем, если совпадают. Кнопку вернуть без отмены двух правок. Открыть страницу, найти «Расписание», активировать и убедиться в переходе к нужному разделу.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Передача сайта коллегам",
+            "body": "Напиши одностраничную памятку к вымышленным файлам `index.html`, `styles.css`, `images/logo.svg`. Укажи, что менять для текста, оформления и логотипа, и как проверить результат.\n\n**Проверка:** Человек может открыть сайт и найти нужный файл без догадок и внешних аккаунтов.",
+            "solution": "# Передача сайта коллегам\n\nСкопируйте папку целиком. Откройте `index.html` в браузере. Тексты меняются в `index.html`, цвета и отступы в `styles.css`, логотип в `images/logo.svg`. Имена и относительные пути сохраняйте. После правок откройте страницу на 360 и 960 px и проверьте изображение и навигацию.\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Отчёт о приёмке",
+            "body": "Проверены: ссылка на программу работает, адрес актуален, на мобильном карточка вылезает за край. Напиши итоговый статус без фразы «всё готово».\n\n**Проверка:** Понятно, что прошло, что мешает выпуску и какой повторный тест нужен.",
+            "solution": "# Отчёт о приёмке\n\nПройдено: ссылка открывает программу, адрес совпадает с заданием. Не пройдено: при 360 px карточка выходит за контейнер. Выпуск не подтверждён. После исправления повторить проверку на 360 px: содержимое видно целиком и горизонтальной прокрутки нет.\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    }
+  }
+}
