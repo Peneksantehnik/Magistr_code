@@ -445,5 +445,437 @@
     "title": "За пределами курса",
     "status": "enrichment",
     "sortOrder": 10000
+  },
+  {
+    "id": "pc-lesson-01",
+    "courseId": "pc",
+    "displayNumber": "1",
+    "title": "Компьютер",
+    "status": "confirmed",
+    "sortOrder": 10
+  },
+  {
+    "id": "pc-lesson-02",
+    "courseId": "pc",
+    "displayNumber": "2",
+    "title": "Работа с ПК",
+    "status": "confirmed",
+    "sortOrder": 20
+  },
+  {
+    "id": "pc-lesson-03",
+    "courseId": "pc",
+    "displayNumber": "3",
+    "title": "Устройство компьютера",
+    "status": "confirmed",
+    "sortOrder": 30
+  },
+  {
+    "id": "pc-lesson-04",
+    "courseId": "pc",
+    "displayNumber": "4",
+    "title": "Программное обеспечение",
+    "status": "confirmed",
+    "sortOrder": 40
+  },
+  {
+    "id": "pc-lesson-05",
+    "courseId": "pc",
+    "displayNumber": "5",
+    "title": "Paint",
+    "status": "confirmed",
+    "sortOrder": 50
+  },
+  {
+    "id": "pc-lesson-07",
+    "courseId": "pc",
+    "displayNumber": "7",
+    "title": "Интернет",
+    "status": "confirmed",
+    "sortOrder": 70
+  },
+  {
+    "id": "pc-lesson-08",
+    "courseId": "pc",
+    "displayNumber": "8",
+    "title": "Нейросети",
+    "status": "confirmed",
+    "sortOrder": 80
+  },
+  {
+    "id": "pc-lesson-09",
+    "courseId": "pc",
+    "displayNumber": "9",
+    "title": "Работа с файлами",
+    "status": "confirmed",
+    "sortOrder": 90
+  },
+  {
+    "id": "pc-lesson-10",
+    "courseId": "pc",
+    "displayNumber": "10",
+    "title": "Вирусы и безопасность",
+    "status": "confirmed",
+    "sortOrder": 100
+  },
+  {
+    "id": "pc-lesson-11",
+    "courseId": "pc",
+    "displayNumber": "11",
+    "title": "MagicaVoxel",
+    "status": "confirmed",
+    "sortOrder": 110
+  },
+  {
+    "id": "pc-lesson-12",
+    "courseId": "pc",
+    "displayNumber": "12",
+    "title": "MagicaVoxel",
+    "status": "confirmed",
+    "sortOrder": 120
+  },
+  {
+    "id": "pc-lesson-13",
+    "courseId": "pc",
+    "displayNumber": "13",
+    "title": "Scratch",
+    "status": "confirmed",
+    "sortOrder": 130
+  },
+  {
+    "id": "pc-lesson-14",
+    "courseId": "pc",
+    "displayNumber": "14",
+    "title": "Пиксель-арт",
+    "status": "provisional",
+    "sortOrder": 140
+  },
+  {
+    "id": "pc-lesson-15",
+    "courseId": "pc",
+    "displayNumber": "15",
+    "title": "Информация и кодирование информации",
+    "status": "confirmed",
+    "sortOrder": 150
+  },
+  {
+    "id": "pc-lesson-17",
+    "courseId": "pc",
+    "displayNumber": "17",
+    "title": "Текстовые редакторы: Word",
+    "status": "confirmed",
+    "sortOrder": 170
+  },
+  {
+    "id": "pc-lesson-18",
+    "courseId": "pc",
+    "displayNumber": "18",
+    "title": "Word. Работа с изображениями",
+    "status": "confirmed",
+    "sortOrder": 180
+  },
+  {
+    "id": "pc-lesson-19",
+    "courseId": "pc",
+    "displayNumber": "19",
+    "title": "PowerPoint: создание презентаций",
+    "status": "confirmed",
+    "sortOrder": 190
+  },
+  {
+    "id": "pc-lesson-20",
+    "courseId": "pc",
+    "displayNumber": "20",
+    "title": "Gamma: человек vs ИИ",
+    "status": "confirmed",
+    "sortOrder": 200
+  },
+  {
+    "id": "pc-lesson-21",
+    "courseId": "pc",
+    "displayNumber": "21",
+    "title": "Inkscape. Векторная графика",
+    "status": "confirmed",
+    "sortOrder": 210
+  },
+  {
+    "id": "pc-lesson-22",
+    "courseId": "pc",
+    "displayNumber": "22",
+    "title": "PowerPoint: практика",
+    "status": "confirmed",
+    "sortOrder": 220
+  },
+  {
+    "id": "pc-lesson-23",
+    "courseId": "pc",
+    "displayNumber": "23",
+    "title": "Алгоритмизация и программирование",
+    "status": "confirmed",
+    "sortOrder": 230
+  },
+  {
+    "id": "pc-lesson-24",
+    "courseId": "pc",
+    "displayNumber": "24",
+    "title": "Алгоритмизация: логическое мышление",
+    "status": "provisional",
+    "sortOrder": 240
+  },
+  {
+    "id": "pc-lesson-25",
+    "courseId": "pc",
+    "displayNumber": "25",
+    "title": "Создание чат-ботов",
+    "status": "provisional",
+    "sortOrder": 250
+  },
+  {
+    "id": "pc-lesson-27",
+    "courseId": "pc",
+    "displayNumber": "27",
+    "title": "Excel: вычисления и визуализация данных",
+    "status": "confirmed",
+    "sortOrder": 270
+  },
+  {
+    "id": "pc-lesson-28",
+    "courseId": "pc",
+    "displayNumber": "28",
+    "title": "Excel: вычисления и визуализация данных",
+    "status": "confirmed",
+    "sortOrder": 280
+  },
+  {
+    "id": "pc-lesson-29",
+    "courseId": "pc",
+    "displayNumber": "29",
+    "title": "Minecraft Education",
+    "status": "provisional",
+    "sortOrder": 290
+  },
+  {
+    "id": "pc-lesson-30",
+    "courseId": "pc",
+    "displayNumber": "30",
+    "title": "Minecraft Education",
+    "status": "provisional",
+    "sortOrder": 300
+  },
+  {
+    "id": "pc-lesson-31",
+    "courseId": "pc",
+    "displayNumber": "31",
+    "title": "Adobe Illustrator",
+    "status": "confirmed",
+    "sortOrder": 310
+  },
+  {
+    "id": "pc-lesson-32",
+    "courseId": "pc",
+    "displayNumber": "32",
+    "title": "Adobe Illustrator",
+    "status": "confirmed",
+    "sortOrder": 320
+  },
+  {
+    "id": "pc-lesson-33",
+    "courseId": "pc",
+    "displayNumber": "33",
+    "title": "Photoshop",
+    "status": "confirmed",
+    "sortOrder": 330
+  },
+  {
+    "id": "pc-lesson-34",
+    "courseId": "pc",
+    "displayNumber": "34",
+    "title": "Photoshop",
+    "status": "confirmed",
+    "sortOrder": 340
+  },
+  {
+    "id": "pc-lesson-35",
+    "courseId": "pc",
+    "displayNumber": "35",
+    "title": "Photoshop",
+    "status": "confirmed",
+    "sortOrder": 350
+  },
+  {
+    "id": "pc-lesson-37",
+    "courseId": "pc",
+    "displayNumber": "37",
+    "title": "CapCut. Видеомонтаж",
+    "status": "confirmed",
+    "sortOrder": 370
+  },
+  {
+    "id": "pc-lesson-38",
+    "courseId": "pc",
+    "displayNumber": "38",
+    "title": "CapCut. Видеомонтаж",
+    "status": "confirmed",
+    "sortOrder": 380
+  },
+  {
+    "id": "pc-lesson-39",
+    "courseId": "pc",
+    "displayNumber": "39",
+    "title": "Алгоритмизация и логическое мышление",
+    "status": "provisional",
+    "sortOrder": 390
+  },
+  {
+    "id": "pc-lesson-40",
+    "courseId": "pc",
+    "displayNumber": "40",
+    "title": "Алгоритмизация и логическое мышление",
+    "status": "provisional",
+    "sortOrder": 400
+  },
+  {
+    "id": "pc-lesson-41",
+    "courseId": "pc",
+    "displayNumber": "41",
+    "title": "Создание приложений и No-Code",
+    "status": "provisional",
+    "sortOrder": 410
+  },
+  {
+    "id": "pc-lesson-42",
+    "courseId": "pc",
+    "displayNumber": "42",
+    "title": "Создание приложений и No-Code",
+    "status": "provisional",
+    "sortOrder": 420
+  },
+  {
+    "id": "pc-lesson-43",
+    "courseId": "pc",
+    "displayNumber": "43",
+    "title": "Figma и UX/UI",
+    "status": "provisional",
+    "sortOrder": 430
+  },
+  {
+    "id": "pc-lesson-44",
+    "courseId": "pc",
+    "displayNumber": "44",
+    "title": "Figma и UX/UI",
+    "status": "provisional",
+    "sortOrder": 440
+  },
+  {
+    "id": "pc-lesson-45",
+    "courseId": "pc",
+    "displayNumber": "45",
+    "title": "Веб-разработка",
+    "status": "provisional",
+    "sortOrder": 450
+  },
+  {
+    "id": "pc-lesson-46",
+    "courseId": "pc",
+    "displayNumber": "46",
+    "title": "Веб-разработка",
+    "status": "provisional",
+    "sortOrder": 460
+  },
+  {
+    "id": "pc-lesson-47",
+    "courseId": "pc",
+    "displayNumber": "47",
+    "title": "JavaScript",
+    "status": "provisional",
+    "sortOrder": 470
+  },
+  {
+    "id": "pc-lesson-48",
+    "courseId": "pc",
+    "displayNumber": "48",
+    "title": "JavaScript",
+    "status": "provisional",
+    "sortOrder": 480
+  },
+  {
+    "id": "pc-lesson-49",
+    "courseId": "pc",
+    "displayNumber": "49",
+    "title": "Roblox Studio и Lua",
+    "status": "provisional",
+    "sortOrder": 490
+  },
+  {
+    "id": "pc-lesson-50",
+    "courseId": "pc",
+    "displayNumber": "50",
+    "title": "Roblox Studio и Lua",
+    "status": "provisional",
+    "sortOrder": 500
+  },
+  {
+    "id": "pc-lesson-51",
+    "courseId": "pc",
+    "displayNumber": "51",
+    "title": "Blender и 3D",
+    "status": "provisional",
+    "sortOrder": 510
+  },
+  {
+    "id": "pc-lesson-52",
+    "courseId": "pc",
+    "displayNumber": "52",
+    "title": "Blender и 3D",
+    "status": "provisional",
+    "sortOrder": 520
+  },
+  {
+    "id": "pc-lesson-53",
+    "courseId": "pc",
+    "displayNumber": "53",
+    "title": "Знакомство с Python",
+    "status": "provisional",
+    "sortOrder": 530
+  },
+  {
+    "id": "pc-lesson-54",
+    "courseId": "pc",
+    "displayNumber": "54",
+    "title": "Знакомство с Python",
+    "status": "provisional",
+    "sortOrder": 540
+  },
+  {
+    "id": "pc-lesson-55",
+    "courseId": "pc",
+    "displayNumber": "55",
+    "title": "Самостоятельные и итоговые проекты",
+    "status": "provisional",
+    "sortOrder": 550
+  },
+  {
+    "id": "pc-lesson-56",
+    "courseId": "pc",
+    "displayNumber": "56",
+    "title": "Самостоятельные и итоговые проекты",
+    "status": "provisional",
+    "sortOrder": 560
+  },
+  {
+    "id": "pc-lesson-57",
+    "courseId": "pc",
+    "displayNumber": "57",
+    "title": "Самостоятельные и итоговые проекты",
+    "status": "provisional",
+    "sortOrder": 570
+  },
+  {
+    "id": "pc-beyond",
+    "courseId": "pc",
+    "displayNumber": "",
+    "title": "За пределами программы",
+    "status": "enrichment",
+    "sortOrder": 999
   }
 ]

@@ -70,5 +70,59 @@
     "courseId": "python",
     "title": "Цифровые исследования",
     "sortOrder": 12
+  },
+  {
+    "id": "pc-worksheets",
+    "courseId": "pc",
+    "title": "Практические задания",
+    "sortOrder": 10
+  },
+  {
+    "id": "pc-creative",
+    "courseId": "pc",
+    "title": "Творческие материалы",
+    "sortOrder": 20
+  },
+  {
+    "id": "pc-experimental",
+    "courseId": "pc",
+    "title": "Экспериментальные технологии",
+    "sortOrder": 30
+  },
+  {
+    "id": "pc-games",
+    "courseId": "pc",
+    "title": "Образовательные игры",
+    "sortOrder": 40
+  },
+  {
+    "id": "pc-interactives",
+    "courseId": "pc",
+    "title": "Интерактивы",
+    "sortOrder": 50
+  },
+  {
+    "id": "pc-projects",
+    "courseId": "pc",
+    "title": "Практикумы и проекты",
+    "sortOrder": 60
+  },
+  {
+    "id": "pc-simulators",
+    "courseId": "pc",
+    "title": "Симуляторы",
+    "sortOrder": 70
+  },
+  {
+    "id": "pc-tools",
+    "courseId": "pc",
+    "title": "Полезные инструменты",
+    "sortOrder": 80
+  },
+  {
+    "id": "pc-trainers",
+    "courseId": "pc",
+    "title": "Тренажёры",
+    "sortOrder": 90
   }
 ]
