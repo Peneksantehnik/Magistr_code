@@ -1,0 +1,294 @@
+{
+  "lessons": {
+    "web-development-lesson-6": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-02/6/tasks.md",
+        "solutionPath": "lesson-packs/web-02/6/tasks-solutions.zip",
+        "intro": "Открой HTML-файл в браузере. Оцени, читаются ли значения в правильных строках и столбцах, и сверяй разметку с условием.",
+        "exercises": [
+          {
+            "title": "01. Афиша по часам",
+            "body": "Разметь расписание показа: 12:00 «Лунный маяк», 14:30 «Город на воде», 17:00 «Голоса леса». Сделай таблицу из двух столбцов с заголовками «Время» и «Фильм».\n\n**Проверка:** У каждой из трёх строк своё время; второй фильм стоит напротив 14:30.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Практика по веб-разработке</title>\n</head>\n<body>\n<table>\n<thead><tr><th scope=\"col\">Время</th><th scope=\"col\">Фильм</th></tr></thead>\n<tbody>\n  <tr><td>12:00</td><td>Лунный маяк</td></tr>\n  <tr><td>14:30</td><td>Город на воде</td></tr>\n  <tr><td>17:00</td><td>Голоса леса</td></tr>\n</tbody>\n</table>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Исправь перекос",
+            "body": "В строке `<tr><td>Блокнот</td><td>8</td></tr>` пропущена цена. Добавь цену 90 ₽ между названием и остатком. Оформи соседнюю строку: «Карандаш», 35 ₽, остаток 12.\n\n**Проверка:** В столбце «Остаток» стоят 8 и 12, а не значения цены.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Практика по веб-разработке</title>\n</head>\n<body>\n<table>\n<thead><tr><th scope=\"col\">Товар</th><th scope=\"col\">Цена</th><th scope=\"col\">Остаток</th></tr></thead>\n<tbody>\n  <tr><td>Блокнот</td><td>90 ₽</td><td>8</td></tr>\n  <tr><td>Карандаш</td><td>35 ₽</td><td>12</td></tr>\n</tbody>\n</table>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Имя таблицы",
+            "body": "Разметь таблицу «Загрузка студии»: понедельник — 4 часа, среда — 2 часа. Используй `caption` внутри таблицы, а не абзац снаружи.\n\n**Проверка:** Подпись видна над таблицей и является первым дочерним элементом `table`.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Практика по веб-разработке</title>\n</head>\n<body>\n<table>\n<caption>Загрузка студии</caption>\n<thead><tr><th scope=\"col\">День</th><th scope=\"col\">Занято</th></tr></thead>\n<tbody>\n  <tr><td>Понедельник</td><td>4 часа</td></tr>\n  <tr><td>Среда</td><td>2 часа</td></tr>\n</tbody>\n</table>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Читаем по строкам",
+            "body": "Сравни умения двух персонажей: Луна — скорость 7, ловкость 9; Искра — 9 и 6. Оформи их имена как заголовки строк (`th scope=\"row\"`).\n\n**Проверка:** В каждой строке имя обозначено `th`, два числа — `td`.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Практика по веб-разработке</title>\n</head>\n<body>\n<table>\n<thead><tr><th scope=\"col\">Герой</th><th scope=\"col\">Скорость</th><th scope=\"col\">Ловкость</th></tr></thead>\n<tbody>\n  <tr><th scope=\"row\">Луна</th><td>7</td><td>9</td></tr>\n  <tr><th scope=\"row\">Искра</th><td>9</td><td>6</td></tr>\n</tbody>\n</table>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Антракт на всю строку",
+            "body": "Создай таблицу «Время / Зал А / Зал Б». В 12:00 в залах показывают «Короткий метр» и «Пиксель-арт». На 13:00 сделай одну общую ячейку «Антракт» на оба зала.\n\n**Проверка:** В строке 13:00 два элемента `td`, но она выровнена по трём столбцам.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Практика по веб-разработке</title>\n</head>\n<body>\n<table>\n<thead><tr><th scope=\"col\">Время</th><th scope=\"col\">Зал А</th><th scope=\"col\">Зал Б</th></tr></thead>\n<tbody>\n  <tr><td>12:00</td><td>Короткий метр</td><td>Пиксель-арт</td></tr>\n  <tr><td>13:00</td><td colspan=\"2\">Антракт</td></tr>\n</tbody>\n</table>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Команда на две строки",
+            "body": "Оформи таблицу «Команда / Участник / Роль». У команды «Комета» два участника: Рита — звук, Лев — монтаж. Объедини ячейку с названием команды вертикально.\n\n**Проверка:** «Комета» встречается один раз; Рита и Лев находятся в одном столбце.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Практика по веб-разработке</title>\n</head>\n<body>\n<table>\n<thead><tr><th scope=\"col\">Команда</th><th scope=\"col\">Участник</th><th scope=\"col\">Роль</th></tr></thead>\n<tbody>\n  <tr><td rowspan=\"2\">Комета</td><td>Рита</td><td>Звук</td></tr>\n  <tr><td>Лев</td><td>Монтаж</td></tr>\n</tbody>\n</table>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Итоги велопроката",
+            "body": "Добавь в таблицу количество поездок за вторник (11) и среду (13). Строку «Всего: 24» помести в `tfoot`, не в `tbody`.\n\n**Проверка:** В теле две строки, в подвале таблицы одна; итог равен 24.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Практика по веб-разработке</title>\n</head>\n<body>\n<table>\n<thead><tr><th scope=\"col\">День</th><th scope=\"col\">Поездки</th></tr></thead>\n<tbody>\n  <tr><td>Вторник</td><td>11</td></tr>\n  <tr><td>Среда</td><td>13</td></tr>\n</tbody>\n<tfoot><tr><th scope=\"row\">Всего</th><td>24</td></tr></tfoot>\n</table>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Один показатель пока неизвестен",
+            "body": "Сделай журнал измерений: 9:00 — 18 °C, 12:00 — нет данных, 15:00 — 23 °C. Не подменяй отсутствующее измерение нулём и не удаляй ячейку.\n\n**Проверка:** Все строки имеют два столбца. В полдень видно «Нет данных», а не 0.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Практика по веб-разработке</title>\n</head>\n<body>\n<table>\n<thead><tr><th scope=\"col\">Время</th><th scope=\"col\">Температура</th></tr></thead>\n<tbody>\n  <tr><td>9:00</td><td>18 °C</td></tr>\n  <tr><td>12:00</td><td>Нет данных</td></tr>\n  <tr><td>15:00</td><td>23 °C</td></tr>\n</tbody>\n</table>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-7": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-02/7/tasks.md",
+        "solutionPath": "lesson-packs/web-02/7/tasks-solutions.zip",
+        "intro": "Работай в одном HTML-файле: каждое задание дополняет меню. Решения показывают, как выглядит страница после каждого шага. CSS не нужен.",
+        "exercises": [
+          {
+            "title": "01. Шапка кофейни",
+            "body": "Подготовь HTML-страницу вымышленной кофейни. В шапке укажи название «Тёплый круг» и подпись «Кофе и выпечка у городского парка». У вкладки должно быть имя «Меню „Тёплый круг“».\n\n**Проверка:** Внутри страницы название и подпись видны отдельно, во вкладке указано, что это меню.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Меню «Тёплый круг»</title></head>\n<body>\n<header><h1>Тёплый круг</h1><p>Кофе и выпечка у городского парка.</p></header>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Два быстрых перехода",
+            "body": "Ниже шапки добавь навигацию «Напитки» и «Выпечка». Для каждой ссылки подготовь свой раздел с уникальным `id`.\n\n**Проверка:** При щелчке адрес заканчивается на `#drinks` или `#bakery`; каждая ссылка ведёт к своему заголовку.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Меню «Тёплый круг»</title></head>\n<body>\n<header><h1>Тёплый круг</h1><p>Кофе и выпечка у городского парка.</p></header>\n<nav aria-label=\"Разделы меню\"><a href=\"#drinks\">Напитки</a> · <a href=\"#bakery\">Выпечка</a></nav>\n<section id=\"drinks\"><h2>Напитки</h2></section>\n<section id=\"bakery\"><h2>Выпечка</h2></section>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Три напитка",
+            "body": "Заполни раздел напитков маркированным списком: какао 150 ₽, фильтр-кофе 120 ₽, облепиховый чай 140 ₽. В каждой строке цена должна читаться вместе с названием.\n\n**Проверка:** В списке ровно три пункта; чай стоит 140 ₽.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Меню «Тёплый круг»</title></head>\n<body>\n<header><h1>Тёплый круг</h1><p>Кофе и выпечка у городского парка.</p></header>\n<nav aria-label=\"Разделы меню\"><a href=\"#drinks\">Напитки</a> · <a href=\"#bakery\">Выпечка</a></nav>\n<section id=\"drinks\"><h2>Напитки</h2><ul><li>Какао — 150 ₽</li><li>Фильтр-кофе — 120 ₽</li><li>Облепиховый чай — 140 ₽</li></ul></section>\n<section id=\"bakery\"><h2>Выпечка</h2></section>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Отдельная витрина выпечки",
+            "body": "Добавь в раздел выпечки булочку с корицей за 95 ₽ и лимонный кекс за 110 ₽. Не добавляй выпечку в список напитков.\n\n**Проверка:** На странице два разных списка: три напитка и две позиции выпечки.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Меню «Тёплый круг»</title></head>\n<body>\n<header><h1>Тёплый круг</h1><p>Кофе и выпечка у городского парка.</p></header>\n<nav aria-label=\"Разделы меню\"><a href=\"#drinks\">Напитки</a> · <a href=\"#bakery\">Выпечка</a></nav>\n<section id=\"drinks\"><h2>Напитки</h2><ul><li>Какао — 150 ₽</li><li>Фильтр-кофе — 120 ₽</li><li>Облепиховый чай — 140 ₽</li></ul></section>\n<section id=\"bakery\"><h2>Выпечка</h2><ul><li>Булочка с корицей — 95 ₽</li><li>Лимонный кекс — 110 ₽</li></ul></section>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Сравнение двух объёмов",
+            "body": "Под списками сделай таблицу «Горячие напитки». Для какао укажи 150/180 ₽, для облепихового чая — 140/165 ₽. Заголовки объёмов: 250 мл и 350 мл.\n\n**Проверка:** Цена большого какао читается на пересечении строки «Какао» и столбца «350 мл»: 180 ₽.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Меню «Тёплый круг»</title></head>\n<body>\n<header><h1>Тёплый круг</h1><p>Кофе и выпечка у городского парка.</p></header>\n<nav aria-label=\"Разделы меню\"><a href=\"#drinks\">Напитки</a> · <a href=\"#bakery\">Выпечка</a></nav>\n<section id=\"drinks\"><h2>Напитки</h2><ul><li>Какао — 150 ₽</li><li>Фильтр-кофе — 120 ₽</li><li>Облепиховый чай — 140 ₽</li></ul></section>\n<section id=\"bakery\"><h2>Выпечка</h2><ul><li>Булочка с корицей — 95 ₽</li><li>Лимонный кекс — 110 ₽</li></ul></section>\n<section><h2>Объёмы и цены</h2><table><caption>Горячие напитки</caption><thead><tr><th scope=\"col\">Напиток</th><th scope=\"col\">250 мл</th><th scope=\"col\">350 мл</th></tr></thead><tbody><tr><th scope=\"row\">Какао</th><td>150 ₽</td><td>180 ₽</td></tr><tr><th scope=\"row\">Облепиховый чай</th><td>140 ₽</td><td>165 ₽</td></tr></tbody></table></section>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Понятная акция",
+            "body": "Собери предложение из меню: фильтр-кофе и булочка вместе стоят 190 ₽. Напиши обычную цену отдельно, сложив цены из двух разделов. Название набора выдели тегом `strong`.\n\n**Проверка:** Отдельная покупка стоит 215 ₽, по акции экономия составляет 25 ₽; цена предложения видна без подсказки.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Меню «Тёплый круг»</title></head>\n<body>\n<header><h1>Тёплый круг</h1><p>Кофе и выпечка у городского парка.</p></header>\n<nav aria-label=\"Разделы меню\"><a href=\"#drinks\">Напитки</a> · <a href=\"#bakery\">Выпечка</a></nav>\n<section id=\"drinks\"><h2>Напитки</h2><ul><li>Какао — 150 ₽</li><li>Фильтр-кофе — 120 ₽</li><li>Облепиховый чай — 140 ₽</li></ul></section>\n<section id=\"bakery\"><h2>Выпечка</h2><ul><li>Булочка с корицей — 95 ₽</li><li>Лимонный кекс — 110 ₽</li></ul></section>\n<section><h2>Объёмы и цены</h2><table><caption>Горячие напитки</caption><thead><tr><th scope=\"col\">Напиток</th><th scope=\"col\">250 мл</th><th scope=\"col\">350 мл</th></tr></thead><tbody><tr><th scope=\"row\">Какао</th><td>150 ₽</td><td>180 ₽</td></tr><tr><th scope=\"row\">Облепиховый чай</th><td>140 ₽</td><td>165 ₽</td></tr></tbody></table></section>\n<aside><h2>Предложение дня</h2><p><strong>Утренний набор:</strong> фильтр-кофе и булочка — 190 ₽.</p><p><em>Отдельно — 215 ₽.</em></p></aside>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Заглянуть после занятий",
+            "body": "Добавь внизу меню график: будни 08:00–20:00, выходные 10:00–19:00. Размести его в `footer`, не внутри списка напитков.\n\n**Проверка:** Посетитель видит, что в субботу в 09:00 кофейня ещё закрыта.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Меню «Тёплый круг»</title></head>\n<body>\n<header><h1>Тёплый круг</h1><p>Кофе и выпечка у городского парка.</p></header>\n<nav aria-label=\"Разделы меню\"><a href=\"#drinks\">Напитки</a> · <a href=\"#bakery\">Выпечка</a></nav>\n<section id=\"drinks\"><h2>Напитки</h2><ul><li>Какао — 150 ₽</li><li>Фильтр-кофе — 120 ₽</li><li>Облепиховый чай — 140 ₽</li></ul></section>\n<section id=\"bakery\"><h2>Выпечка</h2><ul><li>Булочка с корицей — 95 ₽</li><li>Лимонный кекс — 110 ₽</li></ul></section>\n<section><h2>Объёмы и цены</h2><table><caption>Горячие напитки</caption><thead><tr><th scope=\"col\">Напиток</th><th scope=\"col\">250 мл</th><th scope=\"col\">350 мл</th></tr></thead><tbody><tr><th scope=\"row\">Какао</th><td>150 ₽</td><td>180 ₽</td></tr><tr><th scope=\"row\">Облепиховый чай</th><td>140 ₽</td><td>165 ₽</td></tr></tbody></table></section>\n<aside><h2>Предложение дня</h2><p><strong>Утренний набор:</strong> фильтр-кофе и булочка — 190 ₽.</p><p><em>Отдельно — 215 ₽.</em></p></aside>\n<footer><h2>Когда открыто</h2><p>Будни: 08:00–20:00. Суббота и воскресенье: 10:00–19:00.</p></footer>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Два пути обратно",
+            "body": "Заверши меню: добавь в конец ссылки «К началу меню» и «Снова к напиткам». Проверь каждую отдельно. Убедись, что шапка страницы имеет уникальную цель, а старые ссылки продолжают работать.\n\n**Проверка:** Первая ссылка меняет фрагмент на `#top`, вторая — на `#drinks`. Все четыре ссылки имеют существующие цели.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Меню «Тёплый круг»</title></head>\n<body>\n<header id=\"top\"><h1>Тёплый круг</h1><p>Кофе и выпечка у городского парка.</p></header>\n<nav aria-label=\"Разделы меню\"><a href=\"#drinks\">Напитки</a> · <a href=\"#bakery\">Выпечка</a></nav>\n<section id=\"drinks\"><h2>Напитки</h2><ul><li>Какао — 150 ₽</li><li>Фильтр-кофе — 120 ₽</li><li>Облепиховый чай — 140 ₽</li></ul></section>\n<section id=\"bakery\"><h2>Выпечка</h2><ul><li>Булочка с корицей — 95 ₽</li><li>Лимонный кекс — 110 ₽</li></ul></section>\n<section><h2>Объёмы и цены</h2><table><caption>Горячие напитки</caption><thead><tr><th scope=\"col\">Напиток</th><th scope=\"col\">250 мл</th><th scope=\"col\">350 мл</th></tr></thead><tbody><tr><th scope=\"row\">Какао</th><td>150 ₽</td><td>180 ₽</td></tr><tr><th scope=\"row\">Облепиховый чай</th><td>140 ₽</td><td>165 ₽</td></tr></tbody></table></section>\n<aside><h2>Предложение дня</h2><p><strong>Утренний набор:</strong> фильтр-кофе и булочка — 190 ₽.</p><p><em>Отдельно — 215 ₽.</em></p></aside>\n<footer><h2>Когда открыто</h2><p>Будни: 08:00–20:00. Суббота и воскресенье: 10:00–19:00.</p><p><a href=\"#top\">К началу меню</a> · <a href=\"#drinks\">Снова к напиткам</a></p></footer>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-8": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-02/8/tasks.md",
+        "solutionPath": "lesson-packs/web-02/8/tasks-solutions.zip",
+        "intro": "В каждом задании держи HTML и `styles.css` в одной папке. После сохранения обновляй страницу. Задания можно выполнять независимо.",
+        "exercises": [
+          {
+            "title": "01. Два файла",
+            "body": "Создай `index.html` с заголовком «Студия пикселей» и один файл `styles.css`. Подключи таблицу стилей в `head` и отцентрируй заголовок через `text-align`.\n\n**Проверка:** Заголовок в центре окна. Если временно переименовать `styles.css` и обновить страницу, он снова слева.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Работа с CSS</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<h1>Студия пикселей</h1>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\nh1 { text-align: center; }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Читайте с расстояния",
+            "body": "Для страницы-объявления увеличь `h1` до 36px, а текст двух `p` до 18px. Стили задай селекторами тегов.\n\n**Проверка:** Заголовок вдвое крупнее текста; оба абзаца одинакового размера.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Работа с CSS</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<h1>Ночь науки</h1><p>Лаборатория открыта с 18:00.</p><p>Вход со двора.</p>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\nh1 { font-size: 36px; }\np { font-size: 18px; }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Выделить одну строку",
+            "body": "Оформи три правила студии абзацами. Только строке «Принеси наушники» назначь класс `notice` и полужирное начертание через CSS.\n\n**Проверка:** Полужирная ровно одна строка; менять HTML-тег абзаца на `strong` не нужно.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Работа с CSS</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<p>Проверь место записи.</p><p class=\"notice\">Принеси наушники.</p><p>Сохрани исходник.</p>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\n.notice { font-weight: bold; }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Один стиль для двух карточек",
+            "body": "Сделай карточки «Пиксель» и «Вектор», добавь им один и тот же класс `card`. Одним правилом добавь рамку и внутренний отступ.\n\n**Проверка:** У обеих карточек одинаковая рамка и текст не прилипает к ней. В CSS только одно правило для карточек.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Работа с CSS</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<section class=\"card\"><h2>Пиксель</h2><p>Собирается из клеток.</p></section><section class=\"card\"><h2>Вектор</h2><p>Собирается из фигур.</p></section>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\n.card { border: 1px solid; padding: 16px; }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Внутри рамки и снаружи",
+            "body": "Сделай два параграфа-ярлыка с одинаковыми рамками. У первого увеличь внутренний отступ до 24px, у второго увеличь нижний внешний отступ до 24px. После них добавь обычную строку «Дальше» без рамки.\n\n**Проверка:** У первого больше пространства внутри рамки; у второго расстояние снаружи рамки до слова «Дальше».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Работа с CSS</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<p class=\"inside\">Внутренний отступ</p><p class=\"outside\">Внешний отступ</p><p class=\"next\">Дальше</p>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\n.inside, .outside { border: 1px solid; margin: 0; }\n.inside { padding: 24px; }\n.outside { margin-bottom: 24px; }\n.next { margin: 0; }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Не такой, как все",
+            "body": "Для трёх подписей задай обычное выравнивание слева. Используй класс `final`, чтобы только последняя была справа. Основные правила не копируй.\n\n**Проверка:** Первые две строки остаются слева, третья «Конец записи» стоит справа.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Работа с CSS</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<p>Проверка микрофона</p><p>Запись голоса</p><p class=\"final\">Конец записи</p>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\np { text-align: left; }\n.final { text-align: right; }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Найди опечатку",
+            "body": "Исправь CSS `.ticket { border 1px solid; padding: 18; }`. HTML менять не надо: `<p class=\"ticket\">Билет № 7</p>`.\n\n**Проверка:** Вокруг билета видна рамка; между текстом и рамкой 18px внутреннего отступа.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Работа с CSS</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<p class=\"ticket\">Билет № 7</p>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\n.ticket { border: 1px solid; padding: 18px; }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Текст только внутри карточки",
+            "body": "Установи размер 22px только для абзаца, который лежит внутри `.announcement`. Используй селектор `.announcement p`; обычный абзац с примечанием оставь 16px.\n\n**Проверка:** На странице «Сеанс в 16:00» крупнее, чем «Длительность 30 минут».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Работа с CSS</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<section class=\"announcement\"><h2>Сегодня</h2><p>Сеанс в 16:00.</p></section><p>Длительность 30 минут.</p>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\np { font-size: 16px; }\n.announcement p { font-size: 22px; }\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-9": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-02/9/tasks.md",
+        "solutionPath": "lesson-packs/web-02/9/tasks-solutions.zip",
+        "intro": "Держи `index.html` и `styles.css` в одной папке. Проверяй, что содержание понятно не только по цвету, и сохраняй изменения перед обновлением.",
+        "exercises": [
+          {
+            "title": "01. Два цвета афиши",
+            "body": "Сделай светлый фон страницы `#f5f0e7` и тёмный цвет текста `#26303a`. Не меняй фон у каждого элемента отдельно.\n\n**Проверка:** Весь фон кремовый, заголовок и абзац одинаково тёмные.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Цвет в интерфейсе</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<h1>Ночь кино</h1><p>Первый сеанс в 20:00.</p>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\nbody { background-color: #f5f0e7; color: #26303a; }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Один синий тремя способами",
+            "body": "Покажи три образца одного синего: `royalblue`, `#4169e1` и `rgb(65, 105, 225)`. Подпиши способ записи у каждого образца.\n\n**Проверка:** Три плашки визуально одинаковые; инспектор показывает RGB 65, 105, 225 для всех.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Цвет в интерфейсе</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<p class=\"named\">Имя: royalblue</p><p class=\"hex\">HEX: #4169e1</p><p class=\"rgb\">RGB: 65, 105, 225</p>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\np { color: white; padding: 12px; }\n.named { background-color: royalblue; }\n.hex { background-color: #4169e1; }\n.rgb { background-color: rgb(65, 105, 225); }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Сделай предупреждение читаемым",
+            "body": "В исходном варианте у предупреждения фон `#e5e7eb` и текст `#d1d5db`. Оставь фон, а цвет текста замени на `#111827`. Добавь рядом контрольный исходный пример.\n\n**Проверка:** На обеих плашках одинаковый фон. На исправленной надпись заметно лучше читается.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Цвет в интерфейсе</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<p class=\"original\">Исходник: не сохраняй поверх оригинала.</p><p class=\"better\">Исправлено: не сохраняй поверх оригинала.</p>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\np { background-color: #e5e7eb; padding: 12px; }\n.original { color: #d1d5db; }\n.better { color: #111827; }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Маршрут виден не только по цвету",
+            "body": "Сделай две плашки: «Открыто» на светло-зелёном фоне и «Закрыто» на светло-красном. Обязательно сохрани слова, а цвета задай через классы.\n\n**Проверка:** Даже если убрать оба фоновых цвета, всё равно понятно, какой вход открыт.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Цвет в интерфейсе</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<p class=\"open\">Вход A: открыто</p><p class=\"closed\">Вход Б: закрыто</p>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\np { color: #1f2937; padding: 12px; }\n.open { background-color: #dcfce7; }\n.closed { background-color: #fee2e2; }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Рамка не равна фону",
+            "body": "Оформи бейдж «Участник». Текст тёмно-синий `#102a43`, фон светло-голубой `#e0f2fe`, рамка синяя `#0284c7`. Используй три разные CSS-настройки.\n\n**Проверка:** Смена одного `border-color` меняет только линию вокруг бейджа; фон и надпись остаются прежними.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Цвет в интерфейсе</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<p class=\"badge\">Участник</p>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\n.badge { color: #102a43; background-color: #e0f2fe; border: 2px solid; border-color: #0284c7; padding: 8px; }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Цвет поверх цвета",
+            "body": "Сделай родительскую плашку на жёлтом фоне. Внутри размести две строки: первую покрой синим фоном `rgb(0 60 160 / 50%)`, вторую `rgb(0 60 160 / 100%)`. Цвет текста оставь тёмным в первой строке и белым во второй.\n\n**Проверка:** На первой полосе виден вклад жёлтого фона; вторая выглядит полностью синей. Текст не становится прозрачным.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Цвет в интерфейсе</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<section class=\"base\"><p class=\"half\">50% цвета</p><p class=\"full\">100% цвета</p></section>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\n.base { background-color: #ffe082; padding: 12px; }\np { padding: 12px; }\n.half { color: black; background-color: rgb(0 60 160 / 50%); }\n.full { color: white; background-color: rgb(0 60 160 / 100%); }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Три светлоты",
+            "body": "Сделай палитру одного оттенка: HSL с тоном 210, насыщенностью 70%, светлотой 90%, 65% и 30%. Подпиши значения светлоты.\n\n**Проверка:** Образцы идут от светлого к тёмному; у всех тон 210, разница только в светлоте.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Цвет в интерфейсе</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<p class=\"light\">90% светлоты</p><p class=\"middle\">65% светлоты</p><p class=\"dark\">30% светлоты</p>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\np { padding: 12px; }\n.light { background-color: hsl(210 70% 90%); }\n.middle { background-color: hsl(210 70% 65%); }\n.dark { color: white; background-color: hsl(210 70% 30%); }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Найди нерабочий HEX",
+            "body": "В одной плашке CSS содержит `background-color: #12XZ90;`, а в другой `background-color: 243b53;`. Исправь обе записи: первая должна стать бирюзовой `#12b890`, вторая тёмно-синей `#243b53`.\n\n**Проверка:** Обе плашки окрашены; в HEX только цифры 0–9 и буквы a–f после `#`.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Цвет в интерфейсе</title><link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<p class=\"sea\">Бирюзовый</p><p class=\"night\">Тёмно-синий</p>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\np { padding: 12px; }\n.sea { background-color: #12b890; }\n.night { color: white; background-color: #243b53; }\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-10": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-02/10/tasks.md",
+        "solutionPath": "lesson-packs/web-02/10/tasks-solutions.zip",
+        "intro": "Создай отдельную папку для каждого задания. Открывай `index.html` и ходи по ссылкам: они должны работать без сервера.",
+        "exercises": [
+          {
+            "title": "01. Две страницы вместо одной",
+            "body": "Сделай `index.html` и `about.html`. На главной напиши «Клуб „Сигнал“» и дай ссылку «О клубе». На второй странице добавь короткое описание и ссылку «На главную».\n\n**Проверка:** По переходу меняется имя файла в адресной строке; можно вернуться не нажимая кнопку браузера «Назад».",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Клуб «Сигнал»</title></head>\n<body>\n<main>\n<h1>Клуб «Сигнал»</h1><p><a href=\"about.html\">О клубе</a></p>\n</main>\n</body>\n</html>\n```\n\n**Файл `about.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>О клубе</title></head>\n<body>\n<main>\n<h1>О клубе</h1><p>Обсуждаем дизайн и делаем сайты.</p><p><a href=\"index.html\">На главную</a></p>\n</main>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Навигация без тупиков",
+            "body": "Создай сайт из трёх страниц: `index.html`, `events.html` и `contacts.html`. На каждой сверху повтори ссылки «Главная», «События» и «Контакты» в одном порядке. У каждой страницы своё содержимое и имя вкладки.\n\n**Проверка:** Открой контакты напрямую, перейди на события и оттуда на главную. Ни одна страница не требует идти через главную.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Главная | Сигнал</title></head>\n<body>\n<nav aria-label=\"Страницы клуба\"><a href=\"index.html\">Главная</a> · <a href=\"events.html\">События</a> · <a href=\"contacts.html\">Контакты</a></nav>\n<main>\n<h1>Клуб «Сигнал»</h1>\n</main>\n</body>\n</html>\n```\n\n**Файл `events.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>События | Сигнал</title></head>\n<body>\n<nav aria-label=\"Страницы клуба\"><a href=\"index.html\">Главная</a> · <a href=\"events.html\">События</a> · <a href=\"contacts.html\">Контакты</a></nav>\n<main>\n<h1>События клуба</h1><p>В пятницу, 17:00 — встреча про анимацию.</p>\n</main>\n</body>\n</html>\n```\n\n**Файл `contacts.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Контакты | Сигнал</title></head>\n<body>\n<nav aria-label=\"Страницы клуба\"><a href=\"index.html\">Главная</a> · <a href=\"events.html\">События</a> · <a href=\"contacts.html\">Контакты</a></nav>\n<main>\n<h1>Контакты клуба</h1>\n</main>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Лишняя папка в адресе",
+            "body": "Главная лежит в `index.html`, вторая страница в `pages/team.html`. С главной ведёт ссылка «Команда», со страницы команды «На главную». Исправь типичную ошибку `href=\"index.html\"` в обратной ссылке.\n\n**Проверка:** В обе стороны переход работает; на странице команды обратный путь начинается с `../`.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Главная</title></head>\n<body>\n<main>\n<h1>Клуб «Сигнал»</h1><a href=\"pages/team.html\">Команда</a>\n</main>\n</body>\n</html>\n```\n\n**Файл `pages/team.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Команда</title></head>\n<body>\n<main>\n<h1>Команда</h1><p>Саша отвечает за звук.</p><a href=\"../index.html\">На главную</a>\n</main>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Одна таблица стилей на весь сайт",
+            "body": "Подключи одну таблицу стилей `styles.css` к трём страницам клуба. Добавь в неё общий светлый фон, тёмный текст и внутренний отступ у навигации. Не копируй CSS внутрь HTML.\n\n**Проверка:** Один раз измени фон в `styles.css` и обнови все три страницы: новый фон применяется везде.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Главная | Сигнал</title>\n<link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<nav aria-label=\"Страницы клуба\"><a href=\"index.html\">Главная</a> · <a href=\"events.html\">События</a> · <a href=\"contacts.html\">Контакты</a></nav>\n<main>\n<h1>Клуб «Сигнал»</h1>\n</main>\n</body>\n</html>\n```\n\n**Файл `events.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>События | Сигнал</title>\n<link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<nav aria-label=\"Страницы клуба\"><a href=\"index.html\">Главная</a> · <a href=\"events.html\">События</a> · <a href=\"contacts.html\">Контакты</a></nav>\n<main>\n<h1>События клуба</h1><p>В пятницу, 17:00 — встреча про анимацию.</p>\n</main>\n</body>\n</html>\n```\n\n**Файл `contacts.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Контакты | Сигнал</title>\n<link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<nav aria-label=\"Страницы клуба\"><a href=\"index.html\">Главная</a> · <a href=\"events.html\">События</a> · <a href=\"contacts.html\">Контакты</a></nav>\n<main>\n<h1>Контакты клуба</h1>\n</main>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\nbody { background-color: #edf2f7; color: #172b4d; font-size: 18px; }\nnav { padding: 12px; background-color: #dce8f5; }\nnav a[aria-current=\"page\"] { font-weight: bold; }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Где я сейчас?",
+            "body": "В трёхстраничной навигации пометь ссылку на текущую страницу атрибутом `aria-current=\"page\"`. Через CSS сделай текущий пункт полужирным, не затрагивая другие ссылки.\n\n**Проверка:** На странице «События» полужирная ровно одна ссылка «События»; при переходе выделяется соответствующий пункт.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Главная | Сигнал</title>\n<link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<nav aria-label=\"Страницы клуба\"><a href=\"index.html\" aria-current=\"page\">Главная</a> · <a href=\"events.html\">События</a> · <a href=\"contacts.html\">Контакты</a></nav>\n<main>\n<h1>Клуб «Сигнал»</h1>\n</main>\n</body>\n</html>\n```\n\n**Файл `events.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>События | Сигнал</title>\n<link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<nav aria-label=\"Страницы клуба\"><a href=\"index.html\">Главная</a> · <a href=\"events.html\" aria-current=\"page\">События</a> · <a href=\"contacts.html\">Контакты</a></nav>\n<main>\n<h1>События клуба</h1><p>В пятницу, 17:00 — встреча про анимацию.</p>\n</main>\n</body>\n</html>\n```\n\n**Файл `contacts.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Контакты | Сигнал</title>\n<link rel=\"stylesheet\" href=\"styles.css\"></head>\n<body>\n<nav aria-label=\"Страницы клуба\"><a href=\"index.html\">Главная</a> · <a href=\"events.html\">События</a> · <a href=\"contacts.html\" aria-current=\"page\">Контакты</a></nav>\n<main>\n<h1>Контакты клуба</h1>\n</main>\n</body>\n</html>\n```\n\n**Файл `styles.css`**\n\n```css\nbody { background-color: #edf2f7; color: #172b4d; font-size: 18px; }\nnav { padding: 12px; background-color: #dce8f5; }\nnav a[aria-current=\"page\"] { font-weight: bold; }\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Сразу к нужному сеансу",
+            "body": "На `index.html` размести ссылку «Вечерний показ». Она должна вести прямо к разделу вечерних событий на странице `events.html`, где уже есть утренний раздел.\n\n**Проверка:** После клика адрес заканчивается на `events.html#evening`; нужная секция имеет `id=\"evening\"`.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Главная</title></head>\n<body>\n<main>\n<h1>Клуб «Сигнал»</h1><a href=\"events.html#evening\">Вечерний показ</a>\n</main>\n</body>\n</html>\n```\n\n**Файл `events.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>События</title></head>\n<body>\n<main>\n<h1>События</h1><section id=\"morning\"><h2>Утренний сеанс</h2><p>Документальное кино.</p></section><section id=\"evening\"><h2>Вечерний показ</h2><p>Анимация в 19:00.</p></section>\n</main>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Переименование без битой ссылки",
+            "body": "В двух файлах `index.html` и `contacts.html` были взаимные ссылки. Переименуй `contacts.html` в `visit.html`, исправь переход с главной и обнови название страницы на «Как добраться».\n\n**Проверка:** На главной больше нет ссылки на `contacts.html`. Переход на `visit.html` и возврат работают.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Главная</title></head>\n<body>\n<main>\n<h1>Клуб «Сигнал»</h1><a href=\"visit.html\">Как добраться</a>\n</main>\n</body>\n</html>\n```\n\n**Файл `visit.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Как добраться</title></head>\n<body>\n<main>\n<h1>Как добраться</h1><p>Встречаемся у входа в вымышленный Дом медиа.</p><a href=\"index.html\">На главную</a>\n</main>\n</body>\n</html>\n```\n",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Общая картинка из разных папок",
+            "body": "Положи `mark.svg` в папку `img`. Покажи знак в `index.html` и `pages/info.html`, задав разные относительные пути. Добавь на обеих страницах ссылку друг на друга.\n\n**Проверка:** Один и тот же знак виден на обеих страницах. После переименования родительской папки сайта картинка и ссылки продолжают работать.",
+            "solution": "**Файл `index.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Главная</title></head>\n<body>\n<main>\n<h1>Клуб «Сигнал»</h1><img src=\"img/mark.svg\" alt=\"Знак клуба: синяя волна\"><p><a href=\"pages/info.html\">О клубе</a></p>\n</main>\n</body>\n</html>\n```\n\n**Файл `pages/info.html`**\n\n```html\n<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>О клубе</title></head>\n<body>\n<main>\n<h1>О клубе</h1><img src=\"../img/mark.svg\" alt=\"Знак клуба: синяя волна\"><p><a href=\"../index.html\">На главную</a></p>\n</main>\n</body>\n</html>\n```\n\n**Файл `img/mark.svg`**\n\n```xml\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"48\" viewBox=\"0 0 100 48\"><path d=\"M3 24 Q26 3 50 24 T97 24\" fill=\"none\" stroke=\"#154d93\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>\n```\n",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    }
+  }
+}
