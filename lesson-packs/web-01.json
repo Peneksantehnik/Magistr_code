@@ -1,0 +1,296 @@
+{
+  "lessons": {
+    "web-development-lesson-1": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-01/1/tasks.md",
+        "solutionPath": "lesson-packs/web-01/1/tasks-solutions.zip",
+        "intro": "Создавай файлы с расширением .html в текстовом редакторе и сохраняй их в UTF-8. Открывай файл обычным браузером. Для каждого задания используй отдельную папку, если условие не просит два файла рядом.",
+        "exercises": [
+          {
+            "title": "01. Первый сигнал",
+            "body": "Создай `index.html` с каркасом HTML-документа. Внутри `<body>` помести строку «Сайт запущен». Открой файл браузером.\n\n**Проверка:** На самой странице видна одна строка «Сайт запущен».",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Первый сигнал</title>\n</head>\n<body>\n  Сайт запущен\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "02. Вкладка и афиша",
+            "body": "На афише вымышленного кинопоказа имя вкладки — «Кино / 19:00», а текст страницы — «Показ под открытым небом». Помести строки в разные части документа.\n\n**Проверка:** «Кино / 19:00» видно на вкладке, но не внутри страницы.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Кино / 19:00</title>\n</head>\n<body>\n  <p>Показ под открытым небом</p>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "03. Не потеряй кириллицу",
+            "body": "Сохрани файл в UTF-8 и укажи кодировку в `<head>`. Вставь текст «Ёжик, чай и 250 ₽».\n\n**Проверка:** После повторного открытия видны буква «Ё» и знак «₽»; в исходнике задана кодировка UTF-8.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Не потеряй кириллицу</title>\n</head>\n<body>\n  <p>Ёжик, чай и 250 ₽</p>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "04. Обложка школьной газеты",
+            "body": "Оформи название «Перемена» главным заголовком. Строку «Новости до звонка» помести под ним обычным абзацем.\n\n**Проверка:** Название крупнее текста; в исходнике заголовок и абзац представлены разными элементами.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Обложка школьной газеты</title>\n</head>\n<body>\n  <h1>Перемена</h1>\n  <p>Новости до звонка</p>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "05. Две новости",
+            "body": "Оформи «В пятницу открывается выставка.» и «Вход свободный.» двумя отдельными абзацами. Не имитируй их только переносом строки в редакторе.\n\n**Проверка:** В браузере два абзаца, а в исходнике два элемента `<p>`.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Две новости</title>\n</head>\n<body>\n  <p>В пятницу открывается выставка.</p>\n  <p>Вход свободный.</p>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "06. Пометка для редактора",
+            "body": "На странице напиши «Вход с 17:30». Выше в исходнике оставь комментарий «Уточнить время у организатора».\n\n**Проверка:** Пометка есть в коде, но в браузере видна только строка про вход.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Пометка для редактора</title>\n</head>\n<body>\n  <!-- Уточнить время у организатора -->\n  <p>Вход с 17:30</p>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "07. Почини афишу",
+            "body": "Исправь фрагмент: `<h1>Роботы на сцене</h2>` и `<p>Начало в 16:00`. Не меняй тексты.\n\n**Проверка:** Имена открывающих и закрывающих тегов совпадают. В браузере видны заголовок и абзац.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Почини афишу</title>\n</head>\n<body>\n  <h1>Роботы на сцене</h1>\n  <p>Начало в 16:00</p>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "08. Два выпуска",
+            "body": "Сохрани два файла: `index.html` и `evening.html`. Для первого задай название вкладки «Утренний выпуск», заголовок «Утро», для второго — «Вечерний выпуск» и «Вечер». Открой каждый файл напрямую.\n\n**Проверка:** Обе страницы открываются, у них разные заголовки и названия вкладок.",
+            "solution": "<!-- Файл index.html -->\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Утренний выпуск</title>\n</head>\n<body>\n  <h1>Утро</h1>\n</body>\n</html>\n\n<!-- Файл evening.html -->\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Вечерний выпуск</title>\n</head>\n<body>\n  <h1>Вечер</h1>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-2": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-01/2/tasks.md",
+        "solutionPath": "lesson-packs/web-01/2/tasks-solutions.zip",
+        "intro": "Начинай с обычного HTML-каркаса из урока 1. Решай задания отдельно: меняй содержимое body, не удаляя head. Повторно открывай файл или обновляй страницу после сохранения.",
+        "exercises": [
+          {
+            "title": "01. Порядок в заметке",
+            "body": "Сделай главный заголовок «Школьная студия». Ниже оформи «Запись» и «Монтаж» как два раздела. Добавь к каждому свой абзац.\n\n**Проверка:** В исходнике один `h1`, два `h2`, после каждого `h2` расположен абзац.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Порядок в заметке</title>\n</head>\n<body>\n  <h1>Школьная студия</h1>\n  <h2>Запись</h2>\n  <p>Говорим по одному.</p>\n  <h2>Монтаж</h2>\n  <p>Убираем длинные паузы.</p>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "02. Важное и ударение",
+            "body": "В тексте «Сдать сегодня. Не отправляй черновик.» отметь «сегодня» как важное через `strong`, а «Не» как смысловое ударение через `em`.\n\n**Проверка:** В исходнике два разных элемента, каждый охватывает ровно одно слово.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Важное и ударение</title>\n</head>\n<body>\n  <p>Сдать <strong>сегодня</strong>. <em>Не</em> отправляй черновик.</p>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "03. Адрес на две строки",
+            "body": "Оформи «Медиастудия „Кадр“» и «Кабинет 205» одним абзацем. Чтобы кабинет всегда был на второй строке, используй `<br>`.\n\n**Проверка:** В широком окне адрес всё равно на двух строках, в исходнике один `p`.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Адрес на две строки</title>\n</head>\n<body>\n  <p>Медиастудия „Кадр“<br>Кабинет 205</p>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "04. Тег как обычный текст",
+            "body": "Покажи заметку «Тег <p> начинает абзац». Сделай так, чтобы угловые скобки и буква `p` отобразились как текст, а не стали вторым абзацем.\n\n**Проверка:** В браузере видна последовательность `<p>`, в документе только один настоящий абзац.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Тег как обычный текст</title>\n</head>\n<body>\n  <p>Тег &lt;p&gt; начинает абзац.</p>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "05. Подсказка к бейджу",
+            "body": "Покажи «VIP» в `<span>`, а фразу «Вход по приглашению» укажи в атрибуте `title`.\n\n**Проверка:** На странице виден бейдж, при наведении мыши в настольном браузере показывается подсказка.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Подсказка к бейджу</title>\n</head>\n<body>\n  <p><span title=\"Вход по приглашению\">VIP</span></p>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "06. Черновик за кулисами",
+            "body": "Оформи два абзаца: «В 17:00 — премьера» и «Черновик: уточнить зал». Спрячь второй атрибутом `hidden`. На пробу удали атрибут и верни его.\n\n**Проверка:** По умолчанию видна только премьера; без `hidden` появляется и второй абзац.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Черновик за кулисами</title>\n</head>\n<body>\n  <p>В 17:00 — премьера</p>\n  <p hidden>Черновик: уточнить зал</p>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "07. Два языка в одном абзаце",
+            "body": "Оформи реплику «Следующая станция: Next stop». Для английской фразы укажи `lang=\"en\"`, не меняя `lang=\"ru\"` у документа.\n\n**Проверка:** Реплика остаётся одним абзацем. Английский язык указан только у слов Next stop.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Два языка в одном абзаце</title>\n</head>\n<body>\n  <p>Следующая станция: <span lang=\"en\">Next stop</span></p>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "08. Ремонт вложенности",
+            "body": "Во фрагменте `<p><strong>Срочно: <em>репетиция</strong></em></p>` исправь порядок закрытия элементов, не меняя слова.\n\n**Проверка:** `em` находится внутри `strong`, а оба элемента внутри абзаца.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Ремонт вложенности</title>\n</head>\n<body>\n  <p><strong>Срочно: <em>репетиция</em></strong></p>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-3": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-01/3/tasks.md",
+        "solutionPath": "lesson-packs/web-01/3/tasks-solutions.zip",
+        "intro": "Используй Figma Design, не FigJam. Задания можно собрать на одном холсте, каждый вариант отдельно. Проверяй размеры и положение справа, а состав слоёв в Layers. Для решений не нужен платный инструмент.",
+        "exercises": [
+          {
+            "title": "01. Холст мобильного экрана",
+            "body": "В Figma Design создай фрейм 360 × 240, назови его «Афиша», задай заливку #EEF3FC.\n\n**Проверка:** В Layers выбран фрейм «Афиша», справа W = 360, H = 240; фон светло-голубой.",
+            "solution": "Инструмент Frame → выдели фрейм → задай W 360 и H 240. Переименуй фрейм в Layers и укажи цвет в Fill.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Читаемая афиша",
+            "body": "Во фрейме поставь «Ночь в музее» размером 28 px и «Суббота · 19:00» размером 14 px. Выровняй оба текста по одному левому краю.\n\n**Проверка:** В Layers два отдельных текстовых слоя. Заголовок вдвое крупнее подписи; оба начинаются по одной вертикали.",
+            "solution": "Создай два слоя инструментом Text. Укажи 28 и 14 в Typography. В свойствах обоих слоёв задай один X, например 24.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Кнопка из двух слоёв",
+            "body": "Собери кнопку «Открыть афишу» на синем прямоугольнике 144 × 40 со скруглением 8. Надпись должна быть белой и по центру.\n\n**Проверка:** В Layers прямоугольник и текст отдельные. Надпись находится внутри, отступы слева и справа одинаковы.",
+            "solution": "Создай Rectangle 144 × 40, задай Fill #234F9F и Corner radius 8. Поставь белый текст поверх прямоугольника. Выдели оба слоя, выровняй их по горизонтальному и вертикальному центру и сгруппируй.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Слой перекрыл номер",
+            "body": "Создай заметку с цифрой «12» поверх прямоугольника. Сначала специально перемести прямоугольник выше цифры в Layers, затем исправь порядок.\n\n**Проверка:** Когда прямоугольник сверху, цифра скрыта. В исправленном варианте цифра видна, текстовый слой выше фона.",
+            "solution": "В Layers перетащи слой текста выше прямоугольника. Не меняй прозрачность прямоугольника: здесь важно исправить порядок наложения.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Понятные имена",
+            "body": "Собери простую карточку с цветным фоном, заголовком «Выставка» и подписью «Зал 2». Назови слои «Фон», «Заголовок», «Место».\n\n**Проверка:** Все три слоя находятся внутри фрейма «Карточка». Можно найти подпись в Layers, не щёлкая на холсте.",
+            "solution": "Создай фрейм «Карточка». Помести в него Rectangle и два Text-слоя. Переименуй их в Layers и проверь визуальные отступы.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Ровная полка",
+            "body": "Сделай два одинаковых фрейма 120 × 72 и подпиши их «Зал A» и «Зал B». Оставь между фреймами ровно 16 px, верхние края выровняй.\n\n**Проверка:** У обоих фреймов одинаковые Y, W и H. Разность их X равна 136 px.",
+            "solution": "Поставь первый фрейм в X = 24, Y = 40. Дублируй его, у второго укажи X = 160, Y = 40. Поменяй подпись.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Два состояния бейджа",
+            "body": "Собери бейдж «Открыто» и его копию «Закрыто». Форма и размер должны остаться одинаковыми; поменяй подпись и цвет фона.\n\n**Проверка:** Состояния различаются даже без цвета: подписи разные, ширина и высота одинаковые.",
+            "solution": "Собери первый бейдж из прямоугольника и текста, сгруппируй и дублируй. Например, у «Открыто» фон #D7F2DF, у «Закрыто» #F8E1E3, текст у обоих тёмный.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Экспорт только карточки",
+            "body": "На холсте рядом с карточкой поставь отдельную заметку «Черновик». Экспортируй только фрейм карточки в PNG при масштабе 1×.\n\n**Проверка:** Открой PNG: карточка целиком, заметки нет, размеры совпадают с размерами фрейма.",
+            "solution": "Выбери фрейм карточки в Layers, не весь холст и не отдельный текст. В Export добавь PNG 1× и нажми Export. Открой файл и сверь ширину и высоту.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-4": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-01/4/tasks.md",
+        "solutionPath": "lesson-packs/web-01/4/tasks-solutions.zip",
+        "intro": "Используй HTML-каркас из урока 1. Задания независимы. В задании 7 нужен только один короткий стиль внутри атрибута; отдельный файл CSS не нужен.",
+        "exercises": [
+          {
+            "title": "01. Набор метеостанции",
+            "body": "Покажи «Термометр», «Барометр», «Блокнот» как список вещей, у которых нет обязательного порядка.\n\n**Проверка:** Перед каждым из трёх элементов есть маркер, но нет номера.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Набор метеостанции</title>\n</head>\n<body>\n  <ul>\n    <li>Термометр</li>\n    <li>Барометр</li>\n    <li>Блокнот</li>\n  </ul>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "02. Запуск подкаста",
+            "body": "Оформи шаги «Записать вступление», «Проверить звук», «Сохранить выпуск». Затем добавь «Загрузить выпуск».\n\n**Проверка:** Новый шаг автоматически получает номер 4. Цифр в тексте пунктов нет.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Запуск подкаста</title>\n</head>\n<body>\n  <ol>\n    <li>Записать вступление</li>\n    <li>Проверить звук</li>\n    <li>Сохранить выпуск</li>\n    <li>Загрузить выпуск</li>\n  </ol>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "03. Продолжение инструкции",
+            "body": "Сделай нумерованный список из двух оставшихся шагов: «Установить крышку» и «Проверить корпус». Начни с 4, не набирая цифры внутри текста.\n\n**Проверка:** Браузер показывает номера 4 и 5.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Продолжение инструкции</title>\n</head>\n<body>\n  <ol start=\"4\">\n    <li>Установить крышку</li>\n    <li>Проверить корпус</li>\n  </ol>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "04. Закулисье фестиваля",
+            "body": "Сделай два пункта «Сцена», «Выставка». Только внутри «Сцена» создай вложенный список «Свет», «Звук».\n\n**Проверка:** Верхних пунктов два. «Свет» и «Звук» отступают вправо под «Сцена».",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Закулисье фестиваля</title>\n</head>\n<body>\n  <ul>\n    <li>Сцена\n      <ul><li>Свет</li><li>Звук</li></ul>\n    </li>\n    <li>Выставка</li>\n  </ul>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "05. Словарь съёмки",
+            "body": "Оформи список определений для слов «Дубль» и «Кадр». У каждого термина одно пояснение.\n\n**Проверка:** В исходнике каждый термин в `dt`, его пояснение в следующем `dd`.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Словарь съёмки</title>\n</head>\n<body>\n  <dl>\n    <dt>Дубль</dt><dd>Одна попытка записи сцены.</dd>\n    <dt>Кадр</dt><dd>Одно изображение в видеоряде.</dd>\n  </dl>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "06. Важное в расписании",
+            "body": "В списке «Выставка открыта», «Вход до 18:00», «Гардероб справа» сделай важным только второй пункт. Остальные не выделяй.\n\n**Проверка:** Список из трёх пунктов; один содержит `strong`.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Важное в расписании</title>\n</head>\n<body>\n  <ul><li>Выставка открыта</li><li><strong>Вход до 18:00</strong></li><li>Гардероб справа</li></ul>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "07. Квадратные маркеры",
+            "body": "Сделай список «Карандаш», «Ластик» с квадратными маркерами. Используй свойство `list-style-type` в атрибуте `style`, не вставляй квадраты вручную.\n\n**Проверка:** Оба маркера квадратные. Если убрать стиль, вернутся круглые.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Квадратные маркеры</title>\n</head>\n<body>\n  <ul style=\"list-style-type: square;\">\n    <li>Карандаш</li><li>Ластик</li>\n  </ul>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "08. Ремонт списка",
+            "body": "Исправь `<ul><p>Карта</p><p>Фонарь</p></ul>`: два элемента должны стать настоящими пунктами списка. Добавь третий «Вода».\n\n**Проверка:** Непосредственные дочерние элементы `ul` — ровно три `li`, каждый со своим маркером.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Ремонт списка</title>\n</head>\n<body>\n  <ul><li>Карта</li><li>Фонарь</li><li>Вода</li></ul>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          }
+        ]
+      }
+    },
+    "web-development-lesson-5": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/web-01/5/tasks.md",
+        "solutionPath": "lesson-packs/web-01/5/tasks-solutions.zip",
+        "intro": "Сохраняй HTML в отдельной папке для каждого задания. Для заданий 5–8 распакуй «Исходные учебные файлы» рядом с index.html: рядом с ним должна появиться папка images, а в ней sign.svg.",
+        "exercises": [
+          {
+            "title": "01. Прыжок к программе",
+            "body": "Выведи ссылку «К программе» и ниже заголовок «Программа». Настрой переход к заголовку внутри этой же страницы.\n\n**Проверка:** После нажатия в адресе появляется `#program`, в исходнике у заголовка есть `id=\"program\"`.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Прыжок к программе</title>\n</head>\n<body>\n  <a href=\"#program\">К программе</a>\n  <h2 id=\"program\">Программа</h2>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "02. Туда и обратно",
+            "body": "Сделай `index.html` со ссылкой «Смотреть экспонаты». На странице `gallery.html` добавь ссылку «Вернуться на главную». Оба файла в одной папке.\n\n**Проверка:** Из первой страницы открывается вторая, обратная ссылка возвращает на первую. Работает без интернета.",
+            "solution": "<!-- Файл index.html -->\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Музей звука</title>\n</head>\n<body>\n  <h1>Музей звука</h1>\n  <a href=\"gallery.html\">Смотреть экспонаты</a>\n</body>\n</html>\n\n<!-- Файл gallery.html -->\n<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Экспонаты</title>\n</head>\n<body>\n  <h1>Экспонаты</h1>\n  <a href=\"index.html\">Вернуться на главную</a>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "03. Меню открытой студии",
+            "body": "Сделай `nav` из трёх ссылок: «Новости», «Работы», «Расписание». Каждая ведёт к своему заголовку на этой же странице.\n\n**Проверка:** После нажатия на каждую ссылку меняется фрагмент адреса. Все три `id` разные.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Меню открытой студии</title>\n</head>\n<body>\n  <nav><a href=\"#news\">Новости</a> <a href=\"#work\">Работы</a> <a href=\"#schedule\">Расписание</a></nav>\n  <h2 id=\"news\">Новости</h2>\n  <h2 id=\"work\">Работы</h2>\n  <h2 id=\"schedule\">Расписание</h2>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "04. Ссылка не работает",
+            "body": "Исправь пару `<a href=\"#price\">К ценам</a>` и `<h2 id=\"prices\">Цены</h2>`. Меняй только ссылку.\n\n**Проверка:** Ссылка ведёт на `#prices`, заголовок и его `id` остались прежними.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Ссылка не работает</title>\n</head>\n<body>\n  <a href=\"#prices\">К ценам</a>\n  <h2 id=\"prices\">Цены</h2>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "05. Табличка на двери",
+            "body": "Распакуй учебные файлы в папку с `index.html`. Покажи `images/sign.svg` и задай короткий `alt` с текстом таблички.\n\n**Проверка:** Рисунок загружается из подпапки `images`. Если временно испортить путь, браузер вместо него покажет альтернативный текст.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Табличка на двери</title>\n</head>\n<body>\n  <img src=\"images/sign.svg\" alt=\"Синяя табличка Вход\">\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "06. Два размера картинки",
+            "body": "Покажи ту же квадратную табличку `images/sign.svg` дважды: шириной 80 и 160 пикселей. Высоту не задавай.\n\n**Проверка:** Обе картинки квадратные; вторая вдвое шире и выше первой.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Два размера картинки</title>\n</head>\n<body>\n  <img src=\"images/sign.svg\" alt=\"Табличка Вход\" width=\"80\">\n  <img src=\"images/sign.svg\" alt=\"Табличка Вход\" width=\"160\">\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "07. Подпись к экспонату",
+            "body": "Покажи `images/sign.svg` и подпиши «Вход в выставочный зал». Подпись должна быть видна всегда, а для картинки отдельно задай `alt`.\n\n**Проверка:** Видимая подпись находится под картинкой. `figcaption` и `img` входят в один `figure`.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Подпись к экспонату</title>\n</head>\n<body>\n  <figure>\n    <img src=\"images/sign.svg\" alt=\"Синяя табличка со словом Вход\">\n    <figcaption>Вход в выставочный зал</figcaption>\n  </figure>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          },
+          {
+            "title": "08. Вход по картинке",
+            "body": "Сделай `images/sign.svg` ссылкой к разделу «Вход». Напиши `alt` так, чтобы было понятно назначение ссылки без картинки. Проверь переход клавишами Tab и Enter.\n\n**Проверка:** Картинка получает фокус с клавиатуры, Enter меняет адрес на `#entry`. Название ссылки объясняет действие.",
+            "solution": "<!doctype html>\n<html lang=\"ru\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Вход по картинке</title>\n</head>\n<body>\n  <a href=\"#entry\"><img src=\"images/sign.svg\" alt=\"Перейти к разделу Вход\"></a>\n  <h2 id=\"entry\">Вход</h2>\n</body>\n</html>\n",
+            "solutionLanguage": "xml"
+          }
+        ],
+        "assetsPath": "lesson-packs/web-01/5/assets.zip",
+        "assetsLabel": "Скачать учебные файлы"
+      }
+    }
+  }
+}
