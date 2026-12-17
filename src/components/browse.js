@@ -68,9 +68,12 @@ export function course(c,byCategory){
     <div class="panel empty course-empty"><h3>Материалы готовятся</h3><p>Материалы этого курса ещё не опубликованы.</p></div>`
   function link(item,i){
     const href=byCategory?catalog({...options,category:item.id}):lessonUrl(c,item)
+    const pack=!byCategory&&c.id==='pc-user'?db.lessonPacks[item.id]:null
+    const embedded=(pack?.tasks?.exercises?.length??0)+(pack?.extra?.exercises?.length??0)+(pack?.projects?.length??0)
+    const n=c.id==='pc-user'&&!byCategory&&embedded?embedded:(item.count??0)
     return `<a class="entry panel" href="${esc(href)}">
       <span class="tile">${byCategory?icon(symbols[i]||'Tags',20):esc(item.displayNumber)||icon('BookOpen')}</span>
-      <span>${esc(item.title)}</span><small>${item.count}</small>${icon('ChevronRight',16)}</a>`
+      <span>${esc(item.title)}</span><small>${n}</small>${icon('ChevronRight',16)}</a>`
   }
   const group=list=>`<div class="topics">${list.map(link).join('')}</div>`
   return `${crumbs([[c.title]])}

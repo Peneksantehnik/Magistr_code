@@ -1,0 +1,150 @@
+"""Generate and validate the original worksheets for the PC course."""
+from pathlib import Path,PurePosixPath
+from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
+import csv,io,json,re,sys
+
+def nums(block):
+    assert 1<=block<=12,block
+    return range(5*block-4,min(57,5*block)+1)
+
+def read_program():
+    snapshot=json.loads(Path('src/pc-folder-fallback.json').read_text('utf-8'))['csv']
+    result={}
+    for row in csv.DictReader(io.StringIO(snapshot)):
+        if row['Курс']=='Уверенный пользователь ПК' and row['Раздел']=='Папка урока':
+            url=row['Ссылка на материал']
+            mid=re.fullmatch(r'https://drive.google.com/drive/folders/([\w-]{15,100})(?:\?resourcekey=[\w-]+)?',url)
+            assert mid,url
+            n=int(row['Урок'])
+            assert n not in result
+            result[n]=(row['Название'],'pc-user-drive-'+mid[1])
+    assert set(result)==set(range(1,58))
+    return result
+
+def clean(v):
+    assert isinstance(v,str) and v.strip() and '\x00' not in v
+    return v.strip()
+
+def okpath(path):
+    p=PurePosixPath(path)
+    return not p.is_absolute() and '..' not in p.parts and '\\' not in path and all(
+        ch.isalnum() or ch in ' ._-/()–—' for ch in path)
+
+def attachments(data):
+    ans={}
+    for path,text in data.get('files',{}).items():
+        assert okpath(path) and len(PurePosixPath(path).parts)>=2
+        assert path.split('/')[0] in ('starter','solution')
+        assert PurePosixPath(path).suffix.lower() in {'.txt','.md','.csv','.tsv','.html','.css','.js','.json','.svg','.py','.lua','.xml','.yaml','.yml'}
+        ans[path]=clean(text)+'\n'
+    return ans
+
+def exercise(e,j=None):
+    assert {'title','task','check','solution'}<=set(e)
+    title=clean(e['title'])
+    assert '\n' not in title and len(title)<=140
+    number=f'{j:02}. ' if j else ''
+    return {'title':number+title,'body':clean(e['task'])+'\n\n**Как проверить:** '+clean(e['check']),
+            'solution':clean(e['solution']),'solutionLanguage':'plaintext'}
+
+def writezip(path,files):
+    with ZipFile(path,'w') as z:
+        for name,value in files.items():
+            entry=ZipInfo(name)
+            entry.compress_type=ZIP_DEFLATED
+            z.writestr(entry,value.encode('utf-8'))
+
+def writeblock(block,drafts,public):
+    program=read_program()
+    name=f'pc-{block:02}'
+    packs={}
+    for n in nums(block):
+        d=json.loads((drafts/f'{n:02}.json' if (drafts/f'{n:02}.json').exists() else drafts/f'{n}.json').read_text('utf-8'))
+        assert int(d['number'])==n
+        title,route=program[n]
+        root=f'lesson-packs/{name}/{n:02}/'
+        out=public/root
+        out.mkdir(parents=True,exist_ok=True)
+        setup=clean(d['intro'])
+        provenance=clean(d['sourceNote'])
+        chapter=f'{n:02}. {title}'
+        files=attachments(d)
+        starter={p[8:]:v for p,v in files.items() if p.startswith('starter/')}
+        project_files={p[9:]:v for p,v in files.items() if p.startswith('solution/')}
+        group={}
+        for key,label,short,count in [('tasks','Практические задания','tasks',8),('extra','Дополнительные задания','extras',4)]:
+            data=d[key]
+            assert len(data)==count,(n,key,len(data))
+            cards=[exercise(x,j) for j,x in enumerate(data,1)]
+            intro=setup+'\n\n**Основа:** '+provenance
+            task=f'# {chapter} · {label}\n\n{intro}\n\n'+'\n\n'.join(f'## {x["title"]}\n\n{x["body"]}' for x in cards)+'\n'
+            (out/f'{short}.md').write_text(task,'utf-8')
+            solutions={'README.md':f'# {chapter} · {label}\n\nРешения пронумерованы как задания. Сначала выполни задание самостоятельно.\n'}
+            solutions.update({f'{j:02}-Решение.md':f'# {x["title"]}\n\n{x["solution"]}\n' for j,x in enumerate(cards,1)})
+            writezip(out/f'{short}-solutions.zip',solutions)
+            group[key]={'taskTitle':label,'taskPath':root+short+'.md','solutionPath':root+short+'-solutions.zip','intro':intro,'exercises':cards}
+        project=exercise(d['project'])
+        project['body']=f'**Перед началом:** {setup}\n\n'+project['body']
+        (out/'project.md').write_text(f'# {project["title"]}\n\n{project["body"]}\n','utf-8')
+        writezip(out/'project-solutions.zip',{'README.md':f'# {project["title"]}\n\n{project["solution"]}\n',**{f'solution/{k}':v for k,v in project_files.items()}})
+        project.update(taskPath=root+'project.md',projectPath=root+'project-solutions.zip')
+        if starter:
+            writezip(out/'project-starter.zip',{'README.md':f'# {project["title"]} — стартовый комплект\n\nРаспакуй папку. Решений в комплекте нет.\n',**{f'starter/{k}':v for k,v in starter.items()}})
+            project['starterPath']=root+'project-starter.zip'
+        group['projects']=[project]
+        packs[route]=group
+    (public/'lesson-packs'/f'{name}.json').write_text(json.dumps({'lessons':packs},ensure_ascii=False,indent=2)+'\n','utf-8')
+
+def validate_pc(manifest,public,pack_file,check_text,counts,archives):
+    program=read_program()
+    block=int(manifest.stem.rsplit('-',1)[1])
+    public.add(manifest)
+    doc=json.loads(manifest.read_text('utf-8'))
+    assert list(doc)==['lessons']
+    assert list(doc['lessons'])==[program[n][1] for n in nums(block)],manifest
+    for n,lesson in zip(nums(block),doc['lessons'].values()):
+        assert set(lesson)=={'tasks','extra','projects'},n
+        root=f'lesson-packs/{manifest.stem}/{n:02}/'
+        titles=set()
+        def card(card):
+            assert set(card)>={'title','body','solution','solutionLanguage'}
+            t=clean(re.sub(r'^\d+\.\s+','',card['title'])).casefold()
+            assert t not in titles,(n,t)
+            titles.add(t)
+            assert '**Как проверить:**' in card['body'] and len(clean(card['body']))>=80 and len(clean(card['solution']))>=45,(n,t)
+            assert card['solutionLanguage']=='plaintext'
+        def bundle(path):
+            expected=pack_file(root+path,'.zip')
+            archives.add(expected)
+            z=ZipFile(expected)
+            assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+            for name in z.namelist():
+                assert okpath(name)
+                check_text(name,z.read(name))
+            return z
+        for key,short,count in [('tasks','tasks',8),('extra','extras',4)]:
+            g=lesson[key]
+            assert g['taskPath']==root+short+'.md' and g['solutionPath']==root+short+'-solutions.zip'
+            text=pack_file(g['taskPath'],'.md').read_text('utf-8')
+            assert len(g['exercises'])==count and clean(g['intro']) in text
+            with bundle(short+'-solutions.zip') as z:
+                assert len(z.namelist())==count+1
+                for j,e in enumerate(g['exercises'],1):
+                    card(e)
+                    assert e['body'] in text and e['solution'] in z.read(f'{j:02}-Решение.md').decode('utf-8')
+            counts['exercises']+=count
+        assert len(lesson['projects'])==1
+        project=lesson['projects'][0]
+        card(project)
+        assert project['taskPath']==root+'project.md' and project['projectPath']==root+'project-solutions.zip'
+        assert project['body'] in pack_file(project['taskPath'],'.md').read_text('utf-8')
+        with bundle('project-solutions.zip') as z:
+            assert project['solution'] in z.read('README.md').decode('utf-8')
+        if 'starterPath' in project:
+            assert project['starterPath']==root+'project-starter.zip'
+            with bundle('project-starter.zip') as z: assert len(z.namelist())>=2
+        counts['lessons']+=1
+        counts['projects']+=1
+
+if __name__=='__main__':
+    writeblock(int(sys.argv[1]),Path(sys.argv[2]),Path('public-content'))

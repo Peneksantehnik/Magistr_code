@@ -28,7 +28,7 @@ export function createLessonPack(packs,id,section){
   const check=selfCheck&&(section==='tasks'||(section==='resources'&&!entries(pack.tasks?.exercises).length))?selfCheck:null
   const titles=new Set([
     ...(exerciseItems.length?[group.taskTitle??(section==='tasks'?'Практические задания':'Дополнительные задания')]:[]),
-    ...(id.startsWith('web-development-')&&section==='tasks'&&group?.solutionPath?['Готовые решения']:[]),
+    ...((id.startsWith('web-development-')||id.startsWith('pc-user-drive-'))&&section==='tasks'&&group?.solutionPath?['Готовые решения']:[]),
     ...(group?.assetsPath?[assetFiles[dlLabel]]:[]),
     ...(section==='tasks'&&exerciseItems.some(item=>item.previewPath)?['Образцы рисунков']:[]),
     ...projects.flatMap(project=>project.starterPath?[project.title,project.title+' — стартовый комплект']:[project.title]),...((check||(section==='resources'&&selfCheck))?[selfCheck.title]:[])
