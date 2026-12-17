@@ -247,6 +247,6 @@ test('Web development shows all source lessons and links each one to its Drive f
     await expect(page.getByRole('heading',{name:l.title,level:1,exact:true})).toBeVisible()
     await expect(page.getByRole('link',{name:'Открыть папку',exact:true}))
       .toHaveAttribute('href','https://drive.google.com/drive/folders/'+sheet.folders['web-development'][l.displayNumber])
-    await expect(page.getByText('В этом уроке пока нет материалов.',{exact:true})).toBeVisible()
+    if(l.displayNumber!=='1')await expect(page.getByText('В этом уроке пока нет материалов.',{exact:true})).toBeVisible()
   }
 })

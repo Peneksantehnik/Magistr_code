@@ -344,6 +344,10 @@ if pack_dir.exists():
                 assert node.func.id in local_functions|{'len','range'},name
 
     for manifest in sorted(pack_dir.glob('*.json')):
+        if manifest.name=='web-01.json':
+            from web_practice import validate_web_practice
+            validate_web_practice(manifest,L,public,pack_file,check_text,pack_counts,pack_archives)
+            continue
         third=manifest.name=='block-03.json'
         fourth=manifest.name=='block-04.json'
         fifth=manifest.name=='block-05.json'

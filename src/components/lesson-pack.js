@@ -28,6 +28,7 @@ export function createLessonPack(packs,id,section){
   const check=selfCheck&&(section==='tasks'||(section==='resources'&&!entries(pack.tasks?.exercises).length))?selfCheck:null
   const titles=new Set([
     ...(exerciseItems.length?[group.taskTitle??(section==='tasks'?'Практические задания':'Дополнительные задания')]:[]),
+    ...(id.startsWith('web-development-')&&section==='tasks'&&group?.solutionPath?['Готовые решения']:[]),
     ...(group?.assetsPath?[assetFiles[dlLabel]]:[]),
     ...(section==='tasks'&&exerciseItems.some(item=>item.previewPath)?['Образцы рисунков']:[]),
     ...projects.flatMap(project=>project.starterPath?[project.title,project.title+' — стартовый комплект']:[project.title]),...((check||(section==='resources'&&selfCheck))?[selfCheck.title]:[])
@@ -38,7 +39,7 @@ export function createLessonPack(packs,id,section){
     const animation=hasPreview&&item.previewPath.endsWith('.gif')
     const preview=hasPreview&&(!animation||!matchMedia('(prefers-reduced-motion: reduce)').matches)
     const body=hasPreview?item.body.replace(/^!\[[^\]\n]*\]\((?:Изображения\/[^)\n]+|GIF\/[^)\n]+|Результат\.(?:png|gif))\) *$/gmu,''):item.body
-    const lang=item.solutionLanguage==='bash'?'bash':'python'
+    const lang=['bash','xml','plaintext'].includes(item.solutionLanguage)?item.solutionLanguage:'python'
     const token=`${section}-${key}`
     return `<details class="practice-card" name="lesson-pack-${esc(section)}" data-lesson-disclosure="card-${token}">
       <summary><span>${esc(item.title)}</span>${icon('ChevronDown',17)}</summary>
@@ -49,7 +50,7 @@ export function createLessonPack(packs,id,section){
         ${controls?`<div class="actions practice-actions">${controls}</div>`:''}
         ${solution?`<details class="practice-answer" data-lesson-disclosure="answer-${token}">
           <summary><span class="answer-show">Показать решение</span><span class="answer-hide">Скрыть решение</span>${icon('ChevronDown',16)}</summary>
-          <pre><code class="hljs language-${lang}">${highlight(solution,lang)}</code></pre>
+          ${lang==='plaintext'?`<div class="markdown">${markdown(solution)}</div>`:`<pre><code class="hljs language-${lang}">${highlight(solution,lang)}</code></pre>`}
         </details>`:''}
       </div>
     </details>`
