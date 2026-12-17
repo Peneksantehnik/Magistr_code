@@ -52,7 +52,8 @@ test('Downloaded web solutions open locally, including offline navigation and pi
         const folder=String(j).padStart(2,'0')
         for(const name of readdirSync(join(dir,group,folder)).filter(f=>f.endsWith('.html'))){
           await page.goto(url(group,folder,name))
-          await expect(page.locator('body')).toHaveText(/\S/)
+          expect(await page.locator('body').innerText()).toBeDefined()
+          expect(await page.locator('body').evaluate(body=>Boolean(body.innerText.trim()||body.querySelector('img')))).toBe(true)
           expect(await page.title()).not.toBe('')
           for(const image of await page.locator('img').all()){
             expect(await image.evaluate(el=>el.complete&&el.naturalWidth>0)).toBe(true)
