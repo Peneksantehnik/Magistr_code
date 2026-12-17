@@ -11,7 +11,7 @@ function detailItem(hash){
   const [page,course,slug]=(hash.split('?')[0]||'').slice(2).split('/')
   if(page!=='material'||!slug)return
   const courseId=db.courses?.find(c=>c.slug===course)?.id
-  return db.items?.find(row=>row.courseId===courseId&&row.slug===slug&&!row.worksheet)
+  return db.items?.find(row=>row.courseId===courseId&&row.slug===slug)
 }
 history.scrollRestoration='manual'
 

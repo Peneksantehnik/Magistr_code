@@ -49,9 +49,7 @@ export function createLessonPack(packs,id,section){
         ${controls?`<div class="actions practice-actions">${controls}</div>`:''}
         ${solution?`<details class="practice-answer" data-lesson-disclosure="answer-${token}">
           <summary><span class="answer-show">Показать решение</span><span class="answer-hide">Скрыть решение</span>${icon('ChevronDown',16)}</summary>
-          ${item.solutionLanguage==='markdown'
-            ? `<div class="markdown">${markdown(solution)}</div>`
-            : `<pre><code class="hljs language-${lang}">${highlight(solution,lang)}</code></pre>`}
+          <pre><code class="hljs language-${lang}">${highlight(solution,lang)}</code></pre>
         </details>`:''}
       </div>
     </details>`
@@ -68,7 +66,7 @@ export function createLessonPack(packs,id,section){
     </section>`
   }else if(projects.length){
     html=`<section class="practice-pack panel" aria-label="Мини-проекты">
-      ${projects.map((item,index)=>card(item,index,file(item.taskPath,'Скачать задание')+file(item.projectPath,item.solutionLanguage==='markdown'?(item.examples?.length?'Скачать проект с примером':'Скачать задание и эталон'):'Скачать проект')+file(item.starterPath,'Скачать стартовый комплект'))).join('')}
+      ${projects.map((item,index)=>card(item,index,file(item.taskPath,'Скачать задание')+file(item.projectPath,'Скачать проект')+file(item.starterPath,'Скачать стартовый комплект'))).join('')}
     </section>`
   }else if(check){
     html=`<section class="practice-pack panel" aria-label="Самопроверка">

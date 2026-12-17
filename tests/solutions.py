@@ -60,24 +60,6 @@ def verify(m, folder, number):
                 if produced.suffix == '.gif':
                     assert im.n_frames > 1
                 im.verify()
-    if number == 220:
-        assert 'room: 2 → 5' in output and 'on_display: True → False' in output
-        assert 'Копия без правок совпадает: True' in output
-    if number == 221:
-        assert 'слово повтор → язык' in run(folder, ['слово повтор'], '')
-        assert 'электричество → нужна проверка' in run(folder, ['электричество'], '')
-        assert 'АБЗАЦ → структура' in run(folder, ['АБЗАЦ'], '')
-    if number == 223:
-        out = run(folder, ['--interactive'], 'hint картон\nнеизвестно\nexit\n')
-        assert 'Картон: отметь линии сгиба.' in out and 'Не знаю команду.' in out and 'Сеанс завершён.' in out
-    if number == 224:
-        assert 'Макет музея' in run(folder, ['summary','example.json'],'')
-        assert 'Проверено: 3 из 4' in run(folder, ['check','example.json'],'')
-        help_text=run(folder,['--help'],'')
-        assert 'summary' in help_text and 'check' in help_text
-        bad=subprocess.run([sys.executable,'-IB','solution.py','check'],cwd=folder,
-            text=True,capture_output=True,timeout=5)
-        assert bad.returncode==2 and 'file' in bad.stderr
     if number in interactive:
         data, results = interactive[number]
         output = run(folder, ['--interactive'] if number in (21,22) else [], data)
@@ -110,6 +92,4 @@ for m in catalog:
                 count += not packed
                 packages += packed
 print(f'Passed {count} solutions and {packages} archives, {len(errors)} failed.')
-if errors:
-    sys.exit(1)
-subprocess.run([sys.executable, 'tests/pc_solutions.py'],check=True)
+sys.exit(bool(errors))

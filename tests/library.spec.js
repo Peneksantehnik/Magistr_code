@@ -121,13 +121,12 @@ test('Reduced motion and audio playback',async({page})=>{
   await audio.evaluate(el=>el.play())
   await expect.poll(()=>audio.evaluate(el=>el.currentTime)).toBeGreaterThan(0)
 })
-test('Every Python card, Markdown file, solution and download',async({page})=>{
+test('Every card, Markdown file, solution and download',async({page})=>{
   test.setTimeout(240000)
-  const pythonItems=items.filter(m=>m.courseId==='python')
-  await page.goto('./#/catalog?course=python')
-  await expect(page.locator('.item')).toHaveCount(pythonItems.length)
+  await page.goto('./#/catalog')
+  await expect(page.locator('.item')).toHaveCount(items.length)
   const cards=await page.locator('.item').allTextContents()
-  for(const [i,m] of pythonItems.entries()){
+  for(const [i,m] of items.entries()){
     for(const v of guides[m.id]?[guides[m.id].title,guides[m.id].result]:[m.title,m.description,levels[m.difficulty],String(m.duration.minutes)])expect(cards[i]).toContain(v)
   }
   const bad=await page.evaluate(async list=>{
@@ -156,14 +155,14 @@ test('Every Python card, Markdown file, solution and download',async({page})=>{
       if(img)await img.decode()
     }
     return bad
-  },pythonItems.map(m=>({...m,displayTitle:guides[m.id]?.title||m.title,
+  },items.map(m=>({...m,displayTitle:guides[m.id]?.title||m.title,
     demoUrl:guides[m.id]?.correctedSource||m.demo.url})))
   expect(bad).toEqual([])
 })
 for(const width of [1440,1280,768,390,320])test('Viewport '+width,async({page})=>{
   await page.setViewportSize({width,height:850})
   await page.goto('./')
-  await expect(page.locator('.library-course').first()).toBeVisible()
+  await expect(page.locator('.library-course')).toBeVisible()
   for(const route of ['/', '/course/python','/course/python/categories','/catalog','/material/python/fair-split','/material/python/f09-double-pendulum']){
     await page.goto('./#'+route)
     await expect(page.locator(route==='/catalog'?'.item':route==='/'?'.library-course':route.startsWith('/course')?'.entry':'.detail').first()).toBeVisible()

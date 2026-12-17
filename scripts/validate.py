@@ -69,18 +69,12 @@ public.update(local(c['icon']) for c in courses if c.get('icon'))
 for a in materials:
     cid,k=a['courseId'],a['id']
     assert cid in C and re.fullmatch(r'[a-z][a-z0-9-]*-[0-9]{4}',k) and re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',a['slug']), k
-    common=('description','type','prerequisites','tags','audience','lessonIds','categoryIds','preview','demo','license')
-    assert all(a.get(f) for f in common),k
+    assert all(a.get(f) for f in ('description','type','prerequisites','tags','audience','lessonIds','categoryIds','preview','demo','license','source')),k
     assert a['description'].strip() and a['earliestLessonId'] in a['lessonIds']
     assert all(L[x]['courseId']==cid for x in a['lessonIds'])
     assert all(K[x]['courseId']==cid for x in a['categoryIds'])
     assert a['difficulty'] in range(1,6) and a['duration']['minutes']>0
     assert a['duration']['bucket'] in ('up-to-5','5-15','15-30','30-60','one-lesson','multi-lesson')
-    if a.get('worksheet'):
-        assert cid=='pc' and a['type']=='exercise' and a['origin']=='authored'
-        assert a['demo']=={'type':'worksheet'} and a['license']=={'mode':'first-party'}
-        assert a['expectedResult'] and len(a['lessonIds'])==1 and not ({'source','taskPath','solutionPaths','downloadFiles'}&set(a))
-        continue
     link(a['source']['url'])
     for path in a.get('solutionPaths',[])+a.get('downloadFiles',[]):
         public.add(local(path))
@@ -92,8 +86,7 @@ for a in materials:
     else: assert pr['type'] in ('image','audio','video') and local(pr['path']) and pr['alt']
     if 'path' in pr: public.add(local(pr['path']))
     d=a['demo']
-    assert d['status'] in valid_demo[d['type']] or (
-        cid=='pc' and d['type']=='external' and d['status'] in {'source-reviewed','browser-tested'}),k
+    assert d['status'] in valid_demo[d['type']],k
     if d['type']=='external':
         link(d['url'])
         assert not a.get('taskPath') and not a.get('solutionPaths') and a['license']['mode']=='link-only'
@@ -359,10 +352,6 @@ if pack_dir.exists():
         eighth=manifest.name=='block-08.json'
         public.add(manifest)
         document=json.loads(manifest.read_text('utf-8'))
-        if manifest.name=='pc-worksheets.json':
-            from pc_worksheets import validate_pc
-            validate_pc(document,L,materials,pack_file,pack_archives,pack_counts,check_text)
-            continue
         if manifest.name in {'block-09.json','block-10.json'}:
             from late_lesson_packs import validate_document
             validate_document(document,int(manifest.stem.rsplit('-',1)[1]),L,pack_file,pack_preview,pack_archives,pack_counts,check_text,pack_media_valid)

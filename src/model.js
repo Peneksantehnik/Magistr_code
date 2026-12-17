@@ -23,7 +23,7 @@ async function loadLessonPack(block){
   }catch{return {}}
 }
 const loadLessonPacks=async()=>Object.assign(Object.create(null),...await Promise.all(
-  ['block-01','block-02','block-03','block-04','block-05','block-06','block-07','block-08','block-09','block-10','pc-worksheets'].map(loadLessonPack)))
+  ['block-01','block-02','block-03','block-04','block-05','block-06','block-07','block-08','block-09','block-10'].map(loadLessonPack)))
 export async function load(){
   const [[courses,lessons,categories,items],packs]=await Promise.all([Promise.all(['courses','lessons','categories','materials'].map(async name=>{
     const res=await fetch(asset('data/'+name+'.json'))
@@ -56,11 +56,9 @@ function indexData(sheetItems){
   for(const m of items){
     const topics=m.lessonIds.map(id=>db.lesson.get(id).title)
     const cats=m.categoryIds.map(id=>db.category.get(id).title)
-    const pack=m.worksheet?db.lessonPacks[m.earliestLessonId]:null
-    const worksheetTitles=pack?[...(pack.tasks?.exercises||[]),...(pack.extra?.exercises||[]),...(pack.projects||[])].map(item=>item.title):[]
     m.search=norm([m.title,m.description,m.guide?.task,m.guide?.originalTitle,db.course.get(m.courseId).title,...topics,...cats,...m.tags,
-      ...m.prerequisites,...worksheetTitles,m.expectedResult,types[m.type],strong(m)?'для сильных учеников':'',
-      approved[m.id]?'запуск в браузере':'',(m.worksheet||m.taskPath||m.sheet?.solution)?'задания с решениями':'',
+      ...m.prerequisites,m.expectedResult,types[m.type],strong(m)?'для сильных учеников':'',
+      approved[m.id]?'запуск в браузере':'',(m.taskPath||m.sheet?.solution)?'задания с решениями':'',
       topics.some(t=>t.includes('Цикл '))?'циклы':''].join(' '))
   }
 }
@@ -70,7 +68,7 @@ export function filter(p){
     (!p.course||m.courseId===p.course)&&(!p.lesson||m.lessonIds.includes(p.lesson))&&
     (!p.category||m.categoryIds.includes(p.category))&&(!p.level||m.difficulty===+p.level)&&
     (!p.time||m.duration?.bucket===p.time)&&(!p.type||m.type===p.type)&&
-    (!p.strong||strong(m))&&(!p.run||approved[m.id])&&(!p.tasks||m.worksheet||m.taskPath||m.sheet?.solution)&&
+    (!p.strong||strong(m))&&(!p.run||approved[m.id])&&(!p.tasks||m.taskPath||m.sheet?.solution)&&
     (!p.install||m.installRequired!==undefined&&String(m.installRequired)===p.install)&&query.every(t=>m.search.includes(t)))
 }
 

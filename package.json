@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "validate": "python3 scripts/build_pc_worksheets.py && python3 scripts/validate.py && node --test scripts/test-drive-resources.mjs",
+    "validate": "python3 scripts/validate.py && node --test scripts/test-drive-resources.mjs",
     "build": "npm run validate && node scripts/build.mjs",
     "start": "python3 -m http.server 3000 --directory dist",
     "test": "npm run build && playwright test",

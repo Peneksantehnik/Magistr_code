@@ -14,7 +14,6 @@ export function sheetActions(m){
 }
 
 function sectionOf(m){
-  if(m.worksheet)return 'tasks'
   if(m.sheet)return m.sheet.section
   if(['educational-game','trainer','simulation','interactive','external-guide'].includes(m.type))return 'resources'
   if(m.type==='mini-project'||m.type==='expandable-project')return 'projects'
@@ -41,7 +40,7 @@ export function lessonPage(course,lesson,active){
   const items=db.items.filter(m=>m.lessonIds.includes(lesson.id))
   const groups=Object.entries(sections).map(([key,name])=>{
     const pack=createLessonPack(db.lessonPacks,lesson.id,key)
-    const rows=items.filter(m=>sectionOf(m)===key&&!(m.worksheet&&pack?.html)&&!pack?.hides(m))
+    const rows=items.filter(m=>sectionOf(m)===key&&!pack?.hides(m))
     return {key,name,rows,pack}
   }).filter(({rows,pack})=>rows.length||pack?.html)
   const practice=groups.filter(({key})=>key!=='resources')
@@ -75,7 +74,7 @@ export function lessonPage(course,lesson,active){
           <h1>${esc(lesson.title)}</h1></div>
           ${folderAction}
         </div>
-    ${db.sheetError&&course.id==='python'?`<p class="sheet-notice" role="status">Не удалось загрузить Google Таблицу. Материалы сайта по-прежнему доступны. <button class="link" data-retry-sheet>Повторить</button></p>`:''}
+    ${db.sheetError?`<p class="sheet-notice" role="status">Не удалось загрузить Google Таблицу. Материалы сайта по-прежнему доступны. <button class="link" data-retry-sheet>Повторить</button></p>`:''}
     ${projectsOnly?`<h2>Проекты</h2>${groupContent(practice[0])}`:current?`<nav class="tabs sheet-tabs" aria-label="Материалы урока">${tabs.map(([key,name])=>
       `<a href="${esc(lessonUrl(course,lesson,key))}" ${key===current?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
       ${current==='practice'?practice.map(group=>`<details class="practice-group panel" data-lesson-disclosure="group-${group.key}" ${group.key===active?'open':''}>
