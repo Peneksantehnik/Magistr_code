@@ -32,6 +32,7 @@ test('Home shows all course cards and opens course pages with Drive folder links
     await open.click()
     await expect(page).toHaveURL(new RegExp('#/course/'+c.slug+'$'))
     await expect(page.getByRole('heading',{name:c.title,level:1})).toBeVisible()
+    if(c.id==='web-development')continue
     await expect(page.getByRole('heading',{name:'Материалы готовятся',exact:true})).toBeVisible()
     await expect(page.getByRole('link',{name:'Открыть папку на Диске',exact:true}))
       .toHaveAttribute('href','https://drive.google.com/drive/folders/'+config.courseFolders[c.id])
@@ -229,4 +230,23 @@ test('Catalog launch, cleanup on navigation and response integrity',async({page}
   await page.goto(url(m))
   await page.locator('#start').click()
   await expect(page.locator('#status')).toContainText('Файл демонстрации изменился')
+})
+
+test('Web development shows all source lessons and links each one to its Drive folder',async({page})=>{
+  const lessons=JSON.parse(readFileSync('public-content/data/lessons.json','utf8')).filter(l=>l.courseId==='web-development')
+  expect(lessons).toHaveLength(40)
+  await page.goto('./#/course/web-development')
+  const entries=page.locator('.topics .entry')
+  await expect(entries).toHaveCount(40)
+  for(const [i,l] of lessons.entries()){
+    await expect(entries.nth(i)).toContainText(l.title)
+    await expect(entries.nth(i)).toHaveAttribute('href','#/course/web-development/lesson/'+l.id)
+  }
+  for(const l of [lessons[0],lessons[19],lessons.at(-1)]){
+    await page.goto('./#/course/web-development/lesson/'+l.id)
+    await expect(page.getByRole('heading',{name:l.title,level:1,exact:true})).toBeVisible()
+    await expect(page.getByRole('link',{name:'Открыть папку',exact:true}))
+      .toHaveAttribute('href','https://drive.google.com/drive/folders/'+sheet.folders['web-development'][l.displayNumber])
+    await expect(page.getByText('В этом уроке пока нет материалов.',{exact:true})).toBeVisible()
+  }
 })

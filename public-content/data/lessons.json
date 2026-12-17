@@ -445,5 +445,325 @@
     "title": "За пределами курса",
     "status": "enrichment",
     "sortOrder": 10000
+  },
+  {
+    "id": "web-development-lesson-1",
+    "courseId": "web-development",
+    "displayNumber": "1",
+    "title": "HTML: Введение в веб-разработку",
+    "status": "confirmed",
+    "sortOrder": 10
+  },
+  {
+    "id": "web-development-lesson-2",
+    "courseId": "web-development",
+    "displayNumber": "2",
+    "title": "HTML: Теги и Атрибуты",
+    "status": "confirmed",
+    "sortOrder": 20
+  },
+  {
+    "id": "web-development-lesson-3",
+    "courseId": "web-development",
+    "displayNumber": "3",
+    "title": "Основы работы с Figma",
+    "status": "confirmed",
+    "sortOrder": 30
+  },
+  {
+    "id": "web-development-lesson-4",
+    "courseId": "web-development",
+    "displayNumber": "4",
+    "title": "HTML: Списки и Стилизация",
+    "status": "confirmed",
+    "sortOrder": 40
+  },
+  {
+    "id": "web-development-lesson-5",
+    "courseId": "web-development",
+    "displayNumber": "5",
+    "title": "HTML: Навигация и Изображения",
+    "status": "confirmed",
+    "sortOrder": 50
+  },
+  {
+    "id": "web-development-lesson-6",
+    "courseId": "web-development",
+    "displayNumber": "6",
+    "title": "HTML: Работа с таблицами",
+    "status": "confirmed",
+    "sortOrder": 60
+  },
+  {
+    "id": "web-development-lesson-7",
+    "courseId": "web-development",
+    "displayNumber": "7",
+    "title": "Создание меню кофейни",
+    "status": "confirmed",
+    "sortOrder": 70
+  },
+  {
+    "id": "web-development-lesson-8",
+    "courseId": "web-development",
+    "displayNumber": "8",
+    "title": "Работа с CSS",
+    "status": "confirmed",
+    "sortOrder": 80
+  },
+  {
+    "id": "web-development-lesson-9",
+    "courseId": "web-development",
+    "displayNumber": "9",
+    "title": "Цвета",
+    "status": "confirmed",
+    "sortOrder": 90
+  },
+  {
+    "id": "web-development-lesson-10",
+    "courseId": "web-development",
+    "displayNumber": "10",
+    "title": "Создание мультистраничного сайта",
+    "status": "confirmed",
+    "sortOrder": 100
+  },
+  {
+    "id": "web-development-lesson-11",
+    "courseId": "web-development",
+    "displayNumber": "11",
+    "title": "Позиционирование",
+    "status": "confirmed",
+    "sortOrder": 110
+  },
+  {
+    "id": "web-development-lesson-12",
+    "courseId": "web-development",
+    "displayNumber": "12",
+    "title": "От идеи до дизайна",
+    "status": "confirmed",
+    "sortOrder": 120
+  },
+  {
+    "id": "web-development-lesson-13",
+    "courseId": "web-development",
+    "displayNumber": "13",
+    "title": "Использование Искуственного Интеллекта",
+    "status": "confirmed",
+    "sortOrder": 130
+  },
+  {
+    "id": "web-development-lesson-14",
+    "courseId": "web-development",
+    "displayNumber": "14",
+    "title": "Анимации",
+    "status": "confirmed",
+    "sortOrder": 140
+  },
+  {
+    "id": "web-development-lesson-15",
+    "courseId": "web-development",
+    "displayNumber": "15",
+    "title": "Flexbox",
+    "status": "confirmed",
+    "sortOrder": 150
+  },
+  {
+    "id": "web-development-lesson-16",
+    "courseId": "web-development",
+    "displayNumber": "16",
+    "title": "Grid",
+    "status": "confirmed",
+    "sortOrder": 160
+  },
+  {
+    "id": "web-development-lesson-17",
+    "courseId": "web-development",
+    "displayNumber": "17",
+    "title": "Создание списка задач",
+    "status": "confirmed",
+    "sortOrder": 170
+  },
+  {
+    "id": "web-development-lesson-18",
+    "courseId": "web-development",
+    "displayNumber": "18",
+    "title": "Псевдоклассы и Анимации",
+    "status": "confirmed",
+    "sortOrder": 180
+  },
+  {
+    "id": "web-development-lesson-19",
+    "courseId": "web-development",
+    "displayNumber": "19",
+    "title": "Типография, \"Стиль\", СSS-Переменные. Нейросети",
+    "status": "confirmed",
+    "sortOrder": 190
+  },
+  {
+    "id": "web-development-lesson-20",
+    "courseId": "web-development",
+    "displayNumber": "20",
+    "title": "Git: Система контроля версий",
+    "status": "confirmed",
+    "sortOrder": 200
+  },
+  {
+    "id": "web-development-lesson-21",
+    "courseId": "web-development",
+    "displayNumber": "21",
+    "title": "Создание сайта по дизайну",
+    "status": "confirmed",
+    "sortOrder": 210
+  },
+  {
+    "id": "web-development-lesson-22",
+    "courseId": "web-development",
+    "displayNumber": "22",
+    "title": "Введение в Tilda",
+    "status": "confirmed",
+    "sortOrder": 220
+  },
+  {
+    "id": "web-development-lesson-23",
+    "courseId": "web-development",
+    "displayNumber": "23",
+    "title": "Tilda: Создание сайта по макету",
+    "status": "confirmed",
+    "sortOrder": 230
+  },
+  {
+    "id": "web-development-lesson-24",
+    "courseId": "web-development",
+    "displayNumber": "24",
+    "title": "Самостоятельный проект",
+    "status": "confirmed",
+    "sortOrder": 240
+  },
+  {
+    "id": "web-development-lesson-25",
+    "courseId": "web-development",
+    "displayNumber": "25",
+    "title": "Агенсткая разработка",
+    "status": "confirmed",
+    "sortOrder": 250
+  },
+  {
+    "id": "web-development-lesson-26",
+    "courseId": "web-development",
+    "displayNumber": "26",
+    "title": "JavaScript. Введение",
+    "status": "confirmed",
+    "sortOrder": 260
+  },
+  {
+    "id": "web-development-lesson-27",
+    "courseId": "web-development",
+    "displayNumber": "27",
+    "title": "JavaScript. Переменные",
+    "status": "confirmed",
+    "sortOrder": 270
+  },
+  {
+    "id": "web-development-lesson-28",
+    "courseId": "web-development",
+    "displayNumber": "28",
+    "title": "JavaScript. Условные конструкции",
+    "status": "confirmed",
+    "sortOrder": 280
+  },
+  {
+    "id": "web-development-lesson-29",
+    "courseId": "web-development",
+    "displayNumber": "29",
+    "title": "JavaScript. Циклы",
+    "status": "confirmed",
+    "sortOrder": 290
+  },
+  {
+    "id": "web-development-lesson-30",
+    "courseId": "web-development",
+    "displayNumber": "30",
+    "title": "JavaScript. Массивы",
+    "status": "confirmed",
+    "sortOrder": 300
+  },
+  {
+    "id": "web-development-lesson-31",
+    "courseId": "web-development",
+    "displayNumber": "31",
+    "title": "JavaScript. Работа с DOM",
+    "status": "confirmed",
+    "sortOrder": 310
+  },
+  {
+    "id": "web-development-lesson-32",
+    "courseId": "web-development",
+    "displayNumber": "32",
+    "title": "JavaScript. Функции и область видимости",
+    "status": "confirmed",
+    "sortOrder": 320
+  },
+  {
+    "id": "web-development-lesson-33",
+    "courseId": "web-development",
+    "displayNumber": "33",
+    "title": "JavaScript. События и работа с формами",
+    "status": "confirmed",
+    "sortOrder": 330
+  },
+  {
+    "id": "web-development-lesson-34",
+    "courseId": "web-development",
+    "displayNumber": "34",
+    "title": "JavaScript. Объекты и JSON",
+    "status": "confirmed",
+    "sortOrder": 340
+  },
+  {
+    "id": "web-development-lesson-35",
+    "courseId": "web-development",
+    "displayNumber": "35",
+    "title": "Bootstrap. Знакомство",
+    "status": "confirmed",
+    "sortOrder": 350
+  },
+  {
+    "id": "web-development-lesson-36",
+    "courseId": "web-development",
+    "displayNumber": "36",
+    "title": "Итоговый проект",
+    "status": "confirmed",
+    "sortOrder": 360
+  },
+  {
+    "id": "web-development-lesson-37",
+    "courseId": "web-development",
+    "displayNumber": "37",
+    "title": "Защита Итогового Проекта",
+    "status": "confirmed",
+    "sortOrder": 370
+  },
+  {
+    "id": "web-development-lesson-38",
+    "courseId": "web-development",
+    "displayNumber": "38",
+    "title": "- Подготовка к Конкурсу \"8 bit\"",
+    "status": "confirmed",
+    "sortOrder": 380
+  },
+  {
+    "id": "web-development-lesson-74",
+    "courseId": "web-development",
+    "displayNumber": "74",
+    "title": "Последнее занятие",
+    "status": "confirmed",
+    "sortOrder": 390
+  },
+  {
+    "id": "web-development-lesson-40",
+    "courseId": "web-development",
+    "displayNumber": "40",
+    "title": "-Групповой проект",
+    "status": "confirmed",
+    "sortOrder": 400
   }
 ]
