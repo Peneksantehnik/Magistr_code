@@ -11,6 +11,7 @@ const normalize = s => String(s ?? '').normalize('NFKC').toLowerCase().replaceAl
 const number = s => normalize(s).replace(/^№\s*/,'').replace(/\s*([-.,])\s*/g,'$1')
   .replace(/(\d),(\d)/g,'$1.$2').replace(/\b0+(?=\d)/g,'').replace(/\.$/,'')
 export const folderUrl = (course,lesson) => {
+  if(lesson.driveFolder)return lesson.driveFolder
   const id = config.folders[course.id]?.[lesson.displayNumber ? number(lesson.displayNumber) : 'beyond']
   return id ? 'https://drive.google.com/drive/folders/'+id : ''
 }
@@ -135,6 +136,44 @@ function resourceCard(value,c,base,categorySet){
   return m
 }
 
+// Folder records carry no material or executable content. Ignore malformed or ambiguous numbers.
+export function withDriveLessons(text,courses,base){
+  const [header,...lines]=parseCSV(text).filter(r=>r.some(v=>v.trim()))
+  const cols=headers.map(h=>header?.findIndex(v=>normalize(v)===h)??-1)
+  if(cols.some(i=>i<0))return base
+  const byName=new Map(courses.map(c=>[normalize(c.title),c]))
+  const candidates=new Map(), duplicates=new Set(), folders=new Set()
+  for(const row of lines){
+    const [course,raw,section,title,href,solution]=cols.map(i=>(row[i]??'').trim())
+    if(section!=='Папка урока'||solution)continue
+    const c=byName.get(normalize(course)), n=number(raw)
+    const folder=href.match(/^https:\/\/drive\.google\.com\/drive\/folders\/([A-Za-z0-9_-]{15,100})(?:\?resourcekey=[A-Za-z0-9_-]{1,200})?$/)
+    if(!c||!/^\d{1,4}(?:[.-]\d{1,4})?$/.test(n)||!folder||!title||!safeText(title,250)||/[\r\n\t]/.test(title))continue
+    const key=c.id+':'+n
+    const item={c,n,title,href,folderId:folder[1]}
+    if(candidates.has(key)||folders.has(folder[1])){
+      duplicates.add(key)
+      for(const [k,v] of candidates)if(v.folderId===folder[1])duplicates.add(k)
+    }
+    folders.add(folder[1])
+    candidates.set(key,item)
+  }
+  const combined=[...base]
+  for(const [key,{c,n,title,href,folderId}] of candidates){
+    if(duplicates.has(key))continue
+    const i=combined.findIndex(l=>l.courseId===c.id&&number(l.displayNumber)===n)
+    if(i>=0){
+      const current=combined[i]
+      if(!folderUrl(c,current))combined[i]={...current,driveFolder:href}
+    }else{
+      const [major,sub]=n.split(/[.-]/)
+      combined.push({id:c.id+'-drive-'+folderId,courseId:c.id,displayNumber:n,title,
+        status:'confirmed',sortOrder:+major*10+(sub?Math.min(9,+sub/1000):0),driveFolder:href})
+    }
+  }
+  return combined
+}
+
 export function sheetRows(text,courses,lessons,{managed=managedResourceIds,registry=new Map(),categorySet=new Set()}={}){
   const [header,...rows]=parseCSV(text).filter(r=>r.some(v=>v.trim()))
   if(!header && !managed.size)return []
@@ -216,5 +255,7 @@ export function sheetRows(text,courses,lessons,{managed=managedResourceIds,regis
 export async function fetchSheet(courses,lessons,options){
   const res=await fetch(config.csv,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(6000)})
   if(!res.ok)throw new Error('CSV HTTP '+res.status)
-  return sheetRows(await res.text(),courses,lessons,options)
+  const text=await res.text()
+  const merged=withDriveLessons(text,courses,lessons)
+  return {lessons:merged,items:sheetRows(text,courses,merged,options)}
 }

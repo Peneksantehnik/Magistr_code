@@ -80,6 +80,7 @@ export function course(c,byCategory){
     ${search('',c.id)}
     <div class="actions routes">
       <a class="btn" href="${catalog(options)}">${icon('LayoutGrid')}Все материалы</a>
+      ${folderLink}
       ${filter(strong).length?`<a class="btn" href="${catalog(strong)}">${icon('Zap')}Для сильных учеников</a>`:''}
     </div>
     <nav class="tabs" aria-label="Раздел курса">

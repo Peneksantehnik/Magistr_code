@@ -38,11 +38,14 @@ export async function load(){
   let rank=0
   for(const item of items){while(reserved.has(rank))rank++;order.set(item.id,rank++)}
   data={courses,lessons,categories,items,order,sheetOptions:{managed:managedResourceIds,registry,categorySet:new Set(categories.map(c=>c.id))}}
+  previous=sheetFingerprint([],lessons)
   indexData([])
 }
 let data, previous='', inflight
-function indexData(sheetItems){
-  const {courses,lessons,categories}=data
+const sheetFingerprint=(items,lessons)=>JSON.stringify([items,lessons.map(l=>[l.id,l.displayNumber,l.title,l.driveFolder])])
+function indexData(sheetItems,loadedLessons=data.lessons){
+  const {courses,categories}=data
+  const lessons=[...loadedLessons]
   const items=[...data.items,...sheetItems].sort((a,b)=>(data.order.get(a.id)??Infinity)-(data.order.get(b.id)??Infinity))
   Object.assign(db,{courses,items,
     course:index(courses),lesson:index(lessons),category:index(categories)})
@@ -75,11 +78,11 @@ export function filter(p){
 export function refreshSheet(){
   if(!data)return Promise.resolve(false)
   if(inflight)return inflight
-  inflight=fetchSheet(data.courses,data.lessons,data.sheetOptions).then(sheetItems=>{
-    const fingerprint=JSON.stringify(sheetItems)
-    const changed=db.sheetError || (previous!==fingerprint && (previous!==''||sheetItems.length>0))
+  inflight=fetchSheet(data.courses,data.lessons,data.sheetOptions).then(({items,lessons})=>{
+    const fingerprint=sheetFingerprint(items,lessons)
+    const changed=db.sheetError || previous!==fingerprint
     db.sheetError=false
-    if(previous!==fingerprint){previous=fingerprint;indexData(sheetItems)}
+    if(previous!==fingerprint){previous=fingerprint;indexData(items,lessons)}
     return !!changed
   }).catch(()=>{
     const changed=!db.sheetError
