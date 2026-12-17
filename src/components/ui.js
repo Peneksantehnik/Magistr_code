@@ -18,7 +18,9 @@ export const catalog = (params={})=>{
   const q=new URLSearchParams(Object.entries(params).filter(([,v])=>v))
   return '#/catalog'+(q.size?'?'+q:'')
 }
-export const address = m=>'#/material/'+db.course.get(m.courseId).slug+'/'+m.slug
+export const address = m=>m.worksheet
+  ? '#/course/'+db.course.get(m.courseId).slug+'/lesson/'+encodeURIComponent(m.earliestLessonId)+'?section=tasks'
+  : '#/material/'+db.course.get(m.courseId).slug+'/'+m.slug
 export const courseUrl = c=>'#/course/'+c.slug
 const forms=['материал','материала','материалов']
 export const count = n=>n+' '+forms[n%100>=11&&n%100<=14?2:n%10===1?0:[2,3,4].includes(n%10)?1:2]

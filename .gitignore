@@ -14,3 +14,7 @@ integration/
 *REVIEW*
 *.pem
 .DS_Store
+
+# Generated from pc-worksheets.json by the checked build
+/public-content/lesson-packs/pc/
+/pc-test-results/

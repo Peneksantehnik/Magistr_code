@@ -49,7 +49,9 @@ export function createLessonPack(packs,id,section){
         ${controls?`<div class="actions practice-actions">${controls}</div>`:''}
         ${solution?`<details class="practice-answer" data-lesson-disclosure="answer-${token}">
           <summary><span class="answer-show">Показать решение</span><span class="answer-hide">Скрыть решение</span>${icon('ChevronDown',16)}</summary>
-          <pre><code class="hljs language-${lang}">${highlight(solution,lang)}</code></pre>
+          ${item.solutionLanguage==='markdown'
+            ? `<div class="markdown">${markdown(solution)}</div>`
+            : `<pre><code class="hljs language-${lang}">${highlight(solution,lang)}</code></pre>`}
         </details>`:''}
       </div>
     </details>`

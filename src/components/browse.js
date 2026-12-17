@@ -79,6 +79,11 @@ export function course(c,byCategory){
     group(db.lessonPages.filter(r=>r.courseId===c.id))}`
 }
 function card(m){
+  if(m.worksheet)return `<article class="panel item resource-card">
+    <div class="type">Практическое задание</div><h3><a href="${address(m)}">${esc(m.title)}</a></h3>
+    <p class="resource-summary">${esc(m.expectedResult)}</p>
+    <div class="topic">${icon('BookOpen',16)}${topic(m)}</div>
+    <a class="view" href="${address(m)}">${icon('ArrowRight',16)}Открыть практику</a></article>`
   if(m.sheet)return `<article class="panel item sheet-card"><div class="type">${esc(m.tags[0])}</div>
     <h3>${esc(m.title)}</h3><div class="topic">${icon('BookOpen',16)}${topic(m)}</div>
     <div class="actions sheet-actions">${sheetActions(m)}</div></article>`
