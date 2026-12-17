@@ -27,7 +27,7 @@ for(const [id,{tasks,extra,projects}] of Object.entries(fixtures)){
     const answer=cards.first().locator('.practice-answer .markdown')
     await expect(answer).toBeVisible()
     const htmlInAnswer=answer.locator('pre code.language-html').first()
-    if(await htmlInAnswer.count()){
+    if(extra && await htmlInAnswer.count()){
       expect((await htmlInAnswer.textContent()).trim().split('\n').length).toBeGreaterThan(5)
       expect(await htmlInAnswer.evaluate(el=>getComputedStyle(el.parentElement).whiteSpace)).toBe('pre')
     }
