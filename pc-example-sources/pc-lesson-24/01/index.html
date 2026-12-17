@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пульт шлюза</title><script src="panel.js" defer></script>
+<style>
+:root{color-scheme:dark;font:17px/1.5 system-ui;background:#101b30;color:#f1f5ff}
+main{width:min(36rem,calc(100% - 2rem));margin:2rem auto}
+fieldset{padding:1rem 1.15rem;border:1px solid #7a9ac4;border-radius:.6rem;display:grid;gap:.7rem}
+label{display:flex;align-items:center;gap:.5rem}input{width:1.1em;height:1.1em;accent-color:#5aa4ff}
+output{display:block;padding:1rem;margin-top:1rem;border-radius:.6rem;border:2px solid #f1a86e;font-weight:650}
+output[data-open=true]{border-color:#73daa2}h1{line-height:1.16}button,input:focus-visible{outline-offset:3px}
+</style></head><body><main>
+<h1>Пульт шлюза</h1>
+<p>Шлюз пускает в учебный отсек, если есть пропуск, давление нормальное и аварийная блокировка выключена. Найди все сочетания, при которых он откроется.</p>
+<fieldset><legend>Состояние датчиков</legend>
+<label><input id="pass" type="checkbox"> Есть пропуск</label>
+<label><input id="pressure" type="checkbox"> Давление нормальное</label>
+<label><input id="emergency" type="checkbox"> Включена аварийная блокировка</label>
+</fieldset>
+<output id="result" aria-live="polite">Шлюз закрыт</output>
+</main></body></html>

@@ -45,3 +45,20 @@ for (lesson,archive), solutions in scenarios.items():
                     assert expected in r.stdout,(lesson,name,repr(r.stdout))
                 count+=1
 print(f'{count} scenarios passed for {sum(map(len,scenarios.values()))} standalone PC solutions.')
+
+project_cases = {
+    53: [('Роботы\n3\n2\n', 'Обычные (3 шт.): 540\nЛьготные (2 шт.): 240\nИтог: 780'),
+         ('Космос\n0\n2\n', 'Обычные (0 шт.): 0\nЛьготные (2 шт.): 240\nИтог: 240')],
+    54: [('2\n3\n5\n6\n9\n', 'Лёгких: 1; обычных: 2; тяжёлых: 2\nСамая тяжёлая: 9 кг'),
+         ('1\n2\n1\n2\n2\n', 'Лёгких: 5; обычных: 0; тяжёлых: 0\nСамая тяжёлая: 2 кг')],
+}
+for lid, cases in project_cases.items():
+    path=Path(f'public-content/lesson-packs/pc/pc-lesson-{lid}/Проект-01.zip')
+    with ZipFile(path) as archive, TemporaryDirectory() as temp:
+        (Path(temp)/'solution.py').write_bytes(archive.read('solution.py'))
+        for inp,expected in cases:
+            r=subprocess.run([sys.executable,'-IB','solution.py'],cwd=temp,input=inp,encoding='utf-8',
+                             capture_output=True,timeout=5,check=True)
+            assert expected in r.stdout, (lid, r.stdout)
+            count+=1
+print('PC project scripts: 4 examples passed.')

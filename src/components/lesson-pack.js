@@ -68,7 +68,7 @@ export function createLessonPack(packs,id,section){
     </section>`
   }else if(projects.length){
     html=`<section class="practice-pack panel" aria-label="Мини-проекты">
-      ${projects.map((item,index)=>card(item,index,file(item.taskPath,'Скачать задание')+file(item.projectPath,item.solutionLanguage==='markdown'?'Скачать задание и эталон':'Скачать проект')+file(item.starterPath,'Скачать стартовый комплект'))).join('')}
+      ${projects.map((item,index)=>card(item,index,file(item.taskPath,'Скачать задание')+file(item.projectPath,item.solutionLanguage==='markdown'?(item.examples?.length?'Скачать проект с примером':'Скачать задание и эталон'):'Скачать проект')+file(item.starterPath,'Скачать стартовый комплект'))).join('')}
     </section>`
   }else if(check){
     html=`<section class="practice-pack panel" aria-label="Самопроверка">

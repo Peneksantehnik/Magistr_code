@@ -67,6 +67,17 @@ def verify(m, folder, number):
         assert 'слово повтор → язык' in run(folder, ['слово повтор'], '')
         assert 'электричество → нужна проверка' in run(folder, ['электричество'], '')
         assert 'АБЗАЦ → структура' in run(folder, ['АБЗАЦ'], '')
+    if number == 223:
+        out = run(folder, ['--interactive'], 'hint картон\nнеизвестно\nexit\n')
+        assert 'Картон: отметь линии сгиба.' in out and 'Не знаю команду.' in out and 'Сеанс завершён.' in out
+    if number == 224:
+        assert 'Макет музея' in run(folder, ['summary','example.json'],'')
+        assert 'Проверено: 3 из 4' in run(folder, ['check','example.json'],'')
+        help_text=run(folder,['--help'],'')
+        assert 'summary' in help_text and 'check' in help_text
+        bad=subprocess.run([sys.executable,'-IB','solution.py','check'],cwd=folder,
+            text=True,capture_output=True,timeout=5)
+        assert bad.returncode==2 and 'file' in bad.stderr
     if number in interactive:
         data, results = interactive[number]
         output = run(folder, ['--interactive'] if number in (21,22) else [], data)

@@ -6,6 +6,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path('public-content')
 PACK = ROOT / 'lesson-packs/pc-worksheets.json'
+EXAMPLES = Path('pc-example-sources')
 
 def paths(lid, key):
     stem = f'lesson-packs/pc/{lid}/'
@@ -14,9 +15,39 @@ def paths(lid, key):
         stem + ('Решения.zip' if key == 'tasks' else 'Дополнительные решения.zip'),
     )
 
+def starter_path(lid):
+    return f'lesson-packs/pc/{lid}/Учебные материалы.zip'
+
+def starter_files(lid):
+    folder=Path('pc-starter-sources')/lid
+    if not folder.is_dir():
+        return {}
+    files={}
+    for path in sorted(folder.iterdir()):
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*\.(?:txt|csv|png|svg|zip|vox)',path.name):
+            raise ValueError(f'Invalid starter file: {path}')
+        if not path.is_file() or path.is_symlink() or path.stat().st_size>500_000:
+            raise ValueError(f'Invalid starter file: {path}')
+        files[path.name]=path.read_bytes()
+    return files
+
 def project_paths(lid, i):
     stem = f'lesson-packs/pc/{lid}/Проект-{i:02d}'
     return stem + '.md', stem + '.zip'
+
+def example_files(lid, i, project):
+    names=project.get('examples',[])
+    if not isinstance(names,list) or len(names)!=len(set(names)):
+        raise ValueError(f'Invalid project example list: {lid}')
+    result={}
+    for name in names:
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*\.(?:docx|pdf|xlsx|html|js|png|sb3|blend|zip|py|txt)',name):
+            raise ValueError(f'Invalid project example file: {name}')
+        path=EXAMPLES/lid/f'{i:02d}'/name
+        if not path.is_file() or path.is_symlink() or path.stat().st_size>4_500_000:
+            raise ValueError(f'Invalid project example path: {path}')
+        result[name]=path.read_bytes()
+    return result
 
 def zip_text(target, contents):
     with ZipFile(target, 'w') as archive:
@@ -61,6 +92,10 @@ def build():
                 answer.extend((f"## {exercise['title']}",exercise['solution']))
             (ROOT/task_path).write_text('\n\n'.join(task)+'\n','utf-8')
             zip_text(ROOT/solution_path, solution_archive(lid,group,'\n\n'.join(answer)+'\n'))
+            if 'assetsPath' in group:
+                if group['assetsPath']!=starter_path(lid) or not starter_files(lid):
+                    raise ValueError(f'Invalid starter path: {lid}')
+                zip_text(ROOT/group['assetsPath'],starter_files(lid))
         for i, project in enumerate(content.get('projects',[]),1):
             task_path, project_path = project_paths(lid,i)
             if (project['taskPath'],project['projectPath'])!=(task_path,project_path):
@@ -68,7 +103,14 @@ def build():
             student=f"# {project['title']}\n\n{project['body']}\n"
             teacher=f"# {project['title']}: эталон\n\n{project['solution']}\n"
             (ROOT/task_path).write_text(student,'utf-8')
-            zip_text(ROOT/project_path, {'Задание.md':student,'Эталон.md':teacher})
+            examples=example_files(lid,i,project)
+            if 'previewPath' in project:
+                path=f'lesson-packs/pc/{lid}/Результат-{i:02d}.png'
+                name=project['previewName']
+                if path!=project['previewPath'] or not name.endswith('.png') or name not in examples:
+                    raise ValueError(f'Invalid project preview: {lid}')
+                (ROOT/path).write_bytes(examples[name])
+            zip_text(ROOT/project_path, {'Задание.md':student,'Эталон.md':teacher,**examples})
 
 if __name__ == '__main__':
     build()
