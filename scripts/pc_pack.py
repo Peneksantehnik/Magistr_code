@@ -54,11 +54,11 @@ def writezip(path,files):
             entry.compress_type=ZIP_DEFLATED
             z.writestr(entry,value.encode('utf-8'))
 
-def writeblock(block,drafts,public):
-    program=read_program()
-    name=f'pc-{block:02}'
+def writeblock(block,drafts,public,program=None,positions=None,prefix='pc'):
+    program=read_program() if program is None else program
+    name=f'{prefix}-{block:02}'
     packs={}
-    for n in nums(block):
+    for n in (nums(block) if positions is None else positions):
         d=json.loads((drafts/f'{n:02}.json' if (drafts/f'{n:02}.json').exists() else drafts/f'{n}.json').read_text('utf-8'))
         assert int(d['number'])==n
         title,route=program[n]
@@ -67,7 +67,7 @@ def writeblock(block,drafts,public):
         out.mkdir(parents=True,exist_ok=True)
         setup=clean(d['intro'])
         provenance=clean(d['sourceNote'])
-        chapter=f'{n:02}. {title}'
+        chapter=f'{n:02}. {title}' if prefix=='pc' else title
         files=attachments(d)
         starter={p[8:]:v for p,v in files.items() if p.startswith('starter/')}
         project_files={p[9:]:v for p,v in files.items() if p.startswith('solution/')}
@@ -95,14 +95,15 @@ def writeblock(block,drafts,public):
         packs[route]=group
     (public/'lesson-packs'/f'{name}.json').write_text(json.dumps({'lessons':packs},ensure_ascii=False,indent=2)+'\n','utf-8')
 
-def validate_pc(manifest,public,pack_file,check_text,counts,archives):
-    program=read_program()
+def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=None,positions=None):
+    program=read_program() if program is None else program
     block=int(manifest.stem.rsplit('-',1)[1])
+    positions=nums(block) if positions is None else positions
     public.add(manifest)
     doc=json.loads(manifest.read_text('utf-8'))
     assert list(doc)==['lessons']
-    assert list(doc['lessons'])==[program[n][1] for n in nums(block)],manifest
-    for n,lesson in zip(nums(block),doc['lessons'].values()):
+    assert list(doc['lessons'])==[program[n][1] for n in positions],manifest
+    for n,lesson in zip(positions,doc['lessons'].values()):
         assert set(lesson)=={'tasks','extra','projects'},n
         root=f'lesson-packs/{manifest.stem}/{n:02}/'
         titles=set()

@@ -37,7 +37,7 @@ for (const dep of ['@fontsource-variable/inter','lucide','markdown-it','highligh
   const name=readdirSync(dir).find(n=>/^license/i.test(n))
   if (name) cpSync(dir+name,'dist/vendor/licenses/'+dep.split('/').pop()+'.txt')
 }
-const pcPacks=readdirSync('public-content/lesson-packs').filter(n=>/^pc-\d{2}\.json$/.test(n)).sort().map(n=>n.slice(0,-5))
+const pcPacks=readdirSync('public-content/lesson-packs').filter(n=>/^(?:pc|design)-\d{2}\.json$/.test(n)).sort().map(n=>n.slice(0,-5))
 const result = await build({
   entryPoints: {main:'src/main.js',worker:'src/runner/worker.js',styles:'src/styles/site.css'},
   minify:true, bundle:true, splitting:true, format:'esm', target:'es2022',

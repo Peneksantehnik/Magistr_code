@@ -348,6 +348,10 @@ if pack_dir.exists():
             from pc_pack import validate_pc
             validate_pc(manifest,public,pack_file,check_text,pack_counts,pack_archives)
             continue
+        if re.fullmatch(r'design-\d{2}\.json',manifest.name):
+            from design_pack import validate_design
+            validate_design(manifest,public,pack_file,check_text,pack_counts,pack_archives)
+            continue
         if manifest.name=='web-01.json':
             from web_practice import validate_web_practice
             validate_web_practice(manifest,L,public,pack_file,check_text,pack_counts,pack_archives)
