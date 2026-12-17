@@ -60,6 +60,13 @@ def verify(m, folder, number):
                 if produced.suffix == '.gif':
                     assert im.n_frames > 1
                 im.verify()
+    if number == 220:
+        assert 'room: 2 → 5' in output and 'on_display: True → False' in output
+        assert 'Копия без правок совпадает: True' in output
+    if number == 221:
+        assert 'слово повтор → язык' in run(folder, ['слово повтор'], '')
+        assert 'электричество → нужна проверка' in run(folder, ['электричество'], '')
+        assert 'АБЗАЦ → структура' in run(folder, ['АБЗАЦ'], '')
     if number in interactive:
         data, results = interactive[number]
         output = run(folder, ['--interactive'] if number in (21,22) else [], data)
@@ -92,4 +99,6 @@ for m in catalog:
                 count += not packed
                 packages += packed
 print(f'Passed {count} solutions and {packages} archives, {len(errors)} failed.')
-sys.exit(bool(errors))
+if errors:
+    sys.exit(1)
+subprocess.run([sys.executable, 'tests/pc_solutions.py'],check=True)

@@ -463,6 +463,14 @@
     "sortOrder": 20
   },
   {
+    "id": "pc-lesson-02-2",
+    "courseId": "pc",
+    "displayNumber": "2.2",
+    "title": "Знакомство со Scratch",
+    "status": "confirmed",
+    "sortOrder": 20.2
+  },
+  {
     "id": "pc-lesson-03",
     "courseId": "pc",
     "displayNumber": "3",

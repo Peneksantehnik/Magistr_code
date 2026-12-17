@@ -1487,7 +1487,8 @@
     ],
     "type": "experiment",
     "lessonIds": [
-      "python-lesson-28"
+      "python-lesson-28",
+      "python-lesson-51"
     ],
     "earliestLessonId": "python-lesson-28",
     "difficulty": 3,
@@ -1866,7 +1867,9 @@
     ],
     "type": "experiment",
     "lessonIds": [
-      "python-lesson-45"
+      "python-lesson-45",
+      "python-lesson-50",
+      "python-lesson-53"
     ],
     "earliestLessonId": "python-lesson-45",
     "difficulty": 5,
@@ -4668,7 +4671,7 @@
       "strong"
     ],
     "source": {
-      "url": "https://github.com/OussamaTabzioui/ElementaryCellularAutomata-with-python",
+      "url": "https://conwaylife.com/wiki/Glider",
       "relation": "inspiration"
     },
     "expectedResult": "Планер сдвинут на одну клетку по диагонали; GIF содержит 16 фактических состояний.",
@@ -5045,7 +5048,7 @@
       "strong"
     ],
     "source": {
-      "url": "https://www.muratkocaoglu.com/outreach/",
+      "url": "https://docs.python.org/3/library/collections.html#collections.deque",
       "relation": "inspiration"
     },
     "expectedResult": "Талоны 101 и 102 вызваны по порядку; после них очередь пуста.",
@@ -5466,7 +5469,8 @@
     ],
     "type": "experiment",
     "lessonIds": [
-      "python-lesson-45"
+      "python-lesson-45",
+      "python-lesson-54"
     ],
     "earliestLessonId": "python-lesson-45",
     "difficulty": 4,
@@ -9349,6 +9353,7 @@
     ],
     "type": "interactive",
     "lessonIds": [
+      "pc-lesson-02-2",
       "pc-lesson-13"
     ],
     "audience": [
@@ -9396,7 +9401,7 @@
       "status": "source-reviewed",
       "launchMode": "open-external"
     },
-    "earliestLessonId": "pc-lesson-13"
+    "earliestLessonId": "pc-lesson-02-2"
   },
   {
     "id": "pc-0011",
@@ -12911,6 +12916,192 @@
     },
     "restrictions": [
       "Публикация не требуется; не включать личные данные и закрытые материалы."
+    ]
+  },
+  {
+    "id": "pc-0160",
+    "courseId": "pc",
+    "slug": "practice-02-2",
+    "title": "Спрайт делает первый шаг",
+    "description": "В новом проекте Scratch оставь один спрайт. Соедини событие «когда щёлкнут по зелёному флагу» с блоком, который ставит спрайт в точку x = −60, y = 0. Добавь отдельную цепочку: по пробелу спрайт делает 20 шагов вправо. Нажми флаг и трижды пробел.",
+    "worksheet": true,
+    "origin": "authored",
+    "type": "exercise",
+    "lessonIds": [
+      "pc-lesson-02-2"
+    ],
+    "earliestLessonId": "pc-lesson-02-2",
+    "categoryIds": [
+      "pc-worksheets"
+    ],
+    "difficulty": 1,
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 20,
+      "estimated": true
+    },
+    "audience": [
+      "beginner"
+    ],
+    "prerequisites": [
+      "базовая работа с ПК"
+    ],
+    "tags": [
+      "Практика",
+      "Работа с ПК"
+    ],
+    "expectedResult": "Спрайт реагирует на клавиши и возвращается в исходную точку по флагу.",
+    "preview": {
+      "type": "text",
+      "text": "Спрайт реагирует на клавиши и возвращается в исходную точку по флагу."
+    },
+    "demo": {
+      "type": "worksheet"
+    },
+    "license": {
+      "mode": "first-party"
+    },
+    "restrictions": [
+      "Нужен Scratch. Можно сохранить .sb3 локально без публикации."
+    ]
+  },
+  {
+    "id": "python-0220",
+    "courseId": "python",
+    "slug": "dataclass-exhibit-history",
+    "title": "Карточка экспоната: какие поля изменились?",
+    "description": "Сравни две неизменяемые карточки выставки. Выведи изменения полей и проверь, что исходная запись цела.",
+    "categoryIds": [
+      "unusual-tech"
+    ],
+    "type": "mini-project",
+    "lessonIds": [
+      "python-lesson-47",
+      "python-lesson-48",
+      "python-lesson-50"
+    ],
+    "earliestLessonId": "python-lesson-47",
+    "difficulty": 4,
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 45,
+      "estimated": true
+    },
+    "prerequisites": [
+      "классы",
+      "списки",
+      "аннотации типов"
+    ],
+    "tags": [
+      "классы",
+      "списки",
+      "аннотации типов",
+      "офлайн"
+    ],
+    "audience": [
+      "strong"
+    ],
+    "source": {
+      "url": "https://docs.python.org/3/library/dataclasses.html",
+      "relation": "inspiration"
+    },
+    "expectedResult": "Меняются зал 2 → 5 и статус выставки; исходная карточка остаётся в зале 2.",
+    "taskPath": "courses/python/materials/python-0220/task.md",
+    "solutionPaths": [
+      "courses/python/materials/python-0220/solution.py"
+    ],
+    "instructionsPath": "courses/python/materials/python-0220/instructions.md",
+    "downloadFiles": [
+      "courses/python/materials/python-0220/project.zip"
+    ],
+    "origin": "authored",
+    "installRequired": true,
+    "license": {
+      "mode": "first-party",
+      "path": "licenses/authoring.md"
+    },
+    "preview": {
+      "type": "text",
+      "text": "Исходный зал: 2"
+    },
+    "demo": {
+      "type": "local",
+      "path": "courses/python/materials/python-0220/project.zip",
+      "status": "verified-cpython",
+      "launchMode": "download"
+    },
+    "restrictions": [
+      "Только локальный запуск, без сети и регистрации."
+    ]
+  },
+  {
+    "id": "python-0221",
+    "courseId": "python",
+    "slug": "classify-fictional-editing-notes",
+    "title": "Как компьютер сортирует замечания к сочинению",
+    "description": "Обучи локальную модель на размеченных фразах, сравни результат на новых фразах и исследуй, почему модель ошибается.",
+    "categoryIds": [
+      "research"
+    ],
+    "type": "mini-project",
+    "lessonIds": [
+      "python-lesson-54",
+      "python-lesson-57"
+    ],
+    "earliestLessonId": "python-lesson-54",
+    "difficulty": 5,
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 45,
+      "estimated": true
+    },
+    "prerequisites": [
+      "словари",
+      "функции",
+      "строки",
+      "вероятности и логарифмы"
+    ],
+    "tags": [
+      "словари",
+      "функции",
+      "строки",
+      "вероятности и логарифмы",
+      "офлайн"
+    ],
+    "audience": [
+      "strong"
+    ],
+    "source": {
+      "url": "https://www.nltk.org/book/ch06.html#supervised-classification",
+      "relation": "inspiration"
+    },
+    "expectedResult": "Знакомые замечания сортируются по двум категориям; незнакомое слово отправляется на ручную проверку.",
+    "taskPath": "courses/python/materials/python-0221/task.md",
+    "solutionPaths": [
+      "courses/python/materials/python-0221/solution.py"
+    ],
+    "instructionsPath": "courses/python/materials/python-0221/instructions.md",
+    "downloadFiles": [
+      "courses/python/materials/python-0221/project.zip"
+    ],
+    "origin": "authored",
+    "installRequired": true,
+    "license": {
+      "mode": "first-party",
+      "path": "licenses/authoring.md"
+    },
+    "preview": {
+      "type": "text",
+      "text": "абзац вывод → структура\nслово повтор → язык\nмаяк → нужна проверка"
+    },
+    "demo": {
+      "type": "local",
+      "path": "courses/python/materials/python-0221/project.zip",
+      "status": "verified-cpython",
+      "launchMode": "download"
+    },
+    "restrictions": [
+      "Только локальный запуск, без сети и регистрации."
     ]
   }
 ]
