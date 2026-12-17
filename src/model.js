@@ -23,7 +23,7 @@ async function loadLessonPack(block){
   }catch{return {}}
 }
 const loadLessonPacks=async()=>Object.assign(Object.create(null),...await Promise.all(
-  ['block-01','block-02','block-03','block-04','block-05','block-06','block-07','block-08','block-09','block-10','web-01'].map(loadLessonPack)))
+  ['block-01','block-02','block-03','block-04','block-05','block-06','block-07','block-08','block-09','block-10','web-01','web-02'].map(loadLessonPack)))
 export async function load(){
   const [[courses,lessons,categories,items],packs]=await Promise.all([Promise.all(['courses','lessons','categories','materials'].map(async name=>{
     const res=await fetch(asset('data/'+name+'.json'))
