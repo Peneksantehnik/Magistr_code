@@ -765,5 +765,320 @@
     "title": "-Групповой проект",
     "status": "confirmed",
     "sortOrder": 400
+  },
+  {
+    "id": "design-drive-1Cl2eSAvn50gk-sQPzo91fCVEVt5OmFse",
+    "courseId": "design",
+    "displayNumber": "1",
+    "title": "Введение в дизайн. Знакомство с Figma.",
+    "status": "confirmed",
+    "sortOrder": 10,
+    "driveFolder": "https://drive.google.com/drive/folders/1Cl2eSAvn50gk-sQPzo91fCVEVt5OmFse"
+  },
+  {
+    "id": "design-drive-1Dy-1GBmRfDHekV5DZ7eISTBdMPHGfX68",
+    "courseId": "design",
+    "displayNumber": "2",
+    "title": "Основы композиции. Визуальная иерархия.",
+    "status": "confirmed",
+    "sortOrder": 20,
+    "driveFolder": "https://drive.google.com/drive/folders/1Dy-1GBmRfDHekV5DZ7eISTBdMPHGfX68"
+  },
+  {
+    "id": "design-drive-1dshDxJH-FJmtu_0FpGRPu7enYgPefr9w",
+    "courseId": "design",
+    "displayNumber": "3",
+    "title": "Основы композиции. Контраст и доминанта",
+    "status": "confirmed",
+    "sortOrder": 30,
+    "driveFolder": "https://drive.google.com/drive/folders/1dshDxJH-FJmtu_0FpGRPu7enYgPefr9w"
+  },
+  {
+    "id": "design-drive-1i0p493Fb1Q28KsUHgEAdJE11Jz4KehZk",
+    "courseId": "design",
+    "displayNumber": "4",
+    "title": "Основы композиции. Негативное пространство",
+    "status": "confirmed",
+    "sortOrder": 40,
+    "driveFolder": "https://drive.google.com/drive/folders/1i0p493Fb1Q28KsUHgEAdJE11Jz4KehZk"
+  },
+  {
+    "id": "design-drive-1yieCuyZm1f6tTr2R2Xr4VWqJ0upzR2ZV",
+    "courseId": "design",
+    "displayNumber": "5",
+    "title": "Основы типографики. Шрифты",
+    "status": "confirmed",
+    "sortOrder": 50,
+    "driveFolder": "https://drive.google.com/drive/folders/1yieCuyZm1f6tTr2R2Xr4VWqJ0upzR2ZV"
+  },
+  {
+    "id": "design-drive-1lkyvbbkzZjmvUq11q1Fce6YHQVroB5fx",
+    "courseId": "design",
+    "displayNumber": "6",
+    "title": "Основы цвета",
+    "status": "confirmed",
+    "sortOrder": 60,
+    "driveFolder": "https://drive.google.com/drive/folders/1lkyvbbkzZjmvUq11q1Fce6YHQVroB5fx"
+  },
+  {
+    "id": "design-drive-1_c5Ra2kc-thkgcfNvZPSQ6HNK3-lsZ3_",
+    "courseId": "design",
+    "displayNumber": "7",
+    "title": "Маски. Перо",
+    "status": "confirmed",
+    "sortOrder": 70,
+    "driveFolder": "https://drive.google.com/drive/folders/1_c5Ra2kc-thkgcfNvZPSQ6HNK3-lsZ3_"
+  },
+  {
+    "id": "design-drive-1Fh0Uc6H5F-It-bBZRjxWWmoShkJS0kP8",
+    "courseId": "design",
+    "displayNumber": "8",
+    "title": "Метод творческой переработки",
+    "status": "confirmed",
+    "sortOrder": 80,
+    "driveFolder": "https://drive.google.com/drive/folders/1Fh0Uc6H5F-It-bBZRjxWWmoShkJS0kP8"
+  },
+  {
+    "id": "design-drive-1r4PcNBPKVF9vosVVoBNQc0PdN0RCQfdQ",
+    "courseId": "design",
+    "displayNumber": "9",
+    "title": "Карточка товара",
+    "status": "confirmed",
+    "sortOrder": 90,
+    "driveFolder": "https://drive.google.com/drive/folders/1r4PcNBPKVF9vosVVoBNQc0PdN0RCQfdQ"
+  },
+  {
+    "id": "design-drive-1jJ217Uopr7zhTKuTDZ8tq3Uir98IerwX",
+    "courseId": "design",
+    "displayNumber": "10",
+    "title": "Нейросети в дизайне",
+    "status": "confirmed",
+    "sortOrder": 100,
+    "driveFolder": "https://drive.google.com/drive/folders/1jJ217Uopr7zhTKuTDZ8tq3Uir98IerwX"
+  },
+  {
+    "id": "design-drive-1zfbOPCdd4tXLE2ihQKIz92uKmoYnpycS",
+    "courseId": "design",
+    "displayNumber": "11",
+    "title": "PowerPoint. Создание презентаций",
+    "status": "confirmed",
+    "sortOrder": 110,
+    "driveFolder": "https://drive.google.com/drive/folders/1zfbOPCdd4tXLE2ihQKIz92uKmoYnpycS"
+  },
+  {
+    "id": "design-drive-1XSNGRf2uAwpw0w4bulWv3XRsS0DznmTj",
+    "courseId": "design",
+    "displayNumber": "12",
+    "title": "PowerPoint. Анимации",
+    "status": "confirmed",
+    "sortOrder": 120,
+    "driveFolder": "https://drive.google.com/drive/folders/1XSNGRf2uAwpw0w4bulWv3XRsS0DznmTj"
+  },
+  {
+    "id": "design-drive-1Yd_RQgEuChCSxT3UB_ElltiE1NCrLOLL",
+    "courseId": "design",
+    "displayNumber": "13-14",
+    "title": "PowerPoint. Правила создания презентаций",
+    "status": "confirmed",
+    "sortOrder": 130,
+    "driveFolder": "https://drive.google.com/drive/folders/1Yd_RQgEuChCSxT3UB_ElltiE1NCrLOLL"
+  },
+  {
+    "id": "design-drive-1lQzM5HoXsP1HbJ_ss9403JrLMrYDmwTO",
+    "courseId": "design",
+    "displayNumber": "15",
+    "title": "Основы обработки фото. Photoshop",
+    "status": "confirmed",
+    "sortOrder": 140,
+    "driveFolder": "https://drive.google.com/drive/folders/1lQzM5HoXsP1HbJ_ss9403JrLMrYDmwTO"
+  },
+  {
+    "id": "design-drive-1i4DlPex-eeN73pxzTcrVC9Z7e8ijNK4z",
+    "courseId": "design",
+    "displayNumber": "16",
+    "title": "Adobe Photoshop. Маска",
+    "status": "confirmed",
+    "sortOrder": 150,
+    "driveFolder": "https://drive.google.com/drive/folders/1i4DlPex-eeN73pxzTcrVC9Z7e8ijNK4z"
+  },
+  {
+    "id": "design-drive-1XNBOxWbbsbAfPRYOkjh5hcPQPuCE-tSN",
+    "courseId": "design",
+    "displayNumber": "17",
+    "title": "Adobe Photoshop. Ретушь",
+    "status": "confirmed",
+    "sortOrder": 160,
+    "driveFolder": "https://drive.google.com/drive/folders/1XNBOxWbbsbAfPRYOkjh5hcPQPuCE-tSN"
+  },
+  {
+    "id": "design-drive-17fG2-NCNHmV7ugnhwIpDYAoeYncHHiQJ",
+    "courseId": "design",
+    "displayNumber": "18",
+    "title": "Adobe Photoshop. Анимации",
+    "status": "confirmed",
+    "sortOrder": 170,
+    "driveFolder": "https://drive.google.com/drive/folders/17fG2-NCNHmV7ugnhwIpDYAoeYncHHiQJ"
+  },
+  {
+    "id": "design-drive-12aaCeUblywO5BErn8Cr5DQWFligu9B51",
+    "courseId": "design",
+    "displayNumber": "19",
+    "title": "Adobe illustrator. Основы",
+    "status": "confirmed",
+    "sortOrder": 180,
+    "driveFolder": "https://drive.google.com/drive/folders/12aaCeUblywO5BErn8Cr5DQWFligu9B51"
+  },
+  {
+    "id": "design-drive-13cqQgqnPMVnnMksLVLm4V5vT5r3huU6w",
+    "courseId": "design",
+    "displayNumber": "20",
+    "title": "Adobe illustrator. Логотипы",
+    "status": "confirmed",
+    "sortOrder": 190,
+    "driveFolder": "https://drive.google.com/drive/folders/13cqQgqnPMVnnMksLVLm4V5vT5r3huU6w"
+  },
+  {
+    "id": "design-drive-1ynuAui9FjMwzn1wYeKRXtfmImTN_CG1u",
+    "courseId": "design",
+    "displayNumber": "21",
+    "title": "Cтикеры",
+    "status": "confirmed",
+    "sortOrder": 200,
+    "driveFolder": "https://drive.google.com/drive/folders/1ynuAui9FjMwzn1wYeKRXtfmImTN_CG1u"
+  },
+  {
+    "id": "design-drive-153u4h4lkxNajDL3GFZCt8sBUP3fXQ02g",
+    "courseId": "design",
+    "displayNumber": "22",
+    "title": "Стикеры",
+    "status": "confirmed",
+    "sortOrder": 210,
+    "driveFolder": "https://drive.google.com/drive/folders/153u4h4lkxNajDL3GFZCt8sBUP3fXQ02g"
+  },
+  {
+    "id": "design-drive-1mqm7rOhxIs3e4xhgf7a4EBrqzp7TrX6u",
+    "courseId": "design",
+    "displayNumber": "23",
+    "title": "3D-моделирование. MagicaVoxel",
+    "status": "confirmed",
+    "sortOrder": 220,
+    "driveFolder": "https://drive.google.com/drive/folders/1mqm7rOhxIs3e4xhgf7a4EBrqzp7TrX6u"
+  },
+  {
+    "id": "design-drive-1hSZtmNENsxfpwtkmAwF9MyYv0CBq3kQh",
+    "courseId": "design",
+    "displayNumber": "24",
+    "title": "MagicaVoxel. Печать модельки",
+    "status": "confirmed",
+    "sortOrder": 230,
+    "driveFolder": "https://drive.google.com/drive/folders/1hSZtmNENsxfpwtkmAwF9MyYv0CBq3kQh"
+  },
+  {
+    "id": "design-drive-1ZczegGqVjgQzB-kuKKjBNvZZPvhXRKzP",
+    "courseId": "design",
+    "displayNumber": "25",
+    "title": "Blender. Шейдеры",
+    "status": "confirmed",
+    "sortOrder": 240,
+    "driveFolder": "https://drive.google.com/drive/folders/1ZczegGqVjgQzB-kuKKjBNvZZPvhXRKzP"
+  },
+  {
+    "id": "design-drive-1ksFv24wtkl2KM0s_fsnFLn6lhehuEmhM",
+    "courseId": "design",
+    "displayNumber": "26",
+    "title": "Blender. Модификаторы и Текстуры",
+    "status": "confirmed",
+    "sortOrder": 250,
+    "driveFolder": "https://drive.google.com/drive/folders/1ksFv24wtkl2KM0s_fsnFLn6lhehuEmhM"
+  },
+  {
+    "id": "design-drive-1mZBBmLKYeJhvth2Ux7XPldEQT2npiDEL",
+    "courseId": "design",
+    "displayNumber": "27",
+    "title": "Blender. Рендеринг",
+    "status": "confirmed",
+    "sortOrder": 260,
+    "driveFolder": "https://drive.google.com/drive/folders/1mZBBmLKYeJhvth2Ux7XPldEQT2npiDEL"
+  },
+  {
+    "id": "design-drive-1vecwh2-em9CxDQ51x8iDmRi3zlUC6j-6",
+    "courseId": "design",
+    "displayNumber": "28",
+    "title": "Blender. Физика. Итог",
+    "status": "confirmed",
+    "sortOrder": 270,
+    "driveFolder": "https://drive.google.com/drive/folders/1vecwh2-em9CxDQ51x8iDmRi3zlUC6j-6"
+  },
+  {
+    "id": "design-drive-1RqLOpuY69K-kbViEuCvZlS9ZXdHP3ecO",
+    "courseId": "design",
+    "displayNumber": "29",
+    "title": "Введение в Tilda",
+    "status": "confirmed",
+    "sortOrder": 280,
+    "driveFolder": "https://drive.google.com/drive/folders/1RqLOpuY69K-kbViEuCvZlS9ZXdHP3ecO"
+  },
+  {
+    "id": "design-drive-1sb4nlS5QZIayWJ-zcx82T5Lo9YtZNcK4",
+    "courseId": "design",
+    "displayNumber": "30",
+    "title": "Tilda. Создание сайта по макету",
+    "status": "confirmed",
+    "sortOrder": 290,
+    "driveFolder": "https://drive.google.com/drive/folders/1sb4nlS5QZIayWJ-zcx82T5Lo9YtZNcK4"
+  },
+  {
+    "id": "design-drive-14_b80hFEZfBaH93Lrne0DH-3LwnnhpbA",
+    "courseId": "design",
+    "displayNumber": "31",
+    "title": "Tilda. Создание сайта по макету",
+    "status": "confirmed",
+    "sortOrder": 300,
+    "driveFolder": "https://drive.google.com/drive/folders/14_b80hFEZfBaH93Lrne0DH-3LwnnhpbA"
+  },
+  {
+    "id": "design-drive-1MLXVYcQoaCqgaSei2g5uyxMFytoInC09",
+    "courseId": "design",
+    "displayNumber": "32",
+    "title": "Проект",
+    "status": "confirmed",
+    "sortOrder": 310,
+    "driveFolder": "https://drive.google.com/drive/folders/1MLXVYcQoaCqgaSei2g5uyxMFytoInC09"
+  },
+  {
+    "id": "design-drive-1mpFMb2foiYs5o1tq3odBQc6p7SgnDPZo",
+    "courseId": "design",
+    "displayNumber": "33",
+    "title": "Проект",
+    "status": "confirmed",
+    "sortOrder": 320,
+    "driveFolder": "https://drive.google.com/drive/folders/1mpFMb2foiYs5o1tq3odBQc6p7SgnDPZo"
+  },
+  {
+    "id": "design-drive-12GI5renLih3KEL56eXuMuVqGAnfSzZOn",
+    "courseId": "design",
+    "displayNumber": "34",
+    "title": "Проект",
+    "status": "confirmed",
+    "sortOrder": 330,
+    "driveFolder": "https://drive.google.com/drive/folders/12GI5renLih3KEL56eXuMuVqGAnfSzZOn"
+  },
+  {
+    "id": "design-drive-1PAeRFwx80gdHli5qZ_cmwoTLk7ovPFsr",
+    "courseId": "design",
+    "displayNumber": "35",
+    "title": "Проект",
+    "status": "confirmed",
+    "sortOrder": 340,
+    "driveFolder": "https://drive.google.com/drive/folders/1PAeRFwx80gdHli5qZ_cmwoTLk7ovPFsr"
+  },
+  {
+    "id": "design-drive-1p8xAio6t_S8s45mA8b4AVSQGm9VnFtxW",
+    "courseId": "design",
+    "displayNumber": "36",
+    "title": "Проект",
+    "status": "confirmed",
+    "sortOrder": 350,
+    "driveFolder": "https://drive.google.com/drive/folders/1p8xAio6t_S8s45mA8b4AVSQGm9VnFtxW"
   }
 ]
