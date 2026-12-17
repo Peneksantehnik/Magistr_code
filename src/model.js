@@ -1,4 +1,5 @@
-import {fetchSheet,folderUrl,managedResourceIds} from './sheet.js'
+import {fetchSheet,folderUrl,managedResourceIds,withDriveLessons} from './sheet.js'
+import pcFolderFallback from './pc-folder-fallback.json' with {type:'json'}
 export const approved = __DEMOS__
 export const types = {'educational-game':'Игра',exercise:'Задание',trainer:'Тренажёр',simulation:'Симулятор',
   interactive:'Интерактив',challenge:'Челлендж',experiment:'Эксперимент','mini-project':'Мини-проект','external-guide':'Руководство'}
@@ -38,8 +39,9 @@ export async function load(){
   let rank=0
   for(const item of items){while(reserved.has(rank))rank++;order.set(item.id,rank++)}
   data={courses,lessons,categories,items,order,sheetOptions:{managed:managedResourceIds,registry,categorySet:new Set(categories.map(c=>c.id))}}
-  previous=sheetFingerprint([],lessons)
-  indexData([])
+  const initialLessons=withDriveLessons(pcFolderFallback.csv,courses,lessons)
+  previous=sheetFingerprint([],initialLessons)
+  indexData([],initialLessons)
 }
 let data, previous='', inflight
 const sheetFingerprint=(items,lessons)=>JSON.stringify([items,lessons.map(l=>[l.id,l.displayNumber,l.title,l.driveFolder])])

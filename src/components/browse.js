@@ -87,6 +87,7 @@ export function course(c,byCategory){
       <a href="${url}" ${!byCategory?'aria-current="page"':''}>${icon('List')}По урокам</a>
       <a href="${url}/categories" ${byCategory?'aria-current="page"':''}>${icon('Tags')}По категориям</a>
     </nav>
+    ${c.id==='pc-user'&&db.sheetError?'<p class="sheet-notice" role="status">Google Диск отвечает медленно. Показана последняя загруженная программа. <button class="link" data-retry-sheet>Повторить</button></p>':''}
     ${byCategory?group(cats):group(lessons)}`
 }
 function card(m){

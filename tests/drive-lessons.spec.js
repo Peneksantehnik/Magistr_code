@@ -48,3 +48,18 @@ test('folder markers reject duplicates and untrusted links and leave existing co
   await expect(page.getByRole('link',{name:/HTML: Введение в веб-разработку/})).toHaveCount(1)
   await expect(page.getByText('Не переименовывает опубликованный урок')).toHaveCount(0)
 })
+
+test('PC shows the verified initial folder snapshot while Google is still loading',async({page})=>{
+  let send
+  const allowed=new Promise(resolve=>{send=resolve})
+  await page.route(config.csv,async r=>{
+    await allowed
+    return r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:header})
+  })
+  try {
+    await page.goto(path)
+    await expect(page.locator('.topics a.entry')).toHaveCount(57)
+    await expect(page.getByRole('link',{name:/57 Финальный проект/})).toBeVisible()
+  } finally {send()}
+  await expect(page.getByText('Материалы этого курса ещё не опубликованы.')).toBeVisible()
+})

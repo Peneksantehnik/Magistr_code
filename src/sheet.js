@@ -253,7 +253,7 @@ export function sheetRows(text,courses,lessons,{managed=managedResourceIds,regis
 }
 
 export async function fetchSheet(courses,lessons,options){
-  const res=await fetch(config.csv,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(6000)})
+  const res=await fetch(config.csv,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(30000)})
   if(!res.ok)throw new Error('CSV HTTP '+res.status)
   const text=await res.text()
   const merged=withDriveLessons(text,courses,lessons)
