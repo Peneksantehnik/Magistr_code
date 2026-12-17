@@ -32,6 +32,15 @@ test('Home shows all course cards and opens course pages with Drive folder links
     await open.click()
     await expect(page).toHaveURL(new RegExp('#/course/'+c.slug+'$'))
     await expect(page.getByRole('heading',{name:c.title,level:1})).toBeVisible()
+    const program=JSON.parse(readFileSync('public-content/data/lessons.json','utf8')).filter(l=>l.courseId===c.id)
+    if(c.id==='design'){
+      expect(program).toHaveLength(35)
+      await expect(page.locator('.topics .entry')).toHaveCount(program.length)
+      await expect(page.locator('.topics .entry').first()).toContainText('Знакомство с Figma')
+      await page.locator('.topics .entry').first().click()
+      await expect(page.getByRole('link',{name:'Открыть папку',exact:true})).toHaveAttribute('href',program[0].driveFolder)
+      continue
+    }
     if(c.id==='web-development')continue
     await expect(page.getByRole('heading',{name:'Материалы готовятся',exact:true})).toBeVisible()
     await expect(page.getByRole('link',{name:'Открыть папку на Диске',exact:true}))
