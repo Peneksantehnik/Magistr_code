@@ -247,6 +247,15 @@ test('Web development shows all source lessons and links each one to its Drive f
     await expect(page.getByRole('heading',{name:l.title,level:1,exact:true})).toBeVisible()
     await expect(page.getByRole('link',{name:'Открыть папку',exact:true}))
       .toHaveAttribute('href','https://drive.google.com/drive/folders/'+sheet.folders['web-development'][l.displayNumber])
-    if(l.displayNumber!=='1')await expect(page.getByText('В этом уроке пока нет материалов.',{exact:true})).toBeVisible()
+    const taskGroup=page.locator('[data-lesson-disclosure="group-tasks"]')
+    const hasPractice=Array.from({length:8},(_,i)=>'web-0'+(i+1)).some(pack=>{
+      try {
+        return Boolean(JSON.parse(readFileSync('public-content/lesson-packs/'+pack+'.json','utf8')).lessons[l.id]?.tasks)
+      } catch(error) {
+        if(error.code==='ENOENT')return false
+        throw error
+      }
+    })
+    await expect(taskGroup).toHaveCount(hasPractice?1:0)
   }
 })
