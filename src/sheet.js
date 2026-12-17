@@ -15,6 +15,10 @@ export const folderUrl = (course,lesson) => {
   return id ? 'https://drive.google.com/drive/folders/'+id : ''
 }
 export const rootFolderUrl = 'https://drive.google.com/drive/folders/'+config.root
+export const courseFolderUrl = course => {
+  const id = config.courseFolders?.[course?.id]
+  return id ? 'https://drive.google.com/drive/folders/'+id : ''
+}
 export const categoriesFolderUrl = 'https://drive.google.com/drive/folders/15nxI_RZxEGbPwds9Cy-xjHfzm-_aR-61'
 export const findsName='Доп. материалы'
 export const managedResourceIds=new Set(config.managedResourceIds??[])

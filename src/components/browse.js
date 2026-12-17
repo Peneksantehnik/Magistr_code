@@ -1,9 +1,10 @@
-import {categoriesFolderUrl} from '../sheet.js'
+import {categoriesFolderUrl, courseFolderUrl} from '../sheet.js'
 import {lessonUrl,sheetActions} from './lesson.js'
 import {db,filter,levels,times,types,approved} from '../model.js'
 import {esc,icon,count,search,catalog,crumbs,address,courseUrl,topic} from './ui.js'
 
 const art=c=>`<div class="art" aria-hidden="true">${c.icon?`<img src="${esc(c.icon)}" alt="">`:icon('BookOpen',62)}</div>`
+const courseSymbols={python:'Braces','pc-user':'Monitor','web-development':'Terminal',design:'Palette','game-development':'Gamepad2','unity-development':'Puzzle',robotics:'Bot'}
 export function home(){
   const shortcuts=[['tasks','Задания с решениями'],['run','Запуск в браузере'],['strong','Для сильных учеников']]
   return `<div class="home library-home">
@@ -36,7 +37,7 @@ export function home(){
     <div class="library-shelf">
       <section aria-labelledby="library-courses"><h2 id="library-courses">Курсы</h2>
         ${db.courses.map(c=>`<article class="library-course">
-          <span class="library-course-symbol">${icon(c.id==='python'?'Braces':'BookOpen',29)}</span>
+          <span class="library-course-symbol">${icon(courseSymbols[c.id]||'BookOpen',29)}</span>
           <div><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p></div>
           <a class="library-open stretch" href="${esc(courseUrl(c))}"><span class="visually-hidden">Открыть курс ${esc(c.title)}</span>${icon('ArrowUpRight',22)}</a>
         </article>`).join('')}
@@ -55,6 +56,16 @@ const symbols=['Gamepad2','Dumbbell','FolderOpen','Puzzle','Palette','Terminal',
 export function course(c,byCategory){
   const options={course:c.id}, strong={...options,strong:'1'}
   const url=courseUrl(c)
+  const lessons=db.lessonPages.filter(r=>r.courseId===c.id)
+  const cats=db.categories.filter(r=>r.courseId===c.id)
+  const hasMaterials=filter(options).length>0
+  const folder=courseFolderUrl(c)
+  const folderLink=folder?`<a class="btn" href="${esc(folder)}" target="_blank" rel="noopener noreferrer">${icon('FolderOpen',17)}Открыть папку на Диске</a>`:''
+  if(!lessons.length&&!cats.length&&!hasMaterials)return `${crumbs([[c.title]])}
+    <section class="course-head">${art(c)}<div>
+    <h1>${esc(c.title)}</h1><p>${esc(c.description)}</p></div></section>
+    ${folder?`<div class="actions routes">${folderLink}</div>`:''}
+    <div class="panel empty course-empty"><h3>Материалы готовятся</h3><p>Материалы этого курса ещё не опубликованы.</p></div>`
   function link(item,i){
     const href=byCategory?catalog({...options,category:item.id}):lessonUrl(c,item)
     return `<a class="entry panel" href="${esc(href)}">
@@ -75,8 +86,7 @@ export function course(c,byCategory){
       <a href="${url}" ${!byCategory?'aria-current="page"':''}>${icon('List')}По урокам</a>
       <a href="${url}/categories" ${byCategory?'aria-current="page"':''}>${icon('Tags')}По категориям</a>
     </nav>
-    ${byCategory?group(db.categories.filter(r=>r.courseId===c.id)):
-    group(db.lessonPages.filter(r=>r.courseId===c.id))}`
+    ${byCategory?group(cats):group(lessons)}`
 }
 function card(m){
   if(m.sheet)return `<article class="panel item sheet-card"><div class="type">${esc(m.tags[0])}</div>

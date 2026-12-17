@@ -3,6 +3,15 @@
   "csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR_2AmlzEi6DfrzAnZppRavCfPppbCtri9q30f255D8voTEJgB8nzUCO_ZIk3bI27gpxt1cKuKea2Qx/pub?gid=0&single=true&output=csv",
   "edit": "https://docs.google.com/spreadsheets/d/1VoUv-IFl4f-JC8trlnx4SGhiobs6yGVY5xcQJn3aHkk/edit#gid=0",
   "root": "1WoAAkY5SQwNqx-U7lLr8eLBaT-wdV8ce",
+  "courseFolders": {
+    "python": "1Y0ZZP7XurB4bmwp6rbe9ISgBb7rL2LY_",
+    "pc-user": "13P3ykHSPF23WY6TvuZsHDtJniD6DrQZ7",
+    "web-development": "1c2gleXXHh8c3nHQ9kX-LiG5fnRyzwHNw",
+    "design": "1TV5PBoh9U25395s74eu5n-M8zzpRgTRC",
+    "game-development": "1XEssoeO4VyDO_QjduWzFUu-K71iurcYv",
+    "unity-development": "10V_1Jp4YTsIa7ggzXhIHPdCswt35VbUr",
+    "robotics": "115PDivBKqgWFx7V-PrOhsyjmy0CrDqGr"
+  },
   "folders": {
     "python": {
       "1": "1bkApIibh7fzfer4_-tVVpe91TyUhnSiN",

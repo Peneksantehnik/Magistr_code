@@ -108,6 +108,7 @@ select{background:white;padding:9px;border:1px solid #d3dbe6;border-radius:8px;w
 .view{position:relative;margin-top:15px;padding:14px 0 0;border-top:1px solid #ecedf1;align-self:stretch}
 .empty{text-align:center;padding:45px 22px}
 .empty p{margin:12px 0 23px}
+.course-empty{margin-top:24px}
 .detail{max-width:890px;margin:auto}
 .detail .type{margin-bottom:10px;font-size:15px}
 .desc{font-size:17px;margin-top:13px}

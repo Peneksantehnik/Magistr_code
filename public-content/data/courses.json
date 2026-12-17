@@ -9,5 +9,65 @@
     "description": "Задания с решениями, игры, тренажёры и мини-проекты для занятий по Python.",
     "accent": "#376BA5",
     "icon": "courses/python/python.svg"
+  },
+  {
+    "id": "pc-user",
+    "title": "Уверенный пользователь ПК",
+    "slug": "pc-user",
+    "minAge": 10,
+    "locale": "ru",
+    "contentVersion": "1.0",
+    "description": "Практические материалы для уверенной работы с компьютером.",
+    "accent": "#376BA5"
+  },
+  {
+    "id": "web-development",
+    "title": "Веб-разработка",
+    "slug": "web-development",
+    "minAge": 12,
+    "locale": "ru",
+    "contentVersion": "1.0",
+    "description": "Материалы по созданию сайтов и веб-страниц.",
+    "accent": "#376BA5"
+  },
+  {
+    "id": "design",
+    "title": "Дизайн",
+    "slug": "design",
+    "minAge": 10,
+    "locale": "ru",
+    "contentVersion": "1.0",
+    "description": "Материалы по графическому дизайну и работе с изображениями.",
+    "accent": "#376BA5"
+  },
+  {
+    "id": "game-development",
+    "title": "Разработка игр",
+    "slug": "game-development",
+    "minAge": 10,
+    "locale": "ru",
+    "contentVersion": "1.0",
+    "description": "Материалы по созданию собственных игр.",
+    "accent": "#376BA5"
+  },
+  {
+    "id": "unity-development",
+    "title": "Разработка игр на Unity",
+    "slug": "unity-development",
+    "minAge": 12,
+    "locale": "ru",
+    "contentVersion": "1.0",
+    "description": "Материалы по разработке игр на движке Unity.",
+    "accent": "#376BA5"
+  },
+  {
+    "id": "robotics",
+    "title": "Робототехника",
+    "slug": "robotics",
+    "minAge": 10,
+    "locale": "ru",
+    "contentVersion": "1.0",
+    "description": "Материалы по сборке и программированию роботов.",
+    "accent": "#376BA5"
   }
 ]

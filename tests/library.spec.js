@@ -18,6 +18,26 @@ test.beforeEach(async({page})=>{
 })
 test.afterEach(()=>expect(errors).toEqual([]))
 
+test('Home shows all course cards and opens course pages with Drive folder links',async({page})=>{
+  const courses=JSON.parse(readFileSync('public-content/data/courses.json','utf8'))
+  const config=JSON.parse(readFileSync('src/sheet-config.json','utf8'))
+  for(const c of courses){
+    await page.goto('./')
+    await expect(page.locator('.library-course')).toHaveCount(courses.length)
+    const card=page.locator('.library-course').filter({has:page.getByRole('heading',{name:c.title,exact:true})})
+    await expect(card).toContainText(c.description)
+    const open=card.getByRole('link',{name:'Открыть курс '+c.title,exact:true})
+    await expect(open).toHaveAttribute('href','#/course/'+c.slug)
+    if(c.id==='python')continue
+    await open.click()
+    await expect(page).toHaveURL(new RegExp('#/course/'+c.slug+'$'))
+    await expect(page.getByRole('heading',{name:c.title,level:1})).toBeVisible()
+    await expect(page.getByRole('heading',{name:'Материалы готовятся',exact:true})).toBeVisible()
+    await expect(page.getByRole('link',{name:'Открыть папку на Диске',exact:true}))
+      .toHaveAttribute('href','https://drive.google.com/drive/folders/'+config.courseFolders[c.id])
+  }
+})
+
 test('Home, keyboard search, courses and restored catalog state',async({page})=>{
   const requests=[]
   page.on('request',r=>requests.push(r.url()))
@@ -162,7 +182,7 @@ test('Every card, Markdown file, solution and download',async({page})=>{
 for(const width of [1440,1280,768,390,320])test('Viewport '+width,async({page})=>{
   await page.setViewportSize({width,height:850})
   await page.goto('./')
-  await expect(page.locator('.library-course')).toBeVisible()
+  await expect(page.locator('.library-course').first()).toBeVisible()
   for(const route of ['/', '/course/python','/course/python/categories','/catalog','/material/python/fair-split','/material/python/f09-double-pendulum']){
     await page.goto('./#'+route)
     await expect(page.locator(route==='/catalog'?'.item':route==='/'?'.library-course':route.startsWith('/course')?'.entry':'.detail').first()).toBeVisible()

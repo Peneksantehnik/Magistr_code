@@ -44,7 +44,7 @@ let data, previous='', inflight
 function indexData(sheetItems){
   const {courses,lessons,categories}=data
   const items=[...data.items,...sheetItems].sort((a,b)=>(data.order.get(a.id)??Infinity)-(data.order.get(b.id)??Infinity))
-  Object.assign(db,{courses:courses.filter(c=>items.some(m=>m.courseId===c.id)||lessons.some(l=>l.courseId===c.id&&folderUrl(c,l))),items,
+  Object.assign(db,{courses,items,
     course:index(courses),lesson:index(lessons),category:index(categories)})
   db.lessonPages=lessons.sort(byOrder).filter(l=>Object.hasOwn(db.lessonPacks,l.id)||folderUrl(db.course.get(l.courseId),l)||items.some(m=>m.lessonIds.includes(l.id)))
   for(const [name,field,rows] of [['lessons','lessonIds',lessons],['categories','categoryIds',categories]]){
