@@ -88,5 +88,11 @@
     "courseId": "pc-user",
     "title": "Полезные мини-проекты",
     "sortOrder": 3
+  },
+  {
+    "id": "pc-r04",
+    "courseId": "pc-user",
+    "title": "Игровые проекты",
+    "sortOrder": 4
   }
 ]
