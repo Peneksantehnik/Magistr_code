@@ -124,5 +124,11 @@
     "courseId": "pc-user",
     "title": "Цифровые исследования и эксперименты",
     "sortOrder": 9
+  },
+  {
+    "id": "pc-r10",
+    "courseId": "pc-user",
+    "title": "Виртуальные лаборатории и симуляторы",
+    "sortOrder": 10
   }
 ]

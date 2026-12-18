@@ -16147,5 +16147,578 @@
       "result": "Таблица восьми опытов с числом просмотренных элементов и контрпример для несортированного ряда.",
       "hint": "Считай просмотр одного элемента одной попыткой для обоих способов. На первом элементе обычный перебор может быть лучше, а на несортированном массиве нельзя полагаться на деление пополам."
     }
+  },
+  {
+    "id": "pc-user-1001",
+    "courseId": "pc-user",
+    "slug": "lab-rgb-three-lamps",
+    "title": "Виртуальная лаборатория «Красный + зелёный = жёлтый?»",
+    "type": "simulation",
+    "description": "Три записи: 100/0/0 — красный, 100/100/0 — жёлтый, 100/100/100 — белый.",
+    "expectedResult": "Три записи: 100/0/0 — красный, 100/100/0 — жёлтый, 100/100/100 — белый.",
+    "lessonIds": [
+      "pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD",
+      "pc-user-drive-1NTC_6aVSRfcLFgvC1s8NvX2PKbZiBmFE",
+      "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK",
+      "pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf",
+      "pc-user-drive-1hzIMI3-rvoPZSwQuCY_Amq0Z7m8foSzG",
+      "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1",
+      "pc-user-drive-1gPkSt7GsDpKm9NX2AZ9kFjU7l8lBs3IA"
+    ],
+    "earliestLessonId": "pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD",
+    "categoryIds": [
+      "pc-r10"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 15,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Виртуальные лаборатории и симуляторы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Три записи: 100/0/0 — красный, 100/100/0 — жёлтый, 100/100/100 — белый."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://phet.colorado.edu/sims/html/color-vision/latest/color-vision_en.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "PhET, Университет Колорадо: Color Vision. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://phet.colorado.edu/sims/html/color-vision/latest/color-vision_en.html"
+    },
+    "restrictions": [
+      "Оригинальная браузерная симуляция, без учётной записи, английский интерфейс.",
+      "В Chromium клавиатурой выставлены четыре состояния, включая 0/0/0. Снимки результата через 3 секунды подтвердили красный, жёлтый и белый; около 26 тысяч пикселей изменились на каждом кадре.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Открой RGB Bulbs Screen. Выставь красный на 100, остальные на 0, дождись цвета у наблюдателя. Не меняя красный, добавь зелёный на 100, затем синий на 100. Запиши значения всех трёх ползунков и три получившихся цвета.",
+      "result": "Три записи: 100/0/0 — красный, 100/100/0 — жёлтый, 100/100/100 — белый.",
+      "hint": "Дай лучам дойти до наблюдателя после каждого изменения. Это смешивание света, а не красок. Можно пользоваться Tab и клавишами Home/End на выбранном ползунке."
+    }
+  },
+  {
+    "id": "pc-user-1002",
+    "courseId": "pc-user",
+    "slug": "lab-process-scheduler",
+    "title": "Симулятор «Четыре процесса на одном процессоре»",
+    "type": "simulation",
+    "description": "Две диаграммы и значения для P2: FCFS — первый старт в момент 5, окончание 8; Round Robin — первый старт 2, окончание 11.",
+    "expectedResult": "Две диаграммы и значения для P2: FCFS — первый старт в момент 5, окончание 8; Round Robin — первый старт 2, окончание 11.",
+    "lessonIds": [
+      "pc-user-drive-1fR81eJ92DIAgOQMHj2TgtV0l8HUqhzMU",
+      "pc-user-drive-15UkQrLQ0CEbuV0ZsvVwYx3h6NHDCOJC5",
+      "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+      "pc-user-drive-1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m",
+      "pc-user-drive-1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9",
+      "pc-user-drive-1WQqxPUKSCxGhDXNVVfycy7uf1JGewuzW"
+    ],
+    "earliestLessonId": "pc-user-drive-1fR81eJ92DIAgOQMHj2TgtV0l8HUqhzMU",
+    "categoryIds": [
+      "pc-r10"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 30,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Виртуальные лаборатории и симуляторы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Две диаграммы и значения для P2: FCFS — первый старт в момент 5, окончание 8; Round Robin — первый старт 2, окончание 11."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://github.com/lakshan-mendis/cpu-scheduler-simulator/blob/main/index.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Lakshan Mendis: CPU Scheduler. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://github.com/lakshan-mendis/cpu-scheduler-simulator/blob/main/index.html"
+    },
+    "restrictions": [
+      "Репозиторий указывает MIT. По ссылке нажми Raw, сохрани именно index.html и открой локально. Не нужен пакетный менеджер, установщик, интернет после загрузки или учётная запись.",
+      "Оригинальный публичный HTML запущен, сеть в браузере отключена. Проверены таблицы FCFS и Round Robin для четырёх процессов и сопоставлены с пошаговым расчётом.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Открой исходный index.html симулятора и оставь стандартные P1–P4 с временем начала 0, 1, 2, 3 и длительностью 5, 3, 8, 6. Запусти FCFS, затем Round Robin с интервалом 2. Сравни, когда P2 впервые получает процессор и когда завершается. Отметь, какой из режимов заставляет P1 отдавать свою очередь.",
+      "result": "Две диаграммы и значения для P2: FCFS — первый старт в момент 5, окончание 8; Round Robin — первый старт 2, окончание 11.",
+      "hint": "Первое ожидание и общее ожидание не одно и то же. Строки Response и Completion означают соответственно время до первого запуска от момента прихода и время завершения."
+    }
+  },
+  {
+    "id": "pc-user-1003",
+    "courseId": "pc-user",
+    "slug": "lab-virtual-guest-files",
+    "title": "Виртуальная лаборатория «Проверенная копия в гостевой системе»",
+    "type": "simulation",
+    "description": "Учебная папка с двумя одинаковыми файлами внутри виртуальной системы; копия показывает LESSON_OK, а cmp не печатает различий.",
+    "expectedResult": "Учебная папка с двумя одинаковыми файлами внутри виртуальной системы; копия показывает LESSON_OK, а cmp не печатает различий.",
+    "lessonIds": [
+      "pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt",
+      "pc-user-drive-15UkQrLQ0CEbuV0ZsvVwYx3h6NHDCOJC5",
+      "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1"
+    ],
+    "earliestLessonId": "pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt",
+    "categoryIds": [
+      "pc-r10"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 20,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Виртуальные лаборатории и симуляторы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Учебная папка с двумя одинаковыми файлами внутри виртуальной системы; копия показывает LESSON_OK, а cmp не печатает различий."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://bellard.org/jslinux/vm.html?mem=192&url=alpine-x86.cfg",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Fabrice Bellard: JSLinux, Alpine x86. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://bellard.org/jslinux/vm.html?mem=192&url=alpine-x86.cfg"
+    },
+    "restrictions": [
+      "Браузерный виртуальный компьютер. В проверенной сессии вход и установка не потребовались; первая загрузка занимает время.",
+      "Нативный гостевой Alpine открылся в Chromium. В созданной синтетической папке cp и cmp прошли, cat вывел LESSON_OK, pwd показал /root/course-check. Файлы компьютера пользователя не читались.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Дождись строки localhost:~# в виртуальной Alpine Linux. Только в этой вкладке выполни команды по одной: mkdir course-check, cd course-check, printf «LESSON_OK» как обычный короткий текст в original.txt, cp original.txt backup.txt, cmp original.txt backup.txt. Открой копию командой cat backup.txt. Не загружай свои файлы, ничего не делай в терминале Windows и не регистрируйся.",
+      "result": "Учебная папка с двумя одинаковыми файлами внутри виртуальной системы; копия показывает LESSON_OK, а cmp не печатает различий.",
+      "hint": "Можно ввести printf \"LESSON_OK\\n\" > original.txt. Вводи кавычки как в примере. Если имя папки занято в этой вкладке, выбери новое, ничего не удаляй. Не рассчитывай сохранить файлы после обновления."
+    }
+  },
+  {
+    "id": "pc-user-1004",
+    "courseId": "pc-user",
+    "slug": "lab-scope-no-mic",
+    "title": "Виртуальный осциллограф «Один звук, два периода»",
+    "type": "simulation",
+    "description": "На 250 Hz период около 4 делений, на 500 Hz — около 2. У прямоугольной волны появляются плоские участки; частота установлена та же.",
+    "expectedResult": "На 250 Hz период около 4 делений, на 500 Hz — около 2. У прямоугольной волны появляются плоские участки; частота установлена та же.",
+    "lessonIds": [
+      "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK",
+      "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+      "pc-user-drive-1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr"
+    ],
+    "earliestLessonId": "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK",
+    "categoryIds": [
+      "pc-r10"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 15,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Виртуальные лаборатории и симуляторы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "На 250 Hz период около 4 делений, на 500 Hz — около 2. У прямоугольной волны появляются плоские участки; частота установлена та же."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://academo.org/demos/virtual-oscilloscope/",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Academo: Virtual Oscilloscope. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://academo.org/demos/virtual-oscilloscope/"
+    },
+    "restrictions": [
+      "Открытая английская симуляция. Отклоняй запрос микрофона и используй только встроенные сигналы.",
+      "В Chromium изменены 250 → 500 Hz и форма волн. На кадрах интервалы между вершинами синусоиды около 400 и 200 пикселей при шаге сетки 100. Микрофон не использовался.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Выбери Sine Wave, не Live Input. Поставь 1 ms на деление и 250 Hz, посчитай расстояние между двумя пиками. Подними частоту до 500 Hz и повтори. Затем при 500 Hz переключи Sine Wave на Square Wave, не меняя шкалу. Сравни форму.",
+      "result": "На 250 Hz период около 4 делений, на 500 Hz — около 2. У прямоугольной волны появляются плоские участки; частота установлена та же.",
+      "hint": "Измеряй расстояние от вершины до следующей вершины, а не от вершины до минимума. Данные генерирует сам сайт; микрофон не нужен."
+    }
+  },
+  {
+    "id": "pc-user-1005",
+    "courseId": "pc-user",
+    "slug": "lab-camera-aperture",
+    "title": "Виртуальная камера «Что делает диафрагма с кадром»",
+    "type": "simulation",
+    "description": "Два наблюдения по одному и тому же кадру и третья отметка, что возврат настройки вернул картинку.",
+    "expectedResult": "Два наблюдения по одному и тому же кадру и третья отметка, что возврат настройки вернул картинку.",
+    "lessonIds": [
+      "pc-user-drive-1LTwgJcFdAn5o81PBJzHbu2Hp0oNfrZJ2",
+      "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1",
+      "pc-user-drive-1prjXu9LOb9nWOtxqrXroIU4wdvtzItAH",
+      "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+      "pc-user-drive-1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr"
+    ],
+    "earliestLessonId": "pc-user-drive-1LTwgJcFdAn5o81PBJzHbu2Hp0oNfrZJ2",
+    "categoryIds": [
+      "pc-r10"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Виртуальные лаборатории и симуляторы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Два наблюдения по одному и тому же кадру и третья отметка, что возврат настройки вернул картинку."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://ciechanow.ski/cameras-and-lenses/#lens_focus_demo3",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Bartosz Ciechanowski: Cameras and Lenses. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://ciechanow.ski/cameras-and-lenses/#lens_focus_demo3"
+    },
+    "restrictions": [
+      "Открытая авторская английская статья с интерактивом. Доступ к камере и загрузка фото не нужны.",
+      "В оригинальной интерактивной сцене в Chromium перетащен жёлтый бегунок при неизменном первом; контрольный снимок после возврата побайтно совпал с первым.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Найди раздел Aperture и демонстрацию сразу после фразы о том, как диафрагма влияет на снимок. Оставь первый ползунок неподвижным, перемещай жёлтый регулятор. Посмотри на ближнюю и дальнюю детали при двух положениях. Верни регулятор в первое положение и проверь, что изображение восстановилось.",
+      "result": "Два наблюдения по одному и тому же кадру и третья отметка, что возврат настройки вернул картинку.",
+      "hint": "Одна настройка за попытку. Жёлтый бегунок надо перетаскивать, а не просто нажимать на шкалу. Это модель линзы и условной сцены, не проверка камеры телефона."
+    }
+  },
+  {
+    "id": "pc-user-1006",
+    "courseId": "pc-user",
+    "slug": "lab-traffic-from-rules",
+    "title": "Виртуальная модель «Пробка без аварии»",
+    "type": "simulation",
+    "description": "Таблица из шести наблюдений; одно объяснение, как торможение отдельных машин может образовать пробку без препятствия.",
+    "expectedResult": "Таблица из шести наблюдений; одно объяснение, как торможение отдельных машин может образовать пробку без препятствия.",
+    "lessonIds": [
+      "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+      "pc-user-drive-1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m",
+      "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+      "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1",
+      "pc-user-drive-1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9",
+      "pc-user-drive-1WQqxPUKSCxGhDXNVVfycy7uf1JGewuzW",
+      "pc-user-drive-1XNWXToQ5-_EYSC2GPAv3mHy_bf8VOnK-",
+      "pc-user-drive-1b0Qs0eKIZXD4nE7NygSShaFCBNqHsijD"
+    ],
+    "earliestLessonId": "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+    "categoryIds": [
+      "pc-r10"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 30,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Виртуальные лаборатории и симуляторы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Таблица из шести наблюдений; одно объяснение, как торможение отдельных машин может образовать пробку без препятствия."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://www.netlogoweb.org/launch",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "NetLogo Models Library: Traffic Basic. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://www.netlogoweb.org/launch"
+    },
+    "restrictions": [
+      "Открытая англоязычная модель. Нужен браузер; аккаунт не требовался.",
+      "Оригинальная модель из галереи запущена для 5 и 35 машин. На 138 и 133 тиках получены разные показания (0,796 и 0,101 в единицах модели); это контроль двух прогонов, не общий вывод о реальном транспорте.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Открой NetLogo Web, через Search the Models Library выбери Sample Models/Social Science/Traffic Basic. Поставь number-of-cars в 5, нажми setup, затем go. Примерно на 130 тиках останови и запиши скорость красной машины. Повтори для 35 машин. Проведи по три прогона с прежними ускорением и торможением, сравни диапазоны.",
+      "result": "Таблица из шести наблюдений; одно объяснение, как торможение отдельных машин может образовать пробку без препятствия.",
+      "hint": "Старт случайный, отдельные скорости могут различаться. Кнопка go переключает запуск и паузу. Прямой старый переход из статьи может открывать пустой экран: выбирай модель из галереи NetLogo Web."
+    }
+  },
+  {
+    "id": "pc-user-1007",
+    "courseId": "pc-user",
+    "slug": "lab-sphere-section",
+    "title": "Виртуальная лаборатория «Срез шара меняется с высотой»",
+    "type": "simulation",
+    "description": "Два параллельных сечения шара с радиусами 5 и 4. Поворот вида не меняет ни один радиус.",
+    "expectedResult": "Два параллельных сечения шара с радиусами 5 и 4. Поворот вида не меняет ни один радиус.",
+    "lessonIds": [
+      "pc-user-drive-1ghAfDM8XL80Ah13uekLdvp5-3Y8eZuhq",
+      "pc-user-drive-1A-ZAmNQsoaTEdVj2VPUScyTBApegEwdz",
+      "pc-user-drive-1HucLvHM4fAsty1VCUSKhSva1wNQT7efW",
+      "pc-user-drive-1tMlj2xrLCCqRdGzgCMk7RAwbrkToBEQW"
+    ],
+    "earliestLessonId": "pc-user-drive-1ghAfDM8XL80Ah13uekLdvp5-3Y8eZuhq",
+    "categoryIds": [
+      "pc-r10"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Виртуальные лаборатории и симуляторы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Два параллельных сечения шара с радиусами 5 и 4. Поворот вида не меняет ни один радиус."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://www.geogebra.org/3d",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "GeoGebra 3D Calculator. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://www.geogebra.org/3d"
+    },
+    "restrictions": [
+      "Оригинальный браузерный 3D-калькулятор, без регистрации для вычислений. Не требуется сохранять в профиле.",
+      "В Chromium проверены семь выражений через документированную Apps API GeoGebra, которая выполняет те же команды, что строка ввода. Программа вернула 5 и 4, сохранение не выполнялось.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "В 3D Calculator создай шар s=Sphere((0,0,0),5) и две плоскости p:z=0 и q:z=3. Получи два сечения командами u=Intersect(p,s) и v=Intersect(q,s). Измерь Radius(u) и Radius(v), поверни модель и объясни, почему один круг меньше.",
+      "result": "Два параллельных сечения шара с радиусами 5 и 4. Поворот вида не меняет ни один радиус.",
+      "hint": "Если строка ввода свёрнута, открой панель алгебры. В английском интерфейсе показанные имена команд можно ввести как есть. Не путай Radius с диаметром."
+    }
+  },
+  {
+    "id": "pc-user-1008",
+    "courseId": "pc-user",
+    "slug": "lab-bounce-before-studio",
+    "title": "Локальный симулятор «Три отскока перед тестом в Studio»",
+    "type": "simulation",
+    "description": "Три пары чисел и графики: высоты 0, 41,0 и 112,9 условной единицы; шаг первого контакта у всех 77.",
+    "expectedResult": "Три пары чисел и графики: высоты 0, 41,0 и 112,9 условной единицы; шаг первого контакта у всех 77.",
+    "lessonIds": [
+      "pc-user-drive-1S1pqzoLhdbo63Jv-AEmlXIYtZ6A3mRo3",
+      "pc-user-drive-1607dJW29fH85h7xd0YJMwZdSdrBOoreX"
+    ],
+    "earliestLessonId": "pc-user-drive-1S1pqzoLhdbo63Jv-AEmlXIYtZ6A3mRo3",
+    "categoryIds": [
+      "pc-r10"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 20,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Виртуальные лаборатории и симуляторы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Три пары чисел и графики: высоты 0, 41,0 и 112,9 условной единицы; шаг первого контакта у всех 77."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://drive.google.com/file/d/12OB9zyyb4zmuTyR6jrqHKISezxnCPAkZ/view",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Авторская лаборатория; Matter.js 0.20.0 (MIT). В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://drive.google.com/file/d/12OB9zyyb4zmuTyR6jrqHKISezxnCPAkZ/view"
+    },
+    "restrictions": [
+      "Не нужны учётная запись, Roblox или установка. Открывай только index.html из скачанного каталога. Библиотека Matter.js прилагается с MIT-лицензией.",
+      "Собственная лаборатория проверена в Chromium без сети. Три параметра прогнаны дважды, результаты совпали. Roblox Studio не запускалась, это отдельная модель для подготовки к практической проверке.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Скачай ZIP по ссылке, распакуй и открой index.html. Запусти шар с упругостью 0,0, 0,5 и 0,8. Запиши высоту первого отскока и шаг первого контакта. Сравни, что меняется после контакта и что остаётся одинаковым. Придумай, как проверить этот принцип у учебного предмета в Roblox Studio, если она доступна.",
+      "result": "Три пары чисел и графики: высоты 0, 41,0 и 112,9 условной единицы; шаг первого контакта у всех 77.",
+      "hint": "Не переноси численные значения в Roblox. Там другой движок и настройки. Для проверки своего проекта оставь одинаковыми высоту падения и поверхность, меняй одно свойство. Без Studio достаточно локального результата."
+    }
+  },
+  {
+    "id": "pc-user-1009",
+    "courseId": "pc-user",
+    "slug": "lab-dc-loop",
+    "title": "Виртуальная лаборатория «Последний контакт зажигает лампу»",
+    "type": "simulation",
+    "description": "Две записи: открытая цепь — лампа выключена, ток не течёт; закрытая — появилась яркость лампы и движение зарядов.",
+    "expectedResult": "Две записи: открытая цепь — лампа выключена, ток не течёт; закрытая — появилась яркость лампы и движение зарядов.",
+    "lessonIds": [
+      "pc-user-drive-1fR81eJ92DIAgOQMHj2TgtV0l8HUqhzMU",
+      "pc-user-drive-15UkQrLQ0CEbuV0ZsvVwYx3h6NHDCOJC5",
+      "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+      "pc-user-drive-1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m"
+    ],
+    "earliestLessonId": "pc-user-drive-1fR81eJ92DIAgOQMHj2TgtV0l8HUqhzMU",
+    "categoryIds": [
+      "pc-r10"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 20,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Виртуальные лаборатории и симуляторы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Две записи: открытая цепь — лампа выключена, ток не течёт; закрытая — появилась яркость лампы и движение зарядов."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_all.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "PhET, Университет Колорадо: Circuit Construction Kit DC. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_all.html"
+    },
+    "restrictions": [
+      "Открытая модель PhET в браузере без аккаунта, установка и физическое оборудование не нужны.",
+      "Оригинальная модель в Chromium проверена по доступному описанию двух состояний. У открытой цепи лампа off и нет тока; в замкнутой появился ток и показание яркости 21% при стандартных параметрах. Не обещание измерений на реальном устройстве.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "В Intro Screen добавь одну Battery, одну Light Bulb и один Wire. Соедини положительный вывод батарейки с нижним контактом лампы, отрицательный вывод — с одним концом провода. До соединения последних двух точек посмотри на лампу. Потом соедини боковой контакт лампы со свободным концом провода, чтобы замкнуть контур.",
+      "result": "Две записи: открытая цепь — лампа выключена, ток не течёт; закрытая — появилась яркость лампы и движение зарядов.",
+      "hint": "В режиме клавиатуры Tab переводит фокус, Enter на точке открывает варианты соединения. После объединения деталей нужный провод будет помечен как «Group 1: Wire 1, not connected». Настоящие провода и источники питания не подключай."
+    }
   }
 ]
