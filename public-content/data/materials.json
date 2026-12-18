@@ -14878,5 +14878,642 @@
       "result": "Отдельный редактируемый заголовок .kdenlivetitle и кадр проверки на 1920×1080.",
       "hint": "Если длинная подпись залезает на соседний блок, сократи её. Не вставляй реальные имена, не публикуй чужой шаблон."
     }
+  },
+  {
+    "id": "pc-user-0801",
+    "courseId": "pc-user",
+    "slug": "challenge-project-folder",
+    "title": "Челлендж «Папка проходит приёмку»",
+    "type": "external-guide",
+    "description": "Таблица «было → стало»: пять недопустимых имён, одна пара с конфликтом и девять уникальных итоговых имён.",
+    "expectedResult": "Таблица «было → стало»: пять недопустимых имён, одна пара с конфликтом и девять уникальных итоговых имён.",
+    "lessonIds": [
+      "pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt",
+      "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1",
+      "pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ",
+      "pc-user-drive-1pexUQdk1IYmcAYm1LxbRHz2oatcDawuW"
+    ],
+    "earliestLessonId": "pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt",
+    "categoryIds": [
+      "pc-r08"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 20,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Челленджи"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Таблица «было → стало»: пять недопустимых имён, одна пара с конфликтом и девять уникальных итоговых имён."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://learn.microsoft.com/ru-ru/windows/win32/fileio/naming-a-file",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Microsoft Learn. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://learn.microsoft.com/ru-ru/windows/win32/fileio/naming-a-file"
+    },
+    "restrictions": [
+      "Справка на русском открыта. Для авторской версии достаточно бумаги или текстового редактора.",
+      "Синтетический тест подтвердил пять недопустимых имён, одну конфликтующую пару и девять исправленных имён. Файлы Windows не менялись.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Возьми названия план.txt, CON.txt, фото?.png, Макет., черновик с пробелом в конце, COM².txt, Lesson.PNG, lesson.png и план (копия).txt. В списке найди недопустимые имена и конфликт регистра. Предложи девять безопасных имён, оставь расширения там, где известен формат. Перепроверь весь новый список, не меняя настоящие файлы.",
+      "result": "Таблица «было → стало»: пять недопустимых имён, одна пара с конфликтом и девять уникальных итоговых имён.",
+      "hint": "Сначала проверяй запрещённые символы, точку и пробел в конце. Затем зарезервированные имена даже с расширением и совпадения без учёта регистра."
+    }
+  },
+  {
+    "id": "pc-user-0802",
+    "courseId": "pc-user",
+    "slug": "challenge-two-meanings",
+    "title": "Челлендж «Два разных дня на Венере»",
+    "type": "external-guide",
+    "description": "Три числа с единицами (примерно 243, 225 и 117 земных суток), две прямые ссылки и короткая подпись с указанием, какой именно период сравнивали.",
+    "expectedResult": "Три числа с единицами (примерно 243, 225 и 117 земных суток), две прямые ссылки и короткая подпись с указанием, какой именно период сравнивали.",
+    "lessonIds": [
+      "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+      "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK"
+    ],
+    "earliestLessonId": "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+    "categoryIds": [
+      "pc-r08"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 30,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Челленджи"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Три числа с единицами (примерно 243, 225 и 117 земных суток), две прямые ссылки и короткая подпись с указанием, какой именно период сравнивали."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://hapgood.us/2019/06/19/sift-the-four-moves/",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Майк Колфилд: метод SIFT. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://hapgood.us/2019/06/19/sift-the-four-moves/"
+    },
+    "restrictions": [
+      "Англоязычные открытые источники. Ученик ничего не публикует и не вводит личные данные.",
+      "Первичные страницы NASA и ESA прочитаны: 243 и около 225 подтверждены обоими, а ESA явно определяет 117 как интервал от полудня до полудня; NASA формулирует фразу иначе. Авторская проверка источников, не прохождение курса SIFT.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Возьми вымышленную подпись «День на Венере длится дольше года». Сначала запиши, что здесь неопределённо. В независимых материалах NASA и ESA найди периоды полного оборота, года и солнечных суток. Сравни, одинаково ли авторы объясняют 117 дней. Перепиши подпись так, чтобы было ясно, какое сравнение верно.",
+      "result": "Три числа с единицами (примерно 243, 225 и 117 земных суток), две прямые ссылки и короткая подпись с указанием, какой именно период сравнивали.",
+      "hint": "Ищи Orbit and Rotation на NASA и A backwards planet на ESA. Различай полный оборот, год и промежуток от полудня до полудня. Укажи различие в формулировках источников, а не угадывай."
+    }
+  },
+  {
+    "id": "pc-user-0803",
+    "courseId": "pc-user",
+    "slug": "challenge-pixel-message",
+    "title": "Челлендж «Испорченное пиксельное сообщение»",
+    "type": "external-guide",
+    "description": "Исходная сетка с 16 закрашенными клетками, координаты изменённой клетки и точная проверка распаковки.",
+    "expectedResult": "Исходная сетка с 16 закрашенными клетками, координаты изменённой клетки и точная проверка распаковки.",
+    "lessonIds": [
+      "pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD",
+      "pc-user-drive-1NTC_6aVSRfcLFgvC1s8NvX2PKbZiBmFE",
+      "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK",
+      "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+      "pc-user-drive-1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m",
+      "pc-user-drive-1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9"
+    ],
+    "earliestLessonId": "pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD",
+    "categoryIds": [
+      "pc-r08"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Челленджи"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Исходная сетка с 16 закрашенными клетками, координаты изменённой клетки и точная проверка распаковки."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://teachcomputing.org/curriculum/key-stage-3/representations-going-audiovisual/binary-mosaic",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Teach Computing. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://teachcomputing.org/curriculum/key-stage-3/representations-going-audiovisual/binary-mosaic"
+    },
+    "restrictions": [
+      "Описание на английском открыто. Исходный пакет урока доступен после входа; авторская версия выше от него не зависит.",
+      "Авторская сетка прочитана и сопоставлена по всем 25 клеткам; найдена подмена (2, 3), неправильная сумма длин отклонена.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Раскрась чёрным единицы в сетке 5×5: 01010 / 11111 / 11111 / 01110 / 00100. Замени вторую строку на 11011 и найди единственную подмену. Затем восстанови исходную картинку по длинам серий 1, 1, 1, 1, 1, 10, 1, 3, 3, 1, 2, если первая серия состоит из нулей.",
+      "result": "Исходная сетка с 16 закрашенными клетками, координаты изменённой клетки и точная проверка распаковки.",
+      "hint": "Начинай считать строки и столбцы с единицы. Сумма длин серий должна быть 25. Докажи, что данные с суммой 24 не описывают сетку 5×5."
+    }
+  },
+  {
+    "id": "pc-user-0804",
+    "courseId": "pc-user",
+    "slug": "challenge-changing-deadline",
+    "title": "Челлендж «Срок переехал, цвета обновились»",
+    "type": "external-guide",
+    "description": "На 21-е красная B и оранжевая C. На 22-е красные B и C, оранжевая D. Строки A, E и F в обоих прогонах не окрашены.",
+    "expectedResult": "На 21-е красная B и оранжевая C. На 22-е красные B и C, оранжевая D. Строки A, E и F в обоих прогонах не окрашены.",
+    "lessonIds": [
+      "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+      "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1"
+    ],
+    "earliestLessonId": "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+    "categoryIds": [
+      "pc-r08"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 35,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Челленджи"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "На 21-е красная B и оранжевая C. На 22-е красные B и C, оранжевая D. Строки A, E и F в обоих прогонах не окрашены."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://support.microsoft.com/ru-ru/excel/use-conditional-formatting-to-highlight-information-in-excel",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Microsoft Support. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://support.microsoft.com/ru-ru/excel/use-conditional-formatting-to-highlight-information-in-excel"
+    },
+    "restrictions": [
+      "Инструкция на русском. Excel нужен для точного повторения интерфейса; проверку логики можно выполнить в LibreOffice Calc.",
+      "Независимая программа проверила обе даты и все шесть строк. В настольном Excel форматирование не запускалось.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Собери шесть учебных строк: A 20 готово; B 20 в работе; C 21 в работе; D 22 в работе; E 23 готово; F без срока в работе. Числа обозначают день месяца. Сделай две формулы для подсветки всей строки: просрочено и срок сегодня. Вынеси день проверки из формулы в отдельную ячейку. Прогони 21-е и 22-е, не меняя правил.",
+      "result": "На 21-е красная B и оранжевая C. На 22-е красные B и C, оранжевая D. Строки A, E и F в обоих прогонах не окрашены.",
+      "hint": "В формулах отдельно исключи пустой срок и статус «готово». Столбцы срока и статуса закрепи знаком $, строку оставь относительной."
+    }
+  },
+  {
+    "id": "pc-user-0805",
+    "courseId": "pc-user",
+    "slug": "challenge-two-door-floor",
+    "title": "Челлендж «Две двери на 12×6»",
+    "type": "external-guide",
+    "description": "72 клетки пола, 10 занятых стенами клеток, непрерывный путь и пример изменения, при котором путь исчезает.",
+    "expectedResult": "72 клетки пола, 10 занятых стенами клеток, непрерывный путь и пример изменения, при котором путь исчезает.",
+    "lessonIds": [
+      "pc-user-drive-1ghAfDM8XL80Ah13uekLdvp5-3Y8eZuhq",
+      "pc-user-drive-1A-ZAmNQsoaTEdVj2VPUScyTBApegEwdz",
+      "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+      "pc-user-drive-1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m",
+      "pc-user-drive-197C46ltESJa4dxtvcZ50BwtOOc28nIuM",
+      "pc-user-drive-1lJepovW2P40poTvrdiTY1wFRiqWVpGty"
+    ],
+    "earliestLessonId": "pc-user-drive-1ghAfDM8XL80Ah13uekLdvp5-3Y8eZuhq",
+    "categoryIds": [
+      "pc-r08"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Челленджи"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "72 клетки пола, 10 занятых стенами клеток, непрерывный путь и пример изменения, при котором путь исчезает."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://education.minecraft.net/lessonsupportfiles/DAY04-Minecraft-Perimeter-and-Area.pdf",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Minecraft Education: Geometry in Construction. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://education.minecraft.net/lessonsupportfiles/DAY04-Minecraft-Perimeter-and-Area.pdf"
+    },
+    "restrictions": [
+      "Открытый англоязычный PDF. Авторская версия выполняется на сетке без игры; перенос в Minecraft Education необязателен и зависит от школьного доступа.",
+      "Авторский маршрут проверен поиском по соседним клеткам: обе стены закрыты — пути нет; два отверстия — путь есть; одно снова закрыто — пути нет. Клиент Minecraft не запускался.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Начерти пол 12×6; нумерация с нуля. Проведи сплошные стены по столбцам 3 и 7. Сделай по одному проёму в каждой стене и проведи путь из (0, 1) в (11, 4), двигаясь только по соседним клеткам. Затем покажи, какая дверь при замене на блок прервёт путь.",
+      "result": "72 клетки пола, 10 занятых стенами клеток, непрерывный путь и пример изменения, при котором путь исчезает.",
+      "hint": "Автопроверка в уме: без первой или второй двери путь невозможен. Один рабочий вариант: проёмы (3, 2) и (7, 4)."
+    }
+  },
+  {
+    "id": "pc-user-0806",
+    "courseId": "pc-user",
+    "slug": "challenge-readable-palette",
+    "title": "Челлендж «Спаси три цвета»",
+    "type": "external-guide",
+    "description": "Три строки «до/после» с точным коэффициентом; все исправленные пары дают не меньше 4,5:1 для обычного текста.",
+    "expectedResult": "Три строки «до/после» с точным коэффициентом; все исправленные пары дают не меньше 4,5:1 для обычного текста.",
+    "lessonIds": [
+      "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+      "pc-user-drive-1VLSXM-cy0hyY8Bb6UicXLeSKU87gdkkN",
+      "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1",
+      "pc-user-drive-1prjXu9LOb9nWOtxqrXroIU4wdvtzItAH",
+      "pc-user-drive-15ycADIAr6EZxKrsmT3xQmYvr7wzlEEMz",
+      "pc-user-drive-1gPkSt7GsDpKm9NX2AZ9kFjU7l8lBs3IA",
+      "pc-user-drive-1kvcsdiZ7es3O5D84SgazsR54zHlDe1_r",
+      "pc-user-drive-1tprrQmiHN8g1C1ObFI_njFU9vWKtC_sj",
+      "pc-user-drive-1wN9vIxyWgN_YTJGYF0iDPcqQ2Q1-_mGp"
+    ],
+    "earliestLessonId": "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+    "categoryIds": [
+      "pc-r08"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Челленджи"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Три строки «до/после» с точным коэффициентом; все исправленные пары дают не меньше 4,5:1 для обычного текста."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://projects.raspberrypi.org/en/projects/build-a-webpage/5",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Raspberry Pi Foundation. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://projects.raspberrypi.org/en/projects/build-a-webpage/5"
+    },
+    "restrictions": [
+      "Страница на английском открыта. На ней есть шаг о проверке контраста. Публикация работы и аккаунт не нужны.",
+      "У исходных пар независимо рассчитано 4,48 / 2,47 / 3,68. Контрольные новые пары дали 7,00 / 5,74 / 8,08. Редактор Raspberry Pi не использовался.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Возьми три пары «цвет текста на фоне»: #777777 на #FFFFFF; #FFFFFF на #69ADD0; #CC5333 на #FFEE88. Для каждого цвета измерь исходный контраст. Фоны оставь неизменными, подбери три новых цвета текста и измерь снова. Перенеси одну исправленную пару в свой макет.",
+      "result": "Три строки «до/после» с точным коэффициентом; все исправленные пары дают не меньше 4,5:1 для обычного текста.",
+      "hint": "4,48 не округляется до проходного 4,5. Сначала меняй светлоту, а не подбирай случайные цвета. Контраст одной пары — не проверка всей доступности."
+    }
+  },
+  {
+    "id": "pc-user-0807",
+    "courseId": "pc-user",
+    "slug": "challenge-video-no-dead-opening",
+    "title": "Челлендж «Первые кадры без пустоты»",
+    "type": "external-guide",
+    "description": "Две версии и две записи проверки: в первой обнаружено по одному чёрному и тихому отрезку, в исправленной ни одного отрезка от 0,25 секунды.",
+    "expectedResult": "Две версии и две записи проверки: в первой обнаружено по одному чёрному и тихому отрезку, в исправленной ни одного отрезка от 0,25 секунды.",
+    "lessonIds": [
+      "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+      "pc-user-drive-1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr"
+    ],
+    "earliestLessonId": "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+    "categoryIds": [
+      "pc-r08"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 35,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Челленджи"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Две версии и две записи проверки: в первой обнаружено по одному чёрному и тихому отрезку, в исправленной ни одного отрезка от 0,25 секунды."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://ffmpeg.org/ffmpeg-filters.html#blackdetect",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "FFmpeg: blackdetect и silencedetect. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://ffmpeg.org/ffmpeg-filters.html#blackdetect"
+    },
+    "restrictions": [
+      "Техническая англоязычная справка открыта. Можно исправить видео в редакторе урока; автоматическая проверка требует FFmpeg.",
+      "Синтетические клипы проверены нативным FFmpeg: чёрный и тихий фрагменты 1/1 до и 0/0 после. CapCut не запускался.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Создай вымышленный двухсекундный ролик с цветным кадром и собственным звуком; в копии добавь 0,6 секунды чёрного изображения и тишины в начале. Сними отчёт до и после правки. Сократи только паузу в начале до 0,08 секунды, не обрезая содержательные кадры и звук.",
+      "result": "Две версии и две записи проверки: в первой обнаружено по одному чёрному и тихому отрезку, в исправленной ни одного отрезка от 0,25 секунды.",
+      "hint": "Чёрный кадр и тишину проверяй отдельно. При ручном тесте монтажной линейкой фиксируй длительность обоих участков, а не только общую длину файла."
+    }
+  },
+  {
+    "id": "pc-user-0808",
+    "courseId": "pc-user",
+    "slug": "challenge-controls-three-rounds",
+    "title": "Челлендж «Три управления, один результат»",
+    "type": "interactive",
+    "description": "Заполненный журнал проверок: одинаковая реакция переключателя на мышь и клавиатуру, точка внутри поля и пустой фон без эффекта.",
+    "expectedResult": "Заполненный журнал проверок: одинаковая реакция переключателя на мышь и клавиатуру, точка внутри поля и пустой фон без эффекта.",
+    "lessonIds": [
+      "pc-user-drive-15ycADIAr6EZxKrsmT3xQmYvr7wzlEEMz",
+      "pc-user-drive-1lgFqMO8wQ2W_9V-hCm5IrCuIhMF-RplL",
+      "pc-user-drive-1tprrQmiHN8g1C1ObFI_njFU9vWKtC_sj",
+      "pc-user-drive-1wN9vIxyWgN_YTJGYF0iDPcqQ2Q1-_mGp",
+      "pc-user-drive-1XNWXToQ5-_EYSC2GPAv3mHy_bf8VOnK-",
+      "pc-user-drive-1b0Qs0eKIZXD4nE7NygSShaFCBNqHsijD"
+    ],
+    "earliestLessonId": "pc-user-drive-15ycADIAr6EZxKrsmT3xQmYvr7wzlEEMz",
+    "categoryIds": [
+      "pc-r08"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 40,
+      "estimated": true
+    },
+    "difficulty": 3,
+    "audience": [
+      "strong"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Челленджи"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Заполненный журнал проверок: одинаковая реакция переключателя на мышь и клавиатуру, точка внутри поля и пустой фон без эффекта."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Test_your_skills/Events",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "MDN: упражнения Events. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Test_your_skills/Events"
+    },
+    "restrictions": [
+      "Упражнения на английском открыты. Выполнять можно в локальном HTML без аккаунта и отправки кода.",
+      "Авторская мини-страница в Chromium прошла 13 проверок клика, Enter, движения, границ и обработки панели. Ответы MDN не отправлялись.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Сделай или адаптируй три мини-экрана из упражнения: переключатель состояния, поле с точкой и панель выбора цвета. В первом проверь клик и Enter; во втором перемести точку к границе и попробуй выйти за неё; в третьем проверь, что выбор меняет цвет, а клик по фону панели нет.",
+      "result": "Заполненный журнал проверок: одинаковая реакция переключателя на мышь и клавиатуру, точка внутри поля и пустой фон без эффекта.",
+      "hint": "Используй элемент button для действия, а не стилизованный div. Не засчитывай попытку выхода за край, пока не проверил все четыре стороны."
+    }
+  },
+  {
+    "id": "pc-user-0809",
+    "courseId": "pc-user",
+    "slug": "challenge-form-without-mouse",
+    "title": "Челлендж «Форма без мыши»",
+    "type": "interactive",
+    "description": "Журнал из трёх сопоставлений «поле → подпись», одна пройденная клавиатурная проверка и собственная исправленная пара input/label.",
+    "expectedResult": "Журнал из трёх сопоставлений «поле → подпись», одна пройденная клавиатурная проверка и собственная исправленная пара input/label.",
+    "lessonIds": [
+      "pc-user-drive-15ycADIAr6EZxKrsmT3xQmYvr7wzlEEMz",
+      "pc-user-drive-1lgFqMO8wQ2W_9V-hCm5IrCuIhMF-RplL",
+      "pc-user-drive-1gPkSt7GsDpKm9NX2AZ9kFjU7l8lBs3IA",
+      "pc-user-drive-1kvcsdiZ7es3O5D84SgazsR54zHlDe1_r",
+      "pc-user-drive-1tprrQmiHN8g1C1ObFI_njFU9vWKtC_sj",
+      "pc-user-drive-1wN9vIxyWgN_YTJGYF0iDPcqQ2Q1-_mGp"
+    ],
+    "earliestLessonId": "pc-user-drive-15ycADIAr6EZxKrsmT3xQmYvr7wzlEEMz",
+    "categoryIds": [
+      "pc-r08"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Челленджи"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Журнал из трёх сопоставлений «поле → подпись», одна пройденная клавиатурная проверка и собственная исправленная пара input/label."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://www.w3.org/WAI/demos/bad/after/survey.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "W3C WAI: Before and After Demonstration. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://www.w3.org/WAI/demos/bad/after/survey.html"
+    },
+    "restrictions": [
+      "Открытый англоязычный стенд; аккаунт не нужен. Сравнивать только учебные страницы.",
+      "Обе оригинальные страницы открылись в Chromium. В проверенных текстовых полях улучшенной версии три связанные подписи, исходной — ноль; клавиатурный фокус подтверждён. Форма не отправлялась.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Сравни две версии Survey по ссылкам Accessible и Inaccessible. В обеих переходи Tab, а назад Shift+Tab. Найди три текстовых поля с правильно привязанными подписями в улучшенной версии и проверь хотя бы одно нажатие по подписи без отправки формы. Затем добавь подпись к одному полю в своей локальной форме.",
+      "result": "Журнал из трёх сопоставлений «поле → подпись», одна пройденная клавиатурная проверка и собственная исправленная пара input/label.",
+      "hint": "Если нужно проверить код элемента, сравни id поля с for у подписи. Ничего не вводи и не отправляй в демонстрационной форме. По отдельному упражнению нельзя судить о соответствии всему стандарту."
+    }
+  },
+  {
+    "id": "pc-user-0810",
+    "courseId": "pc-user",
+    "slug": "challenge-linked-copies",
+    "title": "Челлендж «Один мастер, три детали»",
+    "type": "external-guide",
+    "description": "Три связанные детали высотой 2, независимая высотой 1. Положения X по-прежнему 0, 2, 4 и 6.",
+    "expectedResult": "Три связанные детали высотой 2, независимая высотой 1. Положения X по-прежнему 0, 2, 4 и 6.",
+    "lessonIds": [
+      "pc-user-drive-1HucLvHM4fAsty1VCUSKhSva1wNQT7efW",
+      "pc-user-drive-1tMlj2xrLCCqRdGzgCMk7RAwbrkToBEQW",
+      "pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ",
+      "pc-user-drive-1HgdefnWD_adj1mla5HDLdK_9320nyg2v"
+    ],
+    "earliestLessonId": "pc-user-drive-1HucLvHM4fAsty1VCUSKhSva1wNQT7efW",
+    "categoryIds": [
+      "pc-r08"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 30,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Челленджи"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Три связанные детали высотой 2, независимая высотой 1. Положения X по-прежнему 0, 2, 4 и 6."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://docs.blender.org/manual/en/4.4/scene_layout/object/editing/duplicate_linked.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Blender Manual: Duplicate Linked. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://docs.blender.org/manual/en/4.4/scene_layout/object/editing/duplicate_linked.html"
+    },
+    "restrictions": [
+      "Англоязычное руководство открыто; нужен установленный Blender. Внешние модели не нужны.",
+      "Нативный Blender 4.3.2 подтвердил общую сетку у трёх экземпляров, независимую у четвёртого и правильные размеры и координаты. Файл сцены сохранён; клавиши программы отдельно не проверялись.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Создай куб высотой 1 и поставь на X=0. Создай две связанные копии на X=2 и X=4, а обычную независимую копию на X=6. В режиме редактирования удвой высоту сетки мастер-куба. Сравни высоты и положения всех четырёх объектов.",
+      "result": "Три связанные детали высотой 2, независимая высотой 1. Положения X по-прежнему 0, 2, 4 и 6.",
+      "hint": "Меняй вершины в Edit Mode, иначе масштаб объекта изменится только у выбранного экземпляра. Проверь независимую копию отдельно."
+    }
   }
 ]
