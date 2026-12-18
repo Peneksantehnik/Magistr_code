@@ -8804,11 +8804,377 @@
   {
     "id": "pc-user-0101",
     "courseId": "pc-user",
-    "slug": "monitorchiki-safe-choices",
-    "title": "Мониторчики: безопасный выбор в интернете",
+    "slug": "virtual-desktop-targets",
+    "title": "Виртуальный рабочий стол: мышь и значки",
+    "type": "interactive",
+    "description": "Ученик объясняет, почему наведение не открывает файл, и показывает два разных действия на учебном рабочем столе.",
+    "expectedResult": "Ученик объясняет, почему наведение не открывает файл, и показывает два разных действия на учебном рабочем столе.",
+    "lessonIds": [
+      "pc-user-drive-1-fzGH2p6-2SSbo_2hWmuQ4XntD733Vkn",
+      "pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt"
+    ],
+    "earliestLessonId": "pc-user-drive-1-fzGH2p6-2SSbo_2hWmuQ4XntD733Vkn",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 7,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Ученик объясняет, почему наведение не открывает файл, и показывает два разных действия на учебном рабочем столе."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://learncomputerbasics.com/demo/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Learn Computer Basics. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://learncomputerbasics.com/demo/"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверено действие. Открылось бесплатное демо; Show me и Next перевели с наведения на упражнение «Click once».",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "На бесплатном демо пройди первые шаги и наведи курсор на подсвеченный объект. В следующих упражнениях различай наведение, щелчок и двойной щелчок. Используй Show me только после самостоятельной попытки.",
+      "result": "Ученик объясняет, почему наведение не открывает файл, и показывает два разных действия на учебном рабочем столе.",
+      "hint": "Никуда не входи и не покупай места. Действия выполняются внутри страницы, а не в Windows."
+    }
+  },
+  {
+    "id": "pc-user-0102",
+    "courseId": "pc-user",
+    "slug": "pc-builder-academy-parts",
+    "title": "PC Builder Academy: разберись, из чего собран ПК",
     "type": "educational-game",
-    "description": "Названы минимум два вида данных, которые не следует публиковать, и один безопасный следующий шаг. Баллы отдельно от объяснений.",
-    "expectedResult": "Названы минимум два вида данных, которые не следует публиковать, и один безопасный следующий шаг. Баллы отдельно от объяснений.",
+    "description": "Ученик различает процессор, оперативную память и накопитель и может объяснить, почему эти детали нельзя поменять местами.",
+    "expectedResult": "Ученик различает процессор, оперативную память и накопитель и может объяснить, почему эти детали нельзя поменять местами.",
+    "lessonIds": [
+      "pc-user-drive-1-fzGH2p6-2SSbo_2hWmuQ4XntD733Vkn",
+      "pc-user-drive-1fR81eJ92DIAgOQMHj2TgtV0l8HUqhzMU"
+    ],
+    "earliestLessonId": "pc-user-drive-1-fzGH2p6-2SSbo_2hWmuQ4XntD733Vkn",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 10,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Ученик различает процессор, оперативную память и накопитель и может объяснить, почему эти детали нельзя поменять местами."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://pcbuilderacademy.com/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "PC Builder Academy. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://pcbuilderacademy.com/"
+    },
+    "restrictions": [
+      "Английский или греческий. Браузерный гостевой режим; ссылки для покупок не нужны.",
+      "18.12.2026, проверен старт. Открылись учебная схема и карточки деталей; выполнено нажатие CPU. Полную сборку и запуск не проверяли.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Выбери Junior. Открой карточку CPU и сравни её с RAM и SSD. В режиме сборки сопоставь детали с гнёздами, а затем проверь их с помощью виртуального включения.",
+      "result": "Ученик различает процессор, оперативную память и накопитель и может объяснить, почему эти детали нельзя поменять местами.",
+      "hint": "Работай только в браузере. Не пытайся повторять сборку устройства под питанием."
+    }
+  },
+  {
+    "id": "pc-user-0103",
+    "courseId": "pc-user",
+    "slug": "find-the-file-path",
+    "title": "Find the File: найди файл по пути",
+    "type": "educational-game",
+    "description": "Ученик находит файл и воспроизводит путь Home → Pictures → moon-photo.jpg. При переходе родительская папка не перепутана с соседней.",
+    "expectedResult": "Ученик находит файл и воспроизводит путь Home → Pictures → moon-photo.jpg. При переходе родительская папка не перепутана с соседней.",
+    "lessonIds": [
+      "pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt",
+      "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1"
+    ],
+    "earliestLessonId": "pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 6,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Ученик находит файл и воспроизводит путь Home → Pictures → moon-photo.jpg. При переходе родительская папка не перепутана с соседней."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://willowbrain.com/digital-life/files-folders/find",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Willow Brain. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://willowbrain.com/digital-life/files-folders/find"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверено действие. В гостевом Chromium найден moon-photo.jpg; игра показала путь и кнопку следующей миссии.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Выбери Explore without a profile. Найди moon-photo.jpg через папку Pictures. После сообщения Found it! не глядя запиши маршрут и переходи к следующей миссии.",
+      "result": "Ученик находит файл и воспроизводит путь Home → Pictures → moon-photo.jpg. При переходе родительская папка не перепутана с соседней.",
+      "hint": "Не создавай профиль: гостевого режима достаточно. Все файлы вымышленные."
+    }
+  },
+  {
+    "id": "pc-user-0104",
+    "courseId": "pc-user",
+    "slug": "file-management-maze",
+    "title": "File Management Maze: разложи загрузки",
+    "type": "simulation",
+    "description": "Не менее четырёх типов файлов разложены по нужным папкам. Ученик объясняет, чем расширение помогает при сортировке.",
+    "expectedResult": "Не менее четырёх типов файлов разложены по нужным папкам. Ученик объясняет, чем расширение помогает при сортировке.",
+    "lessonIds": [
+      "pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt",
+      "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1"
+    ],
+    "earliestLessonId": "pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 12,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Не менее четырёх типов файлов разложены по нужным папкам. Ученик объясняет, чем расширение помогает при сортировке."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://whitefortress.in/it-skills-arcade/games/file-maze",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "White Fortress Academy. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://whitefortress.in/it-skills-arcade/games/file-maze"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверено действие. На первом задании четыре учебных файла исчезли из виртуальных «Загрузок» после переноса; все шесть миссий не проверялись.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Нажми Start game → Skip tutorial. В первой миссии разложи изображения, текстовые документы, аудио и веб-файлы по папкам виртуального Проводника. PDFs и временные файлы оставь на потом. Если миссия требует переместить макет установщика, только перетащи его внутри игры, ничего не открывай.",
+      "result": "Не менее четырёх типов файлов разложены по нужным папкам. Ученик объясняет, чем расширение помогает при сортировке.",
+      "hint": "Сравнивай окончание имени с типом. Можно использовать перетаскивание или Cut → нужная папка → Paste. Не запускай и не скачивай реальные установщики."
+    }
+  },
+  {
+    "id": "pc-user-0105",
+    "courseId": "pc-user",
+    "slug": "willow-file-type-purpose",
+    "title": "File Types: выбери файл для задачи",
+    "type": "interactive",
+    "description": "Ученик правильно узнаёт тип фотографии и называет, как расширение помогает выбрать программу, но не гарантирует безопасность.",
+    "expectedResult": "Ученик правильно узнаёт тип фотографии и называет, как расширение помогает выбрать программу, но не гарантирует безопасность.",
+    "lessonIds": [
+      "pc-user-drive-15UkQrLQ0CEbuV0ZsvVwYx3h6NHDCOJC5",
+      "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1"
+    ],
+    "earliestLessonId": "pc-user-drive-15UkQrLQ0CEbuV0ZsvVwYx3h6NHDCOJC5",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 8,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Ученик правильно узнаёт тип фотографии и называет, как расширение помогает выбрать программу, но не гарантирует безопасность."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://willowbrain.com/digital-life/files-folders/file-types",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Willow Brain. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://willowbrain.com/digital-life/files-folders/file-types"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверено действие. В гостевом режиме выбран Photo для .jpg; показалось объяснение и кнопка Next file.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Нажми Explore without a profile. Найди расширение в первом имени файла и выбери тип содержимого. По завершении объясни, почему .jpg в имени не доказывает, что скачивание безопасно.",
+      "result": "Ученик правильно узнаёт тип фотографии и называет, как расширение помогает выбрать программу, но не гарантирует безопасность.",
+      "hint": "Это виртуальные файлы. Ничего не скачивай и не открывай на компьютере."
+    }
+  },
+  {
+    "id": "pc-user-0106",
+    "courseId": "pc-user",
+    "slug": "wifi-not-the-internet",
+    "title": "Wi-Fi Is Not the Internet: проверь, где оборвалась связь",
+    "type": "interactive",
+    "description": "Ученик объясняет, почему значок Wi‑Fi сам по себе не означает доступ в Интернет.",
+    "expectedResult": "Ученик объясняет, почему значок Wi‑Fi сам по себе не означает доступ в Интернет.",
+    "lessonIds": [
+      "pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt",
+      "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-"
+    ],
+    "earliestLessonId": "pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 8,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Ученик объясняет, почему значок Wi‑Fi сам по себе не означает доступ в Интернет."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://willowbrain.com/digital-life/internet-networks/wifi-internet",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Willow Brain. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://willowbrain.com/digital-life/internet-networks/wifi-internet"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверено действие. В гостевом режиме выбран верный ответ: связь ноутбука с роутером есть, связи роутера с провайдером нет; сайт подтвердил.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Нажми Explore without a profile. Сравни игровые состояния подключения к Wi‑Fi и доступности Интернета. Для случая, когда Wi‑Fi включён, а сеть недоступна, назови границу, на которой связь прервалась.",
+      "result": "Ученик объясняет, почему значок Wi‑Fi сам по себе не означает доступ в Интернет.",
+      "hint": "Это схема внутри сайта: не меняй настройки реального роутера и не открывай админ-панель."
+    }
+  },
+  {
+    "id": "pc-user-0107",
+    "courseId": "pc-user",
+    "slug": "monitorchiki-safe-choices",
+    "title": "Мониторчики: безопасные решения в сети",
+    "type": "educational-game",
+    "description": "Ученик называет два примера личных данных и один способ получить помощь.",
+    "expectedResult": "Ученик называет два примера личных данных и один способ получить помощь.",
     "lessonIds": [
       "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
       "pc-user-drive-1qAg4faFQOtYUE3E9ZSnoP43CFWS6s7Lv"
@@ -8836,7 +9202,7 @@
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Названы минимум два вида данных, которые не следует публиковать, и один безопасный следующий шаг. Баллы отдельно от объяснений."
+      "text": "Ученик называет два примера личных данных и один способ получить помощь."
     },
     "demo": {
       "type": "external",
@@ -8846,340 +9212,34 @@
     },
     "license": {
       "mode": "link-only",
-      "attribution": "Мониторчики · викторина по цифровой безопасности. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+      "attribution": "Мониторчики. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
     },
     "source": {
       "url": "https://www.monitorchiki.ru/entertainment.html"
     },
     "restrictions": [
-      "На русском. Открыта без регистрации и установки; ответы на готовые вопросы не требуют ввода личных данных.",
-      "В Chromium выбран тестовый ответ на первый вопрос и подтверждён переход к следующему. Не вводились пароль или сведения об ученике.",
+      "Русский. Гостевая викторина в браузере. Соседние формы не нужны.",
+      "18.12.2026, проверено действие. Открывалась викторина из 10 вопросов; тестовый выбор в этой викторине проверен, формой пароля не пользовались.",
       "Из школьной сети не проверено."
     ],
     "guide": {
-      "task": "Открой только «Викторину по цифровой безопасности». Ответь на пять вопросов, а после двух вопросов с объяснениями запиши: какие данные я не передаю незнакомому сайту и к кому обращусь, если сомневаюсь.",
-      "result": "Названы минимум два вида данных, которые не следует публиковать, и один безопасный следующий шаг. Баллы отдельно от объяснений.",
-      "hint": "Не используй соседнюю форму проверки пароля и не вводи никакие свои данные. Даже никнейм не отменяет возрастные правила сайта и договорённость с родителями."
+      "task": "Открой только викторину по цифровой безопасности. После нескольких ответов выпиши два примера сведений, которые не стоит выкладывать, и кому сообщишь при сомнении.",
+      "result": "Ученик называет два примера личных данных и один способ получить помощь.",
+      "hint": "Не открывай соседнюю проверку пароля и не вводи свои данные."
     }
   },
   {
-    "id": "pc-user-0102",
+    "id": "pc-user-0108",
     "courseId": "pc-user",
     "slug": "reality-check-clues",
-    "title": "Reality Check: собери улики, прежде чем верить посту",
+    "title": "Reality Check: проверь пост, прежде чем переслать",
     "type": "educational-game",
-    "description": "Ученик показывает две разные подсказки, например о первоисточнике и независимом подтверждении, и связывает их с решением. Реальные соцсети не используются.",
-    "expectedResult": "Ученик показывает две разные подсказки, например о первоисточнике и независимом подтверждении, и связывает их с решением. Реальные соцсети не используются.",
+    "description": "Ученик приводит две разные улики и объясняет, почему они изменили его решение.",
+    "expectedResult": "Ученик приводит две разные улики и объясняет, почему они изменили его решение.",
     "lessonIds": [
       "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-"
     ],
     "earliestLessonId": "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
-    "categoryIds": [
-      "pc-r01"
-    ],
-    "duration": {
-      "bucket": "5-15",
-      "minutes": 15,
-      "estimated": true
-    },
-    "difficulty": 3,
-    "audience": [
-      "strong"
-    ],
-    "tags": [
-      "Доп. материалы",
-      "Игры и интерактивы"
-    ],
-    "prerequisites": [
-      "Базовые навыки по теме урока"
-    ],
-    "installRequired": false,
-    "preview": {
-      "type": "text",
-      "text": "Ученик показывает две разные подсказки, например о первоисточнике и независимом подтверждении, и связывает их с решением. Реальные соцсети не используются."
-    },
-    "demo": {
-      "type": "external",
-      "url": "https://mediasmarts.ca/sites/mediasmarts/files/games/reality-check/",
-      "status": "source-reviewed",
-      "launchMode": "exercise"
-    },
-    "license": {
-      "mode": "link-only",
-      "attribution": "MediaSmarts · Reality Check. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
-    },
-    "source": {
-      "url": "https://mediasmarts.ca/sites/mediasmarts/files/games/reality-check/"
-    },
-    "restrictions": [
-      "Английский или французский. Гостевой старт проверен; ни учётная запись, ни реальные социальные сети для миссии не нужны.",
-      "В Chromium выбраны English и Authentication 101; открылся первый вымышленный пост. Финал миссии и все подсказки не проходили.",
-      "Из школьной сети не проверено."
-    ],
-    "guide": {
-      "task": "Выбери English, затем Authentication 101. Внутри вымышленной ленты открывай только игровые подсказки с лупой. Выпиши две разные улики и реши: публикации можно доверять, её пока рано пересылать или она вводит в заблуждение.",
-      "result": "Ученик показывает две разные подсказки, например о первоисточнике и независимом подтверждении, и связывает их с решением. Реальные соцсети не используются.",
-      "hint": "Число лайков или комментариев ничего не подтверждает. Проверяй, что источник на самом деле опубликовал и совпадает ли это с заголовком."
-    }
-  },
-  {
-    "id": "pc-user-0103",
-    "courseId": "pc-user",
-    "slug": "color-wheel-hue-saturation",
-    "title": "Color: поймай оттенок и насыщенность",
-    "type": "educational-game",
-    "description": "Две игровые механики не перепутаны; у трёх образцов меняется насыщенность, а не заданный оттенок. Скорость и итоговые баллы не входят в оценку.",
-    "expectedResult": "Две игровые механики не перепутаны; у трёх образцов меняется насыщенность, а не заданный оттенок. Скорость и итоговые баллы не входят в оценку.",
-    "lessonIds": [
-      "pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD",
-      "pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf",
-      "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1"
-    ],
-    "earliestLessonId": "pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD",
-    "categoryIds": [
-      "pc-r01"
-    ],
-    "duration": {
-      "bucket": "5-15",
-      "minutes": 10,
-      "estimated": true
-    },
-    "difficulty": 2,
-    "audience": [
-      "standard"
-    ],
-    "tags": [
-      "Доп. материалы",
-      "Игры и интерактивы"
-    ],
-    "prerequisites": [
-      "Базовые навыки по теме урока"
-    ],
-    "installRequired": false,
-    "preview": {
-      "type": "text",
-      "text": "Две игровые механики не перепутаны; у трёх образцов меняется насыщенность, а не заданный оттенок. Скорость и итоговые баллы не входят в оценку."
-    },
-    "demo": {
-      "type": "external",
-      "url": "https://color.method.ac/",
-      "status": "source-reviewed",
-      "launchMode": "exercise"
-    },
-    "license": {
-      "mode": "link-only",
-      "attribution": "Method of Action · Color, María Munuera и Mark MacKay. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
-    },
-    "source": {
-      "url": "https://color.method.ac/"
-    },
-    "restrictions": [
-      "Английский или испанский. Старт в браузере открыт без входа; ничего публиковать или отправлять не нужно.",
-      "В Chromium запущен экран Hue с обратным отсчётом. Точность округов и экспериментальный режим не проверяли.",
-      "Из школьной сети не проверено."
-    ],
-    "guide": {
-      "task": "Запусти Color. Играй до этапов Hue и Saturation, записывая, какой параметр подбираешь. После игры в редакторе урока сделай три образца одного оттенка с разной насыщенностью.",
-      "result": "Две игровые механики не перепутаны; у трёх образцов меняется насыщенность, а не заданный оттенок. Скорость и итоговые баллы не входят в оценку.",
-      "hint": "Hue — это оттенок. Saturation — насколько он насыщенный. Тест зависит от экрана; если цвета трудно различать, попробуй экспериментальный режим или работу без таймера в редакторе."
-    }
-  },
-  {
-    "id": "pc-user-0104",
-    "courseId": "pc-user",
-    "slug": "paint-recipe-classic",
-    "title": "Colormatching: придумай рецепт цвета",
-    "type": "educational-game",
-    "description": "Записаны две смеси, которые отличаются одной порцией, и объяснено, что изменилось. Нужен вывод, а не высокий балл.",
-    "expectedResult": "Записаны две смеси, которые отличаются одной порцией, и объяснено, что изменилось. Нужен вывод, а не высокий балл.",
-    "lessonIds": [
-      "pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD",
-      "pc-user-drive-1NTC_6aVSRfcLFgvC1s8NvX2PKbZiBmFE",
-      "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1"
-    ],
-    "earliestLessonId": "pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD",
-    "categoryIds": [
-      "pc-r01"
-    ],
-    "duration": {
-      "bucket": "5-15",
-      "minutes": 10,
-      "estimated": true
-    },
-    "difficulty": 2,
-    "audience": [
-      "standard"
-    ],
-    "tags": [
-      "Доп. материалы",
-      "Игры и интерактивы"
-    ],
-    "prerequisites": [
-      "Базовые навыки по теме урока"
-    ],
-    "installRequired": false,
-    "preview": {
-      "type": "text",
-      "text": "Записаны две смеси, которые отличаются одной порцией, и объяснено, что изменилось. Нужен вывод, а не высокий балл."
-    },
-    "demo": {
-      "type": "external",
-      "url": "https://colormatching.app/classic/",
-      "status": "source-reviewed",
-      "launchMode": "exercise"
-    },
-    "license": {
-      "mode": "link-only",
-      "attribution": "Colormatching · Classic. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
-    },
-    "source": {
-      "url": "https://colormatching.app/classic/"
-    },
-    "restrictions": [
-      "Английский. По сведениям автора, Classic бесплатен и работает без входа; альбом сохраняется в текущем браузере.",
-      "В браузере открыт Classic, при нажатии на Violet счётчик порций изменился с ×0 на ×1. Полную проверку смеси не проходили.",
-      "Из школьной сети не проверено."
-    ],
-    "guide": {
-      "task": "В режиме Classic смотри на цвет-цель и выбери 2–3 краски. Смешай их, посмотри сравнение, затем через Adjust поменяй только одну порцию. Сравни два рецепта и выбери тот, что ближе.",
-      "result": "Записаны две смеси, которые отличаются одной порцией, и объяснено, что изменилось. Нужен вывод, а не высокий балл.",
-      "hint": "Это игровая модель смешивания красок, а не правило сложения RGB. Не переходи в Party или таблицу лидеров."
-    }
-  },
-  {
-    "id": "pc-user-0105",
-    "courseId": "pc-user",
-    "slug": "binary-target-game",
-    "title": "Binary Game: собери число из четырёх битов",
-    "type": "educational-game",
-    "description": "Алгоритм подсчёта можно восстановить по записи: например, 1010 = 8 + 2 = 10. Ученик не переставляет разряды местами.",
-    "expectedResult": "Алгоритм подсчёта можно восстановить по записи: например, 1010 = 8 + 2 = 10. Ученик не переставляет разряды местами.",
-    "lessonIds": [
-      "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK"
-    ],
-    "earliestLessonId": "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK",
-    "categoryIds": [
-      "pc-r01"
-    ],
-    "duration": {
-      "bucket": "5-15",
-      "minutes": 8,
-      "estimated": true
-    },
-    "difficulty": 1,
-    "audience": [
-      "beginner"
-    ],
-    "tags": [
-      "Доп. материалы",
-      "Игры и интерактивы"
-    ],
-    "prerequisites": [
-      "Навык предыдущего занятия не требуется"
-    ],
-    "installRequired": false,
-    "preview": {
-      "type": "text",
-      "text": "Алгоритм подсчёта можно восстановить по записи: например, 1010 = 8 + 2 = 10. Ученик не переставляет разряды местами."
-    },
-    "demo": {
-      "type": "external",
-      "url": "https://linguaholic.com/games/binary-game/",
-      "status": "source-reviewed",
-      "launchMode": "exercise"
-    },
-    "license": {
-      "mode": "link-only",
-      "attribution": "Linguaholic · Binary Game. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
-    },
-    "source": {
-      "url": "https://linguaholic.com/games/binary-game/"
-    },
-    "restrictions": [
-      "Английский. Страница издателя открывается без входа и установки; звук необязателен. Упражнение не требует заполнять формы подписки.",
-      "В Chromium открыт режим Flip the bits с активными четырьмя карточками и счётом.",
-      "Из школьной сети не проверено."
-    ],
-    "guide": {
-      "task": "Оставь 4-bit и Flip the bits. Собери три предложенных числа карточками 8, 4, 2, 1. Для одного результата запиши двоичный код и сумму включённых карточек.",
-      "result": "Алгоритм подсчёта можно восстановить по записи: например, 1010 = 8 + 2 = 10. Ученик не переставляет разряды местами.",
-      "hint": "Оставь 60-second challenge выключенным. Сначала пробуй решить, только затем смотри подсказку."
-    }
-  },
-  {
-    "id": "pc-user-0106",
-    "courseId": "pc-user",
-    "slug": "data-detective-read-the-table",
-    "title": "Data Detective: таблица выдаёт улику",
-    "type": "educational-game",
-    "description": "Для двух ответов записаны название столбца и значение из таблицы. Ученик не путает число прочитанных книг и число страниц.",
-    "expectedResult": "Для двух ответов записаны название столбца и значение из таблицы. Ученик не путает число прочитанных книг и число страниц.",
-    "lessonIds": [
-      "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
-      "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1"
-    ],
-    "earliestLessonId": "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
-    "categoryIds": [
-      "pc-r01"
-    ],
-    "duration": {
-      "bucket": "5-15",
-      "minutes": 15,
-      "estimated": true
-    },
-    "difficulty": 2,
-    "audience": [
-      "standard"
-    ],
-    "tags": [
-      "Доп. материалы",
-      "Игры и интерактивы"
-    ],
-    "prerequisites": [
-      "Базовые навыки по теме урока"
-    ],
-    "installRequired": false,
-    "preview": {
-      "type": "text",
-      "text": "Для двух ответов записаны название столбца и значение из таблицы. Ученик не путает число прочитанных книг и число страниц."
-    },
-    "demo": {
-      "type": "external",
-      "url": "https://mentoraforge.com/free-resources/kids-academy/games/data-detective/index.html",
-      "status": "source-reviewed",
-      "launchMode": "exercise"
-    },
-    "license": {
-      "mode": "link-only",
-      "attribution": "Mentora Forge Kids Academy · Data Detective. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
-    },
-    "source": {
-      "url": "https://mentoraforge.com/free-resources/kids-academy/games/data-detective/index.html"
-    },
-    "restrictions": [
-      "Английский. Авторы указывают бесплатный вход без регистрации, чата и рекламы. Звук можно выключить.",
-      "В Chromium пройден первый вопрос в Easy: выбрано максимальное значение в таблице, получены Score 1 и подтверждение ответа.",
-      "Из школьной сети не проверено."
-    ],
-    "guide": {
-      "task": "Открой Start Game → Easy. В первом вопросе найди столбец, без которого невозможно ответить, затем сравни значения. Во втором вопросе снова сначала укажи нужный столбец и только потом ответь. На более позднем раунде можно сравнить сортировку, фильтр и чтение диаграммы.",
-      "result": "Для двух ответов записаны название столбца и значение из таблицы. Ученик не путает число прочитанных книг и число страниц.",
-      "hint": "В учебной таблице ниже по курсу повтори стратегию на вымышленных данных. Не вводи свои контакты и не копируй ничего из школьной системы."
-    }
-  },
-  {
-    "id": "pc-user-0107",
-    "courseId": "pc-user",
-    "slug": "repair-a-misleading-chart",
-    "title": "Axis of Evil: почини график, который преувеличивает",
-    "type": "educational-game",
-    "description": "Ученик показывает исходный и исправленный графики и объясняет, насколько изменилось визуальное впечатление без изменения данных.",
-    "expectedResult": "Ученик показывает исходный и исправленный графики и объясняет, насколько изменилось визуальное впечатление без изменения данных.",
-    "lessonIds": [
-      "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
-      "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1"
-    ],
-    "earliestLessonId": "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
     "categoryIds": [
       "pc-r01"
     ],
@@ -9202,7 +9262,374 @@
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Ученик показывает исходный и исправленный графики и объясняет, насколько изменилось визуальное впечатление без изменения данных."
+      "text": "Ученик приводит две разные улики и объясняет, почему они изменили его решение."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://mediasmarts.ca/sites/mediasmarts/files/games/reality-check/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "MediaSmarts. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://mediasmarts.ca/sites/mediasmarts/files/games/reality-check/"
+    },
+    "restrictions": [
+      "Английский и французский. Гостевой режим, без настоящих соцсетей.",
+      "18.12.2026, проверен старт. English → Authentication 101: открылась учебная лента с уликами. Финал модуля не проверялся.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Выбери English → Authentication 101. В вымышленном посте нажми на лупы и по игровым уликам реши, достаточно ли оснований доверять записи.",
+      "result": "Ученик приводит две разные улики и объясняет, почему они изменили его решение.",
+      "hint": "Число лайков ничего не доказывает. Ищи первоисточник и независимое подтверждение."
+    }
+  },
+  {
+    "id": "pc-user-0109",
+    "courseId": "pc-user",
+    "slug": "office-speed-word-powerpoint",
+    "title": "MS Office Speed Challenge: оформи отчёт",
+    "type": "educational-game",
+    "description": "У названия и подзаголовка разные стили; ученик объясняет, почему жирный шрифт сам по себе не делает абзац заголовком.",
+    "expectedResult": "У названия и подзаголовка разные стили; ученик объясняет, почему жирный шрифт сам по себе не делает абзац заголовком.",
+    "lessonIds": [
+      "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+      "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+      "pc-user-drive-1VLSXM-cy0hyY8Bb6UicXLeSKU87gdkkN"
+    ],
+    "earliestLessonId": "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 8,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "У названия и подзаголовка разные стили; ученик объясняет, почему жирный шрифт сам по себе не делает абзац заголовком."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://whitefortress.in/it-skills-arcade/games/office-speed",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "White Fortress Academy. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://whitefortress.in/it-skills-arcade/games/office-speed"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверено действие. В гостевом Word-раунде выделен абзац, доступна и нажата виртуальная команда выравнивания. Полный раунд не засчитан.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Открой Start game → Skip tutorial. В первом раунде Word выдели название отчёта, задай стиль Title и выравнивание по центру. Затем сделай подзаголовок Highlights стилем Heading 1.",
+      "result": "У названия и подзаголовка разные стили; ученик объясняет, почему жирный шрифт сам по себе не делает абзац заголовком.",
+      "hint": "Сначала щёлкни по абзацу, затем пользуйся учебной лентой. Это не задание на скорость печати."
+    }
+  },
+  {
+    "id": "pc-user-0110",
+    "courseId": "pc-user",
+    "slug": "data-detective-read-table",
+    "title": "Data Detective: найди ответ в таблице",
+    "type": "educational-game",
+    "description": "Названы верное имя, показатель и его значение; количество книг не спутано со страницами.",
+    "expectedResult": "Названы верное имя, показатель и его значение; количество книг не спутано со страницами.",
+    "lessonIds": [
+      "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+      "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1"
+    ],
+    "earliestLessonId": "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 10,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Названы верное имя, показатель и его значение; количество книг не спутано со страницами."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://mentoraforge.com/free-resources/kids-academy/games/data-detective/index.html",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Mentora Forge Kids Academy. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://mentoraforge.com/free-resources/kids-academy/games/data-detective/index.html"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверено действие. Start Game → Easy: ответ по учебной таблице принят; счёт стал 1, открылась вторая задача.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Открой Start Game → Easy. Ответь по учебной таблице «кто прочитал больше книг?», затем покажи строку и столбец, которые обосновывают ответ.",
+      "result": "Названы верное имя, показатель и его значение; количество книг не спутано со страницами.",
+      "hint": "Перед сравнением скрой лишнее: прочти вопрос и работай только с нужным столбцом."
+    }
+  },
+  {
+    "id": "pc-user-0111",
+    "courseId": "pc-user",
+    "slug": "data-detective-combine-evidence",
+    "title": "Data Detective: расследование с неполными данными",
+    "type": "educational-game",
+    "description": "Ученик отличает вывод по одной таблице от гипотезы и называет недостающий столбец или источник.",
+    "expectedResult": "Ученик отличает вывод по одной таблице от гипотезы и называет недостающий столбец или источник.",
+    "lessonIds": [
+      "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+      "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1"
+    ],
+    "earliestLessonId": "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 13,
+      "estimated": true
+    },
+    "difficulty": 3,
+    "audience": [
+      "strong"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Ученик отличает вывод по одной таблице от гипотезы и называет недостающий столбец или источник."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://datadetective.sphsu.gla.ac.uk/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "University of Glasgow · MRC/CSO SPHSU. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://datadetective.sphsu.gla.ac.uk/"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверен старт. Play Now → Join your team → Get your data открыли учебную таблицу с контролем ответа. Полный сюжет не проходили.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Открой Play Now → Join your team → Get your data. Сравни две строки учебной таблицы и объясни, какого второго набора данных не хватает для обоснованной гипотезы.",
+      "result": "Ученик отличает вывод по одной таблице от гипотезы и называет недостающий столбец или источник.",
+      "hint": "В сюжете эпидемии используются учебные данные. Не собирай и не загружай сведения о реальных учениках."
+    }
+  },
+  {
+    "id": "pc-user-0112",
+    "courseId": "pc-user",
+    "slug": "excel-formula-quest-brew",
+    "title": "Excel Formula Quest: посчитай продажи кафе",
+    "type": "educational-game",
+    "description": "Игра показывает итог для выбранного диапазона. Ученик объясняет, почему не суммирует соседний столбец и не включает заголовок.",
+    "expectedResult": "Игра показывает итог для выбранного диапазона. Ученик объясняет, почему не суммирует соседний столбец и не включает заголовок.",
+    "lessonIds": [
+      "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+      "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1"
+    ],
+    "earliestLessonId": "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 10,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Игра показывает итог для выбранного диапазона. Ученик объясняет, почему не суммирует соседний столбец и не включает заголовок."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://whitefortress.in/it-skills-arcade/games/excel-quest",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "White Fortress Academy. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://whitefortress.in/it-skills-arcade/games/excel-quest"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверено действие. Гостевой раунд принял английскую формулу суммы: появилось численное значение и задание Total cost. В таблице только игровые данные.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Открой Start game → Skip tutorial. Прочти запрос владельца. Для количества продаж сложи Qty sold, для стоимости запасов сложи Cost. Введи формулу в адрес, указанный в текущем задании.",
+      "result": "Игра показывает итог для выбранного диапазона. Ученик объясняет, почему не суммирует соседний столбец и не включает заголовок.",
+      "hint": "Игра использует английское SUM. В русской версии Excel соответствующее имя функции СУММ."
+    }
+  },
+  {
+    "id": "pc-user-0113",
+    "courseId": "pc-user",
+    "slug": "formula-lab-change-one-condition",
+    "title": "Formula Lab: измени один критерий",
+    "type": "interactive",
+    "description": "Объяснено, что фильтр по региону меняет набор строк, а сумма и условное среднее отвечают на разные вопросы.",
+    "expectedResult": "Объяснено, что фильтр по региону меняет набор строк, а сумма и условное среднее отвечают на разные вопросы.",
+    "lessonIds": [
+      "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+      "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1"
+    ],
+    "earliestLessonId": "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 9,
+      "estimated": true
+    },
+    "difficulty": 3,
+    "audience": [
+      "strong"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Объяснено, что фильтр по региону меняет набор строк, а сумма и условное среднее отвечают на разные вопросы."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://spreadsheetpractice.com/lab",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Spreadsheet Practice. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://spreadsheetpractice.com/lab"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверено действие. В гостевом Formula Lab вызваны шаблоны SUM и AVERAGEIFS; в демосетке появился результат суммы 19 624.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "На демонстрационном наборе выбери пример AVERAGEIFS. Сравни результат с суммой всех продаж. Затем поменяй критерий East на West и объясни, какие строки должны измениться в отборе.",
+      "result": "Объяснено, что фильтр по региону меняет набор строк, а сумма и условное среднее отвечают на разные вопросы.",
+      "hint": "Не загружай свой файл. Для меняющихся результатов используй только данные, которые уже открыты в демо."
+    }
+  },
+  {
+    "id": "pc-user-0114",
+    "courseId": "pc-user",
+    "slug": "axis-of-evil-chart-reading",
+    "title": "Axis of Evil: как ось меняет впечатление",
+    "type": "educational-game",
+    "description": "Ученик получает объяснение после Submit honest chart и называет, какое изменение меняет впечатление от диаграммы.",
+    "expectedResult": "Ученик получает объяснение после Submit honest chart и называет, какое изменение меняет впечатление от диаграммы.",
+    "lessonIds": [
+      "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+      "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1"
+    ],
+    "earliestLessonId": "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 9,
+      "estimated": true
+    },
+    "difficulty": 3,
+    "audience": [
+      "strong"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Ученик получает объяснение после Submit honest chart и называет, какое изменение меняет впечатление от диаграммы."
     },
     "demo": {
       "type": "external",
@@ -9212,20 +9639,695 @@
     },
     "license": {
       "mode": "link-only",
-      "attribution": "PlayPendium · Axis of Evil. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+      "attribution": "PlayPendium. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
     },
     "source": {
       "url": "https://playpendium.com/axis-of-evil/"
     },
     "restrictions": [
-      "В проверочном браузере интерфейс английский; меню сайта предлагает русский. Начальный игровой экран открыт без входа; не пользоваться таблицей лидеров и не заводить аккаунт.",
-      "В браузере подтверждён экран первого раунда, заголовок диаграммы и четыре варианта искажения. Полный цикл правки не проверен.",
+      "Браузер; гостевые задачи без таблицы лидеров. Интерфейс имеет выбор языка; для инструкции достаточно английского.",
+      "18.12.2026, проверено действие. Выбран вариант причины и отправлен исправленный график. Игра показала верную причину и Next chart; проверка включала пробный промах, а не победу.",
       "Из школьной сети не проверено."
     ],
     "guide": {
-      "task": "Выбери Practice и открой один раунд. Сначала определи, чем график искажает впечатление: обрезанная шкала, выбранный отрезок, площадь или перевёрнутая ось. Затем применяй только исправления, нужные конкретному графику, и перечитай исходный заголовок.",
-      "result": "Ученик показывает исходный и исправленный графики и объясняет, насколько изменилось визуальное впечатление без изменения данных.",
-      "hint": "Ось не обязательно всегда начинается с нуля: для столбцов ноль обычно нужен, а для некоторых линейных графиков важнее явно обозначить диапазон и не преувеличивать вывод."
+      "task": "Прочти обещание над диаграммой, затем выбери, что скрыто: обрезана ось, выбрана удобная часть периода, искажены площади или перевёрнута ось. Во втором шаге исправь диаграмму и посмотри, изменился ли вывод.",
+      "result": "Ученик получает объяснение после Submit honest chart и называет, какое изменение меняет впечатление от диаграммы.",
+      "hint": "Ось не всегда обязана начинаться с нуля, но для сравнения высот столбцов обрезка может искажать впечатление."
+    }
+  },
+  {
+    "id": "pc-user-0115",
+    "courseId": "pc-user",
+    "slug": "color-wheel-hue-saturation",
+    "title": "Color: поймай оттенок",
+    "type": "educational-game",
+    "description": "Ученик различает соседние оттенки и называет направление исправления; для проверки использует оценку игры и визуальное сравнение.",
+    "expectedResult": "Ученик различает соседние оттенки и называет направление исправления; для проверки использует оценку игры и визуальное сравнение.",
+    "lessonIds": [
+      "pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD",
+      "pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf",
+      "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1"
+    ],
+    "earliestLessonId": "pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 6,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Ученик различает соседние оттенки и называет направление исправления; для проверки использует оценку игры и визуальное сравнение."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://color.method.ac/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Method of Action. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://color.method.ac/"
+    },
+    "restrictions": [
+      "Английский. Бесплатный браузерный режим без входа. Соревнование на время можно заменить сравнением без оценок.",
+      "18.12.2026, проверено действие. В Chromium запущен первый этап Hue, курсор смещён по кругу, зарегистрирован выбор. Полный результат этапа не засчитан.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Поставь указатель на цвет, наиболее похожий на образец. Заверши первый этап Hue и объясни, в какую сторону по кругу нужно было сдвинуть мышь после промаха.",
+      "result": "Ученик различает соседние оттенки и называет направление исправления; для проверки использует оценку игры и визуальное сравнение.",
+      "hint": "Таймер не обязателен для оценки ученика: если трудно различать цвета, попроси описать пары по координатам на круге."
+    }
+  },
+  {
+    "id": "pc-user-0116",
+    "courseId": "pc-user",
+    "slug": "bezier-game-pen",
+    "title": "The Bézier Game: проведи контур пером",
+    "type": "educational-game",
+    "description": "Ученик строит ломаную по опорам и различает опорную точку и ручку кривой.",
+    "expectedResult": "Ученик строит ломаную по опорам и различает опорную точку и ручку кривой.",
+    "lessonIds": [
+      "pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf",
+      "pc-user-drive-1hzIMI3-rvoPZSwQuCY_Amq0Z7m8foSzG"
+    ],
+    "earliestLessonId": "pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 10,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Ученик строит ломаную по опорам и различает опорную точку и ручку кривой."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://bezier.method.ac/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Method of Action. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://bezier.method.ac/"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверено действие. Открыт учебный контур, нажаты три точки, Next Stage перевела к следующему упражнению.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Пройди вводные упражнения по «Перу». Сначала проведи ломаную по показанным узлам, затем попробуй провести один плавный участок с управляющими ручками.",
+      "result": "Ученик строит ломаную по опорам и различает опорную точку и ручку кривой.",
+      "hint": "Не добавляй точки на каждом участке кривой: на плавном изгибе сначала меняй направление ручки."
+    }
+  },
+  {
+    "id": "pc-user-0117",
+    "courseId": "pc-user",
+    "slug": "kerntype-title-spacing",
+    "title": "KernType: расставь буквы заголовка",
+    "type": "educational-game",
+    "description": "Ученик называет проблемную пару букв и объясняет, почему одинаковые пиксельные интервалы не всегда выглядят равными.",
+    "expectedResult": "Ученик называет проблемную пару букв и объясняет, почему одинаковые пиксельные интервалы не всегда выглядят равными.",
+    "lessonIds": [
+      "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+      "pc-user-drive-1gPkSt7GsDpKm9NX2AZ9kFjU7l8lBs3IA"
+    ],
+    "earliestLessonId": "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 8,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Ученик называет проблемную пару букв и объясняет, почему одинаковые пиксельные интервалы не всегда выглядят равными."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://type.method.ac/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Method of Action. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://type.method.ac/"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверено действие. Сдвинута буква первого слова, нажата Done: появился режим сравнения, затем новое слово.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Подвинь буквы в первом слове, оставляя края на месте. Сравни свой вариант с эталоном и найди промежуток, который визуально был слишком большим.",
+      "result": "Ученик называет проблемную пару букв и объясняет, почему одинаковые пиксельные интервалы не всегда выглядят равными.",
+      "hint": "Работай с одним словом, а затем проверь этот же принцип на своём заголовке. Не нужно включать соцсети."
+    }
+  },
+  {
+    "id": "pc-user-0118",
+    "courseId": "pc-user",
+    "slug": "shape-type-letter-contour",
+    "title": "Shape Type: подправь контур буквы",
+    "type": "educational-game",
+    "description": "Контур стал ближе к образцу; ученик отмечает хотя бы один новый плавный переход.",
+    "expectedResult": "Контур стал ближе к образцу; ученик отмечает хотя бы один новый плавный переход.",
+    "lessonIds": [
+      "pc-user-drive-1hzIMI3-rvoPZSwQuCY_Amq0Z7m8foSzG",
+      "pc-user-drive-1Wr_FTGh2M6jnoQSr9ZHd5UEfnHIW5Hy4"
+    ],
+    "earliestLessonId": "pc-user-drive-1hzIMI3-rvoPZSwQuCY_Amq0Z7m8foSzG",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 8,
+      "estimated": true
+    },
+    "difficulty": 3,
+    "audience": [
+      "strong"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Контур стал ближе к образцу; ученик отмечает хотя бы один новый плавный переход."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://shape.method.ac/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Method of Action. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://shape.method.ac/"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверено действие. Перетянута подсвеченная опорная точка буквы S; появилось состояние упражнения с оставшимися буквами.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Потяни один узел контура и используй быстрый предпросмотр. Сравни исходный вариант, свой и эталон. Объясни, какой узел изменил изгиб сильнее всего.",
+      "result": "Контур стал ближе к образцу; ученик отмечает хотя бы один новый плавный переход.",
+      "hint": "Это контуры букв, а не интервалы между ними: не путай с KernType."
+    }
+  },
+  {
+    "id": "pc-user-0119",
+    "courseId": "pc-user",
+    "slug": "camlab-camera-moves",
+    "title": "CamLab: выбери движение камеры",
+    "type": "interactive",
+    "description": "При Pan камера вращается вокруг своей позиции, а при Dolly In перемещается к объекту. Ученик объясняет это по двум видимым траекториям.",
+    "expectedResult": "При Pan камера вращается вокруг своей позиции, а при Dolly In перемещается к объекту. Ученик объясняет это по двум видимым траекториям.",
+    "lessonIds": [
+      "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+      "pc-user-drive-1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr",
+      "pc-user-drive-1HucLvHM4fAsty1VCUSKhSva1wNQT7efW"
+    ],
+    "earliestLessonId": "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 8,
+      "estimated": true
+    },
+    "difficulty": 3,
+    "audience": [
+      "strong"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "При Pan камера вращается вокруг своей позиции, а при Dolly In перемещается к объекту. Ученик объясняет это по двум видимым траекториям."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://camlab.evoa.one/en/movements/pan/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "CamLab · Evoa. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://camlab.evoa.one/en/movements/pan/"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверено действие. Открылись Pan и Dolly In; для движений видны схема и камера. В Dolly In меняли виртуальный регулятор. Не требуется реальная камера.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Начни с Pan и посмотри на положение синей камеры и её кадр. В разделе Movements открой Dolly In. Сравни след камеры на схеме сверху при одинаковой сцене.",
+      "result": "При Pan камера вращается вокруг своей позиции, а при Dolly In перемещается к объекту. Ученик объясняет это по двум видимым траекториям.",
+      "hint": "Не путай Dolly In с зумом. На баннере можно отказаться от необязательных cookies."
+    }
+  },
+  {
+    "id": "pc-user-0120",
+    "courseId": "pc-user",
+    "slug": "video-editing-understand-timeline",
+    "title": "Video Editing Basics: решения на монтажном столе",
+    "type": "educational-game",
+    "description": "Ученик связывает один ответ с действием на таймлайне: убрать лишний фрагмент, поменять порядок или поправить звук.",
+    "expectedResult": "Ученик связывает один ответ с действием на таймлайне: убрать лишний фрагмент, поменять порядок или поправить звук.",
+    "lessonIds": [
+      "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+      "pc-user-drive-1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr"
+    ],
+    "earliestLessonId": "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 8,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Ученик связывает один ответ с действием на таймлайне: убрать лишний фрагмент, поменять порядок или поправить звук."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://mentoraforge.com/free-resources/kids-academy/games/video-editing-basics/index.html",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Mentora Forge Kids Academy. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://mentoraforge.com/free-resources/kids-academy/games/video-editing-basics/index.html"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверен старт. В гостевом Easy открылась учебная шкала Video / Voice / Music и первое упражнение. Ответ и все уровни не засчитывались.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Выбери Easy и объясняй каждый ответ о монтаже до нажатия. После первого вопроса возьми школьный таймлайн и покажи, где ты бы применил это решение.",
+      "result": "Ученик связывает один ответ с действием на таймлайне: убрать лишний фрагмент, поменять порядок или поправить звук.",
+      "hint": "Это игра на понимание, не работа в CapCut. Для монтажа используй собственный учебный файл."
+    }
+  },
+  {
+    "id": "pc-user-0121",
+    "courseId": "pc-user",
+    "slug": "binary-flip-bits",
+    "title": "Binary Game: собери число из битов",
+    "type": "educational-game",
+    "description": "Игровой счёт подтверждает решения; записанный код переведён обратно в исходное число.",
+    "expectedResult": "Игровой счёт подтверждает решения; записанный код переведён обратно в исходное число.",
+    "lessonIds": [
+      "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK"
+    ],
+    "earliestLessonId": "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 8,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Игровой счёт подтверждает решения; записанный код переведён обратно в исходное число."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://linguaholic.com/games/binary-game/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Linguaholic. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://linguaholic.com/games/binary-game/"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверено действие. Переключили три учебные карточки для 14; игра показала 1110 = 8 + 4 + 2 = 14. Переход к следующему заданию не засчитан.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Выбери Flip the bits и 4-bit. Собери три числа из карточек 8, 4, 2, 1, затем запиши одно из них в виде четырёх битов.",
+      "result": "Игровой счёт подтверждает решения; записанный код переведён обратно в исходное число.",
+      "hint": "Начни со старшего веса и объясни, почему ведущий ноль не меняет сумму."
+    }
+  },
+  {
+    "id": "pc-user-0122",
+    "courseId": "pc-user",
+    "slug": "blockly-maze-short-route",
+    "title": "Blockly Games: найди короткий маршрут",
+    "type": "educational-game",
+    "description": "Персонаж достигает финиша. Ученик показывает, какие действия можно заменить повторением.",
+    "expectedResult": "Персонаж достигает финиша. Ученик показывает, какие действия можно заменить повторением.",
+    "lessonIds": [
+      "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+      "pc-user-drive-1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m",
+      "pc-user-drive-1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9"
+    ],
+    "earliestLessonId": "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 12,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Персонаж достигает финиша. Ученик показывает, какие действия можно заменить повторением."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://blockly.games/maze?lang=ru",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Blockly Games. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://blockly.games/maze?lang=ru"
+    },
+    "restrictions": [
+      "Русский интерфейс по прямой ссылке; гостевой режим, без установки.",
+      "18.12.2026, проверено действие. В русской версии уровень 1 пройден двумя блоками «шагнуть вперёд»; игра предложила уровень 2.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Открой «Лабиринт». Собери программу из блоков, проверь маршрут на первом уровне, а на уровне с повторяющимися шагами сравни два способа описать один путь.",
+      "result": "Персонаж достигает финиша. Ученик показывает, какие действия можно заменить повторением.",
+      "hint": "Сначала предскажи маршрут карандашом или пальцем на экране; затем нажми запуск."
+    }
+  },
+  {
+    "id": "pc-user-0123",
+    "courseId": "pc-user",
+    "slug": "compute-it-predict-steps",
+    "title": "Compute It: сыграй роль исполнителя",
+    "type": "educational-game",
+    "description": "Ученик показывает правильную позицию после цепочки команд и называет первый шаг, где ошибся при неверной попытке.",
+    "expectedResult": "Ученик показывает правильную позицию после цепочки команд и называет первый шаг, где ошибся при неверной попытке.",
+    "lessonIds": [
+      "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+      "pc-user-drive-1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m",
+      "pc-user-drive-1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9"
+    ],
+    "earliestLessonId": "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 8,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Ученик показывает правильную позицию после цепочки команд и называет первый шаг, где ошибся при неверной попытке."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://compute-it.toxicode.fr/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Toxicode. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://compute-it.toxicode.fr/"
+    },
+    "restrictions": [
+      "Бесплатно в браузере, регистрация не понадобилась. Начальные команды простые: right() и другие указания направления.",
+      "18.12.2026, проверено действие. В Chromium нажата экранная кнопка запуска, показался первый уровень и выполнено движение стрелкой; поздние уровни не проверяли.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Сначала прочитай инструкцию уровня, затем сам исполни её стрелками. На знакомом участке остановись и предскажи следующую позицию до нажатия.",
+      "result": "Ученик показывает правильную позицию после цепочки команд и называет первый шаг, где ошибся при неверной попытке.",
+      "hint": "Задача не написать код, а выполнить его точно по порядку."
+    }
+  },
+  {
+    "id": "pc-user-0124",
+    "courseId": "pc-user",
+    "slug": "net-connect-grid",
+    "title": "Net: собери сеть без лишней связи",
+    "type": "educational-game",
+    "description": "Игра подтверждает сборку; ученик объясняет цепочку от центра к одному терминалу.",
+    "expectedResult": "Игра подтверждает сборку; ученик объясняет цепочку от центра к одному терминалу.",
+    "lessonIds": [
+      "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+      "pc-user-drive-1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m",
+      "pc-user-drive-1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9"
+    ],
+    "earliestLessonId": "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 10,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Игра подтверждает сборку; ученик объясняет цепочку от центра к одному терминалу."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/net.html",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Simon Tatham’s Portable Puzzle Collection. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/net.html"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверено действие. Проверена версия JS, не старая Java. Вращали плитку на поле; полную сетку не собирали.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "На небольшой сетке поворачивай плитки так, чтобы каждый терминал был соединён с источником. Найди поворот, который сделал возможным соединение удалённой ветки.",
+      "result": "Игра подтверждает сборку; ученик объясняет цепочку от центра к одному терминалу.",
+      "hint": "Это логическая модель связности, не симуляция реальной настройки сети."
+    }
+  },
+  {
+    "id": "pc-user-0125",
+    "courseId": "pc-user",
+    "slug": "chatbot-designer-branches",
+    "title": "Chatbot Designer: продумай ветку разговора",
+    "type": "educational-game",
+    "description": "Есть две ветки, а на фразу вне сценария бот предлагает понятный следующий шаг.",
+    "expectedResult": "Есть две ветки, а на фразу вне сценария бот предлагает понятный следующий шаг.",
+    "lessonIds": [
+      "pc-user-drive-1BjPWreQpiXx2CPlqX9TpG0IyrXZmT8Ds",
+      "pc-user-drive-15ycADIAr6EZxKrsmT3xQmYvr7wzlEEMz"
+    ],
+    "earliestLessonId": "pc-user-drive-1BjPWreQpiXx2CPlqX9TpG0IyrXZmT8Ds",
+    "categoryIds": [
+      "pc-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 10,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Есть две ветки, а на фразу вне сценария бот предлагает понятный следующий шаг."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://mentoraforge.com/free-resources/kids-academy/games/chatbot-designer/index.html",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Mentora Forge Kids Academy. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://mentoraforge.com/free-resources/kids-academy/games/chatbot-designer/index.html"
+    },
+    "restrictions": [
+      "Английский. Бесплатный гостевой сценарий в браузере; установка не нужна.",
+      "18.12.2026, проверен старт. В гостевом Easy показаны схема ветки и первый учебный вопрос. Тестировался старт, не все ответы.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Открой игру без аккаунта. Для первого примера выдели фразу пользователя и ответ бота. Запиши второй возможный запрос и добавь к своему сценарию запасной ответ.",
+      "result": "Есть две ветки, а на фразу вне сценария бот предлагает понятный следующий шаг.",
+      "hint": "Это учебный сценарий, не запускай бота в мессенджере и не используй реальные имена или токены."
     }
   }
 ]

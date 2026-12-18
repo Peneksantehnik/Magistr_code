@@ -70,13 +70,13 @@ test('PC resources open from their category and from a lesson even without the l
   await page.route(config.csv,r=>r.abort())
   await page.goto(path+'/categories')
   await page.getByRole('link',{name:/Игры и интерактивы/}).click()
-  await expect(page.locator('article.resource-card')).toHaveCount(7)
-  const title='Мониторчики: безопасный выбор в интернете'
+  await expect(page.locator('article.resource-card')).toHaveCount(25)
+  const title='Find the File: найди файл по пути'
   await page.getByRole('link',{name:title,exact:true}).click()
   await expect(page.getByRole('heading',{name:'Задание ученику',exact:true})).toBeVisible()
-  await expect(page.getByRole('link',{name:'Открыть упражнение'})).toHaveAttribute('href','https://www.monitorchiki.ru/entertainment.html')
+  await expect(page.getByRole('link',{name:'Открыть упражнение'})).toHaveAttribute('href','https://willowbrain.com/digital-life/files-folders/find')
   await page.goto(path)
-  await page.getByRole('link',{name:/^7 Интернет /}).click()
+  await page.getByRole('link',{name:/^9 Работа с Файлами /}).click()
   await page.getByRole('link',{name:'Доп. материалы',exact:true}).click()
   await expect(page.getByRole('link',{name:title,exact:true})).toBeVisible()
 })
