@@ -158,7 +158,8 @@ test('Every card, Markdown file, solution and download',async({page})=>{
   await expect(page.locator('.item')).toHaveCount(items.length)
   const cards=await page.locator('.item').allTextContents()
   for(const [i,m] of items.entries()){
-    for(const v of guides[m.id]?[guides[m.id].title,guides[m.id].result]:[m.title,m.description,levels[m.difficulty],String(m.duration.minutes)])expect(cards[i]).toContain(v)
+    const guide=guides[m.id]||m.guide
+    for(const v of guide?[guide.title||m.title,guide.result]:[m.title,m.description,levels[m.difficulty],String(m.duration.minutes)])expect(cards[i]).toContain(v)
   }
   const bad=await page.evaluate(async list=>{
     const bad=[]
@@ -170,7 +171,7 @@ test('Every card, Markdown file, solution and download',async({page})=>{
       throw Error('Timed out at '+location.hash)
     }
     for(const m of list){
-      location.hash='/material/python/'+m.slug
+      location.hash='/material/'+m.courseId+'/'+m.slug
       await wait(()=>document.querySelector('.detail h1')?.textContent===m.displayTitle)
       if(document.documentElement.scrollWidth>innerWidth)bad.push([m.id,'width'])
       if(m.taskPath){

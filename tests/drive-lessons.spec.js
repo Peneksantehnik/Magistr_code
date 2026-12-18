@@ -69,14 +69,14 @@ test('PC shows the verified initial folder snapshot while Google is still loadin
 test('PC resources open from their category and from a lesson even without the live CSV',async({page})=>{
   await page.route(config.csv,r=>r.abort())
   await page.goto(path+'/categories')
-  await page.getByRole('link',{name:/Компьютер, Windows и работа с файлами/}).click()
+  await page.getByRole('link',{name:/Игры и интерактивы/}).click()
   await expect(page.locator('article.resource-card')).toHaveCount(7)
-  const title='Компьютер как студия: ввод, вывод и хранение'
+  const title='Мониторчики: безопасный выбор в интернете'
   await page.getByRole('link',{name:title,exact:true}).click()
   await expect(page.getByRole('heading',{name:'Задание ученику',exact:true})).toBeVisible()
-  await expect(page.getByRole('link',{name:'Открыть руководство'})).toHaveAttribute('href','https://kids.spirzen.ru/kids/1-computer/1/')
+  await expect(page.getByRole('link',{name:'Открыть упражнение'})).toHaveAttribute('href','https://www.monitorchiki.ru/entertainment.html')
   await page.goto(path)
-  await page.getByRole('link',{name:/^1 Компьютер /}).click()
+  await page.getByRole('link',{name:/^7 Интернет /}).click()
   await page.getByRole('link',{name:'Доп. материалы',exact:true}).click()
   await expect(page.getByRole('link',{name:title,exact:true})).toBeVisible()
 })
