@@ -70,5 +70,11 @@
     "courseId": "python",
     "title": "Цифровые исследования",
     "sortOrder": 12
+  },
+  {
+    "id": "pc-r01",
+    "courseId": "pc-user",
+    "title": "Игры и интерактивы",
+    "sortOrder": 1
   }
 ]

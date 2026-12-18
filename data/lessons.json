@@ -2196,5 +2196,518 @@
     "status": "confirmed",
     "sortOrder": 570,
     "driveFolder": "https://drive.google.com/drive/folders/1Rppp0dZB_sqG7uQvjTlAnasEFAJmZEJD"
+  },
+  {
+    "id": "pc-user-drive-1-fzGH2p6-2SSbo_2hWmuQ4XntD733Vkn",
+    "courseId": "pc-user",
+    "displayNumber": "1",
+    "title": "Компьютер",
+    "status": "confirmed",
+    "sortOrder": 10,
+    "driveFolder": "https://drive.google.com/drive/folders/1-fzGH2p6-2SSbo_2hWmuQ4XntD733Vkn"
+  },
+  {
+    "id": "pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt",
+    "courseId": "pc-user",
+    "displayNumber": "2",
+    "title": "Работа с ПК",
+    "status": "confirmed",
+    "sortOrder": 20,
+    "driveFolder": "https://drive.google.com/drive/folders/1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt"
+  },
+  {
+    "id": "pc-user-drive-1fR81eJ92DIAgOQMHj2TgtV0l8HUqhzMU",
+    "courseId": "pc-user",
+    "displayNumber": "3",
+    "title": "Устройство компьютера",
+    "status": "confirmed",
+    "sortOrder": 30,
+    "driveFolder": "https://drive.google.com/drive/folders/1fR81eJ92DIAgOQMHj2TgtV0l8HUqhzMU"
+  },
+  {
+    "id": "pc-user-drive-15UkQrLQ0CEbuV0ZsvVwYx3h6NHDCOJC5",
+    "courseId": "pc-user",
+    "displayNumber": "4",
+    "title": "Программное обеспечение",
+    "status": "confirmed",
+    "sortOrder": 40,
+    "driveFolder": "https://drive.google.com/drive/folders/15UkQrLQ0CEbuV0ZsvVwYx3h6NHDCOJC5"
+  },
+  {
+    "id": "pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD",
+    "courseId": "pc-user",
+    "displayNumber": "5",
+    "title": "Paint",
+    "status": "confirmed",
+    "sortOrder": 50,
+    "driveFolder": "https://drive.google.com/drive/folders/1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD"
+  },
+  {
+    "id": "pc-user-drive-16wEwo-uJH7oMFI3sAMqKFlUc0kY3QE5R",
+    "courseId": "pc-user",
+    "displayNumber": "6",
+    "title": "Мастер-Класс",
+    "status": "confirmed",
+    "sortOrder": 60,
+    "driveFolder": "https://drive.google.com/drive/folders/16wEwo-uJH7oMFI3sAMqKFlUc0kY3QE5R"
+  },
+  {
+    "id": "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+    "courseId": "pc-user",
+    "displayNumber": "7",
+    "title": "Интернет",
+    "status": "confirmed",
+    "sortOrder": 70,
+    "driveFolder": "https://drive.google.com/drive/folders/1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-"
+  },
+  {
+    "id": "pc-user-drive-1Bi0wFOMbfTfcXi6K9sMsYOm7x06m_qhO",
+    "courseId": "pc-user",
+    "displayNumber": "8",
+    "title": "Нейросети",
+    "status": "confirmed",
+    "sortOrder": 80,
+    "driveFolder": "https://drive.google.com/drive/folders/1Bi0wFOMbfTfcXi6K9sMsYOm7x06m_qhO"
+  },
+  {
+    "id": "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1",
+    "courseId": "pc-user",
+    "displayNumber": "9",
+    "title": "Работа с Файлами",
+    "status": "confirmed",
+    "sortOrder": 90,
+    "driveFolder": "https://drive.google.com/drive/folders/1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1"
+  },
+  {
+    "id": "pc-user-drive-1qAg4faFQOtYUE3E9ZSnoP43CFWS6s7Lv",
+    "courseId": "pc-user",
+    "displayNumber": "10",
+    "title": "Вирусы и Безопасность",
+    "status": "confirmed",
+    "sortOrder": 100,
+    "driveFolder": "https://drive.google.com/drive/folders/1qAg4faFQOtYUE3E9ZSnoP43CFWS6s7Lv"
+  },
+  {
+    "id": "pc-user-drive-1ghAfDM8XL80Ah13uekLdvp5-3Y8eZuhq",
+    "courseId": "pc-user",
+    "displayNumber": "11",
+    "title": "MagicaVoxel",
+    "status": "confirmed",
+    "sortOrder": 110,
+    "driveFolder": "https://drive.google.com/drive/folders/1ghAfDM8XL80Ah13uekLdvp5-3Y8eZuhq"
+  },
+  {
+    "id": "pc-user-drive-1A-ZAmNQsoaTEdVj2VPUScyTBApegEwdz",
+    "courseId": "pc-user",
+    "displayNumber": "12",
+    "title": "MagicaVoxel",
+    "status": "confirmed",
+    "sortOrder": 120,
+    "driveFolder": "https://drive.google.com/drive/folders/1A-ZAmNQsoaTEdVj2VPUScyTBApegEwdz"
+  },
+  {
+    "id": "pc-user-drive-1bpOK-SZr9Stqj-1PiaAfCeETTc3u-bHU",
+    "courseId": "pc-user",
+    "displayNumber": "13",
+    "title": "Scratch",
+    "status": "confirmed",
+    "sortOrder": 130,
+    "driveFolder": "https://drive.google.com/drive/folders/1bpOK-SZr9Stqj-1PiaAfCeETTc3u-bHU"
+  },
+  {
+    "id": "pc-user-drive-1NTC_6aVSRfcLFgvC1s8NvX2PKbZiBmFE",
+    "courseId": "pc-user",
+    "displayNumber": "14",
+    "title": "Пиксель-арт",
+    "status": "confirmed",
+    "sortOrder": 140,
+    "driveFolder": "https://drive.google.com/drive/folders/1NTC_6aVSRfcLFgvC1s8NvX2PKbZiBmFE"
+  },
+  {
+    "id": "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK",
+    "courseId": "pc-user",
+    "displayNumber": "15",
+    "title": "Информация: Кодирование информации",
+    "status": "confirmed",
+    "sortOrder": 150,
+    "driveFolder": "https://drive.google.com/drive/folders/1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK"
+  },
+  {
+    "id": "pc-user-drive-1HtAoehS8gg-XUBU5Q0jK7jrfTmwSA6p7",
+    "courseId": "pc-user",
+    "displayNumber": "16",
+    "title": "Мастер-Класс",
+    "status": "confirmed",
+    "sortOrder": 160,
+    "driveFolder": "https://drive.google.com/drive/folders/1HtAoehS8gg-XUBU5Q0jK7jrfTmwSA6p7"
+  },
+  {
+    "id": "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+    "courseId": "pc-user",
+    "displayNumber": "17",
+    "title": "Текстовые редакторы: Word",
+    "status": "confirmed",
+    "sortOrder": 170,
+    "driveFolder": "https://drive.google.com/drive/folders/15--yi4zIdSqTS6K82rMbjVDcuAmHRhye"
+  },
+  {
+    "id": "pc-user-drive-1LTwgJcFdAn5o81PBJzHbu2Hp0oNfrZJ2",
+    "courseId": "pc-user",
+    "displayNumber": "18",
+    "title": "Word. Работа с изображениями",
+    "status": "confirmed",
+    "sortOrder": 180,
+    "driveFolder": "https://drive.google.com/drive/folders/1LTwgJcFdAn5o81PBJzHbu2Hp0oNfrZJ2"
+  },
+  {
+    "id": "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+    "courseId": "pc-user",
+    "displayNumber": "19",
+    "title": "PowerPoint: Создание презентаций",
+    "status": "confirmed",
+    "sortOrder": 190,
+    "driveFolder": "https://drive.google.com/drive/folders/1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2"
+  },
+  {
+    "id": "pc-user-drive-1BhqI_xH259g9a9aRBptcF1W-8tYnxPtK",
+    "courseId": "pc-user",
+    "displayNumber": "20",
+    "title": "Gamma: Человек vs ИИ: кто сделает презентацию лучше?",
+    "status": "confirmed",
+    "sortOrder": 200,
+    "driveFolder": "https://drive.google.com/drive/folders/1BhqI_xH259g9a9aRBptcF1W-8tYnxPtK"
+  },
+  {
+    "id": "pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf",
+    "courseId": "pc-user",
+    "displayNumber": "21",
+    "title": "Inkscape. Векторная графика",
+    "status": "confirmed",
+    "sortOrder": 210,
+    "driveFolder": "https://drive.google.com/drive/folders/1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf"
+  },
+  {
+    "id": "pc-user-drive-1VLSXM-cy0hyY8Bb6UicXLeSKU87gdkkN",
+    "courseId": "pc-user",
+    "displayNumber": "22",
+    "title": "PowerPoint: Практика",
+    "status": "confirmed",
+    "sortOrder": 220,
+    "driveFolder": "https://drive.google.com/drive/folders/1VLSXM-cy0hyY8Bb6UicXLeSKU87gdkkN"
+  },
+  {
+    "id": "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+    "courseId": "pc-user",
+    "displayNumber": "23",
+    "title": "Алгоритмизация и Программирование",
+    "status": "confirmed",
+    "sortOrder": 230,
+    "driveFolder": "https://drive.google.com/drive/folders/1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH"
+  },
+  {
+    "id": "pc-user-drive-1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m",
+    "courseId": "pc-user",
+    "displayNumber": "24",
+    "title": "Задачи по Алгоритмизация",
+    "status": "confirmed",
+    "sortOrder": 240,
+    "driveFolder": "https://drive.google.com/drive/folders/1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m"
+  },
+  {
+    "id": "pc-user-drive-1BjPWreQpiXx2CPlqX9TpG0IyrXZmT8Ds",
+    "courseId": "pc-user",
+    "displayNumber": "25",
+    "title": "Создание чат-бота",
+    "status": "confirmed",
+    "sortOrder": 250,
+    "driveFolder": "https://drive.google.com/drive/folders/1BjPWreQpiXx2CPlqX9TpG0IyrXZmT8Ds"
+  },
+  {
+    "id": "pc-user-drive-1C5DcG97SWwGdeRCPHvXslFA3wl3U7hnL",
+    "courseId": "pc-user",
+    "displayNumber": "26",
+    "title": "Подготовка к конкурсу",
+    "status": "confirmed",
+    "sortOrder": 260,
+    "driveFolder": "https://drive.google.com/drive/folders/1C5DcG97SWwGdeRCPHvXslFA3wl3U7hnL"
+  },
+  {
+    "id": "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+    "courseId": "pc-user",
+    "displayNumber": "27",
+    "title": "Excel: Вычисления и визуализация данных",
+    "status": "confirmed",
+    "sortOrder": 270,
+    "driveFolder": "https://drive.google.com/drive/folders/1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo"
+  },
+  {
+    "id": "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1",
+    "courseId": "pc-user",
+    "displayNumber": "28",
+    "title": "Excel: Практика",
+    "status": "confirmed",
+    "sortOrder": 280,
+    "driveFolder": "https://drive.google.com/drive/folders/1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1"
+  },
+  {
+    "id": "pc-user-drive-197C46ltESJa4dxtvcZ50BwtOOc28nIuM",
+    "courseId": "pc-user",
+    "displayNumber": "29",
+    "title": "MinecraftEE",
+    "status": "confirmed",
+    "sortOrder": 290,
+    "driveFolder": "https://drive.google.com/drive/folders/197C46ltESJa4dxtvcZ50BwtOOc28nIuM"
+  },
+  {
+    "id": "pc-user-drive-1lJepovW2P40poTvrdiTY1wFRiqWVpGty",
+    "courseId": "pc-user",
+    "displayNumber": "30",
+    "title": "MinecraftEE",
+    "status": "confirmed",
+    "sortOrder": 300,
+    "driveFolder": "https://drive.google.com/drive/folders/1lJepovW2P40poTvrdiTY1wFRiqWVpGty"
+  },
+  {
+    "id": "pc-user-drive-1hzIMI3-rvoPZSwQuCY_Amq0Z7m8foSzG",
+    "courseId": "pc-user",
+    "displayNumber": "31",
+    "title": "Adobe Illustrator",
+    "status": "confirmed",
+    "sortOrder": 310,
+    "driveFolder": "https://drive.google.com/drive/folders/1hzIMI3-rvoPZSwQuCY_Amq0Z7m8foSzG"
+  },
+  {
+    "id": "pc-user-drive-1Wr_FTGh2M6jnoQSr9ZHd5UEfnHIW5Hy4",
+    "courseId": "pc-user",
+    "displayNumber": "32",
+    "title": "Adobe Illustrator: Самостоятельная работа",
+    "status": "confirmed",
+    "sortOrder": 320,
+    "driveFolder": "https://drive.google.com/drive/folders/1Wr_FTGh2M6jnoQSr9ZHd5UEfnHIW5Hy4"
+  },
+  {
+    "id": "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1",
+    "courseId": "pc-user",
+    "displayNumber": "33",
+    "title": "Photoshop",
+    "status": "confirmed",
+    "sortOrder": 330,
+    "driveFolder": "https://drive.google.com/drive/folders/1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1"
+  },
+  {
+    "id": "pc-user-drive-1prjXu9LOb9nWOtxqrXroIU4wdvtzItAH",
+    "courseId": "pc-user",
+    "displayNumber": "34",
+    "title": "Photoshop",
+    "status": "confirmed",
+    "sortOrder": 340,
+    "driveFolder": "https://drive.google.com/drive/folders/1prjXu9LOb9nWOtxqrXroIU4wdvtzItAH"
+  },
+  {
+    "id": "pc-user-drive-1COcJC-76C1k-q4ljezNE0VA2SjlTpalf",
+    "courseId": "pc-user",
+    "displayNumber": "35",
+    "title": "Photoshop: Самостоятельная работа",
+    "status": "confirmed",
+    "sortOrder": 350,
+    "driveFolder": "https://drive.google.com/drive/folders/1COcJC-76C1k-q4ljezNE0VA2SjlTpalf"
+  },
+  {
+    "id": "pc-user-drive-1kqqB8WGh6rngv7k6UKK9YVVEzPv7QqZ7",
+    "courseId": "pc-user",
+    "displayNumber": "36",
+    "title": "Мастер-Класс",
+    "status": "confirmed",
+    "sortOrder": 360,
+    "driveFolder": "https://drive.google.com/drive/folders/1kqqB8WGh6rngv7k6UKK9YVVEzPv7QqZ7"
+  },
+  {
+    "id": "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+    "courseId": "pc-user",
+    "displayNumber": "37",
+    "title": "CapCut. Видеомонтаж",
+    "status": "confirmed",
+    "sortOrder": 370,
+    "driveFolder": "https://drive.google.com/drive/folders/16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o"
+  },
+  {
+    "id": "pc-user-drive-1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr",
+    "courseId": "pc-user",
+    "displayNumber": "38",
+    "title": "CapCut. Видеомонтаж",
+    "status": "confirmed",
+    "sortOrder": 380,
+    "driveFolder": "https://drive.google.com/drive/folders/1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr"
+  },
+  {
+    "id": "pc-user-drive-1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9",
+    "courseId": "pc-user",
+    "displayNumber": "39",
+    "title": "Алгоритмы. Циклы и условия.",
+    "status": "confirmed",
+    "sortOrder": 390,
+    "driveFolder": "https://drive.google.com/drive/folders/1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9"
+  },
+  {
+    "id": "pc-user-drive-1WQqxPUKSCxGhDXNVVfycy7uf1JGewuzW",
+    "courseId": "pc-user",
+    "displayNumber": "40",
+    "title": "Решения задач",
+    "status": "confirmed",
+    "sortOrder": 400,
+    "driveFolder": "https://drive.google.com/drive/folders/1WQqxPUKSCxGhDXNVVfycy7uf1JGewuzW"
+  },
+  {
+    "id": "pc-user-drive-15ycADIAr6EZxKrsmT3xQmYvr7wzlEEMz",
+    "courseId": "pc-user",
+    "displayNumber": "41",
+    "title": "Создание приложений",
+    "status": "confirmed",
+    "sortOrder": 410,
+    "driveFolder": "https://drive.google.com/drive/folders/15ycADIAr6EZxKrsmT3xQmYvr7wzlEEMz"
+  },
+  {
+    "id": "pc-user-drive-1lgFqMO8wQ2W_9V-hCm5IrCuIhMF-RplL",
+    "courseId": "pc-user",
+    "displayNumber": "42",
+    "title": "Создание приложений",
+    "status": "confirmed",
+    "sortOrder": 420,
+    "driveFolder": "https://drive.google.com/drive/folders/1lgFqMO8wQ2W_9V-hCm5IrCuIhMF-RplL"
+  },
+  {
+    "id": "pc-user-drive-1gPkSt7GsDpKm9NX2AZ9kFjU7l8lBs3IA",
+    "courseId": "pc-user",
+    "displayNumber": "43",
+    "title": "Figma",
+    "status": "confirmed",
+    "sortOrder": 430,
+    "driveFolder": "https://drive.google.com/drive/folders/1gPkSt7GsDpKm9NX2AZ9kFjU7l8lBs3IA"
+  },
+  {
+    "id": "pc-user-drive-1kvcsdiZ7es3O5D84SgazsR54zHlDe1_r",
+    "courseId": "pc-user",
+    "displayNumber": "44",
+    "title": "Figma: Практика",
+    "status": "confirmed",
+    "sortOrder": 440,
+    "driveFolder": "https://drive.google.com/drive/folders/1kvcsdiZ7es3O5D84SgazsR54zHlDe1_r"
+  },
+  {
+    "id": "pc-user-drive-1tprrQmiHN8g1C1ObFI_njFU9vWKtC_sj",
+    "courseId": "pc-user",
+    "displayNumber": "45",
+    "title": "Создание веб-приложений",
+    "status": "confirmed",
+    "sortOrder": 450,
+    "driveFolder": "https://drive.google.com/drive/folders/1tprrQmiHN8g1C1ObFI_njFU9vWKtC_sj"
+  },
+  {
+    "id": "pc-user-drive-1wN9vIxyWgN_YTJGYF0iDPcqQ2Q1-_mGp",
+    "courseId": "pc-user",
+    "displayNumber": "46",
+    "title": "Создание веб-приложений",
+    "status": "confirmed",
+    "sortOrder": 460,
+    "driveFolder": "https://drive.google.com/drive/folders/1wN9vIxyWgN_YTJGYF0iDPcqQ2Q1-_mGp"
+  },
+  {
+    "id": "pc-user-drive-1XNWXToQ5-_EYSC2GPAv3mHy_bf8VOnK-",
+    "courseId": "pc-user",
+    "displayNumber": "47",
+    "title": "Знакомсто с JavaScript",
+    "status": "confirmed",
+    "sortOrder": 470,
+    "driveFolder": "https://drive.google.com/drive/folders/1XNWXToQ5-_EYSC2GPAv3mHy_bf8VOnK-"
+  },
+  {
+    "id": "pc-user-drive-1b0Qs0eKIZXD4nE7NygSShaFCBNqHsijD",
+    "courseId": "pc-user",
+    "displayNumber": "48",
+    "title": "Знакомсто с JavaScript",
+    "status": "confirmed",
+    "sortOrder": 480,
+    "driveFolder": "https://drive.google.com/drive/folders/1b0Qs0eKIZXD4nE7NygSShaFCBNqHsijD"
+  },
+  {
+    "id": "pc-user-drive-1S1pqzoLhdbo63Jv-AEmlXIYtZ6A3mRo3",
+    "courseId": "pc-user",
+    "displayNumber": "49",
+    "title": "Roblox Studio",
+    "status": "confirmed",
+    "sortOrder": 490,
+    "driveFolder": "https://drive.google.com/drive/folders/1S1pqzoLhdbo63Jv-AEmlXIYtZ6A3mRo3"
+  },
+  {
+    "id": "pc-user-drive-1607dJW29fH85h7xd0YJMwZdSdrBOoreX",
+    "courseId": "pc-user",
+    "displayNumber": "50",
+    "title": "Roblox Studio",
+    "status": "confirmed",
+    "sortOrder": 500,
+    "driveFolder": "https://drive.google.com/drive/folders/1607dJW29fH85h7xd0YJMwZdSdrBOoreX"
+  },
+  {
+    "id": "pc-user-drive-1HucLvHM4fAsty1VCUSKhSva1wNQT7efW",
+    "courseId": "pc-user",
+    "displayNumber": "51",
+    "title": "Blender",
+    "status": "confirmed",
+    "sortOrder": 510,
+    "driveFolder": "https://drive.google.com/drive/folders/1HucLvHM4fAsty1VCUSKhSva1wNQT7efW"
+  },
+  {
+    "id": "pc-user-drive-1tMlj2xrLCCqRdGzgCMk7RAwbrkToBEQW",
+    "courseId": "pc-user",
+    "displayNumber": "52",
+    "title": "Blender",
+    "status": "confirmed",
+    "sortOrder": 520,
+    "driveFolder": "https://drive.google.com/drive/folders/1tMlj2xrLCCqRdGzgCMk7RAwbrkToBEQW"
+  },
+  {
+    "id": "pc-user-drive-1sHr9B_vPo1YabRgpD5VX0aWbkocnZjy3",
+    "courseId": "pc-user",
+    "displayNumber": "53",
+    "title": "Знакомство с Python",
+    "status": "confirmed",
+    "sortOrder": 530,
+    "driveFolder": "https://drive.google.com/drive/folders/1sHr9B_vPo1YabRgpD5VX0aWbkocnZjy3"
+  },
+  {
+    "id": "pc-user-drive-1TLUNUIj4cIu80A917i82jaGFyUJEhtYY",
+    "courseId": "pc-user",
+    "displayNumber": "54",
+    "title": "Знакомство с Python",
+    "status": "confirmed",
+    "sortOrder": 540,
+    "driveFolder": "https://drive.google.com/drive/folders/1TLUNUIj4cIu80A917i82jaGFyUJEhtYY"
+  },
+  {
+    "id": "pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ",
+    "courseId": "pc-user",
+    "displayNumber": "55",
+    "title": "Самостоятельные проект",
+    "status": "confirmed",
+    "sortOrder": 550,
+    "driveFolder": "https://drive.google.com/drive/folders/17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ"
+  },
+  {
+    "id": "pc-user-drive-1HgdefnWD_adj1mla5HDLdK_9320nyg2v",
+    "courseId": "pc-user",
+    "displayNumber": "56",
+    "title": "Самостоятельные проект",
+    "status": "confirmed",
+    "sortOrder": 560,
+    "driveFolder": "https://drive.google.com/drive/folders/1HgdefnWD_adj1mla5HDLdK_9320nyg2v"
+  },
+  {
+    "id": "pc-user-drive-1pexUQdk1IYmcAYm1LxbRHz2oatcDawuW",
+    "courseId": "pc-user",
+    "displayNumber": "57",
+    "title": "Финальный проект",
+    "status": "confirmed",
+    "sortOrder": 570,
+    "driveFolder": "https://drive.google.com/drive/folders/1pexUQdk1IYmcAYm1LxbRHz2oatcDawuW"
   }
 ]
