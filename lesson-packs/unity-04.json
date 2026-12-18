@@ -1,0 +1,504 @@
+{
+  "lessons": {
+    "unity-development-drive-1a7RM04PRYQWDJ-j8Vzx-m_vSpumyk9gF": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/unity-04/16/tasks.md",
+        "solutionPath": "lesson-packs/unity-04/16/tasks-solutions.zip",
+        "intro": "Работай с копией Space Shooter; не меняй основной рекорд. Любые импульсы здесь исключительно игровые спрайты.\n\n**Основа:** Доработка 2D Space Shooter: усиление, OnTriggerEnter2D, корутина временного эффекта, создание игровых спрайтов.",
+        "exercises": [
+          {
+            "title": "01. Подбор усиления",
+            "body": "Пусть бонус касается только объекта Player; при контакте с лазером не меняет состояния.\n\n**Как проверить:** Бонус исчезает при игроке и остаётся при лазере.",
+            "solution": "В OnTriggerEnter2D проверь тег Player и наличие PlayerController; только затем вызови Activate и Destroy.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Одно действие два импульса",
+            "body": "На время бонуса создавай два импульса в точках −0,25 и +0,25 от центра по X.\n\n**Как проверить:** Обе копии возникают после одного ввода и имеют разный X.",
+            "solution": "Сделай MuzzleLeft/MuzzleRight дочерними, в активной ветке два Instantiate с отдельными .position.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Четыре секунды",
+            "body": "Бонус включает bool и через 4 секунды выключает; отметь момент запуска.\n\n**Как проверить:** Один контрольный клик на 3-й секунде дает два спрайта, на 5-й один.",
+            "solution": "Coroutine: active=true; yield return new WaitForSeconds(4f); active=false; запускается на игроке.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Не терять таймер",
+            "body": "Подними такой же бонус через 2 секунды после первого. Обновляй срок, не складывай бонусы.\n\n**Как проверить:** Старый таймер не отменяет эффект на 4-й секунде, новый истечёт на 6-й.",
+            "solution": "Храни ссылку Coroutine, останови предыдущую перед новым StartCoroutine; эффект bool, а не множитель количества.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Независимый щит",
+            "body": "Сделай одноразовый щит: ближайшее Damage расходует shield, жизни не теряются.\n\n**Как проверить:** С 3 жизнями два удара подряд дают 3 затем 2.",
+            "solution": "if(shield) { shield=false; return; } перед обычным уменьшением жизни.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Подбор и счёт",
+            "body": "Подбор бонуса не даёт очков попадания, только активацию.\n\n**Как проверить:** При score=10 подбор оставляет 10, последующее попадание добавляет награду цели.",
+            "solution": "Раздели ActivateBonus от ChangeScore: событие pickup не обращается к менеджеру очков.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Задержка остаётся",
+            "body": "Проверь общий cooldown 0,25 с, даже при активном двойном режиме.\n\n**Как проверить:** В пределах задержки второй быстрый клик не создаёт пары.",
+            "solution": "Проверку nextFire ставь до ветки одиночного/двойного режима, обновляй метку один раз.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Видимый режим",
+            "body": "Добавь к Bonus визуальный индикатор на корпусе, который выключается вместе с эффектом.\n\n**Как проверить:** Появляется в кадре подбора, исчезает в конце без повторной загрузки.",
+            "solution": "Управляй SetActive индикатора в тех же местах, где меняется active, прячь его при старте.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/unity-04/16/extras.md",
+        "solutionPath": "lesson-packs/unity-04/16/extras-solutions.zip",
+        "intro": "Работай с копией Space Shooter; не меняй основной рекорд. Любые импульсы здесь исключительно игровые спрайты.\n\n**Основа:** Доработка 2D Space Shooter: усиление, OnTriggerEnter2D, корутина временного эффекта, создание игровых спрайтов.",
+        "exercises": [
+          {
+            "title": "01. Два независимых флага",
+            "body": "Активируй щит и двойной режим, затем получи удар. Проверь, что флаги независимы.\n\n**Как проверить:** Щит исчезает, двойной режим продолжает работать до таймера.",
+            "solution": "В Damage меняется только shield; в Coroutine меняется только doubleShot.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Пауза таймера",
+            "body": "Поставь игру на паузу на 3 секунды после одной секунды действия бонуса.\n\n**Как проверить:** После продолжения у бонуса остаётся около 3 секунд игрового времени.",
+            "solution": "WaitForSeconds зависит от Time.timeScale; не заменяй на WaitForSecondsRealtime для игрового эффекта.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Защита подбора",
+            "body": "Создай двойную коллизию с одним бонусом (два коллайдера игрока).\n\n**Как проверить:** Activate вызван один раз, timer не создаёт дубликаты.",
+            "solution": "Храни consumed на бонусе, ставь true до вызова активации и Destroy(gameObject).",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Тест спауна",
+            "body": "Сделай первую задержку 3 с и выделенный канал для бонусов, отдельно от врагов.\n\n**Как проверить:** Бонус не появляется раньше 3 с, в течение паузы новые не создаются.",
+            "solution": "SpawnPowerUpRoutine с WaitForSeconds(3f) перед Instantiate, отдельный prefab и координаты x в допустимых пределах.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Мастерская модулей",
+          "body": "**Перед началом:** Работай с копией Space Shooter; не меняй основной рекорд. Любые импульсы здесь исключительно игровые спрайты.\n\nСобери два улучшения: 4-секундный двойной импульс и однократный щит. Запиши три прогона: обычный, повторный подбор, одновременный щит и импульс.\n\n**Как проверить:** Подтверждены срок, сброс таймера и независимость щита; GameOver не оставляет бонусный спаун.",
+          "solution": "Общий cooldown для обычного/двойного режима, COROUTINE-таймер на игроке с перезапуском, флаг shield одноразовый. Останови спаун при конце игры как в предыдущем уроке.",
+          "solutionLanguage": "plaintext",
+          "taskPath": "lesson-packs/unity-04/16/project.md",
+          "projectPath": "lesson-packs/unity-04/16/project-solutions.zip"
+        }
+      ]
+    },
+    "unity-development-drive-103NGmPjDqLxpQ_W0NiESO6xF1sGeNL38": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/unity-04/17/tasks.md",
+        "solutionPath": "lesson-packs/unity-04/17/tasks-solutions.zip",
+        "intro": "Каждый пример — самостоятельная программа C# с Console. Для тестов вводи указанные корректные целые числа.\n\n**Основа:** «С# Циклы»: источник урока не найден (нет доступной ссылки в обзоре). Авторские задачи на for и while по теме программы.",
+        "exercises": [
+          {
+            "title": "01. Шесть отметок",
+            "body": "Выведи целые от 1 до 6 включительно, по одному числу на строке.\n\n**Как проверить:** Ровно шесть строк, первая 1 и последняя 6.",
+            "solution": "for(int i=1;i<=6;i++) Console.WriteLine(i); включаем верхнюю границу.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Счёт назад",
+            "body": "Выведи 5,4,3,2,1,0 отдельными строками, не печатай −1.\n\n**Как проверить:** Ровно 6 строк, ноль на последней.",
+            "solution": "for(int i=5;i>=0;i--) Console.WriteLine(i); шаг декремента.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Чётные по шагу",
+            "body": "Прочти верхнюю границу n и выведи положительные чётные до неё включительно.\n\n**Как проверить:** Для 7 получаются 2,4,6; для 1 нет вывода.",
+            "solution": "for(int i=2;i<=n;i+=2) Console.WriteLine(i); старт с первого положительного чётного.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Сумма жетонов",
+            "body": "Сложи номера жетонов от 1 до n; у n=0 возвращай 0 и не выполняй тело цикла.\n\n**Как проверить:** n=4 даёт 10; n=0 даёт 0.",
+            "solution": "int sum=0; for(int i=1;i<=n;i++) sum+=i; Console.WriteLine(sum).",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Продолжать до стопа",
+            "body": "Считай строки в while, заканчивай на «стоп» без печати самой команды.\n\n**Как проверить:** «А», «Б», «стоп» печатает А и Б, затем прекращается.",
+            "solution": "string s; while((s=Console.ReadLine())!=null && s!=\"стоп\") Console.WriteLine(s);",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Убывающий запас",
+            "body": "Старт 10, за шаг уменьшается на 3, пока запас положительный. Выведи число шагов.\n\n**Как проверить:** Ровно 4 шага, запас после последнего −2.",
+            "solution": "int left=10, steps=0; while(left>0){left-=3;steps++;} Console.WriteLine(steps).",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Лишь метки кратные трём",
+            "body": "Среди целых 1…12 выводи только позиции, делящиеся на 3.\n\n**Как проверить:** На выходе 3,6,9,12 без нуля.",
+            "solution": "В for используй if(i%3==0) Console.WriteLine(i); диапазон начинается с 1.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Номер строки",
+            "body": "Считай ровно три имени и выводи каждое с префиксом 1:, 2:, 3:.\n\n**Как проверить:** Значения даны в порядке ввода; четвёртого запроса нет.",
+            "solution": "Внутри for от 1 до 3 читай строку и выводи Console.WriteLine($\"{i}: {name}\").",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/unity-04/17/extras.md",
+        "solutionPath": "lesson-packs/unity-04/17/extras-solutions.zip",
+        "intro": "Каждый пример — самостоятельная программа C# с Console. Для тестов вводи указанные корректные целые числа.\n\n**Основа:** «С# Циклы»: источник урока не найден (нет доступной ссылки в обзоре). Авторские задачи на for и while по теме программы.",
+        "exercises": [
+          {
+            "title": "01. Квадрат знаков",
+            "body": "Сделай сетку 3×4 из #; каждая строка должна быть отдельной.\n\n**Как проверить:** Три строки #### без пробелов или четвёртой строки.",
+            "solution": "Внешний for 3 раза, внутренний 4 раза Console.Write(\"#\"), после него Console.WriteLine().",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Лестница",
+            "body": "Построй ASCII-лестницу из пяти строк длины 1,2,3,4,5.\n\n**Как проверить:** Всего 15 символов #, строк ровно пять.",
+            "solution": "Внешний i=1..5, внутренний j=0..i-1; печатай перевод строки после внутреннего цикла.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Накопитель до нуля",
+            "body": "Считывай числа пока не введён 0. Напечатай сумму и количество ненулевых строк.\n\n**Как проверить:** Ввод 5,−2,0 печатает сумму 3, количество 2.",
+            "solution": "В while обновляй сумму и счётчик только после проверки sentinel; с первым 0 обе величины 0.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Остановка при лимите",
+            "body": "От 1 прибавляй в сумму числа по порядку, пока сумма не достигнет лимита. Проверь лимиты 1,6,7.\n\n**Как проверить:** Количество прибавлений 1,3,4.",
+            "solution": "int n=0,sum=0; while(sum<limit){n++;sum+=n;} Console.WriteLine(n).",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Лист рассадки",
+          "body": "**Перед началом:** Каждый пример — самостоятельная программа C# с Console. Для тестов вводи указанные корректные целые числа.\n\nВведи количество рядов 1–4 и мест 1–5. Напечатай метки ряда и места «R1-S1», «R1-S2» и так далее, а в конце число мест.\n\n**Как проверить:** Для 2×3 ровно 6 разных меток в порядке рядов плюс строка «Итого: 6».",
+          "solution": "Два for с границами <=r и <=s, печать $\"R{i}-S{j}\", count++ в теле внутреннего, после циклов вывести count.",
+          "solutionLanguage": "plaintext",
+          "taskPath": "lesson-packs/unity-04/17/project.md",
+          "projectPath": "lesson-packs/unity-04/17/project-solutions.zip"
+        }
+      ]
+    },
+    "unity-development-drive-1oOWOXGITTWOri7Ggw24NS8AFswaLetN2": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/unity-04/18/tasks.md",
+        "solutionPath": "lesson-packs/unity-04/18/tasks-solutions.zip",
+        "intro": "Unity 6: Rigidbody2D.linearVelocity, в старых версиях — velocity. Спрайты рисуй сам; Ground отдельный слой.\n\n**Основа:** Старт 2D платформера: Sprite Multiple/Sprite Editor, Rigidbody2D, движение, разворот и GroundCheck.",
+        "exercises": [
+          {
+            "title": "01. Нарезка своих кадров",
+            "body": "Нарисуй три клеточных позы в PNG 96×32 и нарежь как Multiple по 32×32.\n\n**Как проверить:** В Project три дочерних спрайта равного размера.",
+            "solution": "Sprite Mode Multiple, Sprite Editor→Slice Grid by Cell Size 32×32→Apply.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. До пола и ниже",
+            "body": "Создай 2D героя с Rigidbody2D и CapsuleCollider2D; проверь падение на пол и убери Collider пола в копии.\n\n**Как проверить:** В первой сцене стоит, во второй падает за край.",
+            "solution": "На полу нужен BoxCollider2D, у героя dynamic Rigidbody2D; не использовать компоненты 3D.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Ось X без обнуления Y",
+            "body": "Двигай со скоростью 4 по X, сохраняя текущую вертикальную скорость физики.\n\n**Как проверить:** После схода с края герой продолжает падать при нажатой D.",
+            "solution": "В FixedUpdate: body.linearVelocity = new Vector2(inputX*speed,body.linearVelocity.y).",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Лицом в путь",
+            "body": "Разворачивай только SpriteRenderer при движении вправо/влево; стоя сохраняй последнюю сторону.\n\n**Как проверить:** При остановке после движения влево спрайт не меняет сторону.",
+            "solution": "if(inputX!=0) sprite.flipX=inputX<0; физический Collider не поворачивается.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Точка у ног",
+            "body": "Поставь GroundCheck сразу ниже нижней грани Collider и настрой Ground mask.\n\n**Как проверить:** На полу isGrounded true; на середине прыжка false.",
+            "solution": "Physics2D.OverlapCircle(groundCheck.position,0.12f,groundLayer) и назначить слой Ground полу.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Прыжок один раз",
+            "body": "Привяжи прыжок к одному нажатию; запрети прыжок в воздухе.\n\n**Как проверить:** Двойной клик не даёт второго подъёма в одной дуге.",
+            "solution": "Проверь isGrounded && jumpPressed и назначь Y скорости jumpSpeed, не добавляй снова в воздухе.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Край платформы",
+            "body": "Пройди до края, а затем нажми прыжок уже после падения. Используй достаточно узкий GroundCheck.\n\n**Как проверить:** В воздухе подъёма нет; на поверхности тот же ввод работает.",
+            "solution": "Радиус не должен перекрывать соседнюю клетку далеко от ног; тестируй с тем же Ground mask.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Не заваливаться",
+            "body": "В Rigidbody2D заморозь поворот Z и проверь касание боковой стены.\n\n**Как проверить:** Угол Z остаётся 0, вертикальная скорость не обнулилась.",
+            "solution": "Constraints→Freeze Rotation Z; столкновение по X оставь физике, не двигай Translate.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/unity-04/18/extras.md",
+        "solutionPath": "lesson-packs/unity-04/18/extras-solutions.zip",
+        "intro": "Unity 6: Rigidbody2D.linearVelocity, в старых версиях — velocity. Спрайты рисуй сам; Ground отдельный слой.\n\n**Основа:** Старт 2D платформера: Sprite Multiple/Sprite Editor, Rigidbody2D, движение, разворот и GroundCheck.",
+        "exercises": [
+          {
+            "title": "01. Ложный пол",
+            "body": "Поставь Collider2D декорации на Default, а землю на Ground; проверь датчик у обоих.\n\n**Как проверить:** На Default GroundCheck не даёт разрешения на прыжок.",
+            "solution": "В инспекторе mask только Ground; при необходимости различай физический контакт и логику ground.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Нажатие между кадрами",
+            "body": "Сохрани запрос на прыжок из Update до ближайшего FixedUpdate и очищай после проверки.\n\n**Как проверить:** Один быстрый клик с земли не теряется, не висит до следующего приземления.",
+            "solution": "Поле jumpRequested = jumpRequested || событие нажатия; в начале физического шага скопируй и обнули поле, затем условие с GroundCheck.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Две высоты",
+            "body": "Сравни jumpSpeed 5 и 8 при том же Gravity Scale, запиши максимальные y.\n\n**Как проверить:** Вторая вершина выше; тест начинается на одной платформе.",
+            "solution": "Y скорости назначается один раз при прыжке, гравитация неизменна, максимум наблюдай по Inspector в Play.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Граница физического трения",
+            "body": "У стены удерживай D и затем отпусти в падении, проверяя, нет ли застревания на вертикали.\n\n**Как проверить:** После отпускания персонаж падает; ground не становится true от стены.",
+            "solution": "Проверяй положение датчика только под ногами, а не у бока; если мешает трение, используй Physics Material 2D без трения в тестовом варианте.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Прыжковый стенд «Мостик»",
+          "body": "**Перед началом:** Unity 6: Rigidbody2D.linearVelocity, в старых версиях — velocity. Спрайты рисуй сам; Ground отдельный слой.\n\nСобери 2D сцену: поверхность до края, промежуток 1 клетка, безопасная платформа и высокий бортик. Пройди туда и обратно.\n\n**Как проверить:** Персонаж не проходит через борт, может перепрыгнуть промежуток, в воздухе не прыгает снова и смотрит в сторону движения.",
+          "solution": "Пол/бортик на Ground при корректной геометрии, Rigidbody2D с frozen Z, скорость X и импульс Y раздельно, GroundCheck у ног. Выбери исходные speed=4 и jumpSpeed=7, подстрой по тесту.",
+          "solutionLanguage": "plaintext",
+          "taskPath": "lesson-packs/unity-04/18/project.md",
+          "projectPath": "lesson-packs/unity-04/18/project-solutions.zip"
+        }
+      ]
+    },
+    "unity-development-drive-1fuVlGynCm2cphXhKG-rzuU8l4rR2imHF": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/unity-04/19/tasks.md",
+        "solutionPath": "lesson-packs/unity-04/19/tasks-solutions.zip",
+        "intro": "Нарисуй набор 64×16 с четырьмя плитками 16×16. Для удобства поставь Pixels Per Unit = 16, Grid Cell Size = (1,1,0).\n\n**Основа:** 2D платформа с Grid, Tilemap, Tile Palette, разрезанием набора и TilemapCollider2D; отдельные карты под декор и поверхность.",
+        "exercises": [
+          {
+            "title": "01. Нарезать четыре тайла",
+            "body": "Используй Multiple и Slice 16×16 на PNG 64×16, затем нажми Apply.\n\n**Как проверить:** В Project четыре отдельных спрайта без полос соседей.",
+            "solution": "Sprite Editor→Grid by Cell Size (16,16), Offset и Padding 0 для заданного непрерывного PNG.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Палитра земли",
+            "body": "Создай Tile Palette и перенеси в неё два непрозрачных спрайта земли.\n\n**Как проверить:** В активной палитре два Tile asset, хранятся в папке Tiles.",
+            "solution": "Перетащи спрайты в окно Tile Palette и при запросе выбери Tiles, не папку Scripts.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Дорога по сетке",
+            "body": "На Floor закрась клетки x=0…7, y=0 без пропусков обычной кистью.\n\n**Как проверить:** Восемь плиток подряд на одной высоте.",
+            "solution": "Укажи Active Tilemap=Floor, пользуйся кистью и координатами Grid; допусти лишь одну клетку за раз.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Ровно одна яма",
+            "body": "Сотри тайл (4,0), затем сделай две платформы по сторонам, не трогая остальные клетки.\n\n**Как проверить:** В ряду остался ровно один пропуск, по краям 4 и 3 плитки.",
+            "solution": "В Tile Palette выбери Eraser для Floor на x=4; основной ряд 0–3 и 5–7.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Коллайдер на Floor",
+            "body": "Назначь Tilemap Collider 2D на Floor и слой Ground. Старый пол убери после проверки.\n\n**Как проверить:** Герой останавливается на дорожке, а в яме падает.",
+            "solution": "Комплект Grid→Floor (TilemapRenderer + TilemapCollider2D), не добавляй коллайдер на Grid.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Листья без коллайдера",
+            "body": "В том же Grid создай Decor. Размести лист над началом маршрута, не ставь ему физику.\n\n**Как проверить:** Игрок проходит сквозь лист, при этом дорожка всё ещё твёрдая.",
+            "solution": "Выбери Active Tilemap=Decor и держи TilemapCollider2D только на Floor.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Слой отрисовки",
+            "body": "Добавь плитку Decor поверх края пола и настрой Order in Layer.\n\n**Как проверить:** Декор виден перед плиткой либо позади неё согласно выбранному плану.",
+            "solution": "На Tilemap Renderer выставь Decor Order in Layer=1 и Floor=0 для показа декора впереди.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Проверка сетки",
+            "body": "На копии импорта поменяй PPU 16 на 32 и верни назад, сравни размеры спрайта относительно клетки.\n\n**Как проверить:** При 16 ширина спрайта 1 единица; при 32 — 0,5.",
+            "solution": "Размер мира равен пиксели/PPU, поэтому 16/16=1, 16/32=0,5.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/unity-04/19/extras.md",
+        "solutionPath": "lesson-packs/unity-04/19/extras-solutions.zip",
+        "intro": "Нарисуй набор 64×16 с четырьмя плитками 16×16. Для удобства поставь Pixels Per Unit = 16, Grid Cell Size = (1,1,0).\n\n**Основа:** 2D платформа с Grid, Tilemap, Tile Palette, разрезанием набора и TilemapCollider2D; отдельные карты под декор и поверхность.",
+        "exercises": [
+          {
+            "title": "01. Исправь невидимую стену",
+            "body": "Проверь случай, когда куст блокирует игрока хотя должен быть фоном.\n\n**Как проверить:** Перемещение куста на Decor устраняет блокировку, Floor остаётся.",
+            "solution": "Сотри тайл куста из карты Floor, положи тот же спрайт на Decor без Collider2D.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Пропуск больше прыжка",
+            "body": "Расширь яму с 1 до 3 клеток в копии и измерь, где герой не допрыгивает.\n\n**Как проверить:** Два документированных прогона; после теста выбрана проходимая ширина.",
+            "solution": "Вариант с той же скоростью и высотой прыжка из прошлого урока. Меняется только ширина разрыва.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Неподходящий Collider Type",
+            "body": "В тестовом Tile отключи Collider Type и проверь проходимость; затем верни Grid.\n\n**Как проверить:** На одном тайле возникает падение, после Grid он снова держит героя.",
+            "solution": "У Tile asset выбери Collider Type None для диагностики, Grid для полного блока; проверь Active Tilemap.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Разметка пути",
+            "body": "Отметь старт и финиш разными тайлами на Decor без влияния на физику.\n\n**Как проверить:** Метки в клетках (0,1) и (10,1); не появляются невидимые ступеньки.",
+            "solution": "Сначала проверь активную карту, потом рисуй два разных тайла на Decor, коллайдеры остаются на Floor.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Карта «Две террасы»",
+          "body": "**Перед началом:** Нарисуй набор 64×16 с четырьмя плитками 16×16. Для удобства поставь Pixels Per Unit = 16, Grid Cell Size = (1,1,0).\n\nСделай видимый маршрут от (0,0) до (10,0) с двумя террасами и одной проходимой ямой. Раздели землю и декор.\n\n**Как проверить:** Не менее 10 физических плиток, 4 декоративных; пройдена вся карта; старый пол не скрывает яму.",
+          "solution": "Floor для земли с TilemapCollider2D и Ground, Decor без коллайдера; начальная лестница x=0…3, разрыв 1 клетка и обратная ступень. Ширину и высоту проверяй игроком предыдущего урока.",
+          "solutionLanguage": "plaintext",
+          "taskPath": "lesson-packs/unity-04/19/project.md",
+          "projectPath": "lesson-packs/unity-04/19/project-solutions.zip"
+        }
+      ]
+    },
+    "unity-development-drive-1g2AsrHnz_0VoqH6200awWLx2feVioPzY": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/unity-04/20/tasks.md",
+        "solutionPath": "lesson-packs/unity-04/20/tasks-solutions.zip",
+        "intro": "Нарисуй простые последовательности кадров; не нужны платные пакеты. Работай в 2D-платформере, сохраняй физику отдельно от визуального спрайта.\n\n**Основа:** Урок «Анимации»: официальная Cinemachine, Tracking Target/камера, Sprite Animation, скорость и pivot.",
+        "exercises": [
+          {
+            "title": "01. Мишень камеры",
+            "body": "Настрой Cinemachine Camera с Tracking Target на корень игрока, затем пройди 5 единиц вправо.\n\n**Как проверить:** В Game игрок остаётся в кадре, смещение следует за ним.",
+            "solution": "У главной камеры должен быть Cinemachine Brain; target назначай Transform игрока, а не неподвижной декорации.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Дистанция обзора",
+            "body": "Сравни два Orthographic Size: 4 и 6, на том же уровне и в одном месте.\n\n**Как проверить:** В 6 видно больше карты, размер игрока на экране меньше.",
+            "solution": "Меняй Lens Orthographic Size, не масштаб игрока и не Grid.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Плавный ход",
+            "body": "Сравни минимальное и повышенное damping при резком старте и остановке.\n\n**Как проверить:** При повышенном сглаживании камера немного отстаёт; игрок всё равно виден.",
+            "solution": "Меняй Damping у компонента следования Cinemachine, не замедляй физику персонажа.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Три кадра ожидания",
+            "body": "Создай Idle из трёх собственных кадров с неподвижной точкой ног и Loop Time.\n\n**Как проверить:** Пауза между повторениями не скачет, ноги на одном уровне.",
+            "solution": "Перетащи кадры в окно Animation, выставь 6 samples/сек, начальные ключи на кадрах 0,1,2.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Сравнение темпа",
+            "body": "Один и тот же клип воспроизведи со скоростью 1 и 0,5 в двух тестах.\n\n**Как проверить:** Графика одна, цикл во втором тесте примерно вдвое дольше.",
+            "solution": "Поменяй Speed у состояния Animator; геометрию, тайлы и скорость движения оставь неизменной.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Сбитый pivot",
+            "body": "Одному кадру временно задай верхний pivot, затем восстанови правильный общий pivot.\n\n**Как проверить:** Прыжок картинки исчез после общего нижнего центра.",
+            "solution": "Sprite Editor→Pivot Bottom Center для всех кадров, Apply; не смещай физический корень анимацией.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Только визуальная анимация",
+            "body": "Покажи, что при Idle Collider2D не дрожит. Проверь Transform ключи клипа.\n\n**Как проверить:** Ключи меняют SpriteRenderer.sprite, а не Position корня.",
+            "solution": "Удалить лишние позиционные дорожки, хранить визуал на дочернем Graphics под физическим корнем.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Повтор фона",
+            "body": "Создай независимый трёхкадровый клип для лампы на декорации, не используй контроллер игрока.\n\n**Как проверить:** Лампа мигает, игрок воспроизводит свой Idle независимо.",
+            "solution": "У лампы собственный Animator Controller и клип Loop Time с темпом 3–4 samples/сек.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/unity-04/20/extras.md",
+        "solutionPath": "lesson-packs/unity-04/20/extras-solutions.zip",
+        "intro": "Нарисуй простые последовательности кадров; не нужны платные пакеты. Работай в 2D-платформере, сохраняй физику отдельно от визуального спрайта.\n\n**Основа:** Урок «Анимации»: официальная Cinemachine, Tracking Target/камера, Sprite Animation, скорость и pivot.",
+        "exercises": [
+          {
+            "title": "01. Без скачка начала",
+            "body": "Сделай первый и последний видимые кадры близкими по силуэту, запиши медленный просмотр цикла.\n\n**Как проверить:** При переходе с последнего на первый нет внезапного сдвига, поведение узнаваемо.",
+            "solution": "Изменяй только небольшую деталь (например, яркость лампы), сохрани общий pivot и размер кадров.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Две камеры в копии",
+            "body": "Создай второй Cinemachine Camera и проверь, какая управляет кадром по Priority, затем верни одну активную.\n\n**Как проверить:** В том же Game View контролирует более приоритетная; основная сцена снова однозначна.",
+            "solution": "Дай одной Priority 20, другой 0, используй один Brain и одну реальную Main Camera.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Переход для желающих",
+            "body": "В Animator добавь состояния Idle и Run с булевым Moving; проверяй параметр вручную в Play.\n\n**Как проверить:** Changing Moving true/false меняет клип; переход не ждёт завершения цикла Idle.",
+            "solution": "Убери Has Exit Time с обоих переходов, используй Conditions Moving true/false; сначала тестируй вручную.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Кадрирование при прыжке",
+            "body": "Проверь подъём героя в максимуме прыжка при двух размерах камеры; выбери читаемый.\n\n**Как проверить:** В обоих есть снимок; выбранный сохраняет пол и героя и не режет верх головы.",
+            "solution": "Увеличь Orthographic Size при нехватке места и проверь вертикальное следование от корневого Transform.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Уголок живой станции",
+          "body": "**Перед началом:** Нарисуй простые последовательности кадров; не нужны платные пакеты. Работай в 2D-платформере, сохраняй физику отдельно от визуального спрайта.\n\nПодготовь 2D-сцену с камерой, которая ведёт героя по маршруту, его циклическим Idle и независимой анимацией фонаря.\n\n**Как проверить:** Прогулка ≥5 ед без потери героя; 2 клипа, pivot не скачет; Collider героя сохраняет форму.",
+          "solution": "Один Cinemachine Brain и Tracking Target на игрока, визуальные ключи на SpriteRenderer, два независимых Animator, проверка при 1× и 0,5×.",
+          "solutionLanguage": "plaintext",
+          "taskPath": "lesson-packs/unity-04/20/project.md",
+          "projectPath": "lesson-packs/unity-04/20/project-solutions.zip"
+        }
+      ]
+    }
+  }
+}
