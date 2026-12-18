@@ -1,0 +1,504 @@
+{
+  "lessons": {
+    "unity-development-drive-1JW3vwEuJWTIGvb3tSJgwBCoBTQv3kezY": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/unity-03/11/tasks.md",
+        "solutionPath": "lesson-packs/unity-03/11/tasks-solutions.zip",
+        "intro": "Все эффекты только на сцене Unity. Камера ортографическая, спрайты простые; зону игры для тестов возьми x=−4…4, y=−3…3.\n\n**Основа:** Space Shooter 2D: Input System, ограничение перемещения, Instantiate лазерного спрайта и задержка через Time.time.",
+        "exercises": [
+          {
+            "title": "01. Оси корабля",
+            "body": "Привяжи A/D к X, W/S к Y в MoveAction Vector2 и проверь каждую клавишу.\n\n**Как проверить:** Корабль движется в плоскости XY, позиция Z не меняется.",
+            "solution": "В Update читай ReadValue<Vector2>() и используй new Vector3(input.x,input.y,0) * speed * Time.deltaTime.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Скорость по времени",
+            "body": "Поставь speed=3, удерживай D две секунды от x=−3, не достигая границы.\n\n**Как проверить:** Финиш около x=3, не зависит от числа кадров.",
+            "solution": "Умножай шаг на Time.deltaTime, а не добавляй 3 единицы при каждом Update.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Бортовая граница",
+            "body": "Не выпускай центр корабля за x=−4 или x=4, в том числе при большом шаге.\n\n**Как проверить:** D у правого края оставляет X=4; A у левого X=−4.",
+            "solution": "После расчёта следующей позиции примени Mathf.Clamp(next.x,-4f,4f), отдельно от расчёта Y.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Границы по высоте",
+            "body": "Оставь корабль в пределах y=−3…3. Проверь удержание клавиш в каждом углу.\n\n**Как проверить:** Лимиты X и Y независимы; Z исходный.",
+            "solution": "Обработай X/y отдельными Clamp, верни рассчитанный Vector3 в transform.position.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Проверка точки старта",
+            "body": "Сделай пустой дочерний объект Muzzle, на 0,6 ед. выше центра корабля; создай импульс в его мировой позиции.\n\n**Как проверить:** При выстреле импульс не появляется в центре корабля.",
+            "solution": "Поставь Muzzle localPosition (0,0.6,0), назначь Transform в Inspector и Instantiate(laserPrefab,muzzle.position,muzzle.rotation).",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Направление импульса",
+            "body": "Лазерный спрайт движется вверх со скоростью 6 ед/с. Создай его с y=−2.\n\n**Как проверить:** Через полсекунды y≈1, X сохраняется.",
+            "solution": "В скрипте префаба используй Vector3.up * speed * Time.deltaTime в мировом пространстве.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Удаление вне экрана",
+            "body": "При y>4 уничтожай копию лазера, а не исходный игровой объект игрока.\n\n**Как проверить:** Лазеры перестают копиться в Hierarchy после паузы в стрельбе.",
+            "solution": "В Update на префабе проверяй transform.position.y>4f, затем Destroy(gameObject).",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Кнопка без автоповтора",
+            "body": "FireAction создаёт один импульс на одно нажатие Space. Сравни одиночный клик и удержание.\n\n**Как проверить:** Удержание кнопку не превращает в непрерывный спаун.",
+            "solution": "Для реакции по краю используй FireAction.WasPressedThisFrame(), предварительно Enable.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/unity-03/11/extras.md",
+        "solutionPath": "lesson-packs/unity-03/11/extras-solutions.zip",
+        "intro": "Все эффекты только на сцене Unity. Камера ортографическая, спрайты простые; зону игры для тестов возьми x=−4…4, y=−3…3.\n\n**Основа:** Space Shooter 2D: Input System, ограничение перемещения, Instantiate лазерного спрайта и задержка через Time.time.",
+        "exercises": [
+          {
+            "title": "01. Интервал между импульсами",
+            "body": "Разрешай не чаще одного импульса за 0,25 с, даже если нажатия быстрые.\n\n**Как проверить:** Два нажатия через 0,1 с дадут один импульс; через 0,3 с второй допустим.",
+            "solution": "Проверка Time.time>=nextFire, после успешного спауна nextFire=Time.time+0.25f.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Размер спрайта и граница",
+            "body": "При полуширине корабля 0,4 удержи его целиком в зонах x=−4…4.\n\n**Как проверить:** Центр остаётся в [−3,6;3,6], край не обрезан.",
+            "solution": "Используй Clamp(next.x,-3.6f,3.6f); проверь размер спрайта в мировых единицах.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Мягкая диагональ",
+            "body": "Установи один предел скорости и проверь D+W против D c одинаковым временем.\n\n**Как проверить:** При диагонали нет ускорения по длине траектории.",
+            "solution": "Сделай Vector2.ClampMagnitude(input,1f), затем переведи в вектор перемещения.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Тест без ссылки",
+            "body": "В копии сцены очисти поле LaserPrefab, затем добавь раннюю диагностику.\n\n**Как проверить:** Нажатие не создаёт исключения, Console сообщает причину.",
+            "solution": "До вызова Instantiate проверь prefab == null, сообщи Debug.LogWarning и верни управление.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Тренажёр «Спутник»",
+          "body": "**Перед началом:** Все эффекты только на сцене Unity. Камера ортографическая, спрайты простые; зону игры для тестов возьми x=−4…4, y=−3…3.\n\nСобери 2D-сцену с движением в прямоугольнике, одной точкой запуска импульса, задержкой и очисткой копий.\n\n**Как проверить:** Границы целы, три теста стрельбы одиночными нажатиями воспроизводимы, через 2 с после последнего лазера Hierarchy пуст от копий.",
+          "solution": "MoveAction Vector2 в Update, Clamp по осям, FireAction.WasPressedThisFrame с nextFire, Instantiate в Muzzle и Destroy на y>4.",
+          "solutionLanguage": "plaintext",
+          "taskPath": "lesson-packs/unity-03/11/project.md",
+          "projectPath": "lesson-packs/unity-03/11/project-solutions.zip"
+        }
+      ]
+    },
+    "unity-development-drive-1acn34n0h0q0Gq_Mrj-oHcYu0J1O4XfwE": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/unity-03/12/tasks.md",
+        "solutionPath": "lesson-packs/unity-03/12/tasks-solutions.zip",
+        "intro": "Начни с копии 2D сцены предыдущего урока. Если взаимодействуют два Collider2D, у одного добавь подходящий Rigidbody2D с gravityScale 0.\n\n**Основа:** Space Shooter: 2D враги, Instantiate, Random.Range, корутины спауна, OnTriggerEnter2D, завершение спауна при гибели.",
+        "exercises": [
+          {
+            "title": "01. Одна цель",
+            "body": "Создай префаб цели над экраном y=4 и двигай её вниз со скоростью 2.\n\n**Как проверить:** Через две секунды центр примерно у y=0.",
+            "solution": "В Update цели применяй Vector3.down * speed * Time.deltaTime.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Очистка цели",
+            "body": "При y<−4 уничтожай только тот экземпляр, который пересёк границу.\n\n**Как проверить:** Правильный prefab остаётся в Project, прошедший его клон исчезает.",
+            "solution": "Скрипт EnemyMovement зовёт Destroy(gameObject) на самом клоне при проверке Y.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Коридор появления",
+            "body": "Сделай 20 появлений в диапазоне x=−3…3 при фиксированном y=4.\n\n**Как проверить:** Ни одно X вне диапазона, высоты одинаковые.",
+            "solution": "Координата new Vector3(Random.Range(-3f,3f),4f,0f); используй float границы.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Первый запуск через паузу",
+            "body": "Настрой корутину с задержкой 1 с перед первым экземпляром и между следующими.\n\n**Как проверить:** В течение первых 0,5 с никого нет, к 2,2 с создано два экземпляра при отсутствии удаления.",
+            "solution": "Внутри while после проверки активности yield return new WaitForSeconds(1f), затем Instantiate.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Игровое касание",
+            "body": "При касании лазера цели уничтожь обе копии; при касании нейтральных декораций ничего не делай.\n\n**Как проверить:** Тест цель исчезает только при лазере, декорация остаётся.",
+            "solution": "OnTriggerEnter2D(Collider2D other), проверка CompareTag(\"Laser\"), затем Destroy обоих объектов.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Диагностика 2D",
+            "body": "В копии замени на одном объекте 2D Collider 3D-версией и поймай причину тишины.\n\n**Как проверить:** Возвращение Collider2D восстанавливает OnTriggerEnter2D.",
+            "solution": "Пара обязана работать в одном движке физики; у одного Collider2D включён Is Trigger, одно тело Rigidbody2D.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Три жизни",
+            "body": "Отними одну жизнь при контакте игрока с целью, поставь начальное значение 3.\n\n**Как проверить:** За три отдельных касания значения 2,1,0.",
+            "solution": "Метод Damage уменьшает lives; вызывать только при правильном 2D теге, удалить столкнувшуюся цель.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Прекращение потока",
+            "body": "Останови спаун после исчерпания жизней, даже если корутина ждёт следующего появления.\n\n**Как проверить:** После нулевой жизни в следующие 2 с не появляется новых целей.",
+            "solution": "Держи ссылку Coroutine и вызови StopCoroutine, либо поставь флаг и перепроверь сразу после yield.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/unity-03/12/extras.md",
+        "solutionPath": "lesson-packs/unity-03/12/extras-solutions.zip",
+        "intro": "Начни с копии 2D сцены предыдущего урока. Если взаимодействуют два Collider2D, у одного добавь подходящий Rigidbody2D с gravityScale 0.\n\n**Основа:** Space Shooter: 2D враги, Instantiate, Random.Range, корутины спауна, OnTriggerEnter2D, завершение спауна при гибели.",
+        "exercises": [
+          {
+            "title": "01. Спаун двумя полосами",
+            "body": "В тесте появляйся на случайной полосе x=−2 или x=2.\n\n**Как проверить:** В десяти проверенных спаунах X принимает только одно из двух значений.",
+            "solution": "Random.Range(0,2) даёт 0 или 1; через условие преобразуй в −2 или +2.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Пауза в корутине",
+            "body": "На работающей сцене временно ставь Time.timeScale=0 и наблюдай WaitForSeconds.\n\n**Как проверить:** В паузе новые враги не появляются; после 1 время снова идёт.",
+            "solution": "WaitForSeconds учитывает timeScale. Для теста восстанови значение 1 программно или выйди из копии игры.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Проверь одну жизнь",
+            "body": "Сделай ситуацию, когда игрок с одной жизнью касается двух целей почти одновременно.\n\n**Как проверить:** Счётчик не уходит ниже 0, смерть обрабатывается один раз.",
+            "solution": "В Damage сразу return при lives<=0, иначе уменьшить и при нуле вызвать завершение.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Настройки одной сцены",
+            "body": "Собери таблицу по трем настройкам: интервал 0,5/1/2 с. Сравни количество за первые 4,2 с.\n\n**Как проверить:** При задержке до первого: 8,4,2 появления соответственно.",
+            "solution": "Пиши лог спауна по факту Instantiate; считай созданные, а не оставшиеся на сцене.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Стенд «Поток дронов»",
+          "body": "**Перед началом:** Начни с копии 2D сцены предыдущего урока. Если взаимодействуют два Collider2D, у одного добавь подходящий Rigidbody2D с gravityScale 0.\n\nСобери 2D стенд: корутина каждые 1 с, границы x=±3, три жизни, попадание лазером убирает цель.\n\n**Как проверить:** Есть проверка ухода вниз, столкновения с игроком и отсутствие спауна после конца.",
+          "solution": "Раздели SpawnManager и EnemyMovement; обработай попадание в Enemy.OnTriggerEnter2D, Damage с ограничением в Player, стоп корутины единожды.",
+          "solutionLanguage": "plaintext",
+          "taskPath": "lesson-packs/unity-03/12/project.md",
+          "projectPath": "lesson-packs/unity-03/12/project-solutions.zip"
+        }
+      ]
+    },
+    "unity-development-drive-19Ziosa0KUJQ1GK1jze2omLLmC4LrvNov": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/unity-03/13/tasks.md",
+        "solutionPath": "lesson-packs/unity-03/13/tasks-solutions.zip",
+        "intro": "Сохраняй учебные значения под ключом Lesson13DemoBest, не меняя рекорд школьного прототипа.\n\n**Основа:** Space Shooter: UI TextMeshPro, счёт, жизни и локальный рекорд PlayerPrefs.",
+        "exercises": [
+          {
+            "title": "01. Нулевой счёт",
+            "body": "Добавь в Canvas счётчик TMP и выставляй текст в Start через метод обновления.\n\n**Как проверить:** После старта «Счёт: 0», значение не зависит от текста в шаблоне.",
+            "solution": "public TMP_Text scoreText; вызови UpdateScore(0), где scoreText.text = $\"Счёт: {score}\".",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Первое попадание",
+            "body": "Сделай попадание по выбранной цели на 10 очков и отметь, где хранятся данные.\n\n**Как проверить:** Первый успех меняет 0 на 10; Canvas только показывает.",
+            "solution": "Меняй числовое поле score в менеджере и передавай число в метод UI, не парси текст.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Два вида целей",
+            "body": "Задай экземплярам награды 10 и 25. Проверь оба порядка попаданий.\n\n**Как проверить:** При 10→25 промежуточно 10, итог 35; обратный путь 25→10 даёт тот же итог.",
+            "solution": "Пусть Enemy хранит points, при настоящем уничтожении передаёт их в ChangeScore(points).",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Жизни на экране",
+            "body": "Покажи 3 жизни; при каждом Damage обновляй поле TMP.\n\n**Как проверить:** Три удара дают 2,1,0, а не отрицательные числа.",
+            "solution": "Храни lives отдельно; при уменьшении используй Mathf.Max(0,lives-1) и обновляй текст.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Рекорд по умолчанию",
+            "body": "Для тестового ключа используй GetInt с дефолтом 0, не удаляй прочие ключи.\n\n**Как проверить:** В новом тестовом профиле «Рекорд: 0».",
+            "solution": "PlayerPrefs.GetInt(\"Lesson13DemoBest\",0); не вызывай DeleteAll, он затронет другие настройки.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Рекорд не снижается",
+            "body": "Предустанови тестовый рекорд 25, затем передай фактические результаты 15 и 35.\n\n**Как проверить:** После первого 25, после второго 35.",
+            "solution": "Сравни score с хранимым best; SetInt и Save при score>best, обнови TMP после успешной записи.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Разделение интерфейса",
+            "body": "Размести счёт и рекорд в разных текстовых объектах, с понятными подписями.\n\n**Как проверить:** После изменения текущего счёта UI не переписывает поле жизней.",
+            "solution": "Назначь отдельные TMP_Text ссылки, методы UpdateScore/UpdateLives/UpdateHighScore меняют только своё поле.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Двойное попадание",
+            "body": "Создай тест столкновения двух импульсов с одной целью в одном кадре.\n\n**Как проверить:** Начисление ровно один раз.",
+            "solution": "Флаг consumed проверяется в начале события и устанавливается до ChangeScore и Destroy.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/unity-03/13/extras.md",
+        "solutionPath": "lesson-packs/unity-03/13/extras-solutions.zip",
+        "intro": "Сохраняй учебные значения под ключом Lesson13DemoBest, не меняя рекорд школьного прототипа.\n\n**Основа:** Space Shooter: UI TextMeshPro, счёт, жизни и локальный рекорд PlayerPrefs.",
+        "exercises": [
+          {
+            "title": "01. Цели раньше UI",
+            "body": "При запуске проверь передачу явной ссылки на HUD в менеджере. Временно очисти её в копии сцены.\n\n**Как проверить:** При отсутствии ссылки есть понятная диагностика; рабочая сцена не показывает ошибку.",
+            "solution": "В Awake или Start проверяй поле, назначь Canvas/HUD в Inspector; перед использованием guard clause.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Рекорд между запусками",
+            "body": "Заработай ровно 40, закончи Play и перезапусти сцену.\n\n**Как проверить:** Текущий счёт 0, рекорд остаётся 40 в тестовом профиле.",
+            "solution": "PlayerPrefs.SetInt и Save для отдельного ключа; текущий счёт не сохранять в PlayerPrefs.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Числа с подписью",
+            "body": "Сделай контроль при 0, 9, 1000 и проверь отсутствие обрезки текста на Game View.\n\n**Как проверить:** Заголовок и число видны всегда, перенос не портит HUD.",
+            "solution": "Дай TMP поле шире, заякорь у краёв Canvas; размер текста проверяй в двух разрешениях.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Равенство рекорда",
+            "body": "Пусть best=35 и новый score=35; выделяй надпись только при улучшении.\n\n**Как проверить:** При равенстве надпись не меняет цвет, при 36 меняет.",
+            "solution": "Условие строго score>best, сравни до присвоения; используй изменение color только в этой ветке.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Табло орбитального стенда",
+          "body": "**Перед началом:** Сохраняй учебные значения под ключом Lesson13DemoBest, не меняя рекорд школьного прототипа.\n\nСобери HUD с целями на 10/25, 3 жизнями и тестовым рекордом. Прогоны: 10+25, затем 10.\n\n**Как проверить:** Новый запуск: 0 и 35; единственное попадание даёт 10, рекорд всё ещё 35.",
+          "solution": "Состояние score/lives хранится в менеджере, UI обновляется при событиях, PlayerPrefs хранит только рекорд. Зачисление цели защищено флагом.",
+          "solutionLanguage": "plaintext",
+          "taskPath": "lesson-packs/unity-03/13/project.md",
+          "projectPath": "lesson-packs/unity-03/13/project-solutions.zip"
+        }
+      ]
+    },
+    "unity-development-drive-1oRUgzsyBXoTjZO5jcxRnfCkWGHAY61aD": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/unity-03/14/tasks.md",
+        "solutionPath": "lesson-packs/unity-03/14/tasks-solutions.zip",
+        "intro": "Используй только игровые спрайты и простые формы. Начни с копии сцены урока 13.\n\n**Основа:** Space Shooter: новые 2D цели, варианты движения, разные корутины создания, условное срабатывание.",
+        "exercises": [
+          {
+            "title": "01. Разный темп целей",
+            "body": "Сделай два префаба: комета идёт вниз на 1 ед/с, маяк на 3 ед/с.\n\n**Как проверить:** От y=4 через секунду позиции около 3 и 1.",
+            "solution": "Один скрипт с public float speed, два prefab asset с разными параметрами.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Вращение кометы",
+            "body": "Поворачивай только графику кометы на 120°/с вокруг Z; траектория остаётся вниз.\n\n**Как проверить:** После 1 с угол около 120°, X тот же.",
+            "solution": "У спрайта-дочери Rotate(0,0,120*dt), у родителя мировое движение Vector3.down.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Выбери вид при появлении",
+            "body": "Используй Random.Range(0,2) для выбора одного из двух префабов.\n\n**Как проверить:** Никогда не получается индекс 2; 0/1 создают разные формы.",
+            "solution": "Целочисленная верхняя граница исключена. При 0 Instantiate(prefabA), иначе prefabB.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Замедлённый запуск",
+            "body": "Создавай комету каждые 2 с, а маяк каждые 3 с, с задержкой перед первым.\n\n**Как проверить:** В первые 3,5 с было по одному экземпляру каждого типа.",
+            "solution": "Две отдельные корутины с WaitForSeconds(2f/3f), запускаются на одном менеджере.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Импульс от декорации",
+            "body": "Сделай префаб маяка, который выпускает только игровой спрайт вниз каждые 1,5 с.\n\n**Как проверить:** Копия появляется из заданной точки, на y<−4 удаляется.",
+            "solution": "Корутина на маяке создаёт prefab в позиции дочернего маркера; движение с Vector3.down и Destroy внизу.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Избежать огня после исчезновения",
+            "body": "Разруши маяк чуть раньше следующего импульса и проверь последующие 3 с.\n\n**Как проверить:** Новых копий из уничтоженного маяка нет.",
+            "solution": "Держи корутину в компоненте самого маяка; уничтожение его GameObject останавливает эту корутину.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Два разных взаимодействия",
+            "body": "Лазер убирает комету и даёт 10, столкновение кометы с игроком уменьшает жизнь и не даёт очков.\n\n**Как проверить:** Тесты +10/0 ущерба и +0/−1 жизнь соответственно.",
+            "solution": "Различай теги в OnTriggerEnter2D. Держи булев флаг consumed для одного события на объект.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Проверка границы",
+            "body": "У быстрых маяков смени x стартов на ±2,5, проверь по краям кадра.\n\n**Как проверить:** И целевая графика, и коллайдер не выходят из ширины 6.",
+            "solution": "Если полуширина 0,5, край при x=2,5 равен 3; коллайдер с офсетом проверь в Scene.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/unity-03/14/extras.md",
+        "solutionPath": "lesson-packs/unity-03/14/extras-solutions.zip",
+        "intro": "Используй только игровые спрайты и простые формы. Начни с копии сцены урока 13.\n\n**Основа:** Space Shooter: новые 2D цели, варианты движения, разные корутины создания, условное срабатывание.",
+        "exercises": [
+          {
+            "title": "01. Рандомная задержка",
+            "body": "Выпускай игровые импульсы с интервалом 1…2 с, записывай Time.time каждого события.\n\n**Как проверить:** Пять последовательных интервалов в диапазоне с небольшой погрешностью кадра.",
+            "solution": "В каждой итерации заново WaitForSeconds(Random.Range(1f,2f)); лог ставится после создания.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Порядок срабатывания",
+            "body": "На одной цели создай два игровых импульса в одном кадре и проверь счёт.\n\n**Как проверить:** Награда начислена один раз независимо от порядка callbacks.",
+            "solution": "Проверять consumed в начале OnTriggerEnter2D и выставлять перед ChangeScore и Destroy.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Два типа выхода",
+            "body": "Одна комета выбита лазером, вторая сама покинула экран. Сравни награду.\n\n**Как проверить:** Награда только за первую, автоматический Destroy без очков.",
+            "solution": "ChangeScore держи в ветке столкновения с laser, не в OnDestroy.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Управляемое распределение",
+            "body": "Из целых Random.Range(0,4) сделай 1 шанс из 4 для маяка и 3 из 4 для кометы.\n\n**Как проверить:** Записано правило по исходам 0,1,2,3; точные частоты короткой серии не требуются.",
+            "solution": "Если результат ==0, маяк; иначе комета. Проверь вручную четыре значения прежде случайного теста.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Орбитальный маршрут",
+          "body": "**Перед началом:** Используй только игровые спрайты и простые формы. Начни с копии сцены урока 13.\n\nВыпусти два игровых типа: комета вращается и движется медленно, маяк движется быстро и создаёт спрайты вниз. Сохрани HUD прежнего урока.\n\n**Как проверить:** Проверены 2 типа, 2 интервала спауна, 1 награда за цель и очистка вне сцены.",
+          "solution": "Разные префабы хранят параметры, две корутины на SpawnManager, импульсы маяка принадлежат его компоненту, границы чистит каждый объект самостоятельно.",
+          "solutionLanguage": "plaintext",
+          "taskPath": "lesson-packs/unity-03/14/project.md",
+          "projectPath": "lesson-packs/unity-03/14/project-solutions.zip"
+        }
+      ]
+    },
+    "unity-development-drive-1FsVlJn8uXRPmTMktGGjyaxPmpHjV0KTG": {
+      "tasks": {
+        "taskTitle": "Практические задания",
+        "taskPath": "lesson-packs/unity-03/15/tasks.md",
+        "solutionPath": "lesson-packs/unity-03/15/tasks-solutions.zip",
+        "intro": "Создай две локальные сцены с разными именами. Не выкладывай сборку; переключения тестируй в Play.\n\n**Основа:** Space Shooter: меню, кнопки, SceneManager, TMP, InputAction и Time.timeScale.",
+        "exercises": [
+          {
+            "title": "01. Ручной старт",
+            "body": "Создай кнопку «Играть» в стартовой сцене, загружай сцену OrbitGame по имени.\n\n**Как проверить:** Щелчок меняет сцену, в Console нет ошибки scene not loaded.",
+            "solution": "Добавь обе сцены в активный список сборки и закрепи LoadGame за On Click.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Убедись в масштабе времени",
+            "body": "Перед загрузкой OrbitGame из меню ставь Time.timeScale=1.\n\n**Как проверить:** После предыдущей паузы движение в новом раунде работает.",
+            "solution": "В методе старта сначала Time.timeScale=1f, потом SceneManager.LoadScene(\"OrbitGame\").",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Невидимая пауза до входа",
+            "body": "Панель паузы должна быть скрыта при новом раунде, HUD виден.\n\n**Как проверить:** В Play до Esc виден только HUD, не активная кнопка Продолжить.",
+            "solution": "В Start: pausePanel.SetActive(false); paused=false; Time.timeScale=1f.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Кнопка паузы",
+            "body": "При PauseGame останови игровое время и покажи панель «Пауза».\n\n**Как проверить:** Игрок/враги и таймер появления не идут, кнопки доступны.",
+            "solution": "pausePanel.SetActive(true); Time.timeScale=0f; paused=true.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "05. Кнопка продолжения",
+            "body": "Продолжай тот же раунд с прежним счётом и позициями, не загружая сцену.\n\n**Как проверить:** Панель исчезла, те же игровые объекты снова движутся.",
+            "solution": "ResumeGame ставит timeScale=1f, paused=false и выключает панель.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "06. Переключатель Esc",
+            "body": "Назначь Escape в Input Action, одним нажатием переключай состояние паузы.\n\n**Как проверить:** Два нажатия дают игра→пауза→игра; удержание не мерцает.",
+            "solution": "В Update проверяй PauseAction.WasPressedThisFrame(), затем ветвись по paused.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "07. Играть заново",
+            "body": "Кнопкой «Заново» перезагружай только сцену игры и верни нормальное время.\n\n**Как проверить:** Счёт и жизни на старте, рекорд из PlayerPrefs сохраняется.",
+            "solution": "Перед SceneManager.LoadScene текущего имени восстанови timeScale=1f; не очищай PlayerPrefs.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "08. Выход в меню",
+            "body": "Из меню паузы переходи в OrbitMenu отдельной кнопкой.\n\n**Как проверить:** В OrbitMenu нельзя двигать корабль, кнопка Играть снова запускает раунд.",
+            "solution": "SceneManager.LoadScene(\"OrbitMenu\"); timeScale восстанови до загрузки.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "extra": {
+        "taskTitle": "Дополнительные задания",
+        "taskPath": "lesson-packs/unity-03/15/extras.md",
+        "solutionPath": "lesson-packs/unity-03/15/extras-solutions.zip",
+        "intro": "Создай две локальные сцены с разными именами. Не выкладывай сборку; переключения тестируй в Play.\n\n**Основа:** Space Shooter: меню, кнопки, SceneManager, TMP, InputAction и Time.timeScale.",
+        "exercises": [
+          {
+            "title": "01. Приоритет конца игры",
+            "body": "Запрети Esc переключать паузу после GameOver. Проверь при нулевых жизнях.\n\n**Как проверить:** Виден конец игры, панель паузы не открывается.",
+            "solution": "В начале обработки Esc проверь gameOver и return; панель завершения отдельна.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "02. Стрельба и пауза",
+            "body": "Нажимай клавишу стрельбы во время паузы и наблюдай Hierarchy.\n\n**Как проверить:** Импульсы не создаются до продолжения.",
+            "solution": "Один Time.timeScale не запрещает Update или чтение ввода; блокируй CheckFire, пока paused.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "03. Проверка связей",
+            "body": "Удалённо в копии сцены сбрось один обработчик кнопки. Запиши сценарий нахождения ошибки.\n\n**Как проверить:** Разница между кнопкой без события и плохим именем сцены отражена отдельно.",
+            "solution": "Проверь Button.onClick в Inspector, затем список сцен и Console; не надо переделывать логику времени.",
+            "solutionLanguage": "plaintext"
+          },
+          {
+            "title": "04. Рекорд на стартовом экране",
+            "body": "Покажи в OrbitMenu ранее сохранённый рекорд как отдельное TMP поле.\n\n**Как проверить:** При тестовом значении 35 меню показывает 35, новый раунд начинается с 0.",
+            "solution": "В Start меню: bestText.text = $\"Рекорд: {PlayerPrefs.GetInt(\"Lesson13DemoBest\",0)}\"; current score не хранится тут.",
+            "solutionLanguage": "plaintext"
+          }
+        ]
+      },
+      "projects": [
+        {
+          "title": "Два экрана и пауза",
+          "body": "**Перед началом:** Создай две локальные сцены с разными именами. Не выкладывай сборку; переключения тестируй в Play.\n\nСобери связанный маршрут OrbitMenu→игра→пауза→продолжить→пауза→заново→меню. При завершении игры показывай отдельный экран.\n\n**Как проверить:** Все 6 переходов работают; после рестарта время 1 и счёт нулевой; из GameOver Esc не открывает паузу.",
+          "solution": "Менеджер хранит paused/gameOver, кнопки вызывают отдельные методы, восстановление timeScale обязательно перед LoadScene.",
+          "solutionLanguage": "plaintext",
+          "taskPath": "lesson-packs/unity-03/15/project.md",
+          "projectPath": "lesson-packs/unity-03/15/project-solutions.zip"
+        }
+      ]
+    }
+  }
+}
