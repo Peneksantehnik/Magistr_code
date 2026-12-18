@@ -100,5 +100,11 @@
     "courseId": "pc-user",
     "title": "Творческие проекты",
     "sortOrder": 5
+  },
+  {
+    "id": "pc-r06",
+    "courseId": "pc-user",
+    "title": "Автоматизация повседневных задач",
+    "sortOrder": 6
   }
 ]
