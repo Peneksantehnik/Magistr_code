@@ -118,5 +118,11 @@
     "courseId": "pc-user",
     "title": "Челленджи",
     "sortOrder": 8
+  },
+  {
+    "id": "pc-r09",
+    "courseId": "pc-user",
+    "title": "Цифровые исследования и эксперименты",
+    "sortOrder": 9
   }
 ]
