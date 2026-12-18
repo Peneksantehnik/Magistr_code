@@ -33,7 +33,7 @@ test('Home shows all course cards and opens course pages with Drive folder links
     await expect(page).toHaveURL(new RegExp('#/course/'+c.slug+'$'))
     await expect(page.getByRole('heading',{name:c.title,level:1})).toBeVisible()
     const program=JSON.parse(readFileSync('public-content/data/lessons.json','utf8')).filter(l=>l.courseId===c.id)
-    const driveProgramCounts={design:35,'game-development':67,'unity-development':57}
+    const driveProgramCounts={'pc-user':57,design:35,'game-development':67,'unity-development':57}
     if(Object.hasOwn(driveProgramCounts,c.id)){
       expect(program).toHaveLength(driveProgramCounts[c.id])
       await expect(page.locator('.topics .entry')).toHaveCount(program.length)

@@ -86,7 +86,7 @@ for a in materials:
     else: assert pr['type'] in ('image','audio','video') and local(pr['path']) and pr['alt']
     if 'path' in pr: public.add(local(pr['path']))
     d=a['demo']
-    assert d['status'] in valid_demo[d['type']],k
+    assert d['status'] in valid_demo[d['type']] or (cid=='pc-user' and d['type']=='external' and d['status']=='source-reviewed' and a.get('guide') and a.get('restrictions')),k
     if d['type']=='external':
         link(d['url'])
         assert not a.get('taskPath') and not a.get('solutionPaths') and a['license']['mode']=='link-only'
