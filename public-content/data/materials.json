@@ -12957,5 +12957,682 @@
       "result": "Ученический прототип с понятным результатом трёх прогонов: слабый толчок не доезжает, сильный доходит, тот же сильный толчок при большом сопротивлении не доезжает.",
       "hint": "На первом этапе не делай сложные модели и трамплины. Финиш должен засчитываться один раз за попытку. «Сопротивление» в модели — затухание скорости, а не измеренный коэффициент трения."
     }
+  },
+  {
+    "id": "pc-user-0501",
+    "courseId": "pc-user",
+    "slug": "seamless-textile",
+    "title": "Бесшовный орнамент: ткань из одной плитки",
+    "type": "external-guide",
+    "description": "SVG-плитка и PNG-пробник 3×3 без разрыва рисунка на стыках.",
+    "expectedResult": "SVG-плитка и PNG-пробник 3×3 без разрыва рисунка на стыках.",
+    "lessonIds": [
+      "pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf",
+      "pc-user-drive-1hzIMI3-rvoPZSwQuCY_Amq0Z7m8foSzG",
+      "pc-user-drive-1Wr_FTGh2M6jnoQSr9ZHd5UEfnHIW5Hy4"
+    ],
+    "earliestLessonId": "pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf",
+    "categoryIds": [
+      "pc-r05"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 35,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Творческие проекты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "SVG-плитка и PNG-пробник 3×3 без разрыва рисунка на стыках."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://inkscape-manuals.readthedocs.io/en/latest/creating-custom-patterns.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Inkscape Beginners’ Guide. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://inkscape-manuals.readthedocs.io/en/latest/creating-custom-patterns.html"
+    },
+    "restrictions": [
+      "Справка на английском, бесплатно. Нужен Inkscape или другой доступный SVG-редактор; аккаунт не нужен.",
+      "Авторский SVG экспортирован Inkscape CLI в 64 и 128 px. В 128 px края совпали; в 64 px один пиксель отличался на 1 уровень RGB. Физическая печать не проводилась.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Придумай один основной знак и один мотив, который проходит через боковую границу. Сделай дубликат пограничного объекта на ровно одну ширину плитки. Собери из плиток пробник 3×3. Найди один заметный стык, поправь и сравни.",
+      "result": "SVG-плитка и PNG-пробник 3×3 без разрыва рисунка на стыках.",
+      "hint": "Сначала задай точную ширину плитки, например 64 px. Проверяй стыки в масштабе 100% и после увеличения, а не только на глаз в редакторе."
+    }
+  },
+  {
+    "id": "pc-user-0502",
+    "courseId": "pc-user",
+    "slug": "owl-on-roof-voxel",
+    "title": "Сова на крыше: история в кубиках",
+    "type": "external-guide",
+    "description": "Один редактируемый VOX и два вида, на которых читаются персонаж и глубина сцены.",
+    "expectedResult": "Один редактируемый VOX и два вида, на которых читаются персонаж и глубина сцены.",
+    "lessonIds": [
+      "pc-user-drive-1ghAfDM8XL80Ah13uekLdvp5-3Y8eZuhq",
+      "pc-user-drive-1A-ZAmNQsoaTEdVj2VPUScyTBApegEwdz"
+    ],
+    "earliestLessonId": "pc-user-drive-1ghAfDM8XL80Ah13uekLdvp5-3Y8eZuhq",
+    "categoryIds": [
+      "pc-r05"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 40,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Творческие проекты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Один редактируемый VOX и два вида, на которых читаются персонаж и глубина сцены."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://www.megavoxels.com/learn/magicavoxel-tutorial-for-beginners/",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Mega Voxels. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://www.megavoxels.com/learn/magicavoxel-tutorial-for-beginners/"
+    },
+    "restrictions": [
+      "Англоязычный открытый урок. Для моделирования нужен установленный MagicaVoxel либо согласованный аналог. Используй свой файл, ничего не публикуй.",
+      "По спецификации формата создан и прочитан авторский VOX: 18×12×16, 678 кубиков, семь цветов. Две проекции построены из файла. MagicaVoxel на Windows не запускался.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Собери на сетке 18×12 свою маленькую сцену: птица на переднем плане, один близкий и один дальний предмет. Ограничься семью цветами. Сделай виды спереди и сбоку: зритель должен увидеть, что дальние предметы не приклеены к персонажу.",
+      "result": "Один редактируемый VOX и два вида, на которых читаются персонаж и глубина сцены.",
+      "hint": "Начни с чистого силуэта. Только потом добавь глаза и детали. Если нет редактора, согласуй бумажный эскиз из двух сеток; это план, не VOX."
+    }
+  },
+  {
+    "id": "pc-user-0503",
+    "courseId": "pc-user",
+    "slug": "tram-frame-loop",
+    "title": "Ночной трамвай: петля с движущимся фоном",
+    "type": "external-guide",
+    "description": "GIF с читаемым движением фона: трамвай остаётся на месте, фонари повторяются без скачка.",
+    "expectedResult": "GIF с читаемым движением фона: трамвай остаётся на месте, фонари повторяются без скачка.",
+    "lessonIds": [
+      "pc-user-drive-1NTC_6aVSRfcLFgvC1s8NvX2PKbZiBmFE",
+      "pc-user-drive-1COcJC-76C1k-q4ljezNE0VA2SjlTpalf"
+    ],
+    "earliestLessonId": "pc-user-drive-1NTC_6aVSRfcLFgvC1s8NvX2PKbZiBmFE",
+    "categoryIds": [
+      "pc-r05"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 30,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Творческие проекты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "GIF с читаемым движением фона: трамвай остаётся на месте, фонари повторяются без скачка."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://brush.ninja/help/getting-started/",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Brush Ninja / Binary Moon. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://brush.ninja/help/getting-started/"
+    },
+    "restrictions": [
+      "Английские кнопки. В проверенном браузере рисунок и GIF открылись без входа; на странице есть реклама, для класса предпочтительнее открывать редактор с учителем или использовать уже доступный пиксельный редактор.",
+      "В Brush Ninja нарисованы и проиграны два тестовых кадра; после экспорта показано «Animated Gif Downloaded!». Отдельный авторский трамвай проверен как 12-кадровый GIF с повтором, не сделан в Brush Ninja.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Нарисуй свой неподвижный трамвай на фоне трёх повторяющихся фонарей. Разложи движение фона минимум на восемь кадров: каждый шаг небольшой и одинаковый. Проверь переход от последнего кадра к первому. Сохрани как GIF.",
+      "result": "GIF с читаемым движением фона: трамвай остаётся на месте, фонари повторяются без скачка.",
+      "hint": "Не копируй точно первый кадр в конец. Сдвиг за весь цикл должен равняться расстоянию между одинаковыми фонарями."
+    }
+  },
+  {
+    "id": "pc-user-0504",
+    "courseId": "pc-user",
+    "slug": "rain-pocket-zine",
+    "title": "Карманный зин «Город после дождя»",
+    "type": "external-guide",
+    "description": "Однолистовой PDF с шестью микросценами и двумя обложками. При желании после проверки можно сложить бумажную копию.",
+    "expectedResult": "Однолистовой PDF с шестью микросценами и двумя обложками. При желании после проверки можно сложить бумажную копию.",
+    "lessonIds": [
+      "pc-user-drive-1LTwgJcFdAn5o81PBJzHbu2Hp0oNfrZJ2",
+      "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+      "pc-user-drive-1pexUQdk1IYmcAYm1LxbRHz2oatcDawuW"
+    ],
+    "earliestLessonId": "pc-user-drive-1LTwgJcFdAn5o81PBJzHbu2Hp0oNfrZJ2",
+    "categoryIds": [
+      "pc-r05"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 45,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Творческие проекты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Однолистовой PDF с шестью микросценами и двумя обложками. При желании после проверки можно сложить бумажную копию."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://openlab.bmcc.cuny.edu/bmcc-zine-library/how-to-make-a-zine/",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "BMCC Zine Library. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://openlab.bmcc.cuny.edu/bmcc-zine-library/how-to-make-a-zine/"
+    },
+    "restrictions": [
+      "Открытый англоязычный источник; подойдёт уже имеющийся редактор, печать необязательна. Внешний загрузчик PDF не нужен.",
+      "Собран авторский A4 PDF, проверены все восемь подписей, размеры и поворот по визуальному превью. Физическую печать, сгибы и разрез не проверяли.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Придумай короткую историю из шести микросцен и двух обложек. Для каждой страницы нарисуй один знак и добавь одну короткую фразу. Разложи восемь панелей на одном листе A4 и отметь центральный разрез. Сохрани PDF и проверь порядок по цифрам.",
+      "result": "Однолистовой PDF с шестью микросценами и двумя обложками. При желании после проверки можно сложить бумажную копию.",
+      "hint": "Для этой раскладки сверху слева направо 6, 5, 4, 3 вверх ногами, снизу 7, 8, 1, 2. Проверь пробную складываемую копию на черновой бумаге с учителем."
+    }
+  },
+  {
+    "id": "pc-user-0505",
+    "courseId": "pc-user",
+    "slug": "moon-mask-two-versions",
+    "title": "Месяц с секретом: две версии через маску",
+    "type": "external-guide",
+    "description": "Редактируемое изображение с исходным слоем и два PNG с разной формой месяца, но тем же фоном.",
+    "expectedResult": "Редактируемое изображение с исходным слоем и два PNG с разной формой месяца, но тем же фоном.",
+    "lessonIds": [
+      "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1",
+      "pc-user-drive-1prjXu9LOb9nWOtxqrXroIU4wdvtzItAH"
+    ],
+    "earliestLessonId": "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1",
+    "categoryIds": [
+      "pc-r05"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Творческие проекты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Редактируемое изображение с исходным слоем и два PNG с разной формой месяца, но тем же фоном."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://docs.gimp.org/3.0/ru/gimp-layer-mask-add.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Документация GIMP. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://docs.gimp.org/3.0/ru/gimp-layer-mask-add.html"
+    },
+    "restrictions": [
+      "Русская официальная страница. Подойдёт установленный GIMP 3 или доступный редактор с масками; не нужен аккаунт.",
+      "Два изображения проверены на независимом растровом прототипе: фон и исходный слой не менялись, различалась только область маски. Native XCF и GUI GIMP не проверялись.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Нарисуй звёздный фон и помести над ним отдельный слой луны. Добавь чёрно-белую маску и скрой часть круга. Сделай две композиции, меняя лишь маску; оставь редактируемый слой и два PNG.",
+      "result": "Редактируемое изображение с исходным слоем и два PNG с разной формой месяца, но тем же фоном.",
+      "hint": "Белое на маске показывает слой, чёрное скрывает. Если кисть рисует по самому цветному слою, сначала выбери миниатюру маски."
+    }
+  },
+  {
+    "id": "pc-user-0506",
+    "courseId": "pc-user",
+    "slug": "ticket-wind-shotlist",
+    "title": "Унесённый ветром билет: шесть кадров режиссёра",
+    "type": "external-guide",
+    "description": "PNG или PDF с шестью пронумерованными кадрами и рассчитанным хронометражем 15 секунд.",
+    "expectedResult": "PNG или PDF с шестью пронумерованными кадрами и рассчитанным хронометражем 15 секунд.",
+    "lessonIds": [
+      "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+      "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+      "pc-user-drive-1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr"
+    ],
+    "earliestLessonId": "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+    "categoryIds": [
+      "pc-r05"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 30,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Творческие проекты"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "PNG или PDF с шестью пронумерованными кадрами и рассчитанным хронометражем 15 секунд."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://animation-school.pro/ru/news/kak-narisovat-raskadrovku-dlya-multfilma",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Школа анимации «Медиа Основа». В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://animation-school.pro/ru/news/kak-narisovat-raskadrovku-dlya-multfilma"
+    },
+    "restrictions": [
+      "Русская бесплатная статья с примерами приёмов; покупать курс или ставить специальную программу не нужно.",
+      "Авторский лист из шести кадров визуально проверен; длительности дают 15 секунд. Это раскадровка, а не смонтированный ролик или проверка курса студии.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Придумай мини-историю про унесённый ветром предмет. Нарисуй шесть простых кадров, используй не меньше трёх размеров плана. Стрелкой покажи направление действия, под каждым кадром запиши секунды и один звук. Проверь, понятна ли история по рисункам без подписей.",
+      "result": "PNG или PDF с шестью пронумерованными кадрами и рассчитанным хронометражем 15 секунд.",
+      "hint": "В крупном плане помести только важную деталь. Если предмет улетает вправо, на соседнем кадре не меняй направление без причины."
+    }
+  },
+  {
+    "id": "pc-user-0507",
+    "courseId": "pc-user",
+    "slug": "sound-doorway-transition",
+    "title": "Звуковой переход: из комнаты на улицу",
+    "type": "external-guide",
+    "description": "Один WAV с мягким переходом и короткая заметка: в какой момент слышен второй звук.",
+    "expectedResult": "Один WAV с мягким переходом и короткая заметка: в какой момент слышен второй звук.",
+    "lessonIds": [
+      "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+      "pc-user-drive-1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr"
+    ],
+    "earliestLessonId": "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+    "categoryIds": [
+      "pc-r05"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Творческие проекты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Один WAV с мягким переходом и короткая заметка: в какой момент слышен второй звук."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://manual.audacityteam.org/man/creating_a_crossfade.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Audacity Manual. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://manual.audacityteam.org/man/creating_a_crossfade.html"
+    },
+    "restrictions": [
+      "Справка на английском. Подойдёт локальный Audacity или доступный редактор с двумя дорожками. Вместо записи можно взять локальные синтетические сигналы.",
+      "Проверен авторский тест с синтезированными звуками в FFmpeg: WAV PCM 44,1 кГц, 3,9 с, перекрытие 0,5 с; без клиппинга и провала в зоне перехода. Audacity и микрофон не проверялись.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Возьми два собственных безопасных звука, например шуршание бумаги и постукивание карандашом, без голосов. Собери короткую сцену: первый звук затихает, пока второй уже начинается. Сравни стык без перекрытия и с перекрытием около половины секунды.",
+      "result": "Один WAV с мягким переходом и короткая заметка: в какой момент слышен второй звук.",
+      "hint": "Не наращивай обе дорожки одновременно до предела. Слушай на умеренной громкости и оставь запас по уровню."
+    }
+  },
+  {
+    "id": "pc-user-0508",
+    "courseId": "pc-user",
+    "slug": "eight-second-music-mark",
+    "title": "Звуковая подпись из двух мотивов",
+    "type": "external-guide",
+    "description": "Готовая мелодия в редакторе и локальный скриншот сетки либо схема на бумаге.",
+    "expectedResult": "Готовая мелодия в редакторе и локальный скриншот сетки либо схема на бумаге.",
+    "lessonIds": [
+      "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+      "pc-user-drive-1pexUQdk1IYmcAYm1LxbRHz2oatcDawuW"
+    ],
+    "earliestLessonId": "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+    "categoryIds": [
+      "pc-r05"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 20,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Творческие проекты"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Готовая мелодия в редакторе и локальный скриншот сетки либо схема на бумаге."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://go.experiments.withgoogle.com/song-maker",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Google Creative Lab / Use All Five. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://go.experiments.withgoogle.com/song-maker"
+    },
+    "restrictions": [
+      "Браузер без входа, интерфейс на английском. Нужны только сетка и Play; публичная ссылка не требуется.",
+      "В оригинальном Song Maker поставлены ноты с клавиатуры, Save активировалась, Play сменилось на Stop. Не сохраняли и не публиковали. Независимый WAV 8 с проверен отдельно: 17 нот и 8 ударов.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Сделай двухчастную мелодию для вымышленного персонажа. Поставь ноты первого мотива, во второй части оставь начало и измени конец. Добавь простой ритм в двух нижних рядах. Проиграй и попробуй узнать обе части на слух или по сетке.",
+      "result": "Готовая мелодия в редакторе и локальный скриншот сетки либо схема на бумаге.",
+      "hint": "Сделай один удар на паузе в мелодии: ритм будет слышен как отдельный слой. Не нажимай Save и не включай микрофон для этой практики."
+    }
+  },
+  {
+    "id": "pc-user-0509",
+    "courseId": "pc-user",
+    "slug": "paper-plane-composite",
+    "title": "Самолётик за окном: первая склейка с хромакеем",
+    "type": "external-guide",
+    "description": "Короткий MP4 с композитингом двух слоёв без видимой зелёной рамки.",
+    "expectedResult": "Короткий MP4 с композитингом двух слоёв без видимой зелёной рамки.",
+    "lessonIds": [
+      "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+      "pc-user-drive-1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr"
+    ],
+    "earliestLessonId": "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+    "categoryIds": [
+      "pc-r05"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 40,
+      "estimated": true
+    },
+    "difficulty": 3,
+    "audience": [
+      "strong"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Творческие проекты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Короткий MP4 с композитингом двух слоёв без видимой зелёной рамки."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/chroma_key.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Документация Kdenlive. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/chroma_key.html"
+    },
+    "restrictions": [
+      "Открытая английская справка. Можно использовать доступный редактор с хромакеем; без съёмки, аккаунта, лица и публикации.",
+      "Авторский MP4 480×270 собран в FFmpeg. В двух проверенных кадрах зелёных остатков нет, центр самолётика смещён с x=77 до x=357. GUI Kdenlive и CapCut не проверялись.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Сделай две дорожки: нарисованный пейзаж и движение яркого бумажного самолётика на однотонном зелёном фоне. Убери зелёный, чтобы сквозь него был виден пейзаж. Сравни начало и конец: самолётик должен сместиться, а фон остаться на месте.",
+      "result": "Короткий MP4 с композитингом двух слоёв без видимой зелёной рамки.",
+      "hint": "Самолётик не должен содержать зелёного. Увеличивай порог удаления осторожно, оцени края на двух разных кадрах."
+    }
+  },
+  {
+    "id": "pc-user-0510",
+    "courseId": "pc-user",
+    "slug": "two-tides-art-reference",
+    "title": "Два прилива: плакат по мотивам музейной работы",
+    "type": "external-guide",
+    "description": "Два плаката с одинаковой композицией и разным настроением и указанием референса.",
+    "expectedResult": "Два плаката с одинаковой композицией и разным настроением и указанием референса.",
+    "lessonIds": [
+      "pc-user-drive-1hzIMI3-rvoPZSwQuCY_Amq0Z7m8foSzG",
+      "pc-user-drive-1Wr_FTGh2M6jnoQSr9ZHd5UEfnHIW5Hy4",
+      "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1",
+      "pc-user-drive-1kvcsdiZ7es3O5D84SgazsR54zHlDe1_r"
+    ],
+    "earliestLessonId": "pc-user-drive-1hzIMI3-rvoPZSwQuCY_Amq0Z7m8foSzG",
+    "categoryIds": [
+      "pc-r05"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 35,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Творческие проекты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Два плаката с одинаковой композицией и разным настроением и указанием референса."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://www.metmuseum.org/art/collection/search/56353",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "The Metropolitan Museum of Art. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://www.metmuseum.org/art/collection/search/56353"
+    },
+    "restrictions": [
+      "Открытая карточка музея: конкретное изображение отмечено Public Domain. Загружать его необязательно; рисунок можно создать в любом доступном редакторе.",
+      "Изображение и отметка Public Domain просмотрены у музея. Собственные SVG экспортированы в 360×480, оба визуально проверены. Музейный файл не скачивался и не включался в работу.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Рассмотри, как Хокусай направляет взгляд изгибом волны и оставляет место вокруг горы. Нарисуй собственную форму для афиши «Два прилива»: одна версия спокойная, вторая тревожная. Сохрани формы и размер, смени только цвет; добавь внизу ссылку на музейный референс.",
+      "result": "Два плаката с одинаковой композицией и разным настроением и указанием референса.",
+      "hint": "Не обводи изображение. Выбери один композиционный приём: дугу, пустое пространство или крупный силуэт. Ограничь каждую палитру четырьмя цветами."
+    }
+  },
+  {
+    "id": "pc-user-0511",
+    "courseId": "pc-user",
+    "slug": "same-model-two-moods",
+    "title": "Один объект, две атмосферы: световой диптих",
+    "type": "external-guide",
+    "description": "Два PNG одного объекта с одинаковым ракурсом; сохранён редактируемый проект.",
+    "expectedResult": "Два PNG одного объекта с одинаковым ракурсом; сохранён редактируемый проект.",
+    "lessonIds": [
+      "pc-user-drive-1HucLvHM4fAsty1VCUSKhSva1wNQT7efW",
+      "pc-user-drive-1tMlj2xrLCCqRdGzgCMk7RAwbrkToBEQW",
+      "pc-user-drive-1pexUQdk1IYmcAYm1LxbRHz2oatcDawuW"
+    ],
+    "earliestLessonId": "pc-user-drive-1HucLvHM4fAsty1VCUSKhSva1wNQT7efW",
+    "categoryIds": [
+      "pc-r05"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 40,
+      "estimated": true
+    },
+    "difficulty": 3,
+    "audience": [
+      "strong"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Творческие проекты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Два PNG одного объекта с одинаковым ракурсом; сохранён редактируемый проект."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://docs.blender.org/manual/en/4.3/render/cycles/light_settings.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Blender Manual. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://docs.blender.org/manual/en/4.3/render/cycles/light_settings.html"
+    },
+    "restrictions": [
+      "Открытая английская справка. Нужен доступный Blender без аккаунта; достаточно простых форм.",
+      "Два PNG 360×272 отрендерены в Blender 4.3.2 (Cycles headless), визуально и по пикселям подтверждена смена тёплого света на холодный. Windows GUI не проверялся.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Поставь простой предмет или примитив перед камерой. Сделай спокойный кадр с мягким источником и напряжённый с узким контрастным светом. Не меняй камеру, предмет и фон. Сохрани оба кадра и объясни, какой свет задаёт настроение.",
+      "result": "Два PNG одного объекта с одинаковым ракурсом; сохранён редактируемый проект.",
+      "hint": "Сначала меняй только цвет и положение ключевого источника, затем размер. Проверь, что контур остаётся видимым в обеих версиях."
+    }
   }
 ]
