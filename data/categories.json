@@ -130,5 +130,11 @@
     "courseId": "pc-user",
     "title": "Виртуальные лаборатории и симуляторы",
     "sortOrder": 10
+  },
+  {
+    "id": "pc-r11",
+    "courseId": "pc-user",
+    "title": "Необычные инструменты и технологии",
+    "sortOrder": 11
   }
 ]
