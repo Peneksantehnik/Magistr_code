@@ -112,5 +112,11 @@
     "courseId": "pc-user",
     "title": "Готовые проекты и шаблоны для разбора и доработки",
     "sortOrder": 7
+  },
+  {
+    "id": "pc-r08",
+    "courseId": "pc-user",
+    "title": "Челленджи",
+    "sortOrder": 8
   }
 ]
