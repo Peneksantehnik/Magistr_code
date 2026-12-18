@@ -76,5 +76,11 @@
     "courseId": "pc-user",
     "title": "Игры и интерактивы",
     "sortOrder": 1
+  },
+  {
+    "id": "pc-r02",
+    "courseId": "pc-user",
+    "title": "Тренажёры и задачники",
+    "sortOrder": 2
   }
 ]

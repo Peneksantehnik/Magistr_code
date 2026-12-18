@@ -10329,5 +10329,1160 @@
       "result": "Есть две ветки, а на фразу вне сценария бот предлагает понятный следующий шаг.",
       "hint": "Это учебный сценарий, не запускай бота в мессенджере и не используй реальные имена или токены."
     }
+  },
+  {
+    "id": "pc-user-0201",
+    "courseId": "pc-user",
+    "slug": "computing-device-classification",
+    "title": "Отличи устройства ввода, вывода и хранения",
+    "type": "trainer",
+    "description": "В разобранном примере устройство, считывающее банковскую карту, передаёт данные компьютеру, а экран и принтер передают данные пользователю.",
+    "expectedResult": "В разобранном примере устройство, считывающее банковскую карту, передаёт данные компьютеру, а экран и принтер передают данные пользователю.",
+    "lessonIds": [
+      "pc-user-drive-1-fzGH2p6-2SSbo_2hWmuQ4XntD733Vkn",
+      "pc-user-drive-1fR81eJ92DIAgOQMHj2TgtV0l8HUqhzMU"
+    ],
+    "earliestLessonId": "pc-user-drive-1-fzGH2p6-2SSbo_2hWmuQ4XntD733Vkn",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 10,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "В разобранном примере устройство, считывающее банковскую карту, передаёт данные компьютеру, а экран и принтер передают данные пользователю."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://www.101computing.net/quiz/?q=InputOutputStorageDevices",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "101 Computing. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://www.101computing.net/quiz/?q=InputOutputStorageDevices"
+    },
+    "restrictions": [
+      "Английские названия, открытый браузерный тест без входа; вопросы меняются между запусками.",
+      "Тест открыт; проверены стартовые варианты и классификация. Показ итогового результата не подтверждён.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "В каждом вопросе найди лишнее устройство. Прежде чем нажать Check, подпиши три группы: ввод, вывод, хранение. Для двух ответов объясни, что именно делает лишнее устройство с данными.",
+      "result": "В разобранном примере устройство, считывающее банковскую карту, передаёт данные компьютеру, а экран и принтер передают данные пользователю.",
+      "hint": "Смотри на направление движения данных, а не на внешний вид устройства или тип разъёма."
+    }
+  },
+  {
+    "id": "pc-user-0202",
+    "courseId": "pc-user",
+    "slug": "digitallearn-win-workspace",
+    "title": "Найди приложение и переключись между окнами",
+    "type": "external-guide",
+    "description": "Продемонстрированы поиск приложения, изменение состояния окна и переключение между двумя открытыми программами.",
+    "expectedResult": "Продемонстрированы поиск приложения, изменение состояния окна и переключение между двумя открытыми программами.",
+    "lessonIds": [
+      "pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt"
+    ],
+    "earliestLessonId": "pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 15,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Продемонстрированы поиск приложения, изменение состояния окна и переключение между двумя открытыми программами."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://training.digitallearn.org/courses/using-a-pc-windows-11",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Public Library Association / DigitalLearn. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://training.digitallearn.org/courses/using-a-pc-windows-11"
+    },
+    "restrictions": [
+      "Английский оригинал, читается без аккаунта; для практики Windows 11 и просмотрщик DOCX.",
+      "Оригинальный DOCX загрузился и прочитан; Windows 11 на школьном ПК не проверялась.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Открой Learner Activity. Выполни только задачи про рабочий стол и окна: найди калькулятор, разверни и восстанови окно, переключись на браузер. Не делай задание про очистку корзины.",
+      "result": "Продемонстрированы поиск приложения, изменение состояния окна и переключение между двумя открытыми программами.",
+      "hint": "Начинай с поиска на панели задач, не устанавливай дополнительные приложения."
+    }
+  },
+  {
+    "id": "pc-user-0203",
+    "courseId": "pc-user",
+    "slug": "urokdesk-crop-scale",
+    "title": "Предскажи, что сделает графический редактор",
+    "type": "trainer",
+    "description": "Ответы сверены с объяснением; на двух примерах ученик различает растровую операцию и редактирование фигур.",
+    "expectedResult": "Ответы сверены с объяснением; на двух примерах ученик различает растровую операцию и редактирование фигур.",
+    "lessonIds": [
+      "pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD",
+      "pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf",
+      "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1"
+    ],
+    "earliestLessonId": "pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 12,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Ответы сверены с объяснением; на двух примерах ученик различает растровую операцию и редактирование фигур."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://urokdesk.ru/practice/rastrovaya-vektornaya-grafika-7-klass/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "UrokDesk. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://urokdesk.ru/practice/rastrovaya-vektornaya-grafika-7-klass/"
+    },
+    "restrictions": [
+      "Русский, браузер, без регистрации. Редактор нужен только для отдельного практикума.",
+      "Ответ 700 в задаче на обрезку принят. Создание рисунка не проверялось.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Начни набор 1 и реши, что изменит кадрирование и что изменит масштабирование. В конце выбери формат для схемы, фигуры которой надо будет редактировать.",
+      "result": "Ответы сверены с объяснением; на двух примерах ученик различает растровую операцию и редактирование фигур.",
+      "hint": "Если часть картинки отрезали, сначала вычти её размер. Не меняй второе измерение без указания."
+    }
+  },
+  {
+    "id": "pc-user-0204",
+    "courseId": "pc-user",
+    "slug": "urokdesk-file-paths",
+    "title": "Запиши полный путь к файлу",
+    "type": "trainer",
+    "description": "Записаны три полных пути; ученик объясняет, чем имя файла отличается от его полного пути.",
+    "expectedResult": "Записаны три полных пути; ученик объясняет, чем имя файла отличается от его полного пути.",
+    "lessonIds": [
+      "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1"
+    ],
+    "earliestLessonId": "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 12,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Записаны три полных пути; ученик объясняет, чем имя файла отличается от его полного пути."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://urokdesk.ru/practice/fayly-i-katalogi-7-klass/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "UrokDesk. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://urokdesk.ru/practice/fayly-i-katalogi-7-klass/"
+    },
+    "restrictions": [
+      "Русский, браузер, без регистрации; можно отключить необязательную аналитику.",
+      "Первый путь введён в тренажёр и принят; показано объяснение, весь набор не проходил.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Запусти набор 1 и запиши полное имя файла для трёх схем. Затем сравни полный путь к двум одноимённым файлам в разных папках.",
+      "result": "Записаны три полных пути; ученик объясняет, чем имя файла отличается от его полного пути.",
+      "hint": "Сначала диск, затем папки и расширение файла."
+    }
+  },
+  {
+    "id": "pc-user-0205",
+    "courseId": "pc-user",
+    "slug": "scratch-debug-differences",
+    "title": "Найди различия между двумя программами Scratch",
+    "type": "external-guide",
+    "description": "Найдены различия, и ученик объясняет, почему замена «или» на «и» или цикла на условие меняет поведение, а не только внешний вид блоков.",
+    "expectedResult": "Найдены различия, и ученик объясняет, почему замена «или» на «и» или цикла на условие меняет поведение, а не только внешний вид блоков.",
+    "lessonIds": [
+      "pc-user-drive-1bpOK-SZr9Stqj-1PiaAfCeETTc3u-bHU",
+      "pc-user-drive-1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9",
+      "pc-user-drive-1WQqxPUKSCxGhDXNVVfycy7uf1JGewuzW"
+    ],
+    "earliestLessonId": "pc-user-drive-1bpOK-SZr9Stqj-1PiaAfCeETTc3u-bHU",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 18,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Найдены различия, и ученик объясняет, почему замена «или» на «и» или цикла на условие меняет поведение, а не только внешний вид блоков."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://teachinglondoncomputing.org/wp-content/uploads/2023/07/attention-to-detail-puzzlesheet-scratch.pdf",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Teaching London Computing / Paul Curzon. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://teachinglondoncomputing.org/wp-content/uploads/2023/07/attention-to-detail-puzzlesheet-scratch.pdf"
+    },
+    "restrictions": [
+      "Английские подписи в PDF; программу, аккаунт и принтер использовать необязательно.",
+      "Проверены оригинальный лист и официальный разбор. Для замены OR на AND отдельно сверены четыре комбинации; копию упражнения не размещаем.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "На двух рисунках со Scratch-блоками найди десять различий. Разбей находки на числа, переменные и управление. Для двух изменений объясни, что произойдёт при запуске, затем сверись с ответами на странице Spot the Difference.",
+      "result": "Найдены различия, и ученик объясняет, почему замена «или» на «и» или цикла на условие меняет поведение, а не только внешний вид блоков.",
+      "hint": "Сначала ищи блоки с одинаковыми очертаниями и разными значениями, потом ищи замену целого управляющего блока."
+    }
+  },
+  {
+    "id": "pc-user-0206",
+    "courseId": "pc-user",
+    "slug": "urokdesk-encoding",
+    "title": "Закодируй и расшифруй сообщение по таблице",
+    "type": "trainer",
+    "description": "Правильные ответы приняты; при обратной проверке сохраняются ведущие нули.",
+    "expectedResult": "Правильные ответы приняты; при обратной проверке сохраняются ведущие нули.",
+    "lessonIds": [
+      "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK"
+    ],
+    "earliestLessonId": "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 12,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Правильные ответы приняты; при обратной проверке сохраняются ведущие нули."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://urokdesk.ru/practice/kodirovanie-informacii-7-klass/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "UrokDesk. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://urokdesk.ru/practice/kodirovanie-informacii-7-klass/"
+    },
+    "restrictions": [
+      "Русский, браузер, без регистрации.",
+      "Ответ 100001 принят и показано объяснение; остальные задания не заявлены как пройденные.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Выбери задания по кодовой таблице. Закодируй сообщение, раздели ответ обратно на пары и проверь, что получились те же буквы.",
+      "result": "Правильные ответы приняты; при обратной проверке сохраняются ведущие нули.",
+      "hint": "Переводи знак за знаком, не считай строку одним числом."
+    }
+  },
+  {
+    "id": "pc-user-0207",
+    "courseId": "pc-user",
+    "slug": "urokdesk-image-bit-depth",
+    "title": "Посчитай глубину цвета для заданной палитры",
+    "type": "trainer",
+    "description": "Для 64 цветов получается минимально 6 бит на пиксель. В последующих задачах ученик не путает байты и биты.",
+    "expectedResult": "Для 64 цветов получается минимально 6 бит на пиксель. В последующих задачах ученик не путает байты и биты.",
+    "lessonIds": [
+      "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK",
+      "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1"
+    ],
+    "earliestLessonId": "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 15,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Для 64 цветов получается минимально 6 бит на пиксель. В последующих задачах ученик не путает байты и биты."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://urokdesk.ru/practice/kodirovanie-izobrazheniya-zvuka-7-klass/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "UrokDesk. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://urokdesk.ru/practice/kodirovanie-izobrazheniya-zvuka-7-klass/"
+    },
+    "restrictions": [
+      "Русский, браузер, без регистрации.",
+      "В первом задании введено 6 и получено «Верно» с пояснением; весь набор не проходил.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Реши три задачи про палитру и объём изображения. Для каждой выпиши размер палитры, число бит на пиксель и отдельно объём всего растра, если он задан.",
+      "result": "Для 64 цветов получается минимально 6 бит на пиксель. В последующих задачах ученик не путает байты и биты.",
+      "hint": "Два состояния у каждого бита: удваивай число доступных цветов с каждым новым разрядом."
+    }
+  },
+  {
+    "id": "pc-user-0208",
+    "courseId": "pc-user",
+    "slug": "urokdesk-text-edit",
+    "title": "Исправь пробелы без переписывания текста",
+    "type": "trainer",
+    "description": "Ученик исправляет оформление, не меняя смысл и пунктуацию, и объясняет разницу между строкой и абзацем.",
+    "expectedResult": "Ученик исправляет оформление, не меняя смысл и пунктуацию, и объясняет разницу между строкой и абзацем.",
+    "lessonIds": [
+      "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye"
+    ],
+    "earliestLessonId": "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 12,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Ученик исправляет оформление, не меняя смысл и пунктуацию, и объясняет разницу между строкой и абзацем."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://urokdesk.ru/practice/tekstovye-dokumenty-7-klass/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "UrokDesk. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://urokdesk.ru/practice/tekstovye-dokumenty-7-klass/"
+    },
+    "restrictions": [
+      "Русский, браузер, без регистрации; текстовый редактор нужен только для отдельной работы.",
+      "Первый исправленный фрагмент принят; доступ к остальным вопросам открыт.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Запусти набор 1, отредактируй фрагменты и реши, где нужна новая строка, а где новый абзац. Сначала исправляй только указанную ошибку, потом сверяй объяснение.",
+      "result": "Ученик исправляет оформление, не меняя смысл и пунктуацию, и объясняет разницу между строкой и абзацем.",
+      "hint": "После запятой ставят пробел, перед запятой и точкой он не нужен."
+    }
+  },
+  {
+    "id": "pc-user-0209",
+    "courseId": "pc-user",
+    "slug": "urokdesk-presentation-order",
+    "title": "Подбери содержание и порядок слайдов",
+    "type": "trainer",
+    "description": "Тренажёр показывает объяснения; ученик отличает слайд, помогающий действовать, от слайда с посторонними фактами.",
+    "expectedResult": "Тренажёр показывает объяснения; ученик отличает слайд, помогающий действовать, от слайда с посторонними фактами.",
+    "lessonIds": [
+      "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+      "pc-user-drive-1VLSXM-cy0hyY8Bb6UicXLeSKU87gdkkN"
+    ],
+    "earliestLessonId": "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 12,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Тренажёр показывает объяснения; ученик отличает слайд, помогающий действовать, от слайда с посторонними фактами."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://urokdesk.ru/practice/kompyuternye-prezentacii-7-klass/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "UrokDesk. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://urokdesk.ru/practice/kompyuternye-prezentacii-7-klass/"
+    },
+    "restrictions": [
+      "Русский, браузер, без регистрации. Редактор презентаций нужен только для отдельного практикума.",
+      "Первый ответ о трёх нужных деталях для аудитории принят; весь набор не заявлен как пройденный.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Запусти набор 1. В первом вопросе выбери то, что аудитория сможет применить. Далее разбери задания про порядок, оформление и переходы; назови одно оформление, которое помешало бы понять инструкцию.",
+      "result": "Тренажёр показывает объяснения; ученик отличает слайд, помогающий действовать, от слайда с посторонними фактами.",
+      "hint": "Спроси себя, что слушатель должен сделать после показа."
+    }
+  },
+  {
+    "id": "pc-user-0210",
+    "courseId": "pc-user",
+    "slug": "webaim-text-contrast",
+    "title": "Исправь слишком светлую подпись на белом фоне",
+    "type": "trainer",
+    "description": "Первая пара не проходит порог AA для обычного текста, вторая проходит. Ученик записывает оба коэффициента и одну правку для макета.",
+    "expectedResult": "Первая пара не проходит порог AA для обычного текста, вторая проходит. Ученик записывает оба коэффициента и одну правку для макета.",
+    "lessonIds": [
+      "pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf",
+      "pc-user-drive-1gPkSt7GsDpKm9NX2AZ9kFjU7l8lBs3IA",
+      "pc-user-drive-1kvcsdiZ7es3O5D84SgazsR54zHlDe1_r"
+    ],
+    "earliestLessonId": "pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 10,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Первая пара не проходит порог AA для обычного текста, вторая проходит. Ученик записывает оба коэффициента и одну правку для макета."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://webaim.org/resources/contrastchecker/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "WebAIM. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://webaim.org/resources/contrastchecker/"
+    },
+    "restrictions": [
+      "Английские подписи, браузер, без входа; не нужно загружать макет или вводить адрес сайта.",
+      "Официальный расчёт WebAIM проверен: 1,32:1 и AA fail для светлой пары, 7,00:1 и AA pass для тёмной.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Введи белый фон и серый текст #E0E0E0. Замени текст на #595959 и сравни обе оценки для обычного текста. Затем проверь одну пару цветов из своего макета.",
+      "result": "Первая пара не проходит порог AA для обычного текста, вторая проходит. Ученик записывает оба коэффициента и одну правку для макета.",
+      "hint": "Для обычного текста ориентир 4,5:1. Проверка конкретной пары не означает проверку доступности всего макета."
+    }
+  },
+  {
+    "id": "pc-user-0211",
+    "courseId": "pc-user",
+    "slug": "powerpoint-action-route",
+    "title": "Проверь, куда ведут кнопки после перестановки слайдов",
+    "type": "external-guide",
+    "description": "Из меню можно открыть оба раздела в любом порядке. Из каждого раздела есть рабочий возврат в меню.",
+    "expectedResult": "Из меню можно открыть оба раздела в любом порядке. Из каждого раздела есть рабочий возврат в меню.",
+    "lessonIds": [
+      "pc-user-drive-1VLSXM-cy0hyY8Bb6UicXLeSKU87gdkkN"
+    ],
+    "earliestLessonId": "pc-user-drive-1VLSXM-cy0hyY8Bb6UicXLeSKU87gdkkN",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 15,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Из меню можно открыть оба раздела в любом порядке. Из каждого раздела есть рабочий возврат в меню."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://support.microsoft.com/ru-ru/powerpoint/add-commands-to-your-presentation-with-action-buttons",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Microsoft. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://support.microsoft.com/ru-ru/powerpoint/add-commands-to-your-presentation-with-action-buttons"
+    },
+    "restrictions": [
+      "Официальная справка на русском; нужна настольная версия PowerPoint с кнопками действий. Учебный файл не публикуют.",
+      "Внутренние ссылки в контрольном PPTX проверены до и после перестановки слайдов: две ветки и два возврата. Показ в PowerPoint не запускался.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Возьми своё меню из трёх слайдов. Поменяй местами «Правила» и «Вопрос» и проверь четыре перехода в режиме показа. Если кнопка перескакивает не туда, укажи нужный слайд явно.",
+      "result": "Из меню можно открыть оба раздела в любом порядке. Из каждого раздела есть рабочий возврат в меню.",
+      "hint": "У кнопки должен быть переход на конкретный слайд, а не просто «Следующий слайд»."
+    }
+  },
+  {
+    "id": "pc-user-0212",
+    "courseId": "pc-user",
+    "slug": "makecode-ghost-trace",
+    "title": "Предскажи, куда приведёт цикл, до запуска",
+    "type": "external-guide",
+    "description": "При отрицательных шагах по обеим осям спрайт движется влево и вверх; если паузы сократить вдвое, путь займёт примерно вдвое меньше времени.",
+    "expectedResult": "При отрицательных шагах по обеим осям спрайт движется влево и вверх; если паузы сократить вдвое, путь займёт примерно вдвое меньше времени.",
+    "lessonIds": [
+      "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+      "pc-user-drive-1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9",
+      "pc-user-drive-1WQqxPUKSCxGhDXNVVfycy7uf1JGewuzW"
+    ],
+    "earliestLessonId": "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 15,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "При отрицательных шагах по обеим осям спрайт движется влево и вверх; если паузы сократить вдвое, путь займёт примерно вдвое меньше времени."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://arcade.makecode.com/courses/csintro1/loops/intro",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Microsoft MakeCode. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://arcade.makecode.com/courses/csintro1/loops/intro"
+    },
+    "restrictions": [
+      "Английский источник, браузерный MakeCode Arcade; задания можно разобрать на бумаге, публикация игры не нужна.",
+      "Текст оригинального задания прочитан; отдельно проверены трассы прямого и обратного движения и нулевого числа повторов. Редактор Arcade в этом тесте не запускался.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "В Student Task 1 поменяй направление движения и длительность пауз. Сначала составь таблицу координат для первых трёх повторов, потом запусти симулятор и проверь направление.",
+      "result": "При отрицательных шагах по обеим осям спрайт движется влево и вверх; если паузы сократить вдвое, путь займёт примерно вдвое меньше времени.",
+      "hint": "Перемещение вверх уменьшает y. Считай две паузы за один полный повтор."
+    }
+  },
+  {
+    "id": "pc-user-0213",
+    "courseId": "pc-user",
+    "slug": "ink-path-cut",
+    "title": "Сделай прозрачное отверстие, а не белую заглушку",
+    "type": "external-guide",
+    "description": "Один составной контур. В центре настоящая прозрачность, а цветная часть осталась непрозрачной.",
+    "expectedResult": "Один составной контур. В центре настоящая прозрачность, а цветная часть осталась непрозрачной.",
+    "lessonIds": [
+      "pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf",
+      "pc-user-drive-1hzIMI3-rvoPZSwQuCY_Amq0Z7m8foSzG"
+    ],
+    "earliestLessonId": "pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 15,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Один составной контур. В центре настоящая прозрачность, а цветная часть осталась непрозрачной."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://inkscape.org/doc/tutorials/advanced/tutorial-advanced.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Inkscape Project. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://inkscape.org/doc/tutorials/advanced/tutorial-advanced.html"
+    },
+    "restrictions": [
+      "Английская версия источника; нужен Inkscape. Не требуются аккаунт и чужие файлы.",
+      "Аналогичная операция проверена локально через Inkscape CLI: один контур и альфа 0 внутри выреза, 255 снаружи; GUI не заявлен как проверенный.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "В разделе булевых операций создай прямоугольник и окружность. Вычти круг из прямоугольника. Проверь прозрачность на клетчатом фоне или при экспорте PNG.",
+      "result": "Один составной контур. В центре настоящая прозрачность, а цветная часть осталась непрозрачной.",
+      "hint": "Расположи круг поверх прямоугольника и выдели обе фигуры перед вычитанием."
+    }
+  },
+  {
+    "id": "pc-user-0214",
+    "courseId": "pc-user",
+    "slug": "spc-absolute-tax",
+    "title": "Зафиксируй ссылку при расчёте цены",
+    "type": "trainer",
+    "description": "Пять строк приняты тренажёром. Одна ставка управляет всеми результатами.",
+    "expectedResult": "Пять строк приняты тренажёром. Одна ставка управляет всеми результатами.",
+    "lessonIds": [
+      "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo"
+    ],
+    "earliestLessonId": "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 12,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Пять строк приняты тренажёром. Одна ставка управляет всеми результатами."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://spreadsheetcenter.com/excel-exercises/absolute-reference-tax-rate/",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Spreadsheet Center. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://spreadsheetcenter.com/excel-exercises/absolute-reference-tax-rate/"
+    },
+    "restrictions": [
+      "Английский, браузер, установка и вход не нужны для проверенного упражнения.",
+      "Заполнены C5–C9; тренажёр подтвердил решение и предложил следующее упражнение.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Впиши формулу с общей ставкой и скопируй её на пять товаров. Проследи, чтобы ссылки на цены менялись, а ссылка на ставку оставалась той же.",
+      "result": "Пять строк приняты тренажёром. Одна ставка управляет всеми результатами.",
+      "hint": "Доллары нужны в ссылке на общую ставку, не в ссылке на цену текущей строки."
+    }
+  },
+  {
+    "id": "pc-user-0215",
+    "courseId": "pc-user",
+    "slug": "witsy-keep-rows",
+    "title": "Отсортируй заказы, сохранив связь между столбцами",
+    "type": "trainer",
+    "description": "Самый крупный заказ ORD-107 на 1490, в North три строки, для North и Aino вместе остаётся ORD-101.",
+    "expectedResult": "Самый крупный заказ ORD-107 на 1490, в North три строки, для North и Aino вместе остаётся ORD-101.",
+    "lessonIds": [
+      "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1"
+    ],
+    "earliestLessonId": "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 15,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Самый крупный заказ ORD-107 на 1490, в North три строки, для North и Aino вместе остаётся ORD-101."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://witsy.io/practice/sort-filter",
+      "status": "source-reviewed",
+      "launchMode": "exercise"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Witsy. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://witsy.io/practice/sort-filter"
+    },
+    "restrictions": [
+      "Английский. Основное упражнение открывается без входа; ссылки на соседние курсы могут вести на регистрацию.",
+      "Открывались сетка и команды урока; сортировка и фильтр проверены на тех же видимых данных локально. Автозачёт в тренажёре не подтверждён.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Открой урок Sort & filter practice. Отсортируй таблицу по убыванию суммы, затем отфильтруй регион North и одновременно оставь Aino. Сними фильтры и проверь, что исходные строки не удалились.",
+      "result": "Самый крупный заказ ORD-107 на 1490, в North три строки, для North и Aino вместе остаётся ORD-101.",
+      "hint": "Сортировать нужно строки таблицы целиком, иначе сумма отделится от номера заказа."
+    }
+  },
+  {
+    "id": "pc-user-0216",
+    "courseId": "pc-user",
+    "slug": "gimp-layer-mask",
+    "title": "Спрячь область слоя, не стирая её",
+    "type": "external-guide",
+    "description": "Видны непрозрачная, скрытая и полупрозрачная области. При выключенной маске верхний слой снова целиком виден.",
+    "expectedResult": "Видны непрозрачная, скрытая и полупрозрачная области. При выключенной маске верхний слой снова целиком виден.",
+    "lessonIds": [
+      "pc-user-drive-1prjXu9LOb9nWOtxqrXroIU4wdvtzItAH"
+    ],
+    "earliestLessonId": "pc-user-drive-1prjXu9LOb9nWOtxqrXroIU4wdvtzItAH",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 15,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Видны непрозрачная, скрытая и полупрозрачная области. При выключенной маске верхний слой снова целиком виден."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://www.gimp.org/tutorials/community/Layer_Masks/",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "GIMP Project / Pat David. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://www.gimp.org/tutorials/community/Layer_Masks/"
+    },
+    "restrictions": [
+      "Оригинал на английском, требуется GIMP или аналог со слоями. Для упражнения достаточно своих двух заливок.",
+      "Официальное упражнение открыто в браузере; у авторской адаптации проверены три состояния пикселей и восстановление слоя с Pillow. GUI GIMP и Photoshop не тестировались.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "На двух цветных слоях создай белую маску верхнего. На маске нарисуй чёрную область и отдельную серую. Затем отключи маску и посмотри, вернулись ли целые пиксели верхнего слоя.",
+      "result": "Видны непрозрачная, скрытая и полупрозрачная области. При выключенной маске верхний слой снова целиком виден.",
+      "hint": "Рисуй на миниатюре маски, а не на миниатюре изображения. Серый смешивает слои, а не перекрашивает верхний."
+    }
+  },
+  {
+    "id": "pc-user-0217",
+    "courseId": "pc-user",
+    "slug": "kdenlive-two-cuts",
+    "title": "Собери две двухсекундные склейки на таймлайне",
+    "type": "external-guide",
+    "description": "Четырёхсекундный ролик из двух разных планов; на второй секунде одна прямая склейка.",
+    "expectedResult": "Четырёхсекундный ролик из двух разных планов; на второй секунде одна прямая склейка.",
+    "lessonIds": [
+      "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+      "pc-user-drive-1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr"
+    ],
+    "earliestLessonId": "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 20,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Четырёхсекундный ролик из двух разных планов; на второй секунде одна прямая склейка."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://docs.kdenlive.org/en/getting_started/quickstart.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Kdenlive / KDE. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://docs.kdenlive.org/en/getting_started/quickstart.html"
+    },
+    "restrictions": [
+      "Английский источник, ZIP около 7 МБ, нужен видеоредактор. Не загружай свои видео в сторонний сервис.",
+      "Оригинальный ZIP загружен и проверен, внутри 4 AVI. Два исходника собраны локально в FFmpeg: MP4, 4,000 с и 100 кадров; GUI Kdenlive и CapCut не тестировались.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Скачай небольшой набор исходников с первой страницы руководства. Возьми первые две секунды из Napoli и первые две секунды из Billard. Соедини без паузы и сделай контрольный экспорт.",
+      "result": "Четырёхсекундный ролик из двух разных планов; на второй секунде одна прямая склейка.",
+      "hint": "Подрезай клипы на таймлайне. Отключи переход, если он меняет границу склейки."
+    }
+  },
+  {
+    "id": "pc-user-0218",
+    "courseId": "pc-user",
+    "slug": "blender-axis-transform",
+    "title": "Передвинь куб по одной оси и проверь размер",
+    "type": "external-guide",
+    "description": "Позиция (2, 0, 0), поворот вокруг Z на 90° по модулю, масштаб 0,5 по трём осям. Куб не смещается по Y и Z.",
+    "expectedResult": "Позиция (2, 0, 0), поворот вокруг Z на 90° по модулю, масштаб 0,5 по трём осям. Куб не смещается по Y и Z.",
+    "lessonIds": [
+      "pc-user-drive-1HucLvHM4fAsty1VCUSKhSva1wNQT7efW",
+      "pc-user-drive-1tMlj2xrLCCqRdGzgCMk7RAwbrkToBEQW"
+    ],
+    "earliestLessonId": "pc-user-drive-1HucLvHM4fAsty1VCUSKhSva1wNQT7efW",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 15,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Позиция (2, 0, 0), поворот вокруг Z на 90° по модулю, масштаб 0,5 по трём осям. Куб не смещается по Y и Z."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://studio.blender.org/training/blender-fundamentals-45-lts/blender_4-5_lts_selecting-transform/",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Blender Studio. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://studio.blender.org/training/blender-fundamentals-45-lts/blender_4-5_lts_selecting-transform/"
+    },
+    "restrictions": [
+      "Английские инструкции с иллюстрациями, нужен установленный Blender, аккаунт для чтения не понадобился.",
+      "Исходная инструкция открыта; три преобразования выполнены в Blender 4.3.2 в фоновом режиме и проверены по числам. Панель 4.5 в GUI не тестировалась.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "В Object Mode передвинь куб на 2 по X, поверни на четверть оборота вокруг Z и уменьши вдвое. Перед каждым действием скажи, какие числа должны измениться. Сверь значения в панели Transform.",
+      "result": "Позиция (2, 0, 0), поворот вокруг Z на 90° по модулю, масштаб 0,5 по трём осям. Куб не смещается по Y и Z.",
+      "hint": "Фиксируй ось после запуска операции. Используй новый пустой проект со стандартным кубом, чтобы исходные координаты были известны."
+    }
+  },
+  {
+    "id": "pc-user-0219",
+    "courseId": "pc-user",
+    "slug": "waterloo-input-echo",
+    "title": "Почини программу, которая дважды читает одну строку",
+    "type": "external-guide",
+    "description": "Программа читает один раз и дважды печатает тот же текст без лишних символов.",
+    "expectedResult": "Программа читает один раз и дважды печатает тот же текст без лишних символов.",
+    "lessonIds": [
+      "pc-user-drive-1sHr9B_vPo1YabRgpD5VX0aWbkocnZjy3",
+      "pc-user-drive-1TLUNUIj4cIu80A917i82jaGFyUJEhtYY"
+    ],
+    "earliestLessonId": "pc-user-drive-1sHr9B_vPo1YabRgpD5VX0aWbkocnZjy3",
+    "categoryIds": [
+      "pc-r02"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 10,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Тренажёры и задачники"
+    ],
+    "prerequisites": [
+      "Навык предыдущего занятия не требуется"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Программа читает один раз и дважды печатает тот же текст без лишних символов."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://cscircles.cemc.uwaterloo.ca/5-input/",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "University of Waterloo / CEMC. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://cscircles.cemc.uwaterloo.ca/5-input/"
+    },
+    "restrictions": [
+      "Английский, можно решить в локальном Python 3; регистрация для локального варианта не нужна.",
+      "Условие и исходник прочитаны; ошибка EOFError воспроизведена, исправление прошло 3 локальных теста. Проверка на сайте в этой сессии не заявлена.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Найди Coding Exercise: Echo. Исправь пример, чтобы одной строки ввода было достаточно для двух строк вывода. Проверь обычный текст, текст с пробелами и пустую строку.",
+      "result": "Программа читает один раз и дважды печатает тот же текст без лишних символов.",
+      "hint": "Введённый текст сохрани в переменную: повторно вызвать input — значит запросить ещё одну строку."
+    }
   }
 ]
