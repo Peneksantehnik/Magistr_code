@@ -14259,5 +14259,624 @@
       "result": "Отдельный SRT с четырьмя читаемыми репликами, не перекрывающимися в заданном сценарии.",
       "hint": "Проще хранить миллисекунды числами и форматировать их только на экспорте. Перекрытия здесь считаются ошибкой по правилам этого ролика."
     }
+  },
+  {
+    "id": "pc-user-0701",
+    "courseId": "pc-user",
+    "slug": "mdn-starting-page-remodel",
+    "title": "Чужая страница не помещается на телефоне. Доработай её",
+    "type": "external-guide",
+    "description": "Локальная HTML/CSS-страница, которая помещается в 360 px и 1280 px и открывает свой раздел по ссылке.",
+    "expectedResult": "Локальная HTML/CSS-страница, которая помещается в 360 px и 1280 px и открывает свой раздел по ссылке.",
+    "lessonIds": [
+      "pc-user-drive-1tprrQmiHN8g1C1ObFI_njFU9vWKtC_sj",
+      "pc-user-drive-1wN9vIxyWgN_YTJGYF0iDPcqQ2Q1-_mGp",
+      "pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ"
+    ],
+    "earliestLessonId": "pc-user-drive-1tprrQmiHN8g1C1ObFI_njFU9vWKtC_sj",
+    "categoryIds": [
+      "pc-r07"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 35,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Готовые проекты и шаблоны для разбора и доработки"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Локальная HTML/CSS-страница, которая помещается в 360 px и 1280 px и открывает свой раздел по ссылке."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://github.com/mdn/beginner-html-site-styled",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "MDN Web Docs. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://github.com/mdn/beginner-html-site-styled"
+    },
+    "restrictions": [
+      "Английские исходники, лицензия репозитория CC0 1.0; используются свои изображения, не логотип Firefox. GitHub-аккаунт и публикация не нужны.",
+      "В Chromium проверены оригинал (650 px при окне 360 px) и копия (360 и 1280 px без прокрутки), три пункта, переход к разделу и ноль внешних запросов.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Открой index.html и styles/style.css из примера MDN локально. Посмотри страницу при ширине 360 px: где появляется горизонтальная прокрутка? В своей копии сделай страницу школьного кружка: замени логотип своим рисунком, убери зависимость от внешнего шрифта, добавь переход к разделу и исправь ширину.",
+      "result": "Локальная HTML/CSS-страница, которая помещается в 360 px и 1280 px и открывает свой раздел по ссылке.",
+      "hint": "Сначала поменяй контейнер, потом проверь размер картинки. Ищи ограничение ширины в body; ссылка должна вести к существующему id."
+    }
+  },
+  {
+    "id": "pc-user-0702",
+    "courseId": "pc-user",
+    "slug": "two-flow-colors-original-svg",
+    "title": "Две ветви в готовой SVG-схеме: изменяем заливку, не связи",
+    "type": "external-guide",
+    "description": "Изменённый SVG и PNG до и после. Схема остаётся векторной; надписи и связи не потерялись.",
+    "expectedResult": "Изменённый SVG и PNG до и после. Схема остаётся векторной; надписи и связи не потерялись.",
+    "lessonIds": [
+      "pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf",
+      "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+      "pc-user-drive-1hzIMI3-rvoPZSwQuCY_Amq0Z7m8foSzG"
+    ],
+    "earliestLessonId": "pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf",
+    "categoryIds": [
+      "pc-r07"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Готовые проекты и шаблоны для разбора и доработки"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Изменённый SVG и PNG до и после. Схема остаётся векторной; надписи и связи не потерялись."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://github.com/AFanthomme/OpenSourceDiagrams/blob/main/world_models.svg",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Antoine Fanthomme · OpenSourceDiagrams. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://github.com/AFanthomme/OpenSourceDiagrams/blob/main/world_models.svg"
+    },
+    "restrictions": [
+      "Английский источник, конкретный проект под CC0, нужен доступный SVG-редактор. Исходник скачивается отдельно.",
+      "Оба файла отрендерены в Inkscape 700×259. Заменены две заливки, геометрия всех 448 путей и SHA исходника сохранены. Это не полный аудит доступности.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Возьми конкретный world_models.svg и посмотри на него как на схему, не разбирая формулы. Найди два одинаково окрашенных блока Environment. В отдельной копии выдели левый и правый разными светлыми цветами и добавь собственное описание, чем различаются ветви. Не перекрась стрелки и контур.",
+      "result": "Изменённый SVG и PNG до и после. Схема остаётся векторной; надписи и связи не потерялись.",
+      "hint": "Если выбирается вся группа, зайди в неё или выбери прямоугольник в панели объектов. Не превращай всю схему в картинку."
+    }
+  },
+  {
+    "id": "pc-user-0703",
+    "courseId": "pc-user",
+    "slug": "basic-flowchart-new-file-logic",
+    "title": "Из схемы про лампу в схему «Не открывается презентация»",
+    "type": "external-guide",
+    "description": "Отдельный файл .drawio с шестью узлами и 3 осмысленными окончаниями проверок.",
+    "expectedResult": "Отдельный файл .drawio с шестью узлами и 3 осмысленными окончаниями проверок.",
+    "lessonIds": [
+      "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+      "pc-user-drive-1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m",
+      "pc-user-drive-1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9",
+      "pc-user-drive-1lgFqMO8wQ2W_9V-hCm5IrCuIhMF-RplL"
+    ],
+    "earliestLessonId": "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+    "categoryIds": [
+      "pc-r07"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 30,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Готовые проекты и шаблоны для разбора и доработки"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Отдельный файл .drawio с шестью узлами и 3 осмысленными окончаниями проверок."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://github.com/jgraph/drawio-diagrams/blob/dev/templates/basic/flowchart.xml",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "JGraph · diagrams.net. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://github.com/jgraph/drawio-diagrams/blob/dev/templates/basic/flowchart.xml"
+    },
+    "restrictions": [
+      "Английская библиотека автора под Apache-2.0. Скачай только указанный XML; открой локально через diagrams.net, не сохраняй в облако.",
+      "Реальный XML прочитан и переоткрыт после правки. Сохранились 6 узлов и 5 стрелок, три маршрута приводят к ожидаемым ответам. Графический diagrams.net отдельно не запускался.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Возьми редактируемый образец Basic → Flowchart. Замени сюжет, но сохрани развилки: если файл пустой, бери исходную копию; иначе проверь расширение и реши, в каком редакторе открыть. Попроси соседа пройти три вымышленных случая по стрелкам или пройди их самостоятельно.",
+      "result": "Отдельный файл .drawio с шестью узлами и 3 осмысленными окончаниями проверок.",
+      "hint": "Переведи «Yes/No» у стрелок, а не только вопрос в ромбе. Исходник про лампу здесь не инструкция по электрике."
+    }
+  },
+  {
+    "id": "pc-user-0704",
+    "courseId": "pc-user",
+    "slug": "impress-master-midnight-edits",
+    "title": "Один акцент на образце слайдов, а не перекраска каждого слайда",
+    "type": "external-guide",
+    "description": "Редактируемая презентация и PDF с двумя слайдами: титульный акцент изменился, макеты узнаваемы.",
+    "expectedResult": "Редактируемая презентация и PDF с двумя слайдами: титульный акцент изменился, макеты узнаваемы.",
+    "lessonIds": [
+      "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+      "pc-user-drive-1VLSXM-cy0hyY8Bb6UicXLeSKU87gdkkN",
+      "pc-user-drive-1kvcsdiZ7es3O5D84SgazsR54zHlDe1_r"
+    ],
+    "earliestLessonId": "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+    "categoryIds": [
+      "pc-r07"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 30,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Готовые проекты и шаблоны для разбора и доработки"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Редактируемая презентация и PDF с двумя слайдами: титульный акцент изменился, макеты узнаваемы."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://github.com/dohliam/libreoffice-impress-templates/releases/tag/v2.2",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Jun NOGATA / The Document Foundation · коллекция dohliam. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://github.com/dohliam/libreoffice-impress-templates/releases/tag/v2.2"
+    },
+    "restrictions": [
+      "Готовый шаблон автора под CC0 по README коллекции lo51. Распакуй ZIP; не скачивай системный установщик. В LibreOffice Impress не нужен аккаунт.",
+      "Настоящий Midnight Blue переупакован из оригинальных исходников коллекции. В реальном Impress headless экспортированы обе страницы до и после; новый цвет и два русских заголовка подтвердились. Windows GUI не тестировался.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "В архиве lo51-templates.zip открой только Midnight Blue (midnight-blue.otp). Заполни титул и второй слайд своей темой. В образце измени бирюзовый акцент на один новый цвет, сохрани крупные заголовки и проверь оба слайда после экспорта.",
+      "result": "Редактируемая презентация и PDF с двумя слайдами: титульный акцент изменился, макеты узнаваемы.",
+      "hint": "Прежде чем перекрашивать отдельно, открой режим образца. Заголовки должны остаться в имеющихся текстовых полях."
+    }
+  },
+  {
+    "id": "pc-user-0705",
+    "courseId": "pc-user",
+    "slug": "scratch-invention-title-and-button",
+    "title": "Invention Station: меняем титр, оставляем рабочую кнопку",
+    "type": "external-guide",
+    "description": "Локальный SB3 с авторским названием и сохранившейся логикой кнопки.",
+    "expectedResult": "Локальный SB3 с авторским названием и сохранившейся логикой кнопки.",
+    "lessonIds": [
+      "pc-user-drive-1bpOK-SZr9Stqj-1PiaAfCeETTc3u-bHU",
+      "pc-user-drive-1NTC_6aVSRfcLFgvC1s8NvX2PKbZiBmFE",
+      "pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ"
+    ],
+    "earliestLessonId": "pc-user-drive-1bpOK-SZr9Stqj-1PiaAfCeETTc3u-bHU",
+    "categoryIds": [
+      "pc-r07"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Готовые проекты и шаблоны для разбора и доработки"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Локальный SB3 с авторским названием и сохранившейся логикой кнопки."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://scratch.mit.edu/projects/1047946712/",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Scratch Foundation / ScratchCat. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://scratch.mit.edu/projects/1047946712/"
+    },
+    "restrictions": [
+      "Официальная стартовая заготовка для remix; редактирование и выгрузка локальной копии проверены без входа. Приложенные арты и звук не распространяем.",
+      "В настоящем Scratch-редакторе изменён костюм титра и выгружен SB3. В файле сохранён текст Paper Saver и обработчик клика у кнопки; публичных изменений не было.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Открой See inside. Выбери My Invention Title, на вкладке Costumes инструментом Text замени заглушку на короткое название своей идеи. Найди у My Invention Button обработчик нажатия и проверь, что ты его не удалил. Сохрани через File → Save to your computer, не публикуй.",
+      "result": "Локальный SB3 с авторским названием и сохранившейся логикой кнопки.",
+      "hint": "Сначала попробуй короткую надпись без переноса. Не нужно записывать голос, входить в аккаунт или отправлять работу в публичную студию."
+    }
+  },
+  {
+    "id": "pc-user-0706",
+    "courseId": "pc-user",
+    "slug": "harbour-ods-change-a-driver",
+    "title": "Готовая таблица: измени входное число и проследи итог",
+    "type": "external-guide",
+    "description": "Таблица с сохранившимися формулами и заметка о том, как одно изменение проходит до общего итога.",
+    "expectedResult": "Таблица с сохранившимися формулами и заметка о том, как одно изменение проходит до общего итога.",
+    "lessonIds": [
+      "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+      "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1",
+      "pc-user-drive-1WQqxPUKSCxGhDXNVVfycy7uf1JGewuzW"
+    ],
+    "earliestLessonId": "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+    "categoryIds": [
+      "pc-r07"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Готовые проекты и шаблоны для разбора и доработки"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Таблица с сохранившимися формулами и заметка о том, как одно изменение проходит до общего итога."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://github.com/sylvinus/exav/blob/main/crates/exav-viewer/demo/examples/files/converted/workbook.ods",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "exav project. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://github.com/sylvinus/exav/blob/main/crates/exav-viewer/demo/examples/files/converted/workbook.ods"
+    },
+    "restrictions": [
+      "Оригинальный ODS от exav под CC0; без макросов и личных данных. Подойдёт локальный Calc; вход не нужен.",
+      "SHA исходника совпал с манифестом. Нативный Calc пересчитал строку 97 200 → 98 200 и общий итог 169 700 → 170 700, соседняя строка не изменилась.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Открой в Calc копию workbook.ods, лист Budget. Найди данные за январь в одной строке и итоги месяца, строки и всей таблицы. Измени только входное значение на +1000 и запиши, какие ячейки пересчитались, а какие нет. Проверь формулу, не подставляй итог вручную.",
+      "result": "Таблица с сохранившимися формулами и заметка о том, как одно изменение проходит до общего итога.",
+      "hint": "Данные вымышленные: важно проследить зависимость, а не составить свой бюджет. В CSV видны только значения, с формулами работай в ODS."
+    }
+  },
+  {
+    "id": "pc-user-0707",
+    "courseId": "pc-user",
+    "slug": "harbour-writer-relabel",
+    "title": "Готовый документ: замени тему, сохрани уровни заголовков",
+    "type": "external-guide",
+    "description": "Изменённая копия ODT с двумя разными уровнями и PDF, где оба заголовка читаются.",
+    "expectedResult": "Изменённая копия ODT с двумя разными уровнями и PDF, где оба заголовка читаются.",
+    "lessonIds": [
+      "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+      "pc-user-drive-1LTwgJcFdAn5o81PBJzHbu2Hp0oNfrZJ2",
+      "pc-user-drive-1HgdefnWD_adj1mla5HDLdK_9320nyg2v"
+    ],
+    "earliestLessonId": "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+    "categoryIds": [
+      "pc-r07"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Готовые проекты и шаблоны для разбора и доработки"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Изменённая копия ODT с двумя разными уровнями и PDF, где оба заголовка читаются."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://github.com/sylvinus/exav/blob/main/crates/exav-viewer/demo/examples/files/converted/handbook.odt",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "exav project. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://github.com/sylvinus/exav/blob/main/crates/exav-viewer/demo/examples/files/converted/handbook.odt"
+    },
+    "restrictions": [
+      "Оригинальный ODT от exav под CC0; без макросов. Можно пользоваться локальным Writer.",
+      "Оригинал сверен по SHA. В копии сохранены уровни 1 и 2. Нативный Writer экспортировал PDF, оба новых заголовка читаются в извлечённом тексте.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Открой handbook.odt и найди раздел Text and styles и его подраздел Character formatting. В копии замени их на тему своего кружка, не меняя уровни. Убедись, что оформление пережило подстановку новых слов. Экспортируй свою копию в PDF.",
+      "result": "Изменённая копия ODT с двумя разными уровнями и PDF, где оба заголовка читаются.",
+      "hint": "Не делай подзаголовок вручную меньшим шрифтом: оставь стиль «Заголовок 2». Начни с двух текстовых замен, остальные разделы не трогай."
+    }
+  },
+  {
+    "id": "pc-user-0708",
+    "courseId": "pc-user",
+    "slug": "xcf-replace-title-without-flattening",
+    "title": "Готовый XCF: меняем заголовок и сохраняем слои",
+    "type": "external-guide",
+    "description": "Копия со своим заголовком и сохранёнными исходными слоями; исходный XCF не изменён.",
+    "expectedResult": "Копия со своим заголовком и сохранёнными исходными слоями; исходный XCF не изменён.",
+    "lessonIds": [
+      "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1",
+      "pc-user-drive-1prjXu9LOb9nWOtxqrXroIU4wdvtzItAH"
+    ],
+    "earliestLessonId": "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1",
+    "categoryIds": [
+      "pc-r07"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Готовые проекты и шаблоны для разбора и доработки"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Копия со своим заголовком и сохранёнными исходными слоями; исходный XCF не изменён."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://commons.wikimedia.org/wiki/File:Ejemplo.xcf",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Angus · Wikimedia Commons. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://commons.wikimedia.org/wiki/File:Ejemplo.xcf"
+    },
+    "restrictions": [
+      "Конкретный XCF указан под CC BY-SA 3.0. Нужен GIMP или подходящий редактор, просто открыть PNG недостаточно.",
+      "Из исходного XCF извлечено 12 слоёв. Независимая редактируемая копия OpenRaster сохраняет слои; изменился только прямоугольник 7,9–343,52. GIMP GUI не запускался.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Скачай редактируемый XCF, не картинку предпросмотра. Найди слой Imagen de ejemplo. В рабочей копии скрой его и добавь над ним свой слой с русским заголовком. Проверь, что цветные круги и основной текст не поменялись; сохрани редактируемый результат.",
+      "result": "Копия со своим заголовком и сохранёнными исходными слоями; исходный XCF не изменён.",
+      "hint": "На исходнике есть знак Wikimedia; не используй этот файл как собственный бренд и не публикуй копию. Учебная цель — работа с одним слоем."
+    }
+  },
+  {
+    "id": "pc-user-0709",
+    "courseId": "pc-user",
+    "slug": "stool-material-change-real-source",
+    "title": "Готовая 3D-модель: новое покрытие без новой геометрии",
+    "type": "external-guide",
+    "description": "Два изображения с одинаковым силуэтом и разным материалом; исходный BLEND не изменён.",
+    "expectedResult": "Два изображения с одинаковым силуэтом и разным материалом; исходный BLEND не изменён.",
+    "lessonIds": [
+      "pc-user-drive-1HucLvHM4fAsty1VCUSKhSva1wNQT7efW",
+      "pc-user-drive-1tMlj2xrLCCqRdGzgCMk7RAwbrkToBEQW",
+      "pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ"
+    ],
+    "earliestLessonId": "pc-user-drive-1HucLvHM4fAsty1VCUSKhSva1wNQT7efW",
+    "categoryIds": [
+      "pc-r07"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 40,
+      "estimated": true
+    },
+    "difficulty": 3,
+    "audience": [
+      "strong"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Готовые проекты и шаблоны для разбора и доработки"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Два изображения с одинаковым силуэтом и разным материалом; исходный BLEND не изменён."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://polyhaven.com/a/wooden_stool_01",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Poly Haven. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://polyhaven.com/a/wooden_stool_01"
+    },
+    "restrictions": [
+      "Модель автора под CC0; нужен Blender, и при первом открытии должны быть доступны файлы текстур. Работать можно локально, без аккаунта.",
+      "Проверены исходный BLEND и три файла текстур. В Blender 4.3.2 отрендерены обе версии: 5493 вершины, UV и силуэт не поменялись. Windows GUI не проверялся.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Возьми у автора Blender-версию модели Wooden Stool 01 и нужные текстуры. Открой копию, не включай автозапуск скриптов. Замени дерево на один цвет матовой краски; сравни два изображения при неизменных освещении, камере и размере.",
+      "result": "Два изображения с одинаковым силуэтом и разным материалом; исходный BLEND не изменён.",
+      "hint": "Не меняй масштаб и не переставляй модель. Для первого опыта достаточно заменить Base Color и Roughness, а исходный материал сохранить отдельно."
+    }
+  },
+  {
+    "id": "pc-user-0710",
+    "courseId": "pc-user",
+    "slug": "kdenlive-lower-third-remix",
+    "title": "Плашка для ролика из готового шаблона титров",
+    "type": "external-guide",
+    "description": "Отдельный редактируемый заголовок .kdenlivetitle и кадр проверки на 1920×1080.",
+    "expectedResult": "Отдельный редактируемый заголовок .kdenlivetitle и кадр проверки на 1920×1080.",
+    "lessonIds": [
+      "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+      "pc-user-drive-1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr"
+    ],
+    "earliestLessonId": "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+    "categoryIds": [
+      "pc-r07"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Готовые проекты и шаблоны для разбора и доработки"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Отдельный редактируемый заголовок .kdenlivetitle и кадр проверки на 1920×1080."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://github.com/juliandavidmr/kdenlive-titles/blob/master/template.kdenlivetitle",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Julian David. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://github.com/juliandavidmr/kdenlive-titles/blob/master/template.kdenlivetitle"
+    },
+    "restrictions": [
+      "Исходник в авторском репозитории с MIT-лицензией. Нужен Kdenlive, встроенный генератор проекта из репозитория запускать не надо.",
+      "Отредактирован и заново прочитан XML настоящего шаблона. Независимое предпросмотрное изображение показало изменение только внизу; нативный редактор титров и MLT не отрендерили без дисплея.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Возьми готовый template.kdenlivetitle и открой копию в редакторе титров Kdenlive. Замени две старые подписи на название работы и вымышленную команду. Сделай подложку темнее, проверь читаемость и оставь титр в нижней части кадра.",
+      "result": "Отдельный редактируемый заголовок .kdenlivetitle и кадр проверки на 1920×1080.",
+      "hint": "Если длинная подпись залезает на соседний блок, сократи её. Не вставляй реальные имена, не публикуй чужой шаблон."
+    }
   }
 ]
