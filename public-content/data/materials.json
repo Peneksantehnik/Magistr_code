@@ -15515,5 +15515,637 @@
       "result": "Три связанные детали высотой 2, независимая высотой 1. Положения X по-прежнему 0, 2, 4 и 6.",
       "hint": "Меняй вершины в Edit Mode, иначе масштаб объекта изменится только у выбранного экземпляра. Проверь независимую копию отдельно."
     }
+  },
+  {
+    "id": "pc-user-0901",
+    "courseId": "pc-user",
+    "slug": "experiment-zip-pattern",
+    "title": "Эксперимент «Почему ZIP не всегда уменьшает файл»",
+    "type": "external-guide",
+    "description": "Таблица «тип данных × режим сжатия», размеры в байтах и вывод, почему у некоторых данных сжатие почти ничего не даёт.",
+    "expectedResult": "Таблица «тип данных × режим сжатия», размеры в байтах и вывод, почему у некоторых данных сжатие почти ничего не даёт.",
+    "lessonIds": [
+      "pc-user-drive-1fR81eJ92DIAgOQMHj2TgtV0l8HUqhzMU",
+      "pc-user-drive-15UkQrLQ0CEbuV0ZsvVwYx3h6NHDCOJC5",
+      "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1",
+      "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK"
+    ],
+    "earliestLessonId": "pc-user-drive-1fR81eJ92DIAgOQMHj2TgtV0l8HUqhzMU",
+    "categoryIds": [
+      "pc-r09"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Цифровые исследования и эксперименты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Таблица «тип данных × режим сжатия», размеры в байтах и вывод, почему у некоторых данных сжатие почти ничего не даёт."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://docs.python.org/3/library/zipfile.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Python Software Foundation: ZIP_STORED и ZIP_DEFLATED. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://docs.python.org/3/library/zipfile.html"
+    },
+    "restrictions": [
+      "Справка на английском. Для ученика пригоден архиватор с обоими режимами, Python для повторения не обязателен.",
+      "При равных исходниках по 32 045 байт текстовый архив уменьшился с 32 159 до 234 байт, JPEG — с 32 161 до 31 705. Распакованные байты совпали. Нативно проверено в Python, не в Windows.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Возьми два небольших учебных файла примерно одинакового размера: текст с повторяющимися строками и уже сжатую картинку. Предскажи, у какого уменьшение будет выше. Создай отдельный ZIP для каждого с настройками «Без сжатия» и «Обычный». Запиши четыре размера в байтах; распакуй копии, проверь, что исходники не менялись.",
+      "result": "Таблица «тип данных × режим сжатия», размеры в байтах и вывод, почему у некоторых данных сжатие почти ничего не даёт.",
+      "hint": "Сравнивай одним архиватором и не меняй имя файла между прогонами. Размер архива включает служебные данные. Если сжатая картинка всё же уменьшилась, запиши наблюдение, не подгоняй ответ."
+    }
+  },
+  {
+    "id": "pc-user-0902",
+    "courseId": "pc-user",
+    "slug": "experiment-images-quality",
+    "title": "Эксперимент «PNG или JPEG: проверь на двух картинках»",
+    "type": "external-guide",
+    "description": "Шесть экспортов, таблица размеров и два увеличенных фрагмента с выбором формата для каждого изображения.",
+    "expectedResult": "Шесть экспортов, таблица размеров и два увеличенных фрагмента с выбором формата для каждого изображения.",
+    "lessonIds": [
+      "pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD",
+      "pc-user-drive-1NTC_6aVSRfcLFgvC1s8NvX2PKbZiBmFE",
+      "pc-user-drive-1LTwgJcFdAn5o81PBJzHbu2Hp0oNfrZJ2",
+      "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1",
+      "pc-user-drive-1prjXu9LOb9nWOtxqrXroIU4wdvtzItAH",
+      "pc-user-drive-1COcJC-76C1k-q4ljezNE0VA2SjlTpalf"
+    ],
+    "earliestLessonId": "pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD",
+    "categoryIds": [
+      "pc-r09"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 35,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Цифровые исследования и эксперименты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Шесть экспортов, таблица размеров и два увеличенных фрагмента с выбором формата для каждого изображения."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://docs.gimp.org/3.0/en_GB/file-jpeg-export.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "GIMP Documentation: JPEG export. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://docs.gimp.org/3.0/en_GB/file-jpeg-export.html"
+    },
+    "restrictions": [
+      "Открытое англоязычное руководство. Можно использовать учебный редактор с выбором качества JPEG.",
+      "В Pillow для значка PNG оказался меньше обоих JPEG. Для синтетической текстуры JPEG 50 занял 32 045 байт против PNG 110 949, но имел большую среднюю ошибку пикселей. GIMP GUI не запускался.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Сравни две собственные картинки 192×192: значок с надписью и участок с мелкой неповторяющейся текстурой. Из одного оригинала каждой сделай PNG и два JPEG (качество 95 и 50), сохраняя разрешение и одинаковое цветовое прореживание у JPEG. Сравни байты и края букв на увеличении.",
+      "result": "Шесть экспортов, таблица размеров и два увеличенных фрагмента с выбором формата для каждого изображения.",
+      "hint": "Не делай JPEG 50 из JPEG 95: вывод будет о двух пересохранениях. В одном тесте не меняй размер или настройку цветового прореживания. Результат зависит от картинки."
+    }
+  },
+  {
+    "id": "pc-user-0903",
+    "courseId": "pc-user",
+    "slug": "experiment-data-two-decades",
+    "title": "Эксперимент «Два десятилетия в таблице NASA»",
+    "type": "external-guide",
+    "description": "Две выборки по десять полных годовых строк, два средних отклонения, разница и подпись «°C относительно 1951–1980».",
+    "expectedResult": "Две выборки по десять полных годовых строк, два средних отклонения, разница и подпись «°C относительно 1951–1980».",
+    "lessonIds": [
+      "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+      "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+      "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1",
+      "pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ"
+    ],
+    "earliestLessonId": "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+    "categoryIds": [
+      "pc-r09"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 35,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Цифровые исследования и эксперименты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Две выборки по десять полных годовых строк, два средних отклонения, разница и подпись «°C относительно 1951–1980»."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://data.giss.nasa.gov/gistemp/data_v4.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "NASA GISS: GISTEMP v4, Data Downloads. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://data.giss.nasa.gov/gistemp/data_v4.html"
+    },
+    "restrictions": [
+      "Открытые английские данные, CSV без входа. Программа обработки таблиц нужна, интернет только для исходного файла.",
+      "В официальном скачанном CSV получены 0,247 и 0,808 °C, разница 0,561 °C после усреднения опубликованных годовых значений. Дата выгрузки 19.12.2026 по Омску; значения могут пересчитываться. GUI Excel не проверялся.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Скачай CSV из строки Global-mean monthly, seasonal, and annual means в разделе L-OTI. Импортируй данные с запятой-разделителем, десятичной точкой и колонкой Year. Возьми годовые значения J-D за 1980–1989 и 2010–2019. Посчитай среднее каждой десятки, разницу и подпиши базовый период.",
+      "result": "Две выборки по десять полных годовых строк, два средних отклонения, разница и подпись «°C относительно 1951–1980».",
+      "hint": "Пропуски *** не заменяй нулём. Не используй свежий неполный год. Это не абсолютная температура и не прогноз, а сравнение двух завершённых периодов."
+    }
+  },
+  {
+    "id": "pc-user-0904",
+    "courseId": "pc-user",
+    "slug": "experiment-internet-data",
+    "title": "Эксперимент «Доли пользователей интернета, не скорости»",
+    "type": "external-guide",
+    "description": "Таблица 3 × 4, диаграмма с единицами и одно сравнение долей без выводов о скорости или причинах изменений.",
+    "expectedResult": "Таблица 3 × 4, диаграмма с единицами и одно сравнение долей без выводов о скорости или причинах изменений.",
+    "lessonIds": [
+      "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+      "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+      "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1",
+      "pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ"
+    ],
+    "earliestLessonId": "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+    "categoryIds": [
+      "pc-r09"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 35,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Цифровые исследования и эксперименты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Таблица 3 × 4, диаграмма с единицами и одно сравнение долей без выводов о скорости или причинах изменений."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "World Bank WDI, данные Международного союза электросвязи. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+    },
+    "restrictions": [
+      "Англоязычная страница, открытая выгрузка. Страница указывает CC BY 4.0, укажи источник World Bank WDI / ITU.",
+      "Скачан официальный ZIP и подтверждены 12 значений. Для Казахстана 31,60 → 92,88%, разница 61,28 п. п.; за 2023 мировой показатель 70,20%.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Скачай CSV в разделе Download. В ZIP открой файл, который начинается с API_, не метаданные. Найди Казахстан KAZ, Нидерланды NLD и мир WLD. Собери значения за 2010, 2015, 2020 и 2023 годы и построй три линии на шкале 0–100. Посчитай изменение для Казахстана в процентных пунктах.",
+      "result": "Таблица 3 × 4, диаграмма с единицами и одно сравнение долей без выводов о скорости или причинах изменений.",
+      "hint": "Мировая строка WLD берётся из источника, не усредняй две страны. Изменение в процентных пунктах — разность значений, не процент роста."
+    }
+  },
+  {
+    "id": "pc-user-0905",
+    "courseId": "pc-user",
+    "slug": "experiment-slide-order",
+    "title": "Эксперимент «На каком слайде находится ответ»",
+    "type": "external-guide",
+    "description": "Таблица А: 3, 1, 2; Б: 1, 2, 3. Предложи порядок для случая, когда главный вопрос — где и когда встреча. Два лишних просмотра у этого вопроса не означают, что весь вариант А хуже.",
+    "expectedResult": "Таблица А: 3, 1, 2; Б: 1, 2, 3. Предложи порядок для случая, когда главный вопрос — где и когда встреча. Два лишних просмотра у этого вопроса не означают, что весь вариант А хуже.",
+    "lessonIds": [
+      "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+      "pc-user-drive-1BhqI_xH259g9a9aRBptcF1W-8tYnxPtK",
+      "pc-user-drive-1VLSXM-cy0hyY8Bb6UicXLeSKU87gdkkN"
+    ],
+    "earliestLessonId": "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+    "categoryIds": [
+      "pc-r09"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 30,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Цифровые исследования и эксперименты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Таблица А: 3, 1, 2; Б: 1, 2, 3. Предложи порядок для случая, когда главный вопрос — где и когда встреча. Два лишних просмотра у этого вопроса не означают, что весь вариант А хуже."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://help.gamma.app/en/articles/7838093-how-do-i-create-a-new-presentation-document-or-webpage-in-gamma",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Gamma Help Center. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://help.gamma.app/en/articles/7838093-how-do-i-create-a-new-presentation-document-or-webpage-in-gamma"
+    },
+    "restrictions": [
+      "Используй бумагу, PowerPoint или разрешённую школьную Gamma. Виртуальное событие; публиковать слайды и регистрироваться для бумажной версии не нужно.",
+      "Проверен порядок поиска для обеих фиксированных версий. Оба варианта дают в сумме по шесть просмотров в трёх задачах. Не было живых участников или запуска Gamma; это проверка структуры.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Сделай три карточки одной презентации: «Когда и где» (суббота 17 апреля, в 12:00, кабинет 12), «Что взять и сколько стоит» (блокнот, бесплатно), «Сколько длится» (40 минут). Сделай две версии: А — карточки 2, 3, 1, Б — 1, 2, 3. Сравни, сколько карточек от начала нужно просмотреть, чтобы найти время и место, затем подготовку и цену, затем длительность. Каждый вопрос начинай с первого слайда.",
+      "result": "Таблица А: 3, 1, 2; Б: 1, 2, 3. Предложи порядок для случая, когда главный вопрос — где и когда встреча. Два лишних просмотра у этого вопроса не означают, что весь вариант А хуже.",
+      "hint": "Текст, названия карточек, оформление и число слайдов одинаковые. Это модель линейного просмотра, не тест скорости чтения. Если сравниваешь версии человека и ИИ, сначала приведи обе к одному набору фактов."
+    }
+  },
+  {
+    "id": "pc-user-0906",
+    "courseId": "pc-user",
+    "slug": "experiment-background-bias",
+    "title": "Эксперимент «Модель узнала фигуру или цвет фона?»",
+    "type": "external-guide",
+    "description": "Таблица попаданий для двух правил и двух наборов; указание, как добавить оба фона для каждого класса и оставить отдельный тест.",
+    "expectedResult": "Таблица попаданий для двух правил и двух наборов; указание, как добавить оба фона для каждого класса и оставить отдельный тест.",
+    "lessonIds": [
+      "pc-user-drive-1Bi0wFOMbfTfcXi6K9sMsYOm7x06m_qhO",
+      "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK",
+      "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+      "pc-user-drive-1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m",
+      "pc-user-drive-1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9"
+    ],
+    "earliestLessonId": "pc-user-drive-1Bi0wFOMbfTfcXi6K9sMsYOm7x06m_qhO",
+    "categoryIds": [
+      "pc-r09"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 35,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Цифровые исследования и эксперименты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Таблица попаданий для двух правил и двух наборов; указание, как добавить оба фона для каждого класса и оставить отдельный тест."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Google Machine Learning Crash Course. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets"
+    },
+    "restrictions": [
+      "Открытое руководство; опыт можно провести в Paint, на бумаге или на своём компьютере без учётной записи.",
+      "На синтетических PNG правило по фону дало 6/6 при привычном фоне и 0/6 при смене. По силуэту — 6/6 в новом наборе. Не нейросеть; образовательная модель с двумя простыми правилами.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Нарисуй шесть простых фигур: три тёмных квадрата на голубом фоне и три тёмных круга на бежевом. Сформулируй два простых правила: по фону и по силуэту. Проверь оба правила на шести новых картинках с привычными цветами, а затем на шести с переставленными фонами. Форму и число примеров между сериями не меняй.",
+      "result": "Таблица попаданий для двух правил и двух наборов; указание, как добавить оба фона для каждого класса и оставить отдельный тест.",
+      "hint": "Не меняй одновременно фон и форму. Правило по цвету не «плохое» само по себе, оно отвечает не на поставленный вопрос. Не используй фото учеников."
+    }
+  },
+  {
+    "id": "pc-user-0907",
+    "courseId": "pc-user",
+    "slug": "experiment-audio-same-peak",
+    "title": "Эксперимент «Пик одинаковый, звук разный»",
+    "type": "external-guide",
+    "description": "Две визуализации с одинаковым пиком и разной средней энергией, объяснение, почему нормализация пика не выравнивает воспринимаемую громкость.",
+    "expectedResult": "Две визуализации с одинаковым пиком и разной средней энергией, объяснение, почему нормализация пика не выравнивает воспринимаемую громкость.",
+    "lessonIds": [
+      "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK",
+      "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+      "pc-user-drive-1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr"
+    ],
+    "earliestLessonId": "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK",
+    "categoryIds": [
+      "pc-r09"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 30,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Цифровые исследования и эксперименты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Две визуализации с одинаковым пиком и разной средней энергией, объяснение, почему нормализация пика не выравнивает воспринимаемую громкость."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://manual.audacityteam.org/man/amplify_and_normalize.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Audacity Manual: Amplify and Normalize. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://manual.audacityteam.org/man/amplify_and_normalize.html"
+    },
+    "restrictions": [
+      "Открытая английская справка. Тон синтетический; нужен редактор со способом нормализовать пик или готовые собственные тестовые WAV.",
+      "Два WAV проверены программно: до нормализации пики −7,96 дБ, после оба −1 дБ; RMS −4,01 и −15,95 дБ. RMS не выдаётся за измерение воспринимаемой громкости. Нативный Audacity не запускался.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Сделай два своих двухсекундных файла одинаковой частоты: ровный короткий тон и такой же тон с очень тихой второй частью. Нормализуй каждый до пика −1 дБ. Сравни графики и среднеквадратичные значения, если редактор их показывает. При прослушивании не прибавляй громкость между версиями.",
+      "result": "Две визуализации с одинаковым пиком и разной средней энергией, объяснение, почему нормализация пика не выравнивает воспринимаемую громкость.",
+      "hint": "Не путай измерения пика, RMS и LUFS. Слушай только по желанию и на небольшой громкости; опыт можно провести без звука."
+    }
+  },
+  {
+    "id": "pc-user-0908",
+    "courseId": "pc-user",
+    "slug": "experiment-browser-cache",
+    "title": "Эксперимент «Одни и те же байты, два разных запроса»",
+    "type": "external-guide",
+    "description": "Две записи для первого и второго открытия, объяснение, как при ненулевом размере файла во второй раз передаётся ноль байт.",
+    "expectedResult": "Две записи для первого и второго открытия, объяснение, как при ненулевом размере файла во второй раз передаётся ноль байт.",
+    "lessonIds": [
+      "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+      "pc-user-drive-1tprrQmiHN8g1C1ObFI_njFU9vWKtC_sj",
+      "pc-user-drive-1wN9vIxyWgN_YTJGYF0iDPcqQ2Q1-_mGp",
+      "pc-user-drive-1XNWXToQ5-_EYSC2GPAv3mHy_bf8VOnK-",
+      "pc-user-drive-1b0Qs0eKIZXD4nE7NygSShaFCBNqHsijD"
+    ],
+    "earliestLessonId": "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+    "categoryIds": [
+      "pc-r09"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 35,
+      "estimated": true
+    },
+    "difficulty": 3,
+    "audience": [
+      "strong"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Цифровые исследования и эксперименты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Две записи для первого и второго открытия, объяснение, как при ненулевом размере файла во второй раз передаётся ноль байт."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming/transferSize",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "MDN: PerformanceResourceTiming.transferSize. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming/transferSize"
+    },
+    "restrictions": [
+      "Открытая справка. Нужен локальный учебный сервер. Чужие сайты, личные данные и ввод паролей не нужны.",
+      "В Chromium с двумя ответами одного локального сервера получено одно сетевое обращение к кешируемому адресу и два к no-store. Второе открытие кешируемого дало 0 переданных байт при теле 6703 байта; no-store передал 7003 байта с заголовками.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "На своём локальном учебном сайте с двумя одинаковыми маленькими файлами оставь для одного обычное кеширование, для второго установи no-store (преподаватель может дать стенд). Открой сайт дважды обычной навигацией, не делая принудительного обновления. Сравни размер тела, переданные байты и число обращений к каждому файлу.",
+      "result": "Две записи для первого и второго открытия, объяснение, как при ненулевом размере файла во второй раз передаётся ноль байт.",
+      "hint": "В инструментах разработчика не включай Disable cache. Файлы должны быть с того же локального адреса: для стороннего домена ноль не доказывает кэш."
+    }
+  },
+  {
+    "id": "pc-user-0909",
+    "courseId": "pc-user",
+    "slug": "experiment-render-sampling",
+    "title": "Эксперимент «Что покупают дополнительные сэмплы»",
+    "type": "external-guide",
+    "description": "Две серии с одинаковым светом, ракурсом и разрешением, шесть значений времени и два увеличенных фрагмента. Один вывод с оговоркой про конкретную сцену.",
+    "expectedResult": "Две серии с одинаковым светом, ракурсом и разрешением, шесть значений времени и два увеличенных фрагмента. Один вывод с оговоркой про конкретную сцену.",
+    "lessonIds": [
+      "pc-user-drive-1HucLvHM4fAsty1VCUSKhSva1wNQT7efW",
+      "pc-user-drive-1tMlj2xrLCCqRdGzgCMk7RAwbrkToBEQW",
+      "pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ",
+      "pc-user-drive-1HgdefnWD_adj1mla5HDLdK_9320nyg2v"
+    ],
+    "earliestLessonId": "pc-user-drive-1HucLvHM4fAsty1VCUSKhSva1wNQT7efW",
+    "categoryIds": [
+      "pc-r09"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 40,
+      "estimated": true
+    },
+    "difficulty": 3,
+    "audience": [
+      "strong"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Цифровые исследования и эксперименты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Две серии с одинаковым светом, ракурсом и разрешением, шесть значений времени и два увеличенных фрагмента. Один вывод с оговоркой про конкретную сцену."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://docs.blender.org/manual/ru/4.2/render/cycles/render_settings/sampling.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Blender Manual: Cycles Sampling. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://docs.blender.org/manual/ru/4.2/render/cycles/render_settings/sampling.html"
+    },
+    "restrictions": [
+      "Открытое руководство в русской версии сайта; отдельные термины интерфейса могут быть на английском. Нужен Blender Cycles, можно использовать очень маленькое разрешение.",
+      "Blender Cycles CPU, 144×112, три попытки каждой настройки. По сравнению с контрольным рендером в 128 сэмплов медианная ошибка каналов снизилась с 3,359 до 1,177. Времена зависят от компьютера.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "В Blender поставь один объект на плоскость, добавь одну большую лампу и зафиксируй камеру. Сделай три маленьких рендера с 4 сэмплами и три с 24; меняй только число сэмплов и повторяй тот же набор из трёх seed для обеих серий. Сравни медиану времени и шум на одинаковом фрагменте тени.",
+      "result": "Две серии с одинаковым светом, ракурсом и разрешением, шесть значений времени и два увеличенных фрагмента. Один вывод с оговоркой про конкретную сцену.",
+      "hint": "Отключи адаптивное сэмплирование и шумоподавление для сравнения. Не сравнивай времена, взятые на разных компьютерах. Долгий контрольный рендер не является идеальной истиной."
+    }
+  },
+  {
+    "id": "pc-user-0910",
+    "courseId": "pc-user",
+    "slug": "experiment-search-probes",
+    "title": "Эксперимент «Всегда ли поиск делением пополам быстрее?»",
+    "type": "external-guide",
+    "description": "Таблица восьми опытов с числом просмотренных элементов и контрпример для несортированного ряда.",
+    "expectedResult": "Таблица восьми опытов с числом просмотренных элементов и контрпример для несортированного ряда.",
+    "lessonIds": [
+      "pc-user-drive-1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m",
+      "pc-user-drive-1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9",
+      "pc-user-drive-1WQqxPUKSCxGhDXNVVfycy7uf1JGewuzW",
+      "pc-user-drive-1TLUNUIj4cIu80A917i82jaGFyUJEhtYY"
+    ],
+    "earliestLessonId": "pc-user-drive-1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m",
+    "categoryIds": [
+      "pc-r09"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 30,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Цифровые исследования и эксперименты"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Таблица восьми опытов с числом просмотренных элементов и контрпример для несортированного ряда."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://teachcomputing.org/curriculum/key-stage-4/algorithms-part-2/comparing-searching-algorithms",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Teach Computing: Comparing searching algorithms. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://teachcomputing.org/curriculum/key-stage-4/algorithms-part-2/comparing-searching-algorithms"
+    },
+    "restrictions": [
+      "Публичное описание урока открыто, пакет Teach Computing под входом. Авторские тесты можно провести без компьютера.",
+      "В Python проверены оба алгоритма на списках 16 и 32; для списка 32 первый элемент: 1 против 5, последний: 32 против 6. На заданном несортированном ряду обычный поиск находит 8, деление пополам нет.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Напиши два отсортированных ряда чётных чисел: от 2 до 32 и от 2 до 64. В каждом ищи первый, средний слева, последний и отсутствующий номер. Сравни перебор с начального элемента и деление пополам; при двух средних бери левый. Потом проверь поиск числа 8 в ряду 2, 4, 8, 6, 10, 12, 14, 16 теми же способами.",
+      "result": "Таблица восьми опытов с числом просмотренных элементов и контрпример для несортированного ряда.",
+      "hint": "Считай просмотр одного элемента одной попыткой для обоих способов. На первом элементе обычный перебор может быть лучше, а на несортированном массиве нельзя полагаться на деление пополам."
+    }
   }
 ]
