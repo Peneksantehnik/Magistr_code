@@ -82,5 +82,11 @@
     "courseId": "pc-user",
     "title": "Тренажёры и задачники",
     "sortOrder": 2
+  },
+  {
+    "id": "pc-r03",
+    "courseId": "pc-user",
+    "title": "Полезные мини-проекты",
+    "sortOrder": 3
   }
 ]
