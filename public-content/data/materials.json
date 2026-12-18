@@ -16720,5 +16720,587 @@
       "result": "Две записи: открытая цепь — лампа выключена, ток не течёт; закрытая — появилась яркость лампы и движение зарядов.",
       "hint": "В режиме клавиатуры Tab переводит фокус, Enter на точке открывает варианты соединения. После объединения деталей нужный провод будет помечен как «Group 1: Wire 1, not connected». Настоящие провода и источники питания не подключай."
     }
+  },
+  {
+    "id": "pc-user-1101",
+    "courseId": "pc-user",
+    "slug": "tool-parametric-holes",
+    "title": "OpenSCAD: планка на три или пять отверстий",
+    "type": "external-guide",
+    "description": "Две замкнутые модели STL: 40×20×3 мм с тремя отверстиями и 64×20×3 мм с пятью.",
+    "expectedResult": "Две замкнутые модели STL: 40×20×3 мм с тремя отверстиями и 64×20×3 мм с пятью.",
+    "lessonIds": [
+      "pc-user-drive-1ghAfDM8XL80Ah13uekLdvp5-3Y8eZuhq",
+      "pc-user-drive-1A-ZAmNQsoaTEdVj2VPUScyTBApegEwdz",
+      "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+      "pc-user-drive-1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9",
+      "pc-user-drive-1HucLvHM4fAsty1VCUSKhSva1wNQT7efW",
+      "pc-user-drive-1tMlj2xrLCCqRdGzgCMk7RAwbrkToBEQW"
+    ],
+    "earliestLessonId": "pc-user-drive-1ghAfDM8XL80Ah13uekLdvp5-3Y8eZuhq",
+    "categoryIds": [
+      "pc-r11"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 35,
+      "estimated": true
+    },
+    "difficulty": 3,
+    "audience": [
+      "strong"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Необычные инструменты и технологии"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Две замкнутые модели STL: 40×20×3 мм с тремя отверстиями и 64×20×3 мм с пятью."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://openscad.org/cheatsheet/",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "OpenSCAD: официальный справочник команд. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://openscad.org/cheatsheet/"
+    },
+    "restrictions": [
+      "Открытая документация. Нужен OpenSCAD; принтер, пластик и аккаунт не нужны.",
+      "Две модели экспортированы нативным OpenSCAD. Размеры, количество сквозных отверстий и замкнутость сетки подтверждены программно по STL. Физической печати не было.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Сделай планку толщиной 3 мм и шириной 20 мм. Отверстия — радиус 2,5 мм, первый центр в 8 мм от края, шаг 12 мм. Задай число отверстий параметром n и вычисляй длину (n−1)×12+16. Вычти цилиндры из планки, сначала с n=3, затем с n=5. Сравни оба экспорта.",
+      "result": "Две замкнутые модели STL: 40×20×3 мм с тремя отверстиями и 64×20×3 мм с пятью.",
+      "hint": "Используй difference и цикл for. Цилиндры должны начинаться ниже и заканчиваться выше планки, чтобы отверстия были сквозными. STL хранит координаты без единиц; при импорте проверь миллиметры."
+    }
+  },
+  {
+    "id": "pc-user-1102",
+    "courseId": "pc-user",
+    "slug": "tool-single-source-typst",
+    "title": "Typst: измени кабинет сразу в двух местах",
+    "type": "external-guide",
+    "description": "Два читаемых PDF с одинаковой вёрсткой; новое название кабинета появилось в обоих местах, остальной текст не изменился.",
+    "expectedResult": "Два читаемых PDF с одинаковой вёрсткой; новое название кабинета появилось в обоих местах, остальной текст не изменился.",
+    "lessonIds": [
+      "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+      "pc-user-drive-1LTwgJcFdAn5o81PBJzHbu2Hp0oNfrZJ2",
+      "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+      "pc-user-drive-1VLSXM-cy0hyY8Bb6UicXLeSKU87gdkkN",
+      "pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ"
+    ],
+    "earliestLessonId": "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+    "categoryIds": [
+      "pc-r11"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 30,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Необычные инструменты и технологии"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Два читаемых PDF с одинаковой вёрсткой; новое название кабинета появилось в обоих местах, остальной текст не изменился."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://typst.app/docs/tutorial/",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Typst: официальный учебник. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://typst.app/docs/tutorial/"
+    },
+    "restrictions": [
+      "Открытый англоязычный учебник. Для повтора пригоден локальный компилятор Typst. Доступ и тарифы веб-редактора не проверялись.",
+      "Два PDF скомпилированы нативным Typst; извлечённый русский текст изменился ровно в двух местах, результат отрисован и просмотрен.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Собери одностраничную карточку «Школьная мастерская». Напиши «Место встречи» и таблицу «Начало / Куда идти». Поставь одно значение room и используй его под заголовком и в таблице. Скомпилируй PDF с кабинетом 12. Поменяй room на «Кабинет 18» и повтори без правки двух строк по отдельности.",
+      "result": "Два читаемых PDF с одинаковой вёрсткой; новое название кабинета появилось в обоих местах, остальной текст не изменился.",
+      "hint": "Храни значение в одной переменной. При переносе проекта проверь, что шрифт содержит кириллицу; проверяй готовый PDF, а не только исходник."
+    }
+  },
+  {
+    "id": "pc-user-1103",
+    "courseId": "pc-user",
+    "slug": "tool-vega-labelled-chart",
+    "title": "Vega-Lite: столбик и его подсказка из одной строки",
+    "type": "external-guide",
+    "description": "Две диаграммы с тремя строками данных. Для «Цвет» и столбик, и подпись показывают сначала 7, затем 20 минут.",
+    "expectedResult": "Две диаграммы с тремя строками данных. Для «Цвет» и столбик, и подпись показывают сначала 7, затем 20 минут.",
+    "lessonIds": [
+      "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+      "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1",
+      "pc-user-drive-1tprrQmiHN8g1C1ObFI_njFU9vWKtC_sj",
+      "pc-user-drive-1wN9vIxyWgN_YTJGYF0iDPcqQ2Q1-_mGp",
+      "pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ"
+    ],
+    "earliestLessonId": "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+    "categoryIds": [
+      "pc-r11"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 35,
+      "estimated": true
+    },
+    "difficulty": 3,
+    "audience": [
+      "strong"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Необычные инструменты и технологии"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Две диаграммы с тремя строками данных. Для «Цвет» и столбик, и подпись показывают сначала 7, затем 20 минут."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://vega.github.io/vega-lite/docs/tooltip.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Vega-Lite: официальный справочник Tooltip. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://vega.github.io/vega-lite/docs/tooltip.html"
+    },
+    "restrictions": [
+      "Открытая документация. Запуск через редактор из документации или локальные пакеты Vega и Vega-Lite; аккаунт для локальной версии не нужен.",
+      "Нативные компилятор Vega-Lite и рендерер Vega произвели SVG. Три доступные подписи и поле tooltip подтвердили 7 → 20; наведение в браузерном редакторе отдельно не проверялось.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Собери три вымышленные строки: Файлы — 12 минут в классе; Цвет — 7 минут дома; Видео — 15 минут в классе. Сделай столбики с числом минут по вертикали и цветом по месту. Добавь в tooltip тему, минуты и место. Измени только 7 на 20, повторно отрисуй и проверь подпись.",
+      "result": "Две диаграммы с тремя строками данных. Для «Цвет» и столбик, и подпись показывают сначала 7, затем 20 минут.",
+      "hint": "У количественной оси укажи type quantitative, у темы и места — nominal. Подсказка хранит данные, не подставляй числа вручную в текст."
+    }
+  },
+  {
+    "id": "pc-user-1104",
+    "courseId": "pc-user",
+    "slug": "tool-strudel-edit-rhythm",
+    "title": "Strudel: добавь звук, не сдвигая ритм",
+    "type": "external-guide",
+    "description": "До правки четыре события, после пять. Добавлен хлопок в 1/2 цикла; старт остальных событий 0, 1/4, 3/8 и 3/4 не изменился.",
+    "expectedResult": "До правки четыре события, после пять. Добавлен хлопок в 1/2 цикла; старт остальных событий 0, 1/4, 3/8 и 3/4 не изменился.",
+    "lessonIds": [
+      "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK",
+      "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+      "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+      "pc-user-drive-1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr",
+      "pc-user-drive-1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9"
+    ],
+    "earliestLessonId": "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK",
+    "categoryIds": [
+      "pc-r11"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 20,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Необычные инструменты и технологии"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "До правки четыре события, после пять. Добавлен хлопок в 1/2 цикла; старт остальных событий 0, 1/4, 3/8 и 3/4 не изменился."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://strudel.cc/learn/mini-notation/",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Strudel: руководство по mini-нотации. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://strudel.cc/learn/mini-notation/"
+    },
+    "restrictions": [
+      "Открытый англоязычный REPL, без требования учётной записи по проверенному входному экрану. Загрузка звуков зависит от сети.",
+      "Нативный пакет Strudel проверил оба расписания событий. Воспроизведение звука в браузере не измерялось; расчёт не выдаётся за проверку акустики.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "В Strudel REPL введи s(\"bd [hh hh] ~ sd\"). Разбей цикл на четыре равные части и выпиши, где начинаются звучащие события. Замени только ~ на cp и повтори. Можно слушать тихо или проверить только расписание событий.",
+      "result": "До правки четыре события, после пять. Добавлен хлопок в 1/2 цикла; старт остальных событий 0, 1/4, 3/8 и 3/4 не изменился.",
+      "hint": "Квадратные скобки помещают два события в одну долю. Тильда означает паузу, а не пропуск времени. Микрофон не нужен."
+    }
+  },
+  {
+    "id": "pc-user-1105",
+    "courseId": "pc-user",
+    "slug": "tool-photo-metadata-before-sharing",
+    "title": "ExifTool: убрать координаты из учебной копии",
+    "type": "external-guide",
+    "description": "Исходный и очищенный JPEG. В копии нет GPS-группы, имя автора и изображение сохранены. Отчёт «до/после» содержит только учебные данные.",
+    "expectedResult": "Исходный и очищенный JPEG. В копии нет GPS-группы, имя автора и изображение сохранены. Отчёт «до/после» содержит только учебные данные.",
+    "lessonIds": [
+      "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+      "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1",
+      "pc-user-drive-1qAg4faFQOtYUE3E9ZSnoP43CFWS6s7Lv",
+      "pc-user-drive-1LTwgJcFdAn5o81PBJzHbu2Hp0oNfrZJ2",
+      "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1",
+      "pc-user-drive-1prjXu9LOb9nWOtxqrXroIU4wdvtzItAH"
+    ],
+    "earliestLessonId": "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+    "categoryIds": [
+      "pc-r11"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Необычные инструменты и технологии"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Исходный и очищенный JPEG. В копии нет GPS-группы, имя автора и изображение сохранены. Отчёт «до/после» содержит только учебные данные."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://github.com/exiftool/exiftool/blob/master/html/exiftool_pod.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Phil Harvey: официальная документация ExifTool. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://github.com/exiftool/exiftool/blob/master/html/exiftool_pod.html"
+    },
+    "restrictions": [
+      "Официальное руководство на английском. Программа работает локально после установки. Не загружай личные фото на онлайн-сервисы.",
+      "ExifTool 13.69 на вымышленном JPEG показал 5 GPS-тегов до и 0 после; автор остался, SHA256 декодированных пикселей совпал. Тест не подтверждает очистку всех возможных меток в любых форматах.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Возьми синтетический metadata-sample.jpg из комплекта или сделай собственную учебную картинку с вымышленными GPS. Скопируй файл. В учебной копии убери только GPS-группу через ExifTool и повторно проверь метки. Убедись, что картинка выглядит прежней и поле автора не исчезло.",
+      "result": "Исходный и очищенный JPEG. В копии нет GPS-группы, имя автора и изображение сохранены. Отчёт «до/после» содержит только учебные данные.",
+      "hint": "Работай только с копией. Для чтения: exiftool -G1 -GPS:all -Artist имя.jpg. Для записи в учебную копию: exiftool -GPS:all= имя-копии.jpg. ExifTool обычно сохраняет резервный файл отдельно; не путай его с очищенной копией."
+    }
+  },
+  {
+    "id": "pc-user-1106",
+    "courseId": "pc-user",
+    "slug": "tool-markmap-offline-plan",
+    "title": "Markmap: преврати Markdown в сворачиваемую карту",
+    "type": "external-guide",
+    "description": "Исходный Markdown и одна HTML-карта, которая открывается без сети и сворачивает нужную ветку, не скрывая соседнюю.",
+    "expectedResult": "Исходный Markdown и одна HTML-карта, которая открывается без сети и сворачивает нужную ветку, не скрывая соседнюю.",
+    "lessonIds": [
+      "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+      "pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2",
+      "pc-user-drive-1VLSXM-cy0hyY8Bb6UicXLeSKU87gdkkN",
+      "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+      "pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ",
+      "pc-user-drive-1HgdefnWD_adj1mla5HDLdK_9320nyg2v",
+      "pc-user-drive-1pexUQdk1IYmcAYm1LxbRHz2oatcDawuW"
+    ],
+    "earliestLessonId": "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+    "categoryIds": [
+      "pc-r11"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Необычные инструменты и технологии"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Исходный Markdown и одна HTML-карта, которая открывается без сети и сворачивает нужную ветку, не скрывая соседнюю."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://markmap.js.org/docs/packages/cli",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Markmap: официальный CLI. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://markmap.js.org/docs/packages/cli"
+    },
+    "restrictions": [
+      "Открытая документация; для сборки нужны Node.js и CLI. После единовременной подготовки HTML работает локально. Онлайн-редактор не прошёл проверку загрузки.",
+      "В Chromium с отключённой сетью нативный экспорт Markmap показал девять узлов. «Исходное фото» исчезло при сворачивании ветки и вернулось при раскрытии; «Проверки» всё время оставались видны.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Сделай текст с заголовком «Школьная мастерская» и ветками «Материалы», «Проверки» и «Показ». В каждой запиши список. Собери из него HTML через актуальный @markmap/cli и открой локальный файл. Сверни «Материалы», проверь что «Проверки» остались видны, снова раскрой.",
+      "result": "Исходный Markdown и одна HTML-карта, которая открывается без сети и сворачивает нужную ветку, не скрывая соседнюю.",
+      "hint": "В Markdown главную тему начни с #, ветки с ##. Для сворачивания щёлкни кружок возле ветки. Стартовый Markdown есть в учебном архиве."
+    }
+  },
+  {
+    "id": "pc-user-1107",
+    "courseId": "pc-user",
+    "slug": "tool-python-browser-notebook",
+    "title": "JupyterLite: один лист с заметкой и работающим кодом",
+    "type": "external-guide",
+    "description": "Ноутбук с расчётом и пояснением: сначала сумма 34 и два значения не меньше 10, после правки — 37 и три.",
+    "expectedResult": "Ноутбук с расчётом и пояснением: сначала сумма 34 и два значения не меньше 10, после правки — 37 и три.",
+    "lessonIds": [
+      "pc-user-drive-15UkQrLQ0CEbuV0ZsvVwYx3h6NHDCOJC5",
+      "pc-user-drive-1Bi0wFOMbfTfcXi6K9sMsYOm7x06m_qhO",
+      "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+      "pc-user-drive-1WQqxPUKSCxGhDXNVVfycy7uf1JGewuzW",
+      "pc-user-drive-1sHr9B_vPo1YabRgpD5VX0aWbkocnZjy3",
+      "pc-user-drive-1TLUNUIj4cIu80A917i82jaGFyUJEhtYY"
+    ],
+    "earliestLessonId": "pc-user-drive-15UkQrLQ0CEbuV0ZsvVwYx3h6NHDCOJC5",
+    "categoryIds": [
+      "pc-r11"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Необычные инструменты и технологии"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Ноутбук с расчётом и пояснением: сначала сумма 34 и два значения не меньше 10, после правки — 37 и три."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://jupyter.org/try-jupyter/lab/",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Project Jupyter: Try Jupyter, JupyterLite. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://jupyter.org/try-jupyter/lab/"
+    },
+    "restrictions": [
+      "Загрузка первой страницы и ядра требует интернет. Нативный браузерный Python без обязательного входа; не обещается синхронизация или длительное хранение.",
+      "Создан отдельный тестовый ноутбук в публичном JupyterLite без входа. Нативное ядро Pyodide показало 34 2. Для изменённого списка контрольный расчёт даёт 37 и 3.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "В Launcher открой Notebook → Python (Pyodide) и дождись Idle. В первой ячейке введи times = [12, 7, 15]; print(sum(times), sum(t >= 10 for t in times)). Нажми Run. Над кодом добавь Markdown-ячейку и объясни, что значат два числа. Поправь 7 на 10 и снова выполни.",
+      "result": "Ноутбук с расчётом и пояснением: сначала сумма 34 и два значения не меньше 10, после правки — 37 и три.",
+      "hint": "Если Run ничего не показывает, подожди окончания загрузки ядра, выдели правильную ячейку и запусти кнопкой на панели. Не загружай личные документы."
+    }
+  },
+  {
+    "id": "pc-user-1108",
+    "courseId": "pc-user",
+    "slug": "tool-icalendar-recurring",
+    "title": "iCalendar: три занятия в одном текстовом файле",
+    "type": "external-guide",
+    "description": "Три пятницы: 8, 15 и 22 января 2027, по 40 минут, старт 10:00 UTC или 16:00 по Омску. При COUNT=2 даты 22 января в этой серии не будет.",
+    "expectedResult": "Три пятницы: 8, 15 и 22 января 2027, по 40 минут, старт 10:00 UTC или 16:00 по Омску. При COUNT=2 даты 22 января в этой серии не будет.",
+    "lessonIds": [
+      "pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt",
+      "pc-user-drive-15UkQrLQ0CEbuV0ZsvVwYx3h6NHDCOJC5",
+      "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1",
+      "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+      "pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ"
+    ],
+    "earliestLessonId": "pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt",
+    "categoryIds": [
+      "pc-r11"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Необычные инструменты и технологии"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Три пятницы: 8, 15 и 22 января 2027, по 40 минут, старт 10:00 UTC или 16:00 по Омску. При COUNT=2 даты 22 января в этой серии не будет."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://www.rfc-editor.org/rfc/rfc5545.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "IETF: RFC 5545, формат iCalendar. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc5545.html"
+    },
+    "restrictions": [
+      "Открытый стандарт; для чтения достаточно текстового редактора. Пример вымышленный, дополнительных прав и учётной записи нет.",
+      "Исходный iCalendar прочитан локально, правило развёрнуто независимой библиотекой в три точные даты. Нет участников или организатора. Импорт в пользовательский календарь не выполнялся.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Открой training-calendar.ics из комплекта как текст, не импортируя его в рабочий календарь. Найди время начала, окончания и RRULE. Выпиши три даты и длительность. Затем в отдельной копии поменяй COUNT=3 на COUNT=2 и отметь, какой повтор исчезнет.",
+      "result": "Три пятницы: 8, 15 и 22 января 2027, по 40 минут, старт 10:00 UTC или 16:00 по Омску. При COUNT=2 даты 22 января в этой серии не будет.",
+      "hint": "Z в конце времени обозначает UTC. COUNT включает первый запуск. Не добавляй получателей, приглашения и напоминания. Не импортируй в свой реальный календарь."
+    }
+  },
+  {
+    "id": "pc-user-1109",
+    "courseId": "pc-user",
+    "slug": "tool-ascii-paper-flow",
+    "title": "ASCIIFlow: схема, которой хватает обычного .txt",
+    "type": "external-guide",
+    "description": "Текстовая схема с двумя блоками, одной стрелкой и направлением слева направо. Сохрани в обычный TXT, не в картинку.",
+    "expectedResult": "Текстовая схема с двумя блоками, одной стрелкой и направлением слева направо. Сохрани в обычный TXT, не в картинку.",
+    "lessonIds": [
+      "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+      "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH",
+      "pc-user-drive-1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m",
+      "pc-user-drive-1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9",
+      "pc-user-drive-1tprrQmiHN8g1C1ObFI_njFU9vWKtC_sj",
+      "pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ"
+    ],
+    "earliestLessonId": "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+    "categoryIds": [
+      "pc-r11"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 15,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Необычные инструменты и технологии"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Текстовая схема с двумя блоками, одной стрелкой и направлением слева направо. Сохрани в обычный TXT, не в картинку."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://asciiflow.com/",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "ASCIIFlow, Lewis Hemens и соавторы. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://asciiflow.com/"
+    },
+    "restrictions": [
+      "Открытый браузерный редактор. Для рисования и локального предпросмотра учётная запись не нужна. Не используй облачное сохранение в учебной работе.",
+      "В Chromium через инструменты box и arrow получены два блока и одна стрелка; окно Preview показало пятистрочный текст. Облачный экспорт и публикация не использовались.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "В ASCIIFlow выбери box, нарисуй два блока и соедини стрелкой arrow. Внутри подпиши короткими словами, например IN и OUT. В export выбери Extended и Preview. Убедись, что схема читается в моноширинном шрифте и остаётся понятной без цвета.",
+      "result": "Текстовая схема с двумя блоками, одной стрелкой и направлением слева направо. Сохрани в обычный TXT, не в картинку.",
+      "hint": "Если линии поехали после вставки, выбери моноширинный шрифт. Набор Extended использует символы псевдографики: сохраняй файл в UTF-8."
+    }
   }
 ]
