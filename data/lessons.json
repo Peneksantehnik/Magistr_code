@@ -1080,5 +1080,1121 @@
     "status": "confirmed",
     "sortOrder": 350,
     "driveFolder": "https://drive.google.com/drive/folders/1p8xAio6t_S8s45mA8b4AVSQGm9VnFtxW"
+  },
+  {
+    "id": "game-development-drive-1hkSeNYEQZwJuT0QLyf2gi9Yf_Qo69QTL",
+    "courseId": "game-development",
+    "displayNumber": "1",
+    "title": "Компьютер",
+    "status": "confirmed",
+    "sortOrder": 10,
+    "driveFolder": "https://drive.google.com/drive/folders/1hkSeNYEQZwJuT0QLyf2gi9Yf_Qo69QTL"
+  },
+  {
+    "id": "game-development-drive-1F0pEDNkSR2T-KXxU6RICD8JhJyMaamGI",
+    "courseId": "game-development",
+    "displayNumber": "2",
+    "title": "Работа с ПК",
+    "status": "confirmed",
+    "sortOrder": 20,
+    "driveFolder": "https://drive.google.com/drive/folders/1F0pEDNkSR2T-KXxU6RICD8JhJyMaamGI"
+  },
+  {
+    "id": "game-development-drive-1rNFNBVYCLjo69xnIUz7useR4OrnuDQfL",
+    "courseId": "game-development",
+    "displayNumber": "3",
+    "title": "Scratch. Скрипты",
+    "status": "confirmed",
+    "sortOrder": 30,
+    "driveFolder": "https://drive.google.com/drive/folders/1rNFNBVYCLjo69xnIUz7useR4OrnuDQfL"
+  },
+  {
+    "id": "game-development-drive-1M8n1eXyzrRa7Vosu7c0E6YZMWhWacNSI",
+    "courseId": "game-development",
+    "displayNumber": "4",
+    "title": "Scratch. Спрайты, фоны, анимация",
+    "status": "confirmed",
+    "sortOrder": 40,
+    "driveFolder": "https://drive.google.com/drive/folders/1M8n1eXyzrRa7Vosu7c0E6YZMWhWacNSI"
+  },
+  {
+    "id": "game-development-drive-1FYzE534hANDbB7d8EruxI0xI_b44i2h2",
+    "courseId": "game-development",
+    "displayNumber": "5",
+    "title": "Создание спрайтов",
+    "status": "confirmed",
+    "sortOrder": 50,
+    "driveFolder": "https://drive.google.com/drive/folders/1FYzE534hANDbB7d8EruxI0xI_b44i2h2"
+  },
+  {
+    "id": "game-development-drive-1wKkSkQMoNtsJV_oPazLsauNOWzT8n_uj",
+    "courseId": "game-development",
+    "displayNumber": "6",
+    "title": "Scratch. Программирование",
+    "status": "confirmed",
+    "sortOrder": 60,
+    "driveFolder": "https://drive.google.com/drive/folders/1wKkSkQMoNtsJV_oPazLsauNOWzT8n_uj"
+  },
+  {
+    "id": "game-development-drive-1UsvvZplhpTValnsJoZWukSQmY-_HxQ6S",
+    "courseId": "game-development",
+    "displayNumber": "7",
+    "title": "Мастер-Класс: Kodu",
+    "status": "confirmed",
+    "sortOrder": 70,
+    "driveFolder": "https://drive.google.com/drive/folders/1UsvvZplhpTValnsJoZWukSQmY-_HxQ6S"
+  },
+  {
+    "id": "game-development-drive-1UmYxhgFCbgPRCsl9gECox69db40CauOX",
+    "courseId": "game-development",
+    "displayNumber": "8",
+    "title": "Scratch. Geometry Dash",
+    "status": "confirmed",
+    "sortOrder": 80,
+    "driveFolder": "https://drive.google.com/drive/folders/1UmYxhgFCbgPRCsl9gECox69db40CauOX"
+  },
+  {
+    "id": "game-development-drive-1SqySepIRBFb-2olfGI_HJo_OCFelGN_1",
+    "courseId": "game-development",
+    "displayNumber": "9",
+    "title": "Scratch. Создание анимированной открытки",
+    "status": "confirmed",
+    "sortOrder": 90,
+    "driveFolder": "https://drive.google.com/drive/folders/1SqySepIRBFb-2olfGI_HJo_OCFelGN_1"
+  },
+  {
+    "id": "game-development-drive-1UXkIVub3fohpZGduA2f4Ro968IS9tU2L",
+    "courseId": "game-development",
+    "displayNumber": "10",
+    "title": "Интернет и Браузеры",
+    "status": "confirmed",
+    "sortOrder": 100,
+    "driveFolder": "https://drive.google.com/drive/folders/1UXkIVub3fohpZGduA2f4Ro968IS9tU2L"
+  },
+  {
+    "id": "game-development-drive-18Z5mwPSKrtGn_J7Bfi7YIpz5uwh7Pn9C",
+    "courseId": "game-development",
+    "displayNumber": "11",
+    "title": "Вирусы и Антивирусы",
+    "status": "confirmed",
+    "sortOrder": 110,
+    "driveFolder": "https://drive.google.com/drive/folders/18Z5mwPSKrtGn_J7Bfi7YIpz5uwh7Pn9C"
+  },
+  {
+    "id": "game-development-drive-1jrIBMFFpmiX16hMQzkyFWdWS-B-D6ivs",
+    "courseId": "game-development",
+    "displayNumber": "12",
+    "title": "Мастер-Класс: Программирование в Kodu",
+    "status": "confirmed",
+    "sortOrder": 120,
+    "driveFolder": "https://drive.google.com/drive/folders/1jrIBMFFpmiX16hMQzkyFWdWS-B-D6ivs"
+  },
+  {
+    "id": "game-development-drive-1jTUjBRqO9lJq40bUrjU15LTVdKMfmoOi",
+    "courseId": "game-development",
+    "displayNumber": "13",
+    "title": "Самостоятельный проект по Scratch",
+    "status": "confirmed",
+    "sortOrder": 130,
+    "driveFolder": "https://drive.google.com/drive/folders/1jTUjBRqO9lJq40bUrjU15LTVdKMfmoOi"
+  },
+  {
+    "id": "game-development-drive-1ADwaAVVrMb16gJtDOqhiCMBkEHPiRR_O",
+    "courseId": "game-development",
+    "displayNumber": "14",
+    "title": "Самостоятельный проект по Scratch",
+    "status": "confirmed",
+    "sortOrder": 140,
+    "driveFolder": "https://drive.google.com/drive/folders/1ADwaAVVrMb16gJtDOqhiCMBkEHPiRR_O"
+  },
+  {
+    "id": "game-development-drive-1WBkM-GCZXpGhWINby2icqIQ8pABkY-B4",
+    "courseId": "game-development",
+    "displayNumber": "15",
+    "title": "Самостоятельный проект по Scratch",
+    "status": "confirmed",
+    "sortOrder": 150,
+    "driveFolder": "https://drive.google.com/drive/folders/1WBkM-GCZXpGhWINby2icqIQ8pABkY-B4"
+  },
+  {
+    "id": "game-development-drive-1e8nWVvUkrtc8PzR8XCko3geDu0DL9i38",
+    "courseId": "game-development",
+    "displayNumber": "16",
+    "title": "Magica Voxel",
+    "status": "confirmed",
+    "sortOrder": 160,
+    "driveFolder": "https://drive.google.com/drive/folders/1e8nWVvUkrtc8PzR8XCko3geDu0DL9i38"
+  },
+  {
+    "id": "game-development-drive-1VRjGfaw-5V7w_uZ-r1IP_KBg96EXRPdi",
+    "courseId": "game-development",
+    "displayNumber": "17",
+    "title": "Magica Voxel",
+    "status": "confirmed",
+    "sortOrder": 170,
+    "driveFolder": "https://drive.google.com/drive/folders/1VRjGfaw-5V7w_uZ-r1IP_KBg96EXRPdi"
+  },
+  {
+    "id": "game-development-drive-19h4yaRazftSRhhUGKV9iTHKZClmgQ6mG",
+    "courseId": "game-development",
+    "displayNumber": "18",
+    "title": "MInecraftEE. Введение",
+    "status": "confirmed",
+    "sortOrder": 180,
+    "driveFolder": "https://drive.google.com/drive/folders/19h4yaRazftSRhhUGKV9iTHKZClmgQ6mG"
+  },
+  {
+    "id": "game-development-drive-1xpxg3y_JIsEMQX7c_WyeaXKbU3IpyAB8",
+    "courseId": "game-development",
+    "displayNumber": "19",
+    "title": "MInecraftEE. Скрипты, События",
+    "status": "confirmed",
+    "sortOrder": 190,
+    "driveFolder": "https://drive.google.com/drive/folders/1xpxg3y_JIsEMQX7c_WyeaXKbU3IpyAB8"
+  },
+  {
+    "id": "game-development-drive-1YYmb_Qh8m2uwDrLbBEEQx7znaYEp2zLo",
+    "courseId": "game-development",
+    "displayNumber": "20",
+    "title": "MInecraftEE. Создание Арены",
+    "status": "confirmed",
+    "sortOrder": 200,
+    "driveFolder": "https://drive.google.com/drive/folders/1YYmb_Qh8m2uwDrLbBEEQx7znaYEp2zLo"
+  },
+  {
+    "id": "game-development-drive-1YCccGBbihcPM6_TFfYYYt_kJx0G451pW",
+    "courseId": "game-development",
+    "displayNumber": "21",
+    "title": "MInecraftEE. Агент",
+    "status": "confirmed",
+    "sortOrder": 210,
+    "driveFolder": "https://drive.google.com/drive/folders/1YCccGBbihcPM6_TFfYYYt_kJx0G451pW"
+  },
+  {
+    "id": "game-development-drive-1iMLXo_0VF7HrZVcz59_m6_rRcVfwCXtR",
+    "courseId": "game-development",
+    "displayNumber": "22",
+    "title": "MInecraftEE. Стоительство",
+    "status": "confirmed",
+    "sortOrder": 220,
+    "driveFolder": "https://drive.google.com/drive/folders/1iMLXo_0VF7HrZVcz59_m6_rRcVfwCXtR"
+  },
+  {
+    "id": "game-development-drive-1sMTl20_gS6R__05bLLmDKtJzAENK4njU",
+    "courseId": "game-development",
+    "displayNumber": "23",
+    "title": "Самостоятельный проект по MinecraftEE",
+    "status": "confirmed",
+    "sortOrder": 230,
+    "driveFolder": "https://drive.google.com/drive/folders/1sMTl20_gS6R__05bLLmDKtJzAENK4njU"
+  },
+  {
+    "id": "game-development-drive-1AJPCLC9ByjWrWq5FjMHR0OH9lbf0-EuG",
+    "courseId": "game-development",
+    "displayNumber": "24",
+    "title": "Самостоятельный проект по MinecraftEE",
+    "status": "confirmed",
+    "sortOrder": 240,
+    "driveFolder": "https://drive.google.com/drive/folders/1AJPCLC9ByjWrWq5FjMHR0OH9lbf0-EuG"
+  },
+  {
+    "id": "game-development-drive-1dpVK6oCds7apbHPE0b0eU6r83BNGea23",
+    "courseId": "game-development",
+    "displayNumber": "25",
+    "title": "Работа с файлами и папками",
+    "status": "confirmed",
+    "sortOrder": 250,
+    "driveFolder": "https://drive.google.com/drive/folders/1dpVK6oCds7apbHPE0b0eU6r83BNGea23"
+  },
+  {
+    "id": "game-development-drive-1HLC605U8WrLbT-MiQQcVO2FwoYEZG8eQ",
+    "courseId": "game-development",
+    "displayNumber": "26",
+    "title": "Word: Редактирование текста",
+    "status": "confirmed",
+    "sortOrder": 260,
+    "driveFolder": "https://drive.google.com/drive/folders/1HLC605U8WrLbT-MiQQcVO2FwoYEZG8eQ"
+  },
+  {
+    "id": "game-development-drive-1AbxDn3reM33l7pUpTDjiiYDyov5ycFZ8",
+    "courseId": "game-development",
+    "displayNumber": "27",
+    "title": "PowerPoint: Создание презентаций",
+    "status": "confirmed",
+    "sortOrder": 270,
+    "driveFolder": "https://drive.google.com/drive/folders/1AbxDn3reM33l7pUpTDjiiYDyov5ycFZ8"
+  },
+  {
+    "id": "game-development-drive-1w4YoRxfOSm0sbaVWbF6oEkoUQ-3tf5nS",
+    "courseId": "game-development",
+    "displayNumber": "28",
+    "title": "Подготовка к Конкурсу",
+    "status": "confirmed",
+    "sortOrder": 280,
+    "driveFolder": "https://drive.google.com/drive/folders/1w4YoRxfOSm0sbaVWbF6oEkoUQ-3tf5nS"
+  },
+  {
+    "id": "game-development-drive-15ynYnDBDW5NJUp4BZCO8CDbyzWddjR-2",
+    "courseId": "game-development",
+    "displayNumber": "29",
+    "title": "Подготовка к Конкурсу",
+    "status": "confirmed",
+    "sortOrder": 290,
+    "driveFolder": "https://drive.google.com/drive/folders/15ynYnDBDW5NJUp4BZCO8CDbyzWddjR-2"
+  },
+  {
+    "id": "game-development-drive-1fqDTLMELrvIoPwU-zWLVKlExn-Kc0GMS",
+    "courseId": "game-development",
+    "displayNumber": "30",
+    "title": "Подготовка к Конкурсу",
+    "status": "confirmed",
+    "sortOrder": 300,
+    "driveFolder": "https://drive.google.com/drive/folders/1fqDTLMELrvIoPwU-zWLVKlExn-Kc0GMS"
+  },
+  {
+    "id": "game-development-drive-1_CHjK7MRiQyVZanLI4gBU3MMfSRkCJTU",
+    "courseId": "game-development",
+    "displayNumber": "31",
+    "title": "Подготовка к Конкурсу",
+    "status": "confirmed",
+    "sortOrder": 310,
+    "driveFolder": "https://drive.google.com/drive/folders/1_CHjK7MRiQyVZanLI4gBU3MMfSRkCJTU"
+  },
+  {
+    "id": "game-development-drive-1qfgMtPxpGRfdOoNnjDR1lOaVBTlgJ8GA",
+    "courseId": "game-development",
+    "displayNumber": "32",
+    "title": "Алгоритм и исполнитель",
+    "status": "confirmed",
+    "sortOrder": 320,
+    "driveFolder": "https://drive.google.com/drive/folders/1qfgMtPxpGRfdOoNnjDR1lOaVBTlgJ8GA"
+  },
+  {
+    "id": "game-development-drive-1b1SY8ZhAVeKLZ9CvZRxpgeNEMH3GbY9B",
+    "courseId": "game-development",
+    "displayNumber": "33",
+    "title": "Простые программы",
+    "status": "confirmed",
+    "sortOrder": 330,
+    "driveFolder": "https://drive.google.com/drive/folders/1b1SY8ZhAVeKLZ9CvZRxpgeNEMH3GbY9B"
+  },
+  {
+    "id": "game-development-drive-1i5XSHc3x1NGfpkOhN48ovgRTT9XllCoG",
+    "courseId": "game-development",
+    "displayNumber": "34",
+    "title": "Циклы",
+    "status": "confirmed",
+    "sortOrder": 340,
+    "driveFolder": "https://drive.google.com/drive/folders/1i5XSHc3x1NGfpkOhN48ovgRTT9XllCoG"
+  },
+  {
+    "id": "game-development-drive-1TS2KZ5OjoMyJRNjt7-N_wraJZ98_8ysE",
+    "courseId": "game-development",
+    "displayNumber": "35",
+    "title": "Условия",
+    "status": "confirmed",
+    "sortOrder": 350,
+    "driveFolder": "https://drive.google.com/drive/folders/1TS2KZ5OjoMyJRNjt7-N_wraJZ98_8ysE"
+  },
+  {
+    "id": "game-development-drive-1crgapI6dg4StIpAWhaQe1qdlENydd05l",
+    "courseId": "game-development",
+    "displayNumber": "36",
+    "title": "Решения задач",
+    "status": "confirmed",
+    "sortOrder": 360,
+    "driveFolder": "https://drive.google.com/drive/folders/1crgapI6dg4StIpAWhaQe1qdlENydd05l"
+  },
+  {
+    "id": "game-development-drive-1j4TgC_NYI_uucdxjf_6XWofpCktpR61s",
+    "courseId": "game-development",
+    "displayNumber": "37",
+    "title": "Нейросети",
+    "status": "confirmed",
+    "sortOrder": 370,
+    "driveFolder": "https://drive.google.com/drive/folders/1j4TgC_NYI_uucdxjf_6XWofpCktpR61s"
+  },
+  {
+    "id": "game-development-drive-1pX5Y6uWuMvEwFWtDD3iM38IpcY_OMbBV",
+    "courseId": "game-development",
+    "displayNumber": "38",
+    "title": "Создание игр с помощью нейросетей",
+    "status": "confirmed",
+    "sortOrder": 380,
+    "driveFolder": "https://drive.google.com/drive/folders/1pX5Y6uWuMvEwFWtDD3iM38IpcY_OMbBV"
+  },
+  {
+    "id": "game-development-drive-17NZdsJYokk2B8fXbjCLl3cJYglhJOGY5",
+    "courseId": "game-development",
+    "displayNumber": "39",
+    "title": "Roblox. Введение",
+    "status": "confirmed",
+    "sortOrder": 390,
+    "driveFolder": "https://drive.google.com/drive/folders/17NZdsJYokk2B8fXbjCLl3cJYglhJOGY5"
+  },
+  {
+    "id": "game-development-drive-1miqB9yyMT8UMSfiduwb2godRrI15my5W",
+    "courseId": "game-development",
+    "displayNumber": "40",
+    "title": "Roblox. Создание игры Obby",
+    "status": "confirmed",
+    "sortOrder": 400,
+    "driveFolder": "https://drive.google.com/drive/folders/1miqB9yyMT8UMSfiduwb2godRrI15my5W"
+  },
+  {
+    "id": "game-development-drive-1iUaeItJpyXcnkHqOcx6YhuJRDXFIMTMY",
+    "courseId": "game-development",
+    "displayNumber": "41",
+    "title": "Roblox. Моделирование",
+    "status": "confirmed",
+    "sortOrder": 410,
+    "driveFolder": "https://drive.google.com/drive/folders/1iUaeItJpyXcnkHqOcx6YhuJRDXFIMTMY"
+  },
+  {
+    "id": "game-development-drive-1vI288_B3h7mRRJjKRxYGrRibaZSeU0Vt",
+    "courseId": "game-development",
+    "displayNumber": "42",
+    "title": "Roblox. Ландшафт",
+    "status": "confirmed",
+    "sortOrder": 420,
+    "driveFolder": "https://drive.google.com/drive/folders/1vI288_B3h7mRRJjKRxYGrRibaZSeU0Vt"
+  },
+  {
+    "id": "game-development-drive-1Hhn4WV5V0L-TEYCWFpjLmpgzrD7ZAa7_",
+    "courseId": "game-development",
+    "displayNumber": "43",
+    "title": "TinkerCad",
+    "status": "confirmed",
+    "sortOrder": 430,
+    "driveFolder": "https://drive.google.com/drive/folders/1Hhn4WV5V0L-TEYCWFpjLmpgzrD7ZAa7_"
+  },
+  {
+    "id": "game-development-drive-1_A8ot-as0zgy04W_ifvITNKn40qFzxQh",
+    "courseId": "game-development",
+    "displayNumber": "44",
+    "title": "Roblox. Создание опасностей",
+    "status": "confirmed",
+    "sortOrder": 440,
+    "driveFolder": "https://drive.google.com/drive/folders/1_A8ot-as0zgy04W_ifvITNKn40qFzxQh"
+  },
+  {
+    "id": "game-development-drive-1_RQ_lPgKeijgZrMF8RjWVDxBtLRNX9in",
+    "courseId": "game-development",
+    "displayNumber": "45",
+    "title": "Roblox. Сбор предметов",
+    "status": "confirmed",
+    "sortOrder": 450,
+    "driveFolder": "https://drive.google.com/drive/folders/1_RQ_lPgKeijgZrMF8RjWVDxBtLRNX9in"
+  },
+  {
+    "id": "game-development-drive-1Ne7q-iO1nDuazhVnm4PIWc0yCHnXBzod",
+    "courseId": "game-development",
+    "displayNumber": "46",
+    "title": "Roblox. Подсчет очков",
+    "status": "confirmed",
+    "sortOrder": 460,
+    "driveFolder": "https://drive.google.com/drive/folders/1Ne7q-iO1nDuazhVnm4PIWc0yCHnXBzod"
+  },
+  {
+    "id": "game-development-drive-1m_0nmo5uaDZawr8a8cMp-LmgAMmjCdqx",
+    "courseId": "game-development",
+    "displayNumber": "47",
+    "title": "~Мастер-Класс: Adobe Express",
+    "status": "confirmed",
+    "sortOrder": 470,
+    "driveFolder": "https://drive.google.com/drive/folders/1m_0nmo5uaDZawr8a8cMp-LmgAMmjCdqx"
+  },
+  {
+    "id": "game-development-drive-11ed87PIDJiu5RaxkfA_MethlHHwqgHxS",
+    "courseId": "game-development",
+    "displayNumber": "48",
+    "title": "Roblox. Создание усилений",
+    "status": "confirmed",
+    "sortOrder": 480,
+    "driveFolder": "https://drive.google.com/drive/folders/11ed87PIDJiu5RaxkfA_MethlHHwqgHxS"
+  },
+  {
+    "id": "game-development-drive-19mDndCrrEuoqCK9NI20Co61ypl1_Phbh",
+    "courseId": "game-development",
+    "displayNumber": "49",
+    "title": "Roblox. Создание сюжетной игры",
+    "status": "confirmed",
+    "sortOrder": 490,
+    "driveFolder": "https://drive.google.com/drive/folders/19mDndCrrEuoqCK9NI20Co61ypl1_Phbh"
+  },
+  {
+    "id": "game-development-drive-1sq0_OHzq0vFLu3fP1eaEZVZVEPUUpBCg",
+    "courseId": "game-development",
+    "displayNumber": "50",
+    "title": "Roblox. Диалоги",
+    "status": "confirmed",
+    "sortOrder": 500,
+    "driveFolder": "https://drive.google.com/drive/folders/1sq0_OHzq0vFLu3fP1eaEZVZVEPUUpBCg"
+  },
+  {
+    "id": "game-development-drive-1e-FCqndM4BUVJzjc7WTZnNzCoCTl6e-b",
+    "courseId": "game-development",
+    "displayNumber": "51",
+    "title": "Roblox. Создание предметов",
+    "status": "confirmed",
+    "sortOrder": 510,
+    "driveFolder": "https://drive.google.com/drive/folders/1e-FCqndM4BUVJzjc7WTZnNzCoCTl6e-b"
+  },
+  {
+    "id": "game-development-drive-1PuccKQ26285SBpG7zbpIiEQHS-d5d3PE",
+    "courseId": "game-development",
+    "displayNumber": "52",
+    "title": "Roblox. Интерактивные объекты",
+    "status": "confirmed",
+    "sortOrder": 520,
+    "driveFolder": "https://drive.google.com/drive/folders/1PuccKQ26285SBpG7zbpIiEQHS-d5d3PE"
+  },
+  {
+    "id": "game-development-drive-1TFBiyyH4l-T-UVx8KXqXkFfQzB5XMs6J",
+    "courseId": "game-development",
+    "displayNumber": "53",
+    "title": "CapCut. Видеомонтаж",
+    "status": "confirmed",
+    "sortOrder": 530,
+    "driveFolder": "https://drive.google.com/drive/folders/1TFBiyyH4l-T-UVx8KXqXkFfQzB5XMs6J"
+  },
+  {
+    "id": "game-development-drive-1sRHaygfygCxqDZnc9uaJCPdq8zKVODRS",
+    "courseId": "game-development",
+    "displayNumber": "54",
+    "title": "Roblox. Арена",
+    "status": "confirmed",
+    "sortOrder": 540,
+    "driveFolder": "https://drive.google.com/drive/folders/1sRHaygfygCxqDZnc9uaJCPdq8zKVODRS"
+  },
+  {
+    "id": "game-development-drive-128v9QMQZehzmoqQIkNj1uNuuAEk-2x9O",
+    "courseId": "game-development",
+    "displayNumber": "55",
+    "title": "Roblox. Арена",
+    "status": "confirmed",
+    "sortOrder": 550,
+    "driveFolder": "https://drive.google.com/drive/folders/128v9QMQZehzmoqQIkNj1uNuuAEk-2x9O"
+  },
+  {
+    "id": "game-development-drive-1CjY2QbmHvN5YThga6X9bY2e7nr59yVa4",
+    "courseId": "game-development",
+    "displayNumber": "56",
+    "title": "Inskape. Векторная графика",
+    "status": "confirmed",
+    "sortOrder": 560,
+    "driveFolder": "https://drive.google.com/drive/folders/1CjY2QbmHvN5YThga6X9bY2e7nr59yVa4"
+  },
+  {
+    "id": "game-development-drive-17FWL5eIESfGnjf2QhZCWsZgMNSO7lXK_",
+    "courseId": "game-development",
+    "displayNumber": "57",
+    "title": "Самостоятельный проект по Roblox",
+    "status": "confirmed",
+    "sortOrder": 570,
+    "driveFolder": "https://drive.google.com/drive/folders/17FWL5eIESfGnjf2QhZCWsZgMNSO7lXK_"
+  },
+  {
+    "id": "game-development-drive-18OcFmjS3EAJqQhxW-n_ofqqZFhe7e6Eq",
+    "courseId": "game-development",
+    "displayNumber": "58",
+    "title": "Самостоятельный проект по Roblox",
+    "status": "confirmed",
+    "sortOrder": 580,
+    "driveFolder": "https://drive.google.com/drive/folders/18OcFmjS3EAJqQhxW-n_ofqqZFhe7e6Eq"
+  },
+  {
+    "id": "game-development-drive-1OW-xUn7GeGSvw24J-gXPzHZbCsgH1CZ-",
+    "courseId": "game-development",
+    "displayNumber": "59",
+    "title": "Финальный проект",
+    "status": "confirmed",
+    "sortOrder": 590,
+    "driveFolder": "https://drive.google.com/drive/folders/1OW-xUn7GeGSvw24J-gXPzHZbCsgH1CZ-"
+  },
+  {
+    "id": "game-development-drive-1LDCrV7Kmf3ecMMyjB_S2dLqkBtSvxa5m",
+    "courseId": "game-development",
+    "displayNumber": "60",
+    "title": "Финальный проект",
+    "status": "confirmed",
+    "sortOrder": 600,
+    "driveFolder": "https://drive.google.com/drive/folders/1LDCrV7Kmf3ecMMyjB_S2dLqkBtSvxa5m"
+  },
+  {
+    "id": "game-development-drive-1JP0VH4eXB5CArW1LCx1n9nV2GVnI2xmA",
+    "courseId": "game-development",
+    "displayNumber": "61",
+    "title": "Финальный проект",
+    "status": "confirmed",
+    "sortOrder": 610,
+    "driveFolder": "https://drive.google.com/drive/folders/1JP0VH4eXB5CArW1LCx1n9nV2GVnI2xmA"
+  },
+  {
+    "id": "game-development-drive-1BvXxtWCe_5RV3r6rsMyoVsht3Ea9Qtjn",
+    "courseId": "game-development",
+    "displayNumber": "62",
+    "title": "Финальный проект",
+    "status": "confirmed",
+    "sortOrder": 620,
+    "driveFolder": "https://drive.google.com/drive/folders/1BvXxtWCe_5RV3r6rsMyoVsht3Ea9Qtjn"
+  },
+  {
+    "id": "game-development-drive-1dPOTBadk17JpREdZwFAOK4Bnah5lssri",
+    "courseId": "game-development",
+    "displayNumber": "63",
+    "title": "Финальный проект",
+    "status": "confirmed",
+    "sortOrder": 630,
+    "driveFolder": "https://drive.google.com/drive/folders/1dPOTBadk17JpREdZwFAOK4Bnah5lssri"
+  },
+  {
+    "id": "game-development-drive-107MsrukQ46Ug_whTdSb-rTL8eHfL3FyD",
+    "courseId": "game-development",
+    "displayNumber": "64",
+    "title": "~Мастер-Класс: App Inventor",
+    "status": "confirmed",
+    "sortOrder": 640,
+    "driveFolder": "https://drive.google.com/drive/folders/107MsrukQ46Ug_whTdSb-rTL8eHfL3FyD"
+  },
+  {
+    "id": "game-development-drive-1qnYyqDp5ewV1HiYwQlhVElyYQvIJEpl9",
+    "courseId": "game-development",
+    "displayNumber": "65",
+    "title": "~Мастер-Класс: 3D Ручки",
+    "status": "confirmed",
+    "sortOrder": 650,
+    "driveFolder": "https://drive.google.com/drive/folders/1qnYyqDp5ewV1HiYwQlhVElyYQvIJEpl9"
+  },
+  {
+    "id": "game-development-drive-1SD_vj7M4vYDu3g-SlKOk_l08G3TyB3_a",
+    "courseId": "game-development",
+    "displayNumber": "66",
+    "title": "~Мастер-Класс: Робототехника",
+    "status": "confirmed",
+    "sortOrder": 660,
+    "driveFolder": "https://drive.google.com/drive/folders/1SD_vj7M4vYDu3g-SlKOk_l08G3TyB3_a"
+  },
+  {
+    "id": "game-development-drive-1zVvyPnA6sNhgBeU8mMZ9ksn4cVzLjis4",
+    "courseId": "game-development",
+    "displayNumber": "67",
+    "title": "~Мастер-Класс: Знаток",
+    "status": "confirmed",
+    "sortOrder": 670,
+    "driveFolder": "https://drive.google.com/drive/folders/1zVvyPnA6sNhgBeU8mMZ9ksn4cVzLjis4"
+  },
+  {
+    "id": "unity-development-drive-1uLwDvx6Puo0kDDeWTStXO1Sb-c9T4eKK",
+    "courseId": "unity-development",
+    "displayNumber": "1",
+    "title": "Введение в Разработку игр",
+    "status": "confirmed",
+    "sortOrder": 10,
+    "driveFolder": "https://drive.google.com/drive/folders/1uLwDvx6Puo0kDDeWTStXO1Sb-c9T4eKK"
+  },
+  {
+    "id": "unity-development-drive-1MXI8tkKNnZ3UpjGrcdpJ8TpPj9tiPxUY",
+    "courseId": "unity-development",
+    "displayNumber": "2",
+    "title": "Компоненты. Свойства и физика",
+    "status": "confirmed",
+    "sortOrder": 20,
+    "driveFolder": "https://drive.google.com/drive/folders/1MXI8tkKNnZ3UpjGrcdpJ8TpPj9tiPxUY"
+  },
+  {
+    "id": "unity-development-drive-1eT9fAXFOmK50qt0ZnrJA4f5kVYC0S5xL",
+    "courseId": "unity-development",
+    "displayNumber": "3",
+    "title": "Материалы",
+    "status": "confirmed",
+    "sortOrder": 30,
+    "driveFolder": "https://drive.google.com/drive/folders/1eT9fAXFOmK50qt0ZnrJA4f5kVYC0S5xL"
+  },
+  {
+    "id": "unity-development-drive-1hJ-gmEuq2kErNUfcT0XZAMqsx9c7hxMb",
+    "courseId": "unity-development",
+    "displayNumber": "4",
+    "title": "Программирование на C#",
+    "status": "confirmed",
+    "sortOrder": 40,
+    "driveFolder": "https://drive.google.com/drive/folders/1hJ-gmEuq2kErNUfcT0XZAMqsx9c7hxMb"
+  },
+  {
+    "id": "unity-development-drive-15MX6wFQoaohcqIuDID4rZLt-dPUN5U55",
+    "courseId": "unity-development",
+    "displayNumber": "5",
+    "title": "Программирование для Unity",
+    "status": "confirmed",
+    "sortOrder": 50,
+    "driveFolder": "https://drive.google.com/drive/folders/15MX6wFQoaohcqIuDID4rZLt-dPUN5U55"
+  },
+  {
+    "id": "unity-development-drive-1jySV4x-d8c4KtSUacVakWmIlHkRiJ9Sd",
+    "courseId": "unity-development",
+    "displayNumber": "6",
+    "title": "Управление персонажем. Старт проекта \"Раннер\"",
+    "status": "confirmed",
+    "sortOrder": 60,
+    "driveFolder": "https://drive.google.com/drive/folders/1jySV4x-d8c4KtSUacVakWmIlHkRiJ9Sd"
+  },
+  {
+    "id": "unity-development-drive-1Q4th7H4aWVKByGhdVCiXEx7RZsR0FJFo",
+    "courseId": "unity-development",
+    "displayNumber": "7",
+    "title": "Создание прототипа",
+    "status": "confirmed",
+    "sortOrder": 70,
+    "driveFolder": "https://drive.google.com/drive/folders/1Q4th7H4aWVKByGhdVCiXEx7RZsR0FJFo"
+  },
+  {
+    "id": "unity-development-drive-1fZG3lwuBSAB751JfvSX7cgvoSKyXZQxT",
+    "courseId": "unity-development",
+    "displayNumber": "8",
+    "title": "Усиления и касания объектов",
+    "status": "confirmed",
+    "sortOrder": 80,
+    "driveFolder": "https://drive.google.com/drive/folders/1fZG3lwuBSAB751JfvSX7cgvoSKyXZQxT"
+  },
+  {
+    "id": "unity-development-drive-1iTkanLLwQCHb66Ntk-sTeJ8sq2NdQR6Z",
+    "courseId": "unity-development",
+    "displayNumber": "9",
+    "title": "Завершение проекта \"Раннер\"",
+    "status": "confirmed",
+    "sortOrder": 90,
+    "driveFolder": "https://drive.google.com/drive/folders/1iTkanLLwQCHb66Ntk-sTeJ8sq2NdQR6Z"
+  },
+  {
+    "id": "unity-development-drive-1AYHliD4Idf7yr7TQveIzlGykpL0FLCxP",
+    "courseId": "unity-development",
+    "displayNumber": "10",
+    "title": "C#. Условия",
+    "status": "confirmed",
+    "sortOrder": 100,
+    "driveFolder": "https://drive.google.com/drive/folders/1AYHliD4Idf7yr7TQveIzlGykpL0FLCxP"
+  },
+  {
+    "id": "unity-development-drive-1JW3vwEuJWTIGvb3tSJgwBCoBTQv3kezY",
+    "courseId": "unity-development",
+    "displayNumber": "11",
+    "title": "Старт проекта \"Space Shooter\". Управление игроком и стрельба.",
+    "status": "confirmed",
+    "sortOrder": 110,
+    "driveFolder": "https://drive.google.com/drive/folders/1JW3vwEuJWTIGvb3tSJgwBCoBTQv3kezY"
+  },
+  {
+    "id": "unity-development-drive-1acn34n0h0q0Gq_Mrj-oHcYu0J1O4XfwE",
+    "courseId": "unity-development",
+    "displayNumber": "12",
+    "title": "Спаун Врагов",
+    "status": "confirmed",
+    "sortOrder": 120,
+    "driveFolder": "https://drive.google.com/drive/folders/1acn34n0h0q0Gq_Mrj-oHcYu0J1O4XfwE"
+  },
+  {
+    "id": "unity-development-drive-19Ziosa0KUJQ1GK1jze2omLLmC4LrvNov",
+    "courseId": "unity-development",
+    "displayNumber": "13",
+    "title": "Интерфейс и система очков",
+    "status": "confirmed",
+    "sortOrder": 130,
+    "driveFolder": "https://drive.google.com/drive/folders/19Ziosa0KUJQ1GK1jze2omLLmC4LrvNov"
+  },
+  {
+    "id": "unity-development-drive-1oRUgzsyBXoTjZO5jcxRnfCkWGHAY61aD",
+    "courseId": "unity-development",
+    "displayNumber": "14",
+    "title": "Новые враги и улучшения",
+    "status": "confirmed",
+    "sortOrder": 140,
+    "driveFolder": "https://drive.google.com/drive/folders/1oRUgzsyBXoTjZO5jcxRnfCkWGHAY61aD"
+  },
+  {
+    "id": "unity-development-drive-1FsVlJn8uXRPmTMktGGjyaxPmpHjV0KTG",
+    "courseId": "unity-development",
+    "displayNumber": "15",
+    "title": "Меню и Пауза",
+    "status": "confirmed",
+    "sortOrder": 150,
+    "driveFolder": "https://drive.google.com/drive/folders/1FsVlJn8uXRPmTMktGGjyaxPmpHjV0KTG"
+  },
+  {
+    "id": "unity-development-drive-1a7RM04PRYQWDJ-j8Vzx-m_vSpumyk9gF",
+    "courseId": "unity-development",
+    "displayNumber": "16",
+    "title": "Создание усилений. Доработка проекта",
+    "status": "confirmed",
+    "sortOrder": 160,
+    "driveFolder": "https://drive.google.com/drive/folders/1a7RM04PRYQWDJ-j8Vzx-m_vSpumyk9gF"
+  },
+  {
+    "id": "unity-development-drive-103NGmPjDqLxpQ_W0NiESO6xF1sGeNL38",
+    "courseId": "unity-development",
+    "displayNumber": "17",
+    "title": "С# Циклы",
+    "status": "confirmed",
+    "sortOrder": 170,
+    "driveFolder": "https://drive.google.com/drive/folders/103NGmPjDqLxpQ_W0NiESO6xF1sGeNL38"
+  },
+  {
+    "id": "unity-development-drive-1oOWOXGITTWOri7Ggw24NS8AFswaLetN2",
+    "courseId": "unity-development",
+    "displayNumber": "18",
+    "title": "Старт проекта \"2D Платформер\"",
+    "status": "confirmed",
+    "sortOrder": 180,
+    "driveFolder": "https://drive.google.com/drive/folders/1oOWOXGITTWOri7Ggw24NS8AFswaLetN2"
+  },
+  {
+    "id": "unity-development-drive-1fuVlGynCm2cphXhKG-rzuU8l4rR2imHF",
+    "courseId": "unity-development",
+    "displayNumber": "19",
+    "title": "Создание карты. Тайлы",
+    "status": "confirmed",
+    "sortOrder": 190,
+    "driveFolder": "https://drive.google.com/drive/folders/1fuVlGynCm2cphXhKG-rzuU8l4rR2imHF"
+  },
+  {
+    "id": "unity-development-drive-1g2AsrHnz_0VoqH6200awWLx2feVioPzY",
+    "courseId": "unity-development",
+    "displayNumber": "20",
+    "title": "Анимации",
+    "status": "confirmed",
+    "sortOrder": 200,
+    "driveFolder": "https://drive.google.com/drive/folders/1g2AsrHnz_0VoqH6200awWLx2feVioPzY"
+  },
+  {
+    "id": "unity-development-drive-1kF9-Gs-JEIGLCEVBfyOJ7xRYOm1lBF0e",
+    "courseId": "unity-development",
+    "displayNumber": "21",
+    "title": "Реализация Анимаций",
+    "status": "confirmed",
+    "sortOrder": 210,
+    "driveFolder": "https://drive.google.com/drive/folders/1kF9-Gs-JEIGLCEVBfyOJ7xRYOm1lBF0e"
+  },
+  {
+    "id": "unity-development-drive-1pHAolpfOFixhwcx2dZ3BaUbuCdRW8y8C",
+    "courseId": "unity-development",
+    "displayNumber": "22",
+    "title": "Создание интерфейса и препятствий",
+    "status": "confirmed",
+    "sortOrder": 220,
+    "driveFolder": "https://drive.google.com/drive/folders/1pHAolpfOFixhwcx2dZ3BaUbuCdRW8y8C"
+  },
+  {
+    "id": "unity-development-drive-1p6BCg-_fr5sGo1ICnCEhb3N7PYM20w4c",
+    "courseId": "unity-development",
+    "displayNumber": "23",
+    "title": "Добавление врагов",
+    "status": "confirmed",
+    "sortOrder": 230,
+    "driveFolder": "https://drive.google.com/drive/folders/1p6BCg-_fr5sGo1ICnCEhb3N7PYM20w4c"
+  },
+  {
+    "id": "unity-development-drive-1XBfBRAxxlA0AiqhF_5BObX2K90nqDBP9",
+    "courseId": "unity-development",
+    "displayNumber": "24",
+    "title": "Боевая система",
+    "status": "confirmed",
+    "sortOrder": 240,
+    "driveFolder": "https://drive.google.com/drive/folders/1XBfBRAxxlA0AiqhF_5BObX2K90nqDBP9"
+  },
+  {
+    "id": "unity-development-drive-1uutEKME80c7NH7Gbtzd4o4LK2wpzC-kp",
+    "courseId": "unity-development",
+    "displayNumber": "25",
+    "title": "Атака врагов",
+    "status": "confirmed",
+    "sortOrder": 250,
+    "driveFolder": "https://drive.google.com/drive/folders/1uutEKME80c7NH7Gbtzd4o4LK2wpzC-kp"
+  },
+  {
+    "id": "unity-development-drive-19VVAQ5EVxZI3dy2tipW7AAwmk-_ZcmpR",
+    "courseId": "unity-development",
+    "displayNumber": "26",
+    "title": "Создание фона",
+    "status": "confirmed",
+    "sortOrder": 260,
+    "driveFolder": "https://drive.google.com/drive/folders/19VVAQ5EVxZI3dy2tipW7AAwmk-_ZcmpR"
+  },
+  {
+    "id": "unity-development-drive-1ToV13zqLTMrSreu25xxKJL6vkSbYJOcO",
+    "courseId": "unity-development",
+    "displayNumber": "27",
+    "title": "Самостоятельная доработка проекта",
+    "status": "confirmed",
+    "sortOrder": 270,
+    "driveFolder": "https://drive.google.com/drive/folders/1ToV13zqLTMrSreu25xxKJL6vkSbYJOcO"
+  },
+  {
+    "id": "unity-development-drive-1YdSVtR3ZW3DiytLUN5eso9-n_umIZ_l0",
+    "courseId": "unity-development",
+    "displayNumber": "28",
+    "title": "Презентация проекта",
+    "status": "confirmed",
+    "sortOrder": 280,
+    "driveFolder": "https://drive.google.com/drive/folders/1YdSVtR3ZW3DiytLUN5eso9-n_umIZ_l0"
+  },
+  {
+    "id": "unity-development-drive-1-Q0SZr8OXSs4lJy2RlBmERjkK_gBsMFh",
+    "courseId": "unity-development",
+    "displayNumber": "29",
+    "title": "C# Массивы",
+    "status": "confirmed",
+    "sortOrder": 290,
+    "driveFolder": "https://drive.google.com/drive/folders/1-Q0SZr8OXSs4lJy2RlBmERjkK_gBsMFh"
+  },
+  {
+    "id": "unity-development-drive-12QRT1mQkvkLbfC9pKGu5kcX0XKsWuF69",
+    "courseId": "unity-development",
+    "displayNumber": "30",
+    "title": "С# Классы",
+    "status": "confirmed",
+    "sortOrder": 300,
+    "driveFolder": "https://drive.google.com/drive/folders/12QRT1mQkvkLbfC9pKGu5kcX0XKsWuF69"
+  },
+  {
+    "id": "unity-development-drive-1u0uZ4HsJ9stJfOKkhEjjrgFOsYX-yRk2",
+    "courseId": "unity-development",
+    "displayNumber": "31",
+    "title": "Самостоятельный проект",
+    "status": "confirmed",
+    "sortOrder": 310,
+    "driveFolder": "https://drive.google.com/drive/folders/1u0uZ4HsJ9stJfOKkhEjjrgFOsYX-yRk2"
+  },
+  {
+    "id": "unity-development-drive-1RbUa2ksHQHD3Q0TDL2IGfnjF4N8I6W1l",
+    "courseId": "unity-development",
+    "displayNumber": "32",
+    "title": "Самостоятельный проект",
+    "status": "confirmed",
+    "sortOrder": 320,
+    "driveFolder": "https://drive.google.com/drive/folders/1RbUa2ksHQHD3Q0TDL2IGfnjF4N8I6W1l"
+  },
+  {
+    "id": "unity-development-drive-1OItTgJ-KZPiLB8ETfTze7oPQuCFzW-qP",
+    "courseId": "unity-development",
+    "displayNumber": "33",
+    "title": "Самостоятельный проект",
+    "status": "confirmed",
+    "sortOrder": 330,
+    "driveFolder": "https://drive.google.com/drive/folders/1OItTgJ-KZPiLB8ETfTze7oPQuCFzW-qP"
+  },
+  {
+    "id": "unity-development-drive-1PYXrTtoiWL1oTdw5a0OKOqm-bAyTXZTD",
+    "courseId": "unity-development",
+    "displayNumber": "34",
+    "title": "Самостоятельный проект",
+    "status": "confirmed",
+    "sortOrder": 340,
+    "driveFolder": "https://drive.google.com/drive/folders/1PYXrTtoiWL1oTdw5a0OKOqm-bAyTXZTD"
+  },
+  {
+    "id": "unity-development-drive-1jIV7pNYwKdaogK3P8xDcVPE2Ei6B9-YU",
+    "courseId": "unity-development",
+    "displayNumber": "35",
+    "title": "Старт проекта \"3D Раннер\"",
+    "status": "confirmed",
+    "sortOrder": 350,
+    "driveFolder": "https://drive.google.com/drive/folders/1jIV7pNYwKdaogK3P8xDcVPE2Ei6B9-YU"
+  },
+  {
+    "id": "unity-development-drive-1v2tr74JwXVSiHvYWcuPSSyGuoQhyyhyj",
+    "courseId": "unity-development",
+    "displayNumber": "36",
+    "title": "Создание тайлов",
+    "status": "confirmed",
+    "sortOrder": 360,
+    "driveFolder": "https://drive.google.com/drive/folders/1v2tr74JwXVSiHvYWcuPSSyGuoQhyyhyj"
+  },
+  {
+    "id": "unity-development-drive-18F6N20sZFUPr6oexmJQ5vQU-8nQjKpbb",
+    "courseId": "unity-development",
+    "displayNumber": "37",
+    "title": "Основные механики",
+    "status": "confirmed",
+    "sortOrder": 370,
+    "driveFolder": "https://drive.google.com/drive/folders/18F6N20sZFUPr6oexmJQ5vQU-8nQjKpbb"
+  },
+  {
+    "id": "unity-development-drive-1qVUV8Pl4WvjGNN3qdxDOyfpl7BFS2Li9",
+    "courseId": "unity-development",
+    "displayNumber": "38",
+    "title": "Создание интерфейса",
+    "status": "confirmed",
+    "sortOrder": 380,
+    "driveFolder": "https://drive.google.com/drive/folders/1qVUV8Pl4WvjGNN3qdxDOyfpl7BFS2Li9"
+  },
+  {
+    "id": "unity-development-drive-1imTIVbeop-4-5kl01I_Yh_rKvklVzG4v",
+    "courseId": "unity-development",
+    "displayNumber": "39",
+    "title": "Анимация",
+    "status": "confirmed",
+    "sortOrder": 390,
+    "driveFolder": "https://drive.google.com/drive/folders/1imTIVbeop-4-5kl01I_Yh_rKvklVzG4v"
+  },
+  {
+    "id": "unity-development-drive-1Pv5sBBaxW2P8S9pZVgI9HBYaV8uymvHj",
+    "courseId": "unity-development",
+    "displayNumber": "40",
+    "title": "Самостоятельная доработка проекта",
+    "status": "confirmed",
+    "sortOrder": 400,
+    "driveFolder": "https://drive.google.com/drive/folders/1Pv5sBBaxW2P8S9pZVgI9HBYaV8uymvHj"
+  },
+  {
+    "id": "unity-development-drive-1gCw1JCTgMH8SA7azC1pTSDCNGQDKsnUC",
+    "courseId": "unity-development",
+    "displayNumber": "41",
+    "title": "Старт проекта \"Головоломка\".",
+    "status": "confirmed",
+    "sortOrder": 410,
+    "driveFolder": "https://drive.google.com/drive/folders/1gCw1JCTgMH8SA7azC1pTSDCNGQDKsnUC"
+  },
+  {
+    "id": "unity-development-drive-1eia55t98lATZlqG1Qvn6f074KU931Bhw",
+    "courseId": "unity-development",
+    "displayNumber": "42",
+    "title": "Таскаемые предметы",
+    "status": "confirmed",
+    "sortOrder": 420,
+    "driveFolder": "https://drive.google.com/drive/folders/1eia55t98lATZlqG1Qvn6f074KU931Bhw"
+  },
+  {
+    "id": "unity-development-drive-1DTEhUmVw2SoSPbxNz5U-iPwA3BJdSVp_",
+    "courseId": "unity-development",
+    "displayNumber": "43",
+    "title": "Интерактивные объекты",
+    "status": "confirmed",
+    "sortOrder": 430,
+    "driveFolder": "https://drive.google.com/drive/folders/1DTEhUmVw2SoSPbxNz5U-iPwA3BJdSVp_"
+  },
+  {
+    "id": "unity-development-drive-1OSTBepCgaCuUFD6qumoxNccWdK6_Es55",
+    "courseId": "unity-development",
+    "displayNumber": "44",
+    "title": "Самостоятельная доработка проекта",
+    "status": "confirmed",
+    "sortOrder": 440,
+    "driveFolder": "https://drive.google.com/drive/folders/1OSTBepCgaCuUFD6qumoxNccWdK6_Es55"
+  },
+  {
+    "id": "unity-development-drive-1m8UTC_gbpJLUpqYwW5DmP6B4AEZdZDZ8",
+    "courseId": "unity-development",
+    "displayNumber": "45",
+    "title": "Самостоятельная доработка проекта",
+    "status": "confirmed",
+    "sortOrder": 450,
+    "driveFolder": "https://drive.google.com/drive/folders/1m8UTC_gbpJLUpqYwW5DmP6B4AEZdZDZ8"
+  },
+  {
+    "id": "unity-development-drive-14dO9SFGGQ-KNuqI72PnIigGjHk5lcLbw",
+    "courseId": "unity-development",
+    "displayNumber": "46",
+    "title": "Самостоятельная доработка проекта",
+    "status": "confirmed",
+    "sortOrder": 460,
+    "driveFolder": "https://drive.google.com/drive/folders/14dO9SFGGQ-KNuqI72PnIigGjHk5lcLbw"
+  },
+  {
+    "id": "unity-development-drive-1ARX1QQpkJ_AtFvhdXjvNHjN0ZKiCf0iv",
+    "courseId": "unity-development",
+    "displayNumber": "47",
+    "title": "Презентация проекта",
+    "status": "confirmed",
+    "sortOrder": 470,
+    "driveFolder": "https://drive.google.com/drive/folders/1ARX1QQpkJ_AtFvhdXjvNHjN0ZKiCf0iv"
+  },
+  {
+    "id": "unity-development-drive-1JtD040y8cDa6MfYURW3Isf8oTOTQlQX2",
+    "courseId": "unity-development",
+    "displayNumber": "48",
+    "title": "Разработка самостоятельного проекта",
+    "status": "confirmed",
+    "sortOrder": 480,
+    "driveFolder": "https://drive.google.com/drive/folders/1JtD040y8cDa6MfYURW3Isf8oTOTQlQX2"
+  },
+  {
+    "id": "unity-development-drive-1msAtSQacQ3DKHC1ws98cDxrjLYNcG180",
+    "courseId": "unity-development",
+    "displayNumber": "МК 1",
+    "title": "~. Мастеркласс: 2D рисование",
+    "status": "confirmed",
+    "sortOrder": 490,
+    "driveFolder": "https://drive.google.com/drive/folders/1msAtSQacQ3DKHC1ws98cDxrjLYNcG180"
+  },
+  {
+    "id": "unity-development-drive-15NmhPC64qwynmPCc1mVFV9V2rYL8L4B2",
+    "courseId": "unity-development",
+    "displayNumber": "МК 2",
+    "title": "~. Мастеркласс: Blender",
+    "status": "confirmed",
+    "sortOrder": 500,
+    "driveFolder": "https://drive.google.com/drive/folders/15NmhPC64qwynmPCc1mVFV9V2rYL8L4B2"
+  },
+  {
+    "id": "unity-development-drive-1P04zb35gxA12O8DtSb-4hZp3YIpeeHMO",
+    "courseId": "unity-development",
+    "displayNumber": "МК 3",
+    "title": "~. Мастеркласс: Shader Graph",
+    "status": "confirmed",
+    "sortOrder": 510,
+    "driveFolder": "https://drive.google.com/drive/folders/1P04zb35gxA12O8DtSb-4hZp3YIpeeHMO"
+  },
+  {
+    "id": "unity-development-drive-1XfkbDhGuTf-Np2MuXTaemmRVPanR-g0m",
+    "courseId": "unity-development",
+    "displayNumber": "МК 4",
+    "title": "~ ООП: классы, объекты, абстракция",
+    "status": "confirmed",
+    "sortOrder": 520,
+    "driveFolder": "https://drive.google.com/drive/folders/1XfkbDhGuTf-Np2MuXTaemmRVPanR-g0m"
+  },
+  {
+    "id": "unity-development-drive-1EFE_Nhoe0QqvmB9l2GvRnuqgZ2nPt4m9",
+    "courseId": "unity-development",
+    "displayNumber": "МК 5",
+    "title": "~ ООП: наследование",
+    "status": "confirmed",
+    "sortOrder": 530,
+    "driveFolder": "https://drive.google.com/drive/folders/1EFE_Nhoe0QqvmB9l2GvRnuqgZ2nPt4m9"
+  },
+  {
+    "id": "unity-development-drive-1JRb1SpFhDyGmmYmjTM5KN8Q9rMNzbQzi",
+    "courseId": "unity-development",
+    "displayNumber": "МК 6",
+    "title": "~ ООП: полиморфизм",
+    "status": "confirmed",
+    "sortOrder": 540,
+    "driveFolder": "https://drive.google.com/drive/folders/1JRb1SpFhDyGmmYmjTM5KN8Q9rMNzbQzi"
+  },
+  {
+    "id": "unity-development-drive-15vnSb7LDYEWjqJK7HCgqKS47IT0ez_vW",
+    "courseId": "unity-development",
+    "displayNumber": "МК 7",
+    "title": "~ ООП: инкапсуляция",
+    "status": "confirmed",
+    "sortOrder": 550,
+    "driveFolder": "https://drive.google.com/drive/folders/15vnSb7LDYEWjqJK7HCgqKS47IT0ez_vW"
+  },
+  {
+    "id": "unity-development-drive-1hdBLxxao7VDmJA_OTqxQenerlK2uD_G-",
+    "courseId": "unity-development",
+    "displayNumber": "МК 8",
+    "title": "~ Мастеркласс: Данные в Unity. Хранение свойств и настроек",
+    "status": "confirmed",
+    "sortOrder": 560,
+    "driveFolder": "https://drive.google.com/drive/folders/1hdBLxxao7VDmJA_OTqxQenerlK2uD_G-"
+  },
+  {
+    "id": "unity-development-drive-1Rppp0dZB_sqG7uQvjTlAnasEFAJmZEJD",
+    "courseId": "unity-development",
+    "displayNumber": "МК 9",
+    "title": "~ Мастеркласс: Профайлинг и продвинутый git",
+    "status": "confirmed",
+    "sortOrder": 570,
+    "driveFolder": "https://drive.google.com/drive/folders/1Rppp0dZB_sqG7uQvjTlAnasEFAJmZEJD"
   }
 ]
