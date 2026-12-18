@@ -13634,5 +13634,630 @@
       "result": "Два PNG одного объекта с одинаковым ракурсом; сохранён редактируемый проект.",
       "hint": "Сначала меняй только цвет и положение ключевого источника, затем размер. Проверь, что контур остаётся видимым в обеих версиях."
     }
+  },
+  {
+    "id": "pc-user-0601",
+    "courseId": "pc-user",
+    "slug": "rename-plan-no-overwrites",
+    "title": "Новое имя для пачки файлов, но сначала черновик",
+    "type": "external-guide",
+    "description": "Таблица нового именования без конфликтов и заметка о том, что изменилось после проверки.",
+    "expectedResult": "Таблица нового именования без конфликтов и заметка о том, что изменилось после проверки.",
+    "lessonIds": [
+      "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1",
+      "pc-user-drive-1C5DcG97SWwGdeRCPHvXslFA3wl3U7hnL",
+      "pc-user-drive-1WQqxPUKSCxGhDXNVVfycy7uf1JGewuzW"
+    ],
+    "earliestLessonId": "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1",
+    "categoryIds": [
+      "pc-r06"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 20,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Автоматизация повседневных задач"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Таблица нового именования без конфликтов и заметка о том, что изменилось после проверки."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://learn.microsoft.com/ru-ru/windows/powertoys/powerrename",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Microsoft Learn. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://learn.microsoft.com/ru-ru/windows/powertoys/powerrename"
+    },
+    "restrictions": [
+      "Русская справка. Можно использовать предпросмотр установленного PowerRename или составить таблицу вручную. Не трогай настоящие «Загрузки».",
+      "На локальном прототипе проверены 4 имени, найдено совпадение «карта.txt», после устранения повтор правила не меняет имена. Исходные хэши совпали; PowerRename не запускался.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "В отдельной папке создай четыре пустых учебных файла. Составь таблицу «было → будет»: убери слово «черновик» и приведи пробелы к одному правилу. Добавь случай, когда два имени после изменения совпадут. Найди конфликт до переименования; ничего не применяй к оригиналам.",
+      "result": "Таблица нового именования без конфликтов и заметка о том, что изменилось после проверки.",
+      "hint": "Сравни имена без учёта регистра. Файлы «Карта.txt» и «карта.txt» нельзя считать двумя отдельными результатами."
+    }
+  },
+  {
+    "id": "pc-user-0602",
+    "courseId": "pc-user",
+    "slug": "csv-workshop-refresh",
+    "title": "Сводка сама подхватывает новый день",
+    "type": "external-guide",
+    "description": "Обновляемая сводка и короткая проверка: новый день добавился один раз, неверный файл замечен.",
+    "expectedResult": "Обновляемая сводка и короткая проверка: новый день добавился один раз, неверный файл замечен.",
+    "lessonIds": [
+      "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+      "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1",
+      "pc-user-drive-1WQqxPUKSCxGhDXNVVfycy7uf1JGewuzW",
+      "pc-user-drive-1TLUNUIj4cIu80A917i82jaGFyUJEhtYY"
+    ],
+    "earliestLessonId": "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+    "categoryIds": [
+      "pc-r06"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 35,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Автоматизация повседневных задач"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Обновляемая сводка и короткая проверка: новый день добавился один раз, неверный файл замечен."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://support.microsoft.com/ru-ru/excel/import-data-from-a-folder-with-multiple-files-power-query",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Microsoft Support. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://support.microsoft.com/ru-ru/excel/import-data-from-a-folder-with-multiple-files-power-query"
+    },
+    "restrictions": [
+      "Русская справка. Нативный путь требует Excel с Power Query; офлайн-вариант для урока Python реализует то же правило локально.",
+      "В Python проверены UTF-8 с BOM, исходный итог 70 и новый итог 75, совпадение повторов, ошибка шапки и неизменность источников. Excel Power Query не запускался.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Создай две таблицы CSV с одинаковыми заголовками: дата, занятие, минуты. Объедини папку в один отчёт и посчитай минуты по занятиям. Добавь третий файл, обнови отчёт дважды, затем попробуй файл с неверной шапкой. Отдельно запиши, что получилось вручную.",
+      "result": "Обновляемая сводка и короткая проверка: новый день добавился один раз, неверный файл замечен.",
+      "hint": "Не храни итоговый CSV в той же папке, что исходники. Для кириллицы проверь UTF-8 и разделитель до объединения."
+    }
+  },
+  {
+    "id": "pc-user-0603",
+    "courseId": "pc-user",
+    "slug": "safe-preview-batch",
+    "title": "Превью к выставке одним запуском",
+    "type": "external-guide",
+    "description": "Четыре превью в своей папке с сохранёнными пропорциями; у маленькой картинки старый размер, у PNG прозрачный угол.",
+    "expectedResult": "Четыре превью в своей папке с сохранёнными пропорциями; у маленькой картинки старый размер, у PNG прозрачный угол.",
+    "lessonIds": [
+      "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1",
+      "pc-user-drive-1C5DcG97SWwGdeRCPHvXslFA3wl3U7hnL",
+      "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1",
+      "pc-user-drive-1prjXu9LOb9nWOtxqrXroIU4wdvtzItAH"
+    ],
+    "earliestLessonId": "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1",
+    "categoryIds": [
+      "pc-r06"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 30,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Автоматизация повседневных задач"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Четыре превью в своей папке с сохранёнными пропорциями; у маленькой картинки старый размер, у PNG прозрачный угол."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://usage.imagemagick.org/resize/",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "ImageMagick. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://usage.imagemagick.org/resize/"
+    },
+    "restrictions": [
+      "Справка на английском. Подойдёт установленный ImageMagick или редактор с пакетным изменением копий. Публикация изображений не требуется.",
+      "Нативно в ImageMagick CLI: реальные размеры 240×105, 73×160, 100×70, 160×160; прозрачный угол и оригинальные хэши сохранены. Повтор не перезаписывает готовые превью.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Возьми четыре свои тестовые картинки: горизонтальную, вертикальную, маленькую и прозрачную. Сделай копии-превью в отдельную папку, не более 240×160. Не увеличивай маленькую. Запусти повторный просмотр и убедись, что исходники не тронуты.",
+      "result": "Четыре превью в своей папке с сохранёнными пропорциями; у маленькой картинки старый размер, у PNG прозрачный угол.",
+      "hint": "Проверь, что выбрана папка результата, а не место хранения оригиналов. Не запускай массовую обработку поверх источников."
+    }
+  },
+  {
+    "id": "pc-user-0604",
+    "courseId": "pc-user",
+    "slug": "repeatable-exhibit-labels",
+    "title": "Шесть этикеток из одного списка",
+    "type": "external-guide",
+    "description": "Лист с шестью тегами, которые обновляются из списка, и два сохранённых предварительных просмотра.",
+    "expectedResult": "Лист с шестью тегами, которые обновляются из списка, и два сохранённых предварительных просмотра.",
+    "lessonIds": [
+      "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+      "pc-user-drive-1LTwgJcFdAn5o81PBJzHbu2Hp0oNfrZJ2",
+      "pc-user-drive-1C5DcG97SWwGdeRCPHvXslFA3wl3U7hnL"
+    ],
+    "earliestLessonId": "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+    "categoryIds": [
+      "pc-r06"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 35,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Автоматизация повседневных задач"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Лист с шестью тегами, которые обновляются из списка, и два сохранённых предварительных просмотра."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://support.microsoft.com/ru-ru/word/training/print-labels-for-your-mailing-list",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Microsoft Support. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://support.microsoft.com/ru-ru/word/training/print-labels-for-your-mailing-list"
+    },
+    "restrictions": [
+      "Русский источник. Вариант Word использует настольное слияние, подходят и локальные аналоги. Никаких имён, адресов и отправки.",
+      "Авторский PDF сгенерирован локально: шесть кодов ровно по одному разу, одна правка меняет соответствующую этикетку, остальное остаётся. Word и физическая печать не проверялись.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Создай список вымышленных экспонатов: код и название. Свяжи один шаблон этикетки с шестью строками и сформируй лист. Измени одно название в исходном списке и повтори: поменяться должна ровно одна этикетка. Просмотри документ локально, не отправляй и не печатай.",
+      "result": "Лист с шестью тегами, которые обновляются из списка, и два сохранённых предварительных просмотра.",
+      "hint": "В шаблон вставь поле, а не набранное первое название. Сделай коды уникальными и проверь первый, средний и последний тег."
+    }
+  },
+  {
+    "id": "pc-user-0605",
+    "courseId": "pc-user",
+    "slug": "updating-headings-map",
+    "title": "Оглавление, за которым не надо следить вручную",
+    "type": "external-guide",
+    "description": "Редактируемая инструкция с оглавлением до и после добавления раздела, без ручной перенумерации.",
+    "expectedResult": "Редактируемая инструкция с оглавлением до и после добавления раздела, без ручной перенумерации.",
+    "lessonIds": [
+      "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+      "pc-user-drive-1LTwgJcFdAn5o81PBJzHbu2Hp0oNfrZJ2",
+      "pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ",
+      "pc-user-drive-1HgdefnWD_adj1mla5HDLdK_9320nyg2v"
+    ],
+    "earliestLessonId": "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+    "categoryIds": [
+      "pc-r06"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 20,
+      "estimated": true
+    },
+    "difficulty": 1,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Автоматизация повседневных задач"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Редактируемая инструкция с оглавлением до и после добавления раздела, без ручной перенумерации."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://help.libreoffice.org/latest/ru/text/swriter/guide/indices_toc.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "LibreOffice Help. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://help.libreoffice.org/latest/ru/text/swriter/guide/indices_toc.html"
+    },
+    "restrictions": [
+      "Русская справка. Подойдёт локальный Writer или Word, без аккаунта и публикации.",
+      "В независимой реализации Pandoc сгенерированы HTML до и после: число ссылок 4 → 5, каждая ведёт к существующему заголовку. Writer GUI не запускался.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "В своей инструкции пометь разделы стилями заголовков двух уровней. Вставь автоматическое оглавление. Добавь новый подраздел в середине, обнови оглавление и проверь, куда ведут две ссылки.",
+      "result": "Редактируемая инструкция с оглавлением до и после добавления раздела, без ручной перенумерации.",
+      "hint": "Выделенный жирным обычный абзац не становится заголовком. Выбирай стиль; тогда редактор увидит новый раздел."
+    }
+  },
+  {
+    "id": "pc-user-0606",
+    "courseId": "pc-user",
+    "slug": "status-grid-review",
+    "title": "Таблица сама подсказывает, что исправить",
+    "type": "external-guide",
+    "description": "Таблица проверяет список статусов, диапазон и повторы; заметны как минимум три плохие строки.",
+    "expectedResult": "Таблица проверяет список статусов, диапазон и повторы; заметны как минимум три плохие строки.",
+    "lessonIds": [
+      "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+      "pc-user-drive-1vsXzGQNnp92oz4MKJ0OgZ3E6zDXKxus1",
+      "pc-user-drive-1lgFqMO8wQ2W_9V-hCm5IrCuIhMF-RplL"
+    ],
+    "earliestLessonId": "pc-user-drive-1cBYvzArVBI74GYgotgtYe2mCUOnRC9Lo",
+    "categoryIds": [
+      "pc-r06"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 30,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Автоматизация повседневных задач"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Таблица проверяет список статусов, диапазон и повторы; заметны как минимум три плохие строки."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://support.microsoft.com/ru-ru/excel/get-started/apply-data-validation-to-cells",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Microsoft Support. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://support.microsoft.com/ru-ru/excel/get-started/apply-data-validation-to-cells"
+    },
+    "restrictions": [
+      "Русская справка. Подойдёт доступная электронная таблица; не надо использовать школьные или личные данные.",
+      "Пять строк проверены независимым кодом: до правки три строки с ошибками, после правки ни одной. Нативное поведение при вставке в Excel отдельно не проверялось.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Сделай журнал макетов с кодом, статусом и числом минут. Допускай два статуса и минуты от 1 до 90. Сформируй отдельный столбец проверки на пустые и повторные коды. Подставь пять вымышленных строк, включая повтор кода и 105 минут. Исправь строки и проверь, что предупреждения исчезли.",
+      "result": "Таблица проверяет список статусов, диапазон и повторы; заметны как минимум три плохие строки.",
+      "hint": "Не полагайся только на выпадающий список: если вставка пропустила проверку, отдельный столбец всё равно должен подсказать ошибку."
+    }
+  },
+  {
+    "id": "pc-user-0607",
+    "courseId": "pc-user",
+    "slug": "clip-delivery-preflight",
+    "title": "Что не так с роликом: отчёт по всей папке",
+    "type": "external-guide",
+    "description": "Один отчёт: видно, какой клип не попадает под заданные критерии, и почему.",
+    "expectedResult": "Один отчёт: видно, какой клип не попадает под заданные критерии, и почему.",
+    "lessonIds": [
+      "pc-user-drive-1C5DcG97SWwGdeRCPHvXslFA3wl3U7hnL",
+      "pc-user-drive-16XjrUiPcMd6XfvEDrJh6o5GsBY6cvg-o",
+      "pc-user-drive-1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr"
+    ],
+    "earliestLessonId": "pc-user-drive-1C5DcG97SWwGdeRCPHvXslFA3wl3U7hnL",
+    "categoryIds": [
+      "pc-r06"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 35,
+      "estimated": true
+    },
+    "difficulty": 3,
+    "audience": [
+      "strong"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Автоматизация повседневных задач"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": true,
+    "preview": {
+      "type": "text",
+      "text": "Один отчёт: видно, какой клип не попадает под заданные критерии, и почему."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://ffmpeg.org/ffprobe.html",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "FFmpeg Project. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://ffmpeg.org/ffprobe.html"
+    },
+    "restrictions": [
+      "Английская справка FFprobe. Используй свой короткий тест или искусственные клипы без лиц, голоса и публикации.",
+      "FFprobe реально прочитал три синтетических MP4: нормальный, вертикальный и короткий без звука. Метки совпали с ожиданием, три хэша оригиналов те же.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Положи копии трёх коротких учебных клипов в одну папку. Сделай по каждому строку: длительность, размер, есть ли звуковая дорожка. Добавь метки «вертикальный», «короче 1,5 с», «без звука». Ролики не меняй, результат сохрани отдельно.",
+      "result": "Один отчёт: видно, какой клип не попадает под заданные критерии, и почему.",
+      "hint": "Наличие звуковой дорожки не доказывает, что в ней слышен звук. Для этой проверки не обещай больше того, что показал инструмент."
+    }
+  },
+  {
+    "id": "pc-user-0608",
+    "courseId": "pc-user",
+    "slug": "delivery-copy-checksum",
+    "title": "Проверка пересылки без открытия каждого файла",
+    "type": "external-guide",
+    "description": "Ведомость обнаруживает ровно один изменившийся файл; есть примечание об ограничениях проверки.",
+    "expectedResult": "Ведомость обнаруживает ровно один изменившийся файл; есть примечание об ограничениях проверки.",
+    "lessonIds": [
+      "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1",
+      "pc-user-drive-1C5DcG97SWwGdeRCPHvXslFA3wl3U7hnL",
+      "pc-user-drive-1TLUNUIj4cIu80A917i82jaGFyUJEhtYY"
+    ],
+    "earliestLessonId": "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1",
+    "categoryIds": [
+      "pc-r06"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Автоматизация повседневных задач"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Ведомость обнаруживает ровно один изменившийся файл; есть примечание об ограничениях проверки."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://learn.microsoft.com/ru-ru/powershell/module/microsoft.powershell.utility/get-filehash",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Microsoft Learn. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://learn.microsoft.com/ru-ru/powershell/module/microsoft.powershell.utility/get-filehash"
+    },
+    "restrictions": [
+      "Русское руководство Get-FileHash. Можно выполнять на учебных копиях в PowerShell или Python; интернет для сравнения не нужен.",
+      "В локальном Python SHA-256 выявил одну изменённую копию; у второй хэш не изменился. Оригиналы не заменялись. PowerShell не запускался.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Возьми две учебные копии, получи их SHA-256 и запиши строки в ведомость. В другой учебной папке измени ровно одну копию. Сравни новые значения с ведомостью. Не заменяй исходники и не отправляй пакет: нужно только найти расхождение.",
+      "result": "Ведомость обнаруживает ровно один изменившийся файл; есть примечание об ограничениях проверки.",
+      "hint": "Хэш проверяет содержимое, а не безопасность файла. Для пропавшего файла указывай «отсутствует», а не «изменён»."
+    }
+  },
+  {
+    "id": "pc-user-0609",
+    "courseId": "pc-user",
+    "slug": "ocr-to-honest-checklist",
+    "title": "От картинки к списку: OCR ловит текст, ты ловишь ошибки",
+    "type": "external-guide",
+    "description": "Локальная текстовая копия, сверенные коды и заметка о том, что распознавание пришлось поправить.",
+    "expectedResult": "Локальная текстовая копия, сверенные коды и заметка о том, что распознавание пришлось поправить.",
+    "lessonIds": [
+      "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+      "pc-user-drive-1a8fNvPcmXFC19BH_Zc7JADuXEaUKJga1",
+      "pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye",
+      "pc-user-drive-1lgFqMO8wQ2W_9V-hCm5IrCuIhMF-RplL"
+    ],
+    "earliestLessonId": "pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-",
+    "categoryIds": [
+      "pc-r06"
+    ],
+    "duration": {
+      "bucket": "15-30",
+      "minutes": 25,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "standard"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Автоматизация повседневных задач"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Локальная текстовая копия, сверенные коды и заметка о том, что распознавание пришлось поправить."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://learn.microsoft.com/ru-ru/windows/powertoys/text-extractor",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Microsoft Learn. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://learn.microsoft.com/ru-ru/windows/powertoys/text-extractor"
+    },
+    "restrictions": [
+      "Русский источник, PowerToys Text Extractor при наличии или другой локальный OCR. Облачная загрузка не нужна.",
+      "В английском Tesseract два запуска дали одинаковый результат и две реальные ошибки O вместо 0. После ручной проверки коды A07, B08 и 29 минут совпали. Русский OCR и PowerToys не проверялись.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Напечатай учебную карточку с двумя кодами и числами, сделай скриншот без персональных данных. Извлеки текст локально, перенеси в короткий список. Сравни коды с исходным изображением и просуммируй минуты. Отдельно проверь похожие O/0 и I/1.",
+      "result": "Локальная текстовая копия, сверенные коды и заметка о том, что распознавание пришлось поправить.",
+      "hint": "Не исправляй все O автоматически. Сверяй конкретный код со скриншотом, не используй OCR для паролей и личных документов."
+    }
+  },
+  {
+    "id": "pc-user-0610",
+    "courseId": "pc-user",
+    "slug": "captions-from-timing-table",
+    "title": "Субтитры из таблицы: ловим перекрытия до монтажа",
+    "type": "external-guide",
+    "description": "Отдельный SRT с четырьмя читаемыми репликами, не перекрывающимися в заданном сценарии.",
+    "expectedResult": "Отдельный SRT с четырьмя читаемыми репликами, не перекрывающимися в заданном сценарии.",
+    "lessonIds": [
+      "pc-user-drive-1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr",
+      "pc-user-drive-1_kiDmRJE_jwi_cLslJxQ9fFjA65jlhL9",
+      "pc-user-drive-1XNWXToQ5-_EYSC2GPAv3mHy_bf8VOnK-",
+      "pc-user-drive-1TLUNUIj4cIu80A917i82jaGFyUJEhtYY"
+    ],
+    "earliestLessonId": "pc-user-drive-1Wcuw_hca7C8Ge9I1bT31rAA4lRHFClxr",
+    "categoryIds": [
+      "pc-r06"
+    ],
+    "duration": {
+      "bucket": "30-60",
+      "minutes": 35,
+      "estimated": true
+    },
+    "difficulty": 3,
+    "audience": [
+      "strong"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Автоматизация повседневных задач"
+    ],
+    "prerequisites": [
+      "Базовые навыки по теме урока"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Отдельный SRT с четырьмя читаемыми репликами, не перекрывающимися в заданном сценарии."
+    },
+    "demo": {
+      "type": "external",
+      "url": "https://wwws.loc.gov/preservation/digital/formats/fdd/fdd000569.shtml",
+      "status": "source-reviewed",
+      "launchMode": "open-guide"
+    },
+    "license": {
+      "mode": "link-only",
+      "attribution": "Library of Congress. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
+    },
+    "source": {
+      "url": "https://wwws.loc.gov/preservation/digital/formats/fdd/fdd000569.shtml"
+    },
+    "restrictions": [
+      "Английская справка формата. Подойдёт простой локальный скрипт или редактор субтитров с импортом; публичная загрузка не нужна.",
+      "В отдельном Python-проходе повтор совпал, плохое перекрытие отклонено; FFprobe действительно прочитал четыре русские строки с точными временами. Импорт в CapCut не проверялся.",
+      "Из школьной сети не проверено."
+    ],
+    "guide": {
+      "task": "Разметь в таблице четыре короткие реплики вымышленного ролика: начало, конец и текст. В миллисекундах проверь, что конец больше начала и следующая строка не заходит на предыдущую. Преврати проверенную таблицу в UTF-8 SRT. Потом специально испорти одно время и проверь отказ.",
+      "result": "Отдельный SRT с четырьмя читаемыми репликами, не перекрывающимися в заданном сценарии.",
+      "hint": "Проще хранить миллисекунды числами и форматировать их только на экспорте. Перекрытия здесь считаются ошибкой по правилам этого ролика."
+    }
   }
 ]
