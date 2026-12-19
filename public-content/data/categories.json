@@ -334,5 +334,71 @@
     "courseId": "game-development",
     "title": "Необычные инструменты и технологии",
     "sortOrder": 11
+  },
+  {
+    "id": "unity-r01",
+    "courseId": "unity-development",
+    "title": "Игры и интерактивы",
+    "sortOrder": 1
+  },
+  {
+    "id": "unity-r02",
+    "courseId": "unity-development",
+    "title": "Тренажёры и задачники",
+    "sortOrder": 2
+  },
+  {
+    "id": "unity-r03",
+    "courseId": "unity-development",
+    "title": "Полезные мини-проекты",
+    "sortOrder": 3
+  },
+  {
+    "id": "unity-r04",
+    "courseId": "unity-development",
+    "title": "Игровые проекты",
+    "sortOrder": 4
+  },
+  {
+    "id": "unity-r05",
+    "courseId": "unity-development",
+    "title": "Творческие проекты",
+    "sortOrder": 5
+  },
+  {
+    "id": "unity-r06",
+    "courseId": "unity-development",
+    "title": "Автоматизация разработки и производства",
+    "sortOrder": 6
+  },
+  {
+    "id": "unity-r07",
+    "courseId": "unity-development",
+    "title": "Готовые проекты и шаблоны для разбора и доработки",
+    "sortOrder": 7
+  },
+  {
+    "id": "unity-r08",
+    "courseId": "unity-development",
+    "title": "Челленджи",
+    "sortOrder": 8
+  },
+  {
+    "id": "unity-r09",
+    "courseId": "unity-development",
+    "title": "Игровые исследования и эксперименты",
+    "sortOrder": 9
+  },
+  {
+    "id": "unity-r10",
+    "courseId": "unity-development",
+    "title": "Виртуальные лаборатории и симуляторы",
+    "sortOrder": 10
+  },
+  {
+    "id": "unity-r11",
+    "courseId": "unity-development",
+    "title": "Необычные инструменты и возможности Unity",
+    "sortOrder": 11
   }
 ]
