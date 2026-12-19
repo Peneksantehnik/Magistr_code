@@ -56,6 +56,7 @@ test('Missing metadata header is an error only for a managed feed',()=>{
 })
 test('authoritative model indexes Drive only; HTTP errors hold last good, removal erases search and deep link',async()=>{
   globalThis.__DEMOS__={}
+  globalThis.__LESSON_BLOCKS__={}
   globalThis.__RESOURCE_SLOTS__=slots
   globalThis.document={querySelector:()=>null}
   let mode='ok', csv=extended+'\n'+marker(ext)+'\n'+marker(demo)

@@ -41,12 +41,19 @@ for (const dep of ['@fontsource-variable/inter','lucide','markdown-it','highligh
   const name=readdirSync(dir).find(n=>/^license/i.test(n))
   if (name) cpSync(dir+name,'dist/vendor/licenses/'+dep.split('/').pop()+'.txt')
 }
-const pcPacks=readdirSync('public-content/lesson-packs').filter(n=>/^(?:pc|design|game|unity)-\d{2}\.json$/.test(n)).sort().map(n=>n.slice(0,-5))
+const lessonBlocks={}
+for(const name of readdirSync('public-content/lesson-packs').filter(n=>/^(?:block|web|pc|design|game|unity)-\d{2}\.json$/.test(n)).sort()){
+  const manifest=JSON.parse(read('public-content/lesson-packs/'+name))
+  for(const id of Object.keys(manifest.lessons)){
+    if(Object.hasOwn(lessonBlocks,id))throw Error('Lesson appears in more than one pack: '+id)
+    lessonBlocks[id]=name.slice(0,-5)
+  }
+}
 const documentArchives=execFileSync('python3',['scripts/document_archives.py'],{encoding:'utf8'}).trim()
 const result = await build({
   entryPoints: {main:'src/main.js',worker:'src/runner/worker.js',styles:'src/styles/site.css'},
   minify:true, bundle:true, splitting:true, format:'esm', target:'es2022',
-  outdir:'dist/app', entryNames:'[name]-[hash]', metafile:true, define:{__DEMOS__:JSON.stringify(demos),__RESOURCE_SLOTS__:JSON.stringify(slots),__PC_PACKS__:JSON.stringify(pcPacks),__DOCUMENT_ARCHIVES__:documentArchives},
+  outdir:'dist/app', entryNames:'[name]-[hash]', metafile:true, define:{__DEMOS__:JSON.stringify(demos),__RESOURCE_SLOTS__:JSON.stringify(slots),__LESSON_BLOCKS__:JSON.stringify(lessonBlocks),__DOCUMENT_ARCHIVES__:documentArchives},
   external:['../vendor/*'],legalComments:'eof'
 })
 let html=read('src/index.html')

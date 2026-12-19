@@ -37,12 +37,12 @@ function entry(m){
     ${assets?`<div class="actions sheet-actions">${assets}</div>`:''}</li>`
 }
 
-export function lessonPage(course,lesson,active){
+export function lessonPage(course,lesson,active,packState){
   const healthPilot=lesson.id===healthLabLessonId
   const items=db.items.filter(m=>m.lessonIds.includes(lesson.id))
   const groups=Object.entries(sections).map(([key,name])=>{
     const pack=createLessonPack(db.lessonPacks,lesson.id,key)
-    const rows=items.filter(m=>sectionOf(m)===key&&!pack?.hides(m))
+    const rows=packState==='loading'&&key!=='resources'?[]:items.filter(m=>sectionOf(m)===key&&!pack?.hides(m))
     return {key,name,rows,pack}
   }).filter(({rows,pack})=>rows.length||pack?.html)
   const practice=groups.filter(({key})=>key!=='resources'&&(!healthPilot||key!=='extra'))
@@ -84,12 +84,14 @@ export function lessonPage(course,lesson,active){
           ${folderAction}
         </div>
     ${db.sheetError?`<p class="sheet-notice" role="status">Не удалось загрузить Google Таблицу. Материалы сайта по-прежнему доступны. <button class="link" data-retry-sheet>Повторить</button></p>`:''}
+    ${packState==='loading'&&active!=='resources'?'<p class="sheet-notice" role="status">Загружаем файлы этого урока…</p>':''}
+    ${packState==='error'&&active!=='resources'?'<p class="sheet-notice" role="status">Файлы урока не загрузились. <button class="link" data-retry-lesson>Повторить</button></p>':''}
     ${projectsOnly?`<h2>Проекты</h2>${groupContent(practice[0])}`:current?`<nav class="tabs sheet-tabs" aria-label="Материалы урока">${tabs.map(([key,name])=>
       `<a href="${esc(lessonUrl(course,lesson,key))}" ${key===current?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
       ${current==='practice'?practice.map(group=>`<details class="practice-group panel" data-lesson-disclosure="group-${group.key}" ${group.key===active?'open':''}>
         <summary><span>${esc(group.name)}</span>${icon('ChevronDown',18)}</summary>
         <div class="practice-group-content">${groupContent(group)}</div>
       </details>`).join(''):resourceContent()}`:
-      '<p class="sheet-notice">В этом уроке пока нет материалов.</p>'}
+      ['loading','error'].includes(packState)?'':'<p class="sheet-notice">В этом уроке пока нет материалов.</p>'}
     </div></div>`
 }

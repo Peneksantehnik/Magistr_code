@@ -15,23 +15,44 @@ export const lessonName = l=>[l.displayNumber,l.title].filter(Boolean).join(' ·
 // Coupling static JSON to the published build avoids stale lesson data after deploys.
 const revision=document.querySelector('meta[name=revision]')?.content
 const asset=path=>revision?path+'?rev='+encodeURIComponent(revision):path
-async function loadLessonPack(block){
-  try{
-    const response=await fetch(asset('lesson-packs/'+block+'.json'),{signal:AbortSignal.timeout(8000)})
-    if(!response.ok)return {}
-    const {lessons}=await response.json()
-    return lessons&&typeof lessons==='object'&&!Array.isArray(lessons)?lessons:{}
-  }catch{return {}}
+const lessonBlocks=__LESSON_BLOCKS__
+export const hasLessonPack=id=>Object.hasOwn(lessonBlocks,id)
+const blockRequests=new Map(), blockFailures=new Set()
+export function packStatus(id){
+  if(!hasLessonPack(id))return ''
+  if(Object.hasOwn(db.lessonPacks,id))return 'ready'
+  return blockFailures.has(lessonBlocks[id])?'error':'loading'
 }
-const loadLessonPacks=async()=>Object.assign(Object.create(null),...await Promise.all(
-  ['block-01','block-02','block-03','block-04','block-05','block-06','block-07','block-08','block-09','block-10','web-01','web-02','web-03','web-04','web-05','web-06','web-07','web-08',...(typeof __PC_PACKS__==='undefined'?[]:__PC_PACKS__)].map(loadLessonPack)))
+export function ensureLessonPack(id,{retry=false}={}){
+  if(!hasLessonPack(id)||Object.hasOwn(db.lessonPacks,id))return Promise.resolve(false)
+  const block=lessonBlocks[id]
+  if(blockRequests.has(block))return blockRequests.get(block)
+  if(blockFailures.has(block)&&!retry)return Promise.resolve(false)
+  blockFailures.delete(block)
+  const request=(async()=>{
+    try{
+      const response=await fetch(asset('lesson-packs/'+block+'.json'),{signal:AbortSignal.timeout(18000)})
+      if(!response.ok)throw Error('pack not reachable')
+      const {lessons}=await response.json()
+      const packageIds=Object.keys(lessonBlocks).filter(key=>lessonBlocks[key]===block)
+      if(!lessons||typeof lessons!=='object'||Array.isArray(lessons)||
+        Object.keys(lessons).length!==packageIds.length||!packageIds.every(key=>Object.hasOwn(lessons,key)))
+        throw Error('pack does not match the published index')
+      for(const key of packageIds)db.lessonPacks[key]=lessons[key]
+    }catch{blockFailures.add(block)}
+    finally{blockRequests.delete(block)}
+    return true
+  })()
+  blockRequests.set(block,request)
+  return request
+}
 export async function load(){
-  const [[courses,lessons,categories,items],packs]=await Promise.all([Promise.all(['courses','lessons','categories','materials'].map(async name=>{
+  const [courses,lessons,categories,items]=await Promise.all(['courses','lessons','categories','materials'].map(async name=>{
     const res=await fetch(asset('data/'+name+'.json'))
     if(!res.ok) throw new Error(name)
     return res.json()
-  })),loadLessonPacks()])
-  db.lessonPacks=packs
+  }))
+  db.lessonPacks=Object.create(null)
   const slots=__RESOURCE_SLOTS__
   const registry=index(slots)
   const reserved=new Set(slots.map(m=>m.order))
@@ -51,7 +72,7 @@ function indexData(sheetItems,loadedLessons=data.lessons){
   const items=[...data.items,...sheetItems].sort((a,b)=>(data.order.get(a.id)??Infinity)-(data.order.get(b.id)??Infinity))
   Object.assign(db,{courses,items,
     course:index(courses),lesson:index(lessons),category:index(categories)})
-  db.lessonPages=lessons.sort(byOrder).filter(l=>Object.hasOwn(db.lessonPacks,l.id)||folderUrl(db.course.get(l.courseId),l)||items.some(m=>m.lessonIds.includes(l.id)))
+  db.lessonPages=lessons.sort(byOrder).filter(l=>hasLessonPack(l.id)||folderUrl(db.course.get(l.courseId),l)||items.some(m=>m.lessonIds.includes(l.id)))
   for(const [name,field,rows] of [['lessons','lessonIds',lessons],['categories','categoryIds',categories]]){
     db[name]=rows.sort(byOrder).filter(row=>{
       row.count=items.filter(m=>m[field].includes(row.id)).length

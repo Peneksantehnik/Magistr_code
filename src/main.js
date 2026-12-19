@@ -1,5 +1,5 @@
 import {mount as mountProjectRun} from './runner/controller.js'
-import {db,load,refreshSheet} from './model.js'
+import {db,load,refreshSheet,packStatus,ensureLessonPack} from './model.js'
 import {bindHealthLab} from './components/health-lab.js'
 import {lessonPage} from './components/lesson.js'
 import {home,course,listing,results,controls} from './components/browse.js'
@@ -43,7 +43,11 @@ function route({preserve=false}={}){
   main.classList.toggle('lesson-view',page==='course'&&!!c&&l?.courseId===c.id)
   const back=(history.state?.from?.startsWith('#/catalog')&&history.state.from)||catalog({course:c?.id})
   if(!page)main.innerHTML=home()
-  else if(page==='course'&&c&&l?.courseId===c.id)main.innerHTML=lessonPage(c,l,params.section)
+  else if(page==='course'&&c&&l?.courseId===c.id){
+    const status=packStatus(l.id)
+    main.innerHTML=lessonPage(c,l,params.section,status)
+    if(status==='loading')refreshLesson(l.id,hash)
+  }
   else if(page==='course'&&c&&!lessonId)main.innerHTML=course(c,id==='categories')
   else if(page==='catalog')main.innerHTML=listing(params)
   else if(m){
@@ -70,6 +74,20 @@ function route({preserve=false}={}){
   }
   if(!preserve)main.focus({preventScroll:true})
   window.scrollTo(0,preserve?y:scrolls.get(hash)||0)
+}
+let pendingLesson
+function refreshLesson(id,hash,retry=false){
+  if(pendingLesson?.id===id&&!retry){
+    pendingLesson.hash=hash
+    return
+  }
+  const task={id,hash}
+  pendingLesson=task
+  ensureLessonPack(id,{retry}).then(updated=>{
+    if(pendingLesson!==task)return
+    pendingLesson=null
+    if(updated&&location.hash===task.hash)route({preserve:true})
+  })
 }
 document.addEventListener('click',e=>{
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
@@ -115,6 +133,15 @@ main.addEventListener('change',e=>{
   update()
 })
 main.addEventListener('click',e=>{
+  if(e.target.closest('[data-retry-lesson]')){
+    const parts=(location.hash.split('?')[0]||'').slice(2).split('/')
+    const id=parts[3]
+    if(parts[0]==='course'&&parts[2]==='lesson'&&id){
+      const lesson=db.lessonPages.find(row=>row.id===id||encodeURIComponent(row.id)===id)
+      if(lesson)refreshLesson(lesson.id,location.hash,true)
+    }
+    return
+  }
   if(e.target.closest('[data-retry-sheet]')){void syncSheet();return}
   const b=e.target.closest('#more')
   if(!b)return

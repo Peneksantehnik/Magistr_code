@@ -1,3 +1,4 @@
+import {mergeLab,bindMergeLab} from './merge-lab.js'
 import {db,types,levels,approved,strong} from '../model.js'
 import {icon,esc,crumbs,download,topic,courseUrl,catalog} from './ui.js'
 import {prototypeLabMarkup,bindPrototypeLab} from './prototype-lab.js'
@@ -44,6 +45,7 @@ function external(m){
     <div class="resource-primary"><span class="library-kicker">Практика на русском</span>${onPage?'<span class="hint">Выполни по инструкции ниже</span>':action}</div>
     ${russianGuide(m)}
     ${editorLab(m.id)}
+    ${mergeLab(m.id)}
     ${fileLabMarkup(m.id)}
     ${levelLab(m.id)}
     ${prototypeLabMarkup(m.id)}
@@ -112,6 +114,7 @@ export function detail(m,back){
 export function bindDetail(m,auto){
   const container=document.querySelector('.detail')
   bindEditorLab(container)
+  bindMergeLab(container)
   bindFileLab(container)
   bindLevelLab(container)
   bindPrototypeLab(container)
