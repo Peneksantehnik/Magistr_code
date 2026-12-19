@@ -178,5 +178,29 @@
         "label": "Скачать «Симулятор аккумулятора» (.py)"
       }
     ]
+  },
+  "pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1": {
+    "lesson-packs/pc-07/33/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-07/33/paper-bird-starter.psd",
+        "label": "Скачать заготовку Photoshop (.psd)"
+      },
+      {
+        "path": "lesson-packs/pc-07/33/paper-bird-starter.xcf",
+        "label": "Скачать заготовку GIMP (.xcf)"
+      },
+      {
+        "path": "lesson-packs/pc-07/33/paper-bird-example.xcf",
+        "label": "Скачать готовый проект GIMP (.xcf)"
+      },
+      {
+        "path": "lesson-packs/pc-07/33/paper-bird-1430.png",
+        "label": "Скачать табличку «14:30» (.png)"
+      },
+      {
+        "path": "lesson-packs/pc-07/33/paper-bird-1500.png",
+        "label": "Скачать табличку «15:00» (.png)"
+      }
+    ]
   }
 }

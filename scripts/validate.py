@@ -672,6 +672,7 @@ from web_practice import StaticHtml
 from web_later import ExampleHtml
 approved_project_extracts={
     'web-development-lesson-2':('web-01/2',{'museum-card.html':'index.html'}),
+    'pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1':('pc-07/33',{n:'solution/'+n for n in ('paper-bird-starter.psd', 'paper-bird-starter.xcf', 'paper-bird-example.xcf', 'paper-bird-1430.png', 'paper-bird-1500.png')}),
     'web-development-lesson-4':('web-01/4',{'film-crew-checklist.html':'index.html'}),
     'web-development-lesson-12':('web-03/12',{'board-game-library.html':'index.html'}),
     'web-development-lesson-17':('web-04/17',{'field-recording-checklist.html':'index.html'}),
@@ -731,7 +732,7 @@ for lesson,(folder,members) in approved_project_extracts.items():
             f=local(row['path'])
             assert row['label'].endswith(f'({f.suffix})') and f not in direct_paths
             data=f.read_bytes()
-            assert data==z.read(members[f.name]) and len(data)<40000
+            assert data==z.read(members[f.name]) and len(data)<(100000 if folder=='pc-07/33' else 40000)
             if f.suffix=='.html':
                 check_text(f.name,data)
                 assert not re.search(br'http-equiv|url\s*\(',data,re.I)
@@ -746,6 +747,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                     parser.feed(data.decode('utf8'))
                     parser.close()
                     assert not parser.links
+            elif folder=='pc-07/33':
+                from pc_visual import validate_layered_file
+                validate_layered_file(f.name,data)
             elif f.suffix=='.svg':
                 check_text(f.name,data)
                 assert not re.search(br'url\s*\((?!#)',data,re.I)
