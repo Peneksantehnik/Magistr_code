@@ -5,6 +5,10 @@ const titleKey=value=>String(value??'').normalize('NFC').trim().toLowerCase().re
 const localPath=value=>typeof value==='string'&&value.startsWith('lesson-packs/')&&
   value.split('/').every(part=>/^[\p{L}\p{N}_-][\p{L}\p{N} ._-]*$/u.test(part))
 const file=(path,label)=>localPath(path)?download(path,label):''
+const documentArchives=new Set(typeof __DOCUMENT_ARCHIVES__!=='undefined'?__DOCUMENT_ARCHIVES__:[])
+const projectLabel=(path,starter=false)=>documentArchives.has(path)
+  ?starter?'Скачать условия для старта':'Скачать описание проекта'
+  :starter?'Скачать стартовый комплект':'Скачать проект'
 const entries=value=>Array.isArray(value)?value.filter(item=>item&&typeof item.title==='string'&&typeof item.body==='string'):[]
 const getPack=(packs,id)=>Object.hasOwn(packs,id)?packs[id]:null
 
@@ -67,7 +71,7 @@ export function createLessonPack(packs,id,section){
     </section>`
   }else if(projects.length){
     html=`<section class="practice-pack panel" aria-label="Мини-проекты">
-      ${projects.map((item,index)=>card(item,index,file(item.taskPath,'Скачать задание')+file(item.projectPath,'Скачать проект')+file(item.starterPath,'Скачать стартовый комплект'))).join('')}
+      ${projects.map((item,index)=>card(item,index,file(item.taskPath,'Скачать задание')+file(item.projectPath,projectLabel(item.projectPath))+file(item.starterPath,projectLabel(item.starterPath,true)))).join('')}
     </section>`
   }else if(check){
     html=`<section class="practice-pack panel" aria-label="Самопроверка">

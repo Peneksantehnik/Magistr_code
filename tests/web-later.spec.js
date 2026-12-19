@@ -33,7 +33,7 @@ for(const [id,{tasks,extra,projects}] of Object.entries(fixtures)){
     }
     await expect(group.locator('.sheet-list')).toHaveCount(0)
     for(const [label,suffix] of [['Скачать все задания','.md'],['Скачать решения','.zip']]){
-      const href=await group.getByRole('link',{name:label,exact:true}).getAttribute('href')
+      const href=await group.getByRole('link',{name:label==='Скачать проект'?/^Скачать (?:проект|описание проекта)$/:label,exact:true}).getAttribute('href')
       const resource=await page.request.get(new URL(href,page.url()).href)
       expect(resource.ok()).toBe(true)
       if(suffix==='.md')expect(await resource.text()).toContain('## Практические задания')
@@ -55,7 +55,7 @@ for(const [id,{tasks,extra,projects}] of Object.entries(fixtures)){
         await expect(card.locator('.practice-answer .markdown')).toBeVisible()
       }
       for(const label of labels){
-        const href=await group.getByRole('link',{name:label,exact:true}).getAttribute('href')
+        const href=await group.getByRole('link',{name:label==='Скачать проект'?/^Скачать (?:проект|описание проекта)$/:label,exact:true}).getAttribute('href')
         const response=await page.request.get(new URL(href,page.url()).href)
         expect(response.ok()).toBe(true)
         expect(await response.body()).toEqual(readFileSync('public-content/'+href.replace(/^\.\//,'')))
