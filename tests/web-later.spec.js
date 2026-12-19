@@ -8,6 +8,7 @@ const dir = 'public-content/lesson-packs'
 const blocks = readdirSync(dir).filter(name=>/^web-0[2-8]\.json$/.test(name))
 const fixtures=Object.fromEntries(blocks.flatMap(name=>Object.entries(JSON.parse(readFileSync(join(dir,name),'utf8')).lessons)))
 const config=JSON.parse(readFileSync('src/sheet-config.json','utf8'))
+const native=JSON.parse(readFileSync('src/native-project-downloads.json','utf8'))
 for(const [id,{tasks,extra,projects}] of Object.entries(fixtures)){
   test(`${id} renders all cards and has working downloads and local HTML`, async({page})=>{
     const n=id.split('-').at(-1)
@@ -41,7 +42,7 @@ for(const [id,{tasks,extra,projects}] of Object.entries(fixtures)){
     }
     for(const [section,rows,labels] of [
       ['extra',extra?.exercises,['Скачать все задания','Скачать решения']],
-      ['projects',projects,['Скачать задание','Скачать проект']]
+      ['projects',projects,native[id]?['Скачать готовую страницу (.html)','Скачать условие','Скачать полный комплект (.zip)']:['Скачать задание','Скачать проект']]
     ]){
       if(!rows)continue
       const group=page.locator('[data-lesson-disclosure="group-'+section+'"]')
