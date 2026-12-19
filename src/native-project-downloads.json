@@ -78,5 +78,21 @@
         "label": "Скачать готовую страницу (.html)"
       }
     ]
+  },
+  "game-development-drive-1FYzE534hANDbB7d8EruxI0xI_b44i2h2": {
+    "lesson-packs/game-01/05/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-01/05/signal-sensor.sb3",
+        "label": "Скачать готовый проект Scratch (.sb3)"
+      },
+      {
+        "path": "lesson-packs/game-01/05/signal-base.png",
+        "label": "Скачать заготовку корпуса (.png)"
+      },
+      {
+        "path": "lesson-packs/game-01/05/signal-frames.png",
+        "label": "Скачать ленту из четырёх кадров (.png)"
+      }
+    ]
   }
 }

@@ -158,6 +158,13 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 }
                 flavor=approved.get((manifest.stem,n,name)) if path=='project-solutions.zip' else None
                 if flavor:validate_scratch_sample(data,check_text,flavor)
+                elif manifest.stem=='game-01' and n==5 and path=='project-solutions.zip' and name.startswith('solution/'):
+                    from scratch_sensor import png_size,validate_sensor
+                    normalized=name.removeprefix('solution/')
+                    if normalized=='signal-sensor.sb3':validate_sensor(data,check_text)
+                    else:
+                        assert normalized in {'signal-base.png','signal-frames.png',*(f'frame-{i}.png' for i in range(4))}
+                        png_size(data,96 if normalized=='signal-frames.png' else 24,24)
                 else:check_text(name,data)
             return z
         for key,short,count in [('tasks','tasks',8),('extra','extras',4)]:

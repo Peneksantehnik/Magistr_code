@@ -670,7 +670,8 @@ approved_project_extracts={
     'design-drive-1Cl2eSAvn50gk-sQPzo91fCVEVt5OmFse':('design-01/01',{f'{name}.svg':f'solution/{name}.svg' for name in ('books','cables','notes')}),
     'game-development-drive-1WBkM-GCZXpGhWINby2icqIQ8pABkY-B4':('game-03/15',{'robot-trip.sb3':'solution/Поездка-робота.sb3'}),
     'game-development-drive-1rNFNBVYCLjo69xnIUz7useR4OrnuDQfL':('game-01/03',{'river-crossing.sb3':'solution/river-crossing.sb3'}),
-    'game-development-drive-1M8n1eXyzrRa7Vosu7c0E6YZMWhWacNSI':('game-01/04',{'night-station.sb3':'solution/night-station.sb3'})
+    'game-development-drive-1M8n1eXyzrRa7Vosu7c0E6YZMWhWacNSI':('game-01/04',{'night-station.sb3':'solution/night-station.sb3'}),
+    'game-development-drive-1FYzE534hANDbB7d8EruxI0xI_b44i2h2':('game-01/05',{f'signal-{name}':f'solution/signal-{name}' for name in ('sensor.sb3','base.png','frames.png')})
 }
 extracts=json.loads(Path('src/native-project-downloads.json').read_text('utf8'))
 assert set(extracts)==set(approved_project_extracts)
@@ -708,6 +709,13 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif f.suffix=='.svg':
                 check_text(f.name,data)
                 assert not re.search(br'url\s*\((?!#)',data,re.I)
+            elif f.name in {'signal-sensor.sb3','signal-base.png','signal-frames.png'}:
+                from scratch_sensor import png_size,validate_sensor
+                if f.name=='signal-sensor.sb3':
+                    frames=validate_sensor(data,check_text)
+                    assert frames==[z.read(f'solution/frame-{i}.png') for i in range(4)]
+                    assert frames[0]==z.read('solution/signal-base.png')
+                else:png_size(data,24 if f.name=='signal-base.png' else 96,24)
             else:
                 assert f.suffix=='.sb3'
                 flavor={'robot-trip.sb3':'robot','river-crossing.sb3':'river','night-station.sb3':'night'}[f.name]
