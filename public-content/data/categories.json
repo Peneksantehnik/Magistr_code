@@ -202,5 +202,71 @@
     "courseId": "web-development",
     "title": "Необычные веб-инструменты и технологии",
     "sortOrder": 11
+  },
+  {
+    "id": "design-r01",
+    "courseId": "design",
+    "title": "Игры и интерактивы",
+    "sortOrder": 1
+  },
+  {
+    "id": "design-r02",
+    "courseId": "design",
+    "title": "Тренажёры и задачники",
+    "sortOrder": 2
+  },
+  {
+    "id": "design-r03",
+    "courseId": "design",
+    "title": "Полезные мини-проекты",
+    "sortOrder": 3
+  },
+  {
+    "id": "design-r04",
+    "courseId": "design",
+    "title": "Игровые дизайн-проекты",
+    "sortOrder": 4
+  },
+  {
+    "id": "design-r05",
+    "courseId": "design",
+    "title": "Творческие проекты",
+    "sortOrder": 5
+  },
+  {
+    "id": "design-r06",
+    "courseId": "design",
+    "title": "Автоматизация работы дизайнера",
+    "sortOrder": 6
+  },
+  {
+    "id": "design-r07",
+    "courseId": "design",
+    "title": "Готовые проекты и шаблоны для разбора и доработки",
+    "sortOrder": 7
+  },
+  {
+    "id": "design-r08",
+    "courseId": "design",
+    "title": "Челленджи",
+    "sortOrder": 8
+  },
+  {
+    "id": "design-r09",
+    "courseId": "design",
+    "title": "Дизайн-эксперименты",
+    "sortOrder": 9
+  },
+  {
+    "id": "design-r10",
+    "courseId": "design",
+    "title": "Виртуальные лаборатории и визуализаторы",
+    "sortOrder": 10
+  },
+  {
+    "id": "design-r11",
+    "courseId": "design",
+    "title": "Необычные инструменты и технологии",
+    "sortOrder": 11
   }
 ]
