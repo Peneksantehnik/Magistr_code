@@ -1,0 +1,43 @@
+{
+  "python-lesson-1": {
+    "projectPath": "lesson-packs/block-01/1/project-1.zip",
+    "path": "lesson-packs/block-01/1/console-trailer.py",
+    "sha": "2b8fa9886af6f7712e813c84eb204a7bd4ac4108b43d9e67bb6f9c5ca1ef7e6b",
+    "inputs": [],
+    "expected": "ПОЛЯРНЫЙ СИГНАЛ\nСъёмка\nМонтаж\nПремьера\n\n70"
+  },
+  "python-lesson-2": {
+    "projectPath": "lesson-packs/block-01/2/project-1.zip",
+    "path": "lesson-packs/block-01/2/release-card.py",
+    "sha": "b8e9434a168f2570e71245edb1e1a80ba90d3ba56caa8ab7098b4ebbb5975020",
+    "inputs": [
+      "Огни города",
+      "1.2",
+      "19.12",
+      "Новая карта"
+    ],
+    "expected": "РЕЛИЗ: Огни города\nВерсия: 1.2\nДата: 19.12\nНовое: Новая карта"
+  },
+  "python-lesson-3": {
+    "projectPath": "lesson-packs/block-01/3/project-1.zip",
+    "path": "lesson-packs/block-01/3/video-memory.py",
+    "sha": "328e4929e051a061eef40cc1fdaa9443bc2595f2bd327e477b027ac5cb37e123",
+    "inputs": [
+      "320",
+      "180",
+      "10"
+    ],
+    "expected": "Байты: 2304000\nКиБ: 2250\nОстаток: 0"
+  },
+  "python-lesson-4": {
+    "projectPath": "lesson-packs/block-01/4/project-1.zip",
+    "path": "lesson-packs/block-01/4/upload-batches.py",
+    "sha": "7b87989b7836b8b561b3b749fdab57ed8987e60105e9a7c6ae9cb610810e96ee",
+    "inputs": [
+      "23",
+      "8",
+      "4"
+    ],
+    "expected": "Осталось: 15\nПартий: 4"
+  }
+}

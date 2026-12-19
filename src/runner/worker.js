@@ -8,7 +8,8 @@ self.onmessage = async ({data:id}) => {
   self.onmessage = null
   try {
     if (!Object.hasOwn(entries,id)) throw Error('Нет разрешения для демонстрации')
-    const {path,sha}=entries[id]
+    const {path,sha,inputs=[]}=entries[id]
+    let inputIndex=0
     const res = await fetch(new URL(path,base),{credentials:'omit',redirect:'error'})
     if (!res.ok) throw Error('Не удалось загрузить демонстрацию')
     const code = await res.arrayBuffer()
@@ -18,9 +19,9 @@ self.onmessage = async ({data:id}) => {
     }
     const runtime = await loadPyodide({
       indexURL:new URL('vendor/python/',base).href,fullStdLib:false, args:['demo.py'],
-      stdin:()=>null
+      stdin:()=>inputs[inputIndex++]??null
     })
-    // No additional packages, host directories or user input.
+    // No additional packages, host directories or arbitrary user input.
     for (const api of ['fetch','XMLHttpRequest','WebSocket','EventSource','WebTransport','Worker','importScripts']) {
       Object.defineProperty(self,api,{value:undefined,writable:false,configurable:false})
     }

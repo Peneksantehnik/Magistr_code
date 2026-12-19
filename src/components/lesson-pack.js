@@ -1,3 +1,5 @@
+import projectRuns from '../lesson-project-runs.json' with {type:'json'}
+import {consoleView} from '../runner/controller.js'
 import directDownloads from '../lesson-downloads.json' with {type:'json'}
 import nativeProjects from '../native-project-downloads.json' with {type:'json'}
 import {highlight,markdown} from './render.js'
@@ -29,9 +31,12 @@ export function createLessonPack(packs,id,section){
   const pack=getPack(packs,id)
   if(!pack||typeof pack!=='object')return null
   const direct=Object.hasOwn(directDownloads,id)?directDownloads[id]:null
+  const projectRun=Object.hasOwn(projectRuns,id)?projectRuns[id]:null
   const localProjects=Object.hasOwn(nativeProjects,id)?nativeProjects[id]:null
   const projectFiles=item=>{
     if(direct)return file(direct.project,'Скачать заготовку проекта (.xlsx)')+file(direct.example,'Скачать готовый пример (.xlsx)')
+    if(projectRun?.projectPath===item.projectPath)return file(projectRun.path,'Скачать готовую программу (.py)')+
+      file(item.taskPath,'Скачать условие')+file(item.projectPath,'Скачать полный комплект (.zip)')
     const native=localProjects&&Object.hasOwn(localProjects,item.projectPath)?localProjects[item.projectPath]:null
     if(!native)return file(item.taskPath,'Скачать задание')+file(item.projectPath,projectLabel(item.projectPath))+file(item.starterPath,projectLabel(item.starterPath,true))
     const preview=native.find(asset=>localPath(asset.path)&&asset.path.endsWith('.html'))
@@ -65,6 +70,8 @@ export function createLessonPack(packs,id,section){
         <div class="markdown">${markdown(body)}</div>
         ${preview?`<img class="practice-preview" loading="lazy" src="${esc(item.previewPath)}" alt="Пример результата: ${esc(item.title)}">`:''}
         ${animation&&!preview?file(item.previewPath,'Скачать GIF'):''}
+        ${item.projectPath&&projectRun?.projectPath===item.projectPath?`<p class="hint">На Windows запусти скачанный файл командой <code>py -3 ${esc(projectRun.path.split('/').at(-1))}</code> из этой папки. Нужен Python 3, дополнительные библиотеки не нужны.</p>
+        <div data-project-run="${esc(id)}">${consoleView({id},true)}</div>`:''}
         ${controls?`<div class="actions practice-actions">${controls}</div>`:''}
         ${solution?`<details class="practice-answer" data-lesson-disclosure="answer-${token}">
           <summary><span class="answer-show">Показать решение</span><span class="answer-hide">Скрыть решение</span>${icon('ChevronDown',16)}</summary>

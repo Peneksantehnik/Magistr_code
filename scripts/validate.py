@@ -642,6 +642,35 @@ for lesson,(folder,members) in approved_project_extracts.items():
                 assert f.suffix=='.sb3'
                 validate_scratch_sample(data,check_text)
             direct_paths.add(f)
+# Only the first four introductory Python project programs were reviewed for this entry point.
+runs=json.loads(Path('src/lesson-project-runs.json').read_text('utf8'))
+approved_run_files={1:'console-trailer',2:'release-card',3:'video-memory',4:'upload-batches'}
+assert set(runs)=={f'python-lesson-{i}' for i in approved_run_files}
+for i,stem in approved_run_files.items():
+    lesson=f'python-lesson-{i}'
+    run=runs[lesson]
+    assert set(run)=={'projectPath','path','sha','inputs','expected'}
+    folder=f'lesson-packs/block-01/{i}/'
+    assert run['projectPath']==folder+'project-1.zip'
+    assert run['path']==folder+stem+'.py'
+    f=local(run['path'])
+    data=f.read_bytes()
+    assert len(data)<1000 and f not in direct_paths
+    pack=json.loads(local('lesson-packs/block-01.json').read_text('utf8'))['lessons'][lesson]['projects'][0]
+    with ZipFile(local(run['projectPath'])) as z:
+        assert data==z.read('solution.py') and pack['projectPath']==run['projectPath']
+    check_text(f.name,data)
+    assert hashlib.sha256(data).hexdigest()==run['sha']
+    tree=ast.parse(data)
+    safe_nodes=(ast.Module,ast.Expr,ast.Call,ast.Load,ast.Store,ast.BinOp,ast.Add,ast.Sub,
+                ast.Mult,ast.FloorDiv,ast.Mod,ast.Constant,ast.Name,ast.Assign)
+    assert all(isinstance(n,safe_nodes) for n in ast.walk(tree))
+    assert all(isinstance(n.func,ast.Name) and n.func.id in ('input','print','int')
+               for n in ast.walk(tree) if isinstance(n,ast.Call))
+    expected_input_count=sum(1 for n in ast.walk(tree) if isinstance(n,ast.Call) and n.func.id=='input')
+    assert len(run['inputs'])==expected_input_count and all(isinstance(v,str) and 0<len(v)<100 and v.isprintable() for v in run['inputs'])
+    assert isinstance(run['expected'],str) and 0<len(run['expected'])<300
+    direct_paths.add(f)
 public.update(direct_paths)
 assert archives|pack_archives==set(p.rglob('*.zip'))
 assert set(p.rglob('demo.py'))=={local(a['demo']['path']) for a in materials if a['id'] in demos}

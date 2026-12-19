@@ -1,3 +1,4 @@
+import {mount as mountProjectRun} from './runner/controller.js'
 import {db,load,refreshSheet} from './model.js'
 import {bindHealthLab} from './components/health-lab.js'
 import {lessonPage} from './components/lesson.js'
@@ -19,10 +20,12 @@ history.scrollRestoration='manual'
 function route({preserve=false}={}){
   const y=window.scrollY
   const healthLab=preserve?main.querySelector('[data-health-lab]'):null
+  const oldProjectRun=preserve?main.querySelector('[data-project-run]'):null
+  const oldCleanup=cleanup
   const disclosures=preserve?[...main.querySelectorAll('details[data-lesson-disclosure]')]:[]
   const disclosureStates=new Map(disclosures.map(item=>[item.dataset.lessonDisclosure,item.open]))
   const focusedSummary=disclosures.find(item=>item.firstElementChild===document.activeElement)?.dataset.lessonDisclosure
-  cleanup?.()
+  if(!oldProjectRun)cleanup?.()
   cleanup=null
   clearTimeout(pending)
   const hash=location.hash||'#/'
@@ -47,6 +50,14 @@ function route({preserve=false}={}){
     main.innerHTML=detail(m,back)
     cleanup=bindDetail(m,autorun===hash)
   }else main.innerHTML='<h1>Страница не найдена</h1><a href="#/catalog">Открыть каталог</a>'
+  const currentProjectRun=main.querySelector('[data-project-run]')
+  if(oldProjectRun&&currentProjectRun?.dataset.projectRun===oldProjectRun.dataset.projectRun){
+    currentProjectRun.replaceWith(oldProjectRun)
+    cleanup=oldCleanup
+  }else{
+    if(oldProjectRun)oldCleanup?.()
+    if(currentProjectRun)cleanup=mountProjectRun({id:currentProjectRun.dataset.projectRun},false,currentProjectRun)
+  }
   const newHealthLab=main.querySelector('[data-health-lab]')
   if(healthLab&&newHealthLab)newHealthLab.replaceWith(healthLab)
   else bindHealthLab(newHealthLab)

@@ -78,7 +78,7 @@ test('Projects and no extra Drive copies in the lesson',async({page})=>{
   await expect(project.locator('.markdown')).toContainText('1200')
   await project.locator('.practice-answer>summary').click()
   await expect(project.locator('code.language-python')).toHaveText(pack['python-lesson-3'].projects[0].solution)
-  await expect(project.getByRole('link',{name:'Скачать проект'})).toHaveAttribute('href',pack['python-lesson-3'].projects[0].projectPath)
+  await expect(project.getByRole('link',{name:'Скачать полный комплект (.zip)'})).toHaveAttribute('href',pack['python-lesson-3'].projects[0].projectPath)
   await expect(page.locator('.sheet-list').getByText('Планировщик видеопамяти')).toHaveCount(0)
 })
 

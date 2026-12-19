@@ -1,19 +1,19 @@
 import {icon} from '../components/ui.js'
 import {approved} from '../model.js'
-export function consoleView(m){
+export function consoleView(m,project=false){
   return `<section class="runner" aria-label="Демонстрация Python">
     <div class="actions">
       <button class="btn primary" id="start">${icon('Play')}Запустить демо</button>
       <button class="btn" id="stop" hidden>${icon('Square')}Остановить</button>
       <span role="status" id="status"></span>
     </div>
-    <p class="hint">${approved[m.id].differs?'В браузере выполняется демонстрационная версия. В полном решении доступен интерактивный ввод. ':'Контрольные данные заданы в программе. '}При первом запуске загрузится среда Python (около 14 МБ).</p>
+    <p class="hint">${project?'Выполняется тот же файл, который можно скачать. Контрольные данные подставляются автоматически. ':approved[m.id].differs?'В браузере выполняется демонстрационная версия. В полном решении доступен интерактивный ввод. ':'Контрольные данные заданы в программе. '}При первом запуске загрузится среда Python (около 14 МБ).</p>
     <pre id="output" class="output" aria-label="Вывод программы" tabindex="0" hidden></pre>
   </section>`
 }
-export function mount(m,auto){
-  const start=document.querySelector('#start'), stop=document.querySelector('#stop')
-  const status=document.querySelector('#status'), output=document.querySelector('#output')
+export function mount(m,auto,root=document){
+  const start=root.querySelector('#start'), stop=root.querySelector('#stop')
+  const status=root.querySelector('#status'), output=root.querySelector('#output')
   let active,timer
   function finish(message,failed=false) {
     clearTimeout(timer)

@@ -20,6 +20,10 @@ for (const m of items) {
   const differs = !code.equals(readFileSync('public-content/'+m.solutionPaths[0]))
   if (approved[m.id] === sha || stage) demos[m.id] = {sha, differs, path:m.demo.path}
 }
+for (const [id,run] of Object.entries(JSON.parse(read('src/lesson-project-runs.json')))) {
+  if(Object.hasOwn(demos,id))throw Error('Lesson runner ID collides with material')
+  demos[id]={sha:run.sha,path:run.path,inputs:run.inputs,differs:false}
+}
 rmSync('dist',{recursive:true,force:true})
 cpSync('public-content','dist',{recursive:true})
 if (slots.length)writeFileSync('dist/data/materials.json',JSON.stringify(items.filter(m=>!migrated.has(m.id))))
