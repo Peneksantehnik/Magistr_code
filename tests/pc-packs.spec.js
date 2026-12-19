@@ -33,7 +33,10 @@ for(const name of blockNames) {
         }
       }
       const direct=directDownloads[id]
-      const paths=(direct?[direct.practice,direct.extra,direct.project,direct.example,p.tasks.solutionPath,p.extra.solutionPath]:[p.tasks.taskPath,p.tasks.solutionPath,p.extra.taskPath,p.extra.solutionPath,p.projects[0].taskPath,p.projects[0].projectPath,p.projects[0].starterPath]).filter(Boolean)
+      const paths=[direct?.practice??p.tasks.taskPath,direct?.extra??direct?.practice??p.extra.taskPath,
+        p.tasks.solutionPath,p.extra.solutionPath,
+        ...(direct?[direct.project,direct.example,...(direct.practice?[]:[p.projects[0].taskPath])]:[p.projects[0].taskPath,p.projects[0].projectPath,p.projects[0].starterPath])].filter(Boolean)
+        .filter((p,i,all)=>all.indexOf(p)===i)
       for(const path of paths){
         await expect(page.locator('a[href="'+path+'"]')).toHaveCount(path===direct?.practice&&!direct?.extra?2:1)
         const r=await page.request.get(path)

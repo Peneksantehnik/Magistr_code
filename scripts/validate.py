@@ -579,6 +579,20 @@ direct_books=json.loads(Path('src/lesson-downloads.json').read_text('utf8'))
 direct_paths=set()
 for lesson,files in direct_books.items():
     record=L[lesson]
+    presentation_lessons={'pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2':('pc-04',19),
+                          'pc-user-drive-1VLSXM-cy0hyY8Bb6UicXLeSKU87gdkkN':('pc-05',22)}
+    if lesson in presentation_lessons:
+        from pc_presentation import validate_presentation
+        group,n=presentation_lessons[lesson]
+        assert set(files)=={'project','example'} and record['courseId']=='pc-user' and record['displayNumber']==str(n)
+        for key,suffix in [('project','starter'),('example','example')]:
+            path=files[key]
+            assert path==f'lesson-packs/{group}/{n}/pc-{n}-{suffix}.pptx'
+            f=local(path)
+            assert f not in direct_paths
+            validate_presentation(f,n,key=='example',check_text)
+            direct_paths.add(f)
+        continue
     word_lessons={'pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye':'17',
                   'pc-user-drive-1LTwgJcFdAn5o81PBJzHbu2Hp0oNfrZJ2':'18'}
     if lesson in word_lessons:
