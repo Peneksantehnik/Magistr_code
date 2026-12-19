@@ -1,3 +1,4 @@
+import {imageLab,bindImageLab} from './design-image-labs.js'
 import {designLab,bindDesignLab} from './design-labs.js'
 import {mergeLab,bindMergeLab} from './merge-lab.js'
 import {db,types,levels,approved,strong} from '../model.js'
@@ -48,6 +49,7 @@ function external(m){
     ${editorLab(m.id)}
     ${mergeLab(m.id)}
     ${designLab(m.id)}
+    ${imageLab(m.id)}
     ${fileLabMarkup(m.id)}
     ${levelLab(m.id)}
     ${prototypeLabMarkup(m.id)}
@@ -118,6 +120,7 @@ export function bindDetail(m,auto){
   bindEditorLab(container)
   bindMergeLab(container)
   bindDesignLab(container)
+  bindImageLab(container)
   bindFileLab(container)
   bindLevelLab(container)
   bindPrototypeLab(container)

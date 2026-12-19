@@ -25970,10 +25970,10 @@
     "id": "design-7205",
     "courseId": "design",
     "slug": "design-gimp-mask",
-    "title": "GIMP: маска без удаления фона",
+    "title": "Маска слоя: спрячь фон, не стирая его",
     "type": "trainer",
-    "description": "Маска без удаления фона.",
-    "expectedResult": "XCF и PNG.",
+    "description": "Чёрной кистью скрой фон в клетках «Ряд 2, клетка 1» и «Ряд 3, клетка 5».",
+    "expectedResult": "Остались скрыты ровно две фоновые клетки, контур восстановлен. При отключении маски видны все исходные клетки.",
     "lessonIds": [
       "design-drive-1_c5Ra2kc-thkgcfNvZPSQ6HNK3-lsZ3_",
       "design-drive-1i4DlPex-eeN73pxzTcrVC9Z7e8ijNK4z"
@@ -25983,8 +25983,8 @@
       "design-r02"
     ],
     "duration": {
-      "bucket": "15-30",
-      "minutes": 17,
+      "bucket": "5-15",
+      "minutes": 8,
       "estimated": true
     },
     "difficulty": 1,
@@ -26001,30 +26001,29 @@
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "XCF и PNG."
+      "text": "Остались скрыты ровно две фоновые клетки, контур восстановлен. При отключении маски видны все исходные клетки."
     },
     "demo": {
       "type": "external",
-      "url": "https://www.gimp.org/tutorials/Layer_Masks/",
-      "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "url": "https://docs.gimp.org/3.0/ru/gimp-layer-mask-add.html",
+      "status": "prior-practical-check",
+      "launchMode": "on-page-guide"
     },
     "license": {
       "mode": "link-only",
-      "attribution": "Ссылка на документацию или тренажёр; использовать собственные исходники и не перепубликовывать материалы источника."
+      "attribution": "Авторская браузерная модель; официальная документация GIMP указана как справка."
     },
     "source": {
-      "url": "https://www.gimp.org/tutorials/Layer_Masks/"
+      "url": "https://docs.gimp.org/3.0/ru/gimp-layer-mask-add.html"
     },
     "restrictions": [
-      "Английский. Бесплатный GIMP; инструкция и работа отделены от Photoshop.",
-      "Сверен практикум сообщества GIMP; интерактив редактора не проверяли.",
-      "Доступ из школьной сети не проверялся."
+      "Модель на русском, без регистрации, загрузок или установки.",
+      "Справка GIMP приведена для переноса навыка в редактор, нативная редактура в модели не выполняется."
     ],
     "guide": {
-      "task": "На собственном изображении скрой фон маской, затем верни один ошибочно скрытый выступ белой кистью; экспортируй PNG для светлой и тёмной подложки.",
-      "result": "XCF и PNG.",
-      "hint": "Переключение маски возвращает оригинал. Края проверены на двух фонах."
+      "task": "Чёрной кистью скрой фон в клетках «Ряд 2, клетка 1» и «Ряд 3, клетка 5». Скрой также «Ряд 2, клетка 4», затем верни её белой кистью. Посмотри результат на тёмной и светлой подложке и отключи маску.",
+      "result": "Остались скрыты ровно две фоновые клетки, контур восстановлен. При отключении маски видны все исходные клетки.",
+      "hint": "Чёрный цвет скрывает, белый восстанавливает. Переключение подложки не меняет исходный слой."
     }
   },
   {
@@ -26152,10 +26151,10 @@
     "id": "design-7208",
     "courseId": "design",
     "slug": "design-photoshop-crop",
-    "title": "Photoshop: кадр с возможностью возврата",
+    "title": "Обрезка кадра: можно ли вернуть края?",
     "type": "trainer",
-    "description": "Кадр с возможностью возврата.",
-    "expectedResult": "Два экспорта и PSD.",
+    "description": "Открой квадратный и вертикальный кадры.",
+    "expectedResult": "Квадратный и вертикальный кадры отличаются шириной. При возврате исходника снова видны дерево и знак.",
     "lessonIds": [
       "design-drive-1r4PcNBPKVF9vosVVoBNQc0PdN0RCQfdQ",
       "design-drive-1lQzM5HoXsP1HbJ_ss9403JrLMrYDmwTO"
@@ -26166,7 +26165,7 @@
     ],
     "duration": {
       "bucket": "5-15",
-      "minutes": 14,
+      "minutes": 8,
       "estimated": true
     },
     "difficulty": 1,
@@ -26183,30 +26182,29 @@
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Два экспорта и PSD."
+      "text": "Квадратный и вертикальный кадры отличаются шириной. При возврате исходника снова видны дерево и знак."
     },
     "demo": {
       "type": "external",
-      "url": "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/crop-straighten/resize-canvas-using-the-crop-tool.html",
-      "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "url": "https://docs.gimp.org/3.0/ru/gimp-tool-crop.html",
+      "status": "prior-practical-check",
+      "launchMode": "on-page-guide"
     },
     "license": {
       "mode": "link-only",
-      "attribution": "Ссылка на документацию или тренажёр; использовать собственные исходники и не перепубликовывать материалы источника."
+      "attribution": "Авторская браузерная модель; официальная документация GIMP указана как справка."
     },
     "source": {
-      "url": "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/crop-straighten/resize-canvas-using-the-crop-tool.html"
+      "url": "https://docs.gimp.org/3.0/ru/gimp-tool-crop.html"
     },
     "restrictions": [
-      "Английский. Нужен Photoshop школы.",
-      "Официальная справка Adobe подтверждает настройку Delete Cropped Pixels; приложение не запускали.",
-      "Доступ из школьной сети не проверялся."
+      "Модель на русском, без регистрации, загрузок или установки.",
+      "Справка GIMP приведена для переноса навыка в редактор, нативная редактура в модели не выполняется."
     ],
     "guide": {
-      "task": "С одного собственного снимка получи квадратный и вертикальный кадры; в одном сохрани обрезанные пиксели и покажи расширение рамки обратно.",
-      "result": "Два экспорта и PSD.",
-      "hint": "Важные части в обоих кадрах не обрезаны. Скрытые края восстановились."
+      "task": "Открой квадратный и вертикальный кадры. Сравни, что осталось вокруг лодки. Нажми «Вернуть края» и проверь, что дерево и знак не удалены.",
+      "result": "Квадратный и вертикальный кадры отличаются шириной. При возврате исходника снова видны дерево и знак.",
+      "hint": "Модель показывает кадрирование без удаления пикселей. Чтобы сохранить исходник в редакторе, не включай удаление обрезанных пикселей."
     }
   },
   {
