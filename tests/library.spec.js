@@ -182,6 +182,9 @@ test('Every card, Markdown file, solution and download',async({page})=>{
         for(const path of [m.taskPath,...m.solutionPaths,...m.downloadFiles]){
           if(!document.querySelector('a[download][href="'+path+'"]'))bad.push([m.id,path])
         }
+      }else if(m.demo.launchMode==='on-page-guide'&&m.guide){
+        if(!document.querySelector('.resource-guide h2')||document.querySelector('.resource-primary a'))bad.push([m.id,'on-page guide'])
+        if(document.querySelector('.rights a[target=_blank]')?.getAttribute('href')!==m.source.url)bad.push([m.id,'guide reference'])
       }else if(document.querySelector('.block a[target=_blank]')?.getAttribute('href')!==m.demoUrl)bad.push([m.id,'link'])
       const img=document.querySelector('figure img')
       if(img)await img.decode()
