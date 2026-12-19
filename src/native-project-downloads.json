@@ -1,0 +1,42 @@
+{
+  "web-development-lesson-2": {
+    "lesson-packs/web-01/2/project-solutions.zip": [
+      {
+        "path": "lesson-packs/web-01/2/museum-card.html",
+        "label": "Скачать готовую страницу (.html)"
+      }
+    ]
+  },
+  "web-development-lesson-4": {
+    "lesson-packs/web-01/4/project-solutions.zip": [
+      {
+        "path": "lesson-packs/web-01/4/film-crew-checklist.html",
+        "label": "Скачать готовую страницу (.html)"
+      }
+    ]
+  },
+  "design-drive-1Cl2eSAvn50gk-sQPzo91fCVEVt5OmFse": {
+    "lesson-packs/design-01/01/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-01/01/books.svg",
+        "label": "Скачать «Книги» (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-01/01/cables.svg",
+        "label": "Скачать «Провода» (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-01/01/notes.svg",
+        "label": "Скачать «Записки» (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1WBkM-GCZXpGhWINby2icqIQ8pABkY-B4": {
+    "lesson-packs/game-03/15/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-03/15/robot-trip.sb3",
+        "label": "Скачать готовую игру Scratch (.sb3)"
+      }
+    ]
+  }
+}

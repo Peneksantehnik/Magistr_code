@@ -113,11 +113,13 @@ test('Web extra exercises and projects use the same expandable cards as Python',
     await answer.getByText('Показать решение',{exact:true}).click()
     await expect(answer.locator(num===3?'.markdown':'pre code')).toBeVisible()
     if(!reference){
-      for(const name of names[type].downloads){
+      const downloads=type==='projects'&&[2,4].includes(num)
+        ?['Скачать условие','Скачать полный комплект (.zip)']:names[type].downloads
+      for(const name of downloads){
         const link=pack.getByRole('link',{name,exact:true})
         const r=await page.request.get(new URL(await link.getAttribute('href'),page.url()).href)
         expect(r.ok()).toBe(true)
-        if(name==='Скачать решения'||name==='Скачать проект')expect((await r.body()).subarray(0,2).toString()).toBe('PK')
+        if(name==='Скачать решения'||name==='Скачать проект'||name==='Скачать полный комплект (.zip)')expect((await r.body()).subarray(0,2).toString()).toBe('PK')
         else expect(await r.text()).toContain('# ')
       }
       await expect(group.locator('.sheet-list')).toHaveCount(0)

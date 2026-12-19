@@ -600,6 +600,48 @@ for lesson,files in direct_books.items():
                 if name.endswith('.rels'):assert not re.search(br'TargetMode="External"',body),name
                 check_text(name,body)
         direct_paths.add(x)
+# Exact extracts of already validated archives, not an unrestricted public upload route.
+from pc_pack import validate_scratch_sample
+from web_practice import StaticHtml
+approved_project_extracts={
+    'web-development-lesson-2':('web-01/2',{'museum-card.html':'index.html'}),
+    'web-development-lesson-4':('web-01/4',{'film-crew-checklist.html':'index.html'}),
+    'design-drive-1Cl2eSAvn50gk-sQPzo91fCVEVt5OmFse':('design-01/01',{f'{name}.svg':f'solution/{name}.svg' for name in ('books','cables','notes')}),
+    'game-development-drive-1WBkM-GCZXpGhWINby2icqIQ8pABkY-B4':('game-03/15',{'robot-trip.sb3':'solution/Поездка-робота.sb3'})
+}
+extracts=json.loads(Path('src/native-project-downloads.json').read_text('utf8'))
+assert set(extracts)==set(approved_project_extracts)
+for lesson,(folder,members) in approved_project_extracts.items():
+    group=folder.split('/')[0]
+    pack=json.loads(local(f'lesson-packs/{group}.json').read_text('utf8'))['lessons'][lesson]
+    assert lesson in L
+    directory=f'lesson-packs/{folder}/'
+    archive=directory+'project-solutions.zip'
+    assert archive in {a.get('projectPath') for a in pack['projects']}
+    assert set(extracts[lesson])=={archive}
+    rows=extracts[lesson][archive]
+    assert len(rows)==len(members) and {row['path'] for row in rows}=={directory+n for n in members}
+    with ZipFile(local(archive)) as z:
+        for row in rows:
+            assert set(row)=={'path','label'} and re.fullmatch(r'Скачать [^<>]+ \(\.[a-z0-9]+\)',row['label'])
+            f=local(row['path'])
+            assert row['label'].endswith(f'({f.suffix})') and f not in direct_paths
+            data=f.read_bytes()
+            assert data==z.read(members[f.name]) and len(data)<40000
+            if f.suffix=='.html':
+                check_text(f.name,data)
+                assert not re.search(br'http-equiv|url\s*\(',data,re.I)
+                parser=StaticHtml()
+                parser.feed(data.decode('utf8'))
+                parser.close()
+                assert not parser.links
+            elif f.suffix=='.svg':
+                check_text(f.name,data)
+                assert not re.search(br'url\s*\((?!#)',data,re.I)
+            else:
+                assert f.suffix=='.sb3'
+                validate_scratch_sample(data,check_text)
+            direct_paths.add(f)
 public.update(direct_paths)
 assert archives|pack_archives==set(p.rglob('*.zip'))
 assert set(p.rglob('demo.py'))=={local(a['demo']['path']) for a in materials if a['id'] in demos}

@@ -1,4 +1,5 @@
 import directDownloads from '../lesson-downloads.json' with {type:'json'}
+import nativeProjects from '../native-project-downloads.json' with {type:'json'}
 import {highlight,markdown} from './render.js'
 import {download,esc,icon} from './ui.js'
 
@@ -28,6 +29,15 @@ export function createLessonPack(packs,id,section){
   const pack=getPack(packs,id)
   if(!pack||typeof pack!=='object')return null
   const direct=Object.hasOwn(directDownloads,id)?directDownloads[id]:null
+  const localProjects=Object.hasOwn(nativeProjects,id)?nativeProjects[id]:null
+  const projectFiles=item=>{
+    if(direct)return file(direct.project,'Скачать заготовку проекта (.xlsx)')+file(direct.example,'Скачать готовый пример (.xlsx)')
+    const native=localProjects&&Object.hasOwn(localProjects,item.projectPath)?localProjects[item.projectPath]:null
+    if(!native)return file(item.taskPath,'Скачать задание')+file(item.projectPath,projectLabel(item.projectPath))+file(item.starterPath,projectLabel(item.starterPath,true))
+    const preview=native.find(asset=>localPath(asset.path)&&asset.path.endsWith('.html'))
+    const see=preview?`<a class="btn" href="${esc(preview.path)}" target="_blank" rel="noopener">${icon('ExternalLink',17)}Посмотреть результат</a>`:''
+    return native.map(asset=>file(asset.path,asset.label)).join('')+see+file(item.taskPath,'Скачать условие')+file(item.projectPath,'Скачать полный комплект (.zip)')+file(item.starterPath,projectLabel(item.starterPath,true))
+  }
   const group=section==='tasks'||section==='extra'?pack[section]:null
   const dlLabel=Object.hasOwn(assetFiles,group?.assetsLabel)?group.assetsLabel:'Скачать учебные HTML'
   const exerciseItems=entries(group?.exercises)
@@ -77,7 +87,7 @@ export function createLessonPack(packs,id,section){
     </section>`
   }else if(projects.length){
     html=`<section class="practice-pack panel" aria-label="Мини-проекты">
-      ${projects.map((item,index)=>card(item,index,direct?file(direct.project,'Скачать заготовку проекта (.xlsx)')+file(direct.example,'Скачать готовый пример (.xlsx)'):file(item.taskPath,'Скачать задание')+file(item.projectPath,projectLabel(item.projectPath))+file(item.starterPath,projectLabel(item.starterPath,true)))).join('')}
+      ${projects.map((item,index)=>card(item,index,projectFiles(item))).join('')}
     </section>`
   }else if(check){
     html=`<section class="practice-pack panel" aria-label="Самопроверка">
