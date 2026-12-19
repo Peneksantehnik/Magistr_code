@@ -142,5 +142,11 @@
     "courseId": "web-development",
     "title": "Игры и интерактивы",
     "sortOrder": 1
+  },
+  {
+    "id": "web-r02",
+    "courseId": "web-development",
+    "title": "Тренажёры и задачники",
+    "sortOrder": 2
   }
 ]
