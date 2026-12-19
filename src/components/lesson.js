@@ -85,7 +85,7 @@ export function lessonPage(course,lesson,active,packState){
         </div>
     ${db.sheetError?`<p class="sheet-notice" role="status">Не удалось загрузить Google Таблицу. Материалы сайта по-прежнему доступны. <button class="link" data-retry-sheet>Повторить</button></p>`:''}
     ${packState==='loading'&&active!=='resources'?'<p class="sheet-notice" role="status">Загружаем файлы этого урока…</p>':''}
-    ${packState==='error'&&active!=='resources'?'<p class="sheet-notice" role="status">Файлы урока не загрузились. <button class="link" data-retry-lesson>Повторить</button></p>':''}
+    ${packState==='error'&&active!=='resources'?'<p class="sheet-notice" role="status">Файлы урока не загрузились. <button class="link" data-retry-lesson>Повторить загрузку урока</button></p>':''}
     ${projectsOnly?`<h2>Проекты</h2>${groupContent(practice[0])}`:current?`<nav class="tabs sheet-tabs" aria-label="Материалы урока">${tabs.map(([key,name])=>
       `<a href="${esc(lessonUrl(course,lesson,key))}" ${key===current?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
       ${current==='practice'?practice.map(group=>`<details class="practice-group panel" data-lesson-disclosure="group-${group.key}" ${group.key===active?'open':''}>

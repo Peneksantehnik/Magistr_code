@@ -26,7 +26,7 @@ test('temporary manifest error is visible and retry recovers native files',async
   await page.route('**/lesson-packs/pc-06.json*',r=>++count===1?r.fulfill({status:503,body:'Later'}):r.continue())
   await page.goto('./#/course/pc-user/lesson/'+id+'?section=tasks')
   await expect(page.getByText('Файлы урока не загрузились.',{exact:false})).toBeVisible()
-  await page.getByRole('button',{name:'Повторить',exact:true}).click()
+  await page.getByRole('button',{name:'Повторить загрузку урока',exact:true}).click()
   await expect(page.getByRole('link',{name:'Скачать задания в Excel (.xlsx)',exact:true})).toBeVisible()
   expect(count).toBe(2)
 })

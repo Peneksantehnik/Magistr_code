@@ -80,27 +80,31 @@ test('All sections, live refresh, existing catalog and mobile layout',async({pag
   await expect(page.locator('.item')).toHaveCount(data('materials').length)
 })
 
-test('Empty CSV, no empty tabs, network error and recovery',async({page})=>{
-  let fail=true
+test('A damaged practice pack and an unavailable Drive feed have independent recovery paths',async({page})=>{
+  let fail=true, missingLesson=true
   await page.route(config.csv,r=>fail?r.abort():r.fulfill({body:fixtureCSV(),headers:allow}))
-  // The actual course can now have material in every folder. Simulate an empty lesson
-  // without requiring a real empty lesson slot or changing any published content.
   const lessonId='python-lesson-51'
   expect(config.folders.python['51']).toBeTruthy()
   const catalogWithoutLesson=data('materials').filter(m=>!m.lessonIds.includes(lessonId)&&!config.managedResourceIds.includes(m.id))
   await page.route(url=>url.pathname.endsWith('/data/materials.json'),r=>r.fulfill({json:catalogWithoutLesson}))
-  const fixture=JSON.parse(readFileSync('public-content/lesson-packs/block-09.json','utf8'))
-  expect(fixture.lessons[lessonId]).toBeDefined()
-  delete fixture.lessons[lessonId]
-  await page.route(url=>url.pathname.endsWith('/lesson-packs/block-09.json'),r=>r.fulfill({json:fixture}))
+  const good=JSON.parse(readFileSync('public-content/lesson-packs/block-09.json','utf8'))
+  expect(good.lessons[lessonId]).toBeDefined()
+  const broken=structuredClone(good)
+  delete broken.lessons[lessonId]
+  await page.route(url=>url.pathname.endsWith('/lesson-packs/block-09.json'),r=>r.fulfill({json:missingLesson?broken:good}))
   await page.goto(lesson('51'))
-  await expect(page.getByText('В этом уроке пока нет материалов.')).toBeVisible()
+  await expect(page.getByText('Файлы урока не загрузились.',{exact:false})).toBeVisible()
   await expect(page.getByRole('navigation',{name:'Материалы урока'})).toHaveCount(0)
   await expect(page.getByRole('link',{name:'Открыть папку'})).toBeVisible()
-  await expect(page.getByRole('status')).toContainText('Не удалось загрузить')
+  await expect(page.getByText('Не удалось загрузить Google Таблицу.',{exact:false})).toBeVisible()
   fail=false
-  await page.getByRole('button',{name:'Повторить'}).click()
-  await expect(page.getByText('Не удалось загрузить')).toHaveCount(0)
+  await page.getByRole('button',{name:'Повторить',exact:true}).click()
+  await expect(page.getByText('Не удалось загрузить Google Таблицу.',{exact:false})).toHaveCount(0)
+  await expect(page.getByText('Файлы урока не загрузились.',{exact:false})).toBeVisible()
+  missingLesson=false
+  await page.getByRole('button',{name:'Повторить загрузку урока',exact:true}).click()
+  await expect(page.getByRole('navigation',{name:'Материалы урока'}).getByRole('link',{name:'Практика',exact:true})).toBeVisible()
+  await expect(page.getByText('Файлы урока не загрузились.',{exact:false})).toHaveCount(0)
   await page.goto(lesson('2')+'?section=resources')
   await expect(page.locator('.sheet-list li').first()).toContainText(guides['python-0167'].title)
 })

@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs'
 test('project download labels distinguish an actual project from a ZIP with only a brief',async({page})=>{
   await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fallback.csv}))
   const manifest=JSON.parse(readFileSync('public-content/data/lessons.json','utf8'))
-  for(const [course,number,label] of [['game-development','1','Скачать описание проекта'],['pc-user','9','Скачать текстовые материалы проекта'],['web-development','12','Скачать описание проекта'],['python','3','Скачать проект']]){
+  for(const [course,number,label] of [['game-development','1','Скачать описание проекта'],['pc-user','9','Скачать текстовые материалы проекта'],['web-development','12','Скачать описание проекта'],['python','3','Скачать полный комплект (.zip)']]){
     const lesson=manifest.find(row=>row.courseId===course&&row.displayNumber===number)
     await page.goto('./#/course/'+course+'/lesson/'+lesson.id)
     const group=page.locator('[data-lesson-disclosure=group-projects]')
