@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test'
 import {readFileSync,readdirSync} from 'node:fs'
 import config from '../src/sheet-config.json' with {type:'json'}
+import directDownloads from '../src/lesson-downloads.json' with {type:'json'}
 import fallback from '../src/pc-folder-fallback.json' with {type:'json'}
 const dir='public-content/lesson-packs/'
 const blockNames=readdirSync(dir).filter(n=>/^pc-\d\d\.json$/.test(n)).sort()
@@ -31,9 +32,10 @@ for(const name of blockNames) {
           expect((await solution.locator('.markdown').innerText()).trim()).not.toBe('')
         }
       }
-      const paths=[p.tasks.taskPath,p.tasks.solutionPath,p.extra.taskPath,p.extra.solutionPath,p.projects[0].taskPath,p.projects[0].projectPath,p.projects[0].starterPath].filter(Boolean)
+      const direct=directDownloads[id]
+      const paths=(direct?[direct.practice,direct.project,direct.example,p.tasks.solutionPath,p.extra.solutionPath]:[p.tasks.taskPath,p.tasks.solutionPath,p.extra.taskPath,p.extra.solutionPath,p.projects[0].taskPath,p.projects[0].projectPath,p.projects[0].starterPath]).filter(Boolean)
       for(const path of paths){
-        await expect(page.locator('a[href="'+path+'"]')).toHaveCount(1)
+        await expect(page.locator('a[href="'+path+'"]')).toHaveCount(path===direct?.practice?2:1)
         const r=await page.request.get(path)
         expect(r.ok(),path).toBe(true)
         expect((await r.body()).equals(readFileSync('public-content/'+path)),path).toBe(true)

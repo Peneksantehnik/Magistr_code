@@ -1,3 +1,4 @@
+import directDownloads from '../lesson-downloads.json' with {type:'json'}
 import {highlight,markdown} from './render.js'
 import {download,esc,icon} from './ui.js'
 
@@ -26,6 +27,7 @@ const assetFiles={
 export function createLessonPack(packs,id,section){
   const pack=getPack(packs,id)
   if(!pack||typeof pack!=='object')return null
+  const direct=Object.hasOwn(directDownloads,id)?directDownloads[id]:null
   const group=section==='tasks'||section==='extra'?pack[section]:null
   const dlLabel=Object.hasOwn(assetFiles,group?.assetsLabel)?group.assetsLabel:'Скачать учебные HTML'
   const exerciseItems=entries(group?.exercises)
@@ -64,7 +66,9 @@ export function createLessonPack(packs,id,section){
 
   let html=''
   if(exerciseItems.length){
-    const files=file(group.taskPath,'Скачать все задания')+file(group.solutionPath,'Скачать решения')+file(group.assetsPath,dlLabel)
+    const files=direct
+      ?file(direct.practice,section==='extra'?'Скачать доп. задания в Excel (.xlsx)':'Скачать задания в Excel (.xlsx)')+file(group.solutionPath,'Скачать разборы')
+      :file(group.taskPath,'Скачать все задания')+file(group.solutionPath,'Скачать решения')+file(group.assetsPath,dlLabel)
     html=`<section class="practice-pack panel" aria-label="${section==='tasks'?'Практические задания':'Дополнительные задания'}">
       ${files?`<div class="actions practice-downloads">${files}</div>`:''}
       ${typeof group.intro==='string'?`<details class="practice-card"><summary><span>Как начать</span>${icon('ChevronDown',17)}</summary><div class="practice-content markdown">${markdown(group.intro)}</div></details>`:''}
@@ -73,7 +77,7 @@ export function createLessonPack(packs,id,section){
     </section>`
   }else if(projects.length){
     html=`<section class="practice-pack panel" aria-label="Мини-проекты">
-      ${projects.map((item,index)=>card(item,index,file(item.taskPath,'Скачать задание')+file(item.projectPath,projectLabel(item.projectPath))+file(item.starterPath,projectLabel(item.starterPath,true)))).join('')}
+      ${projects.map((item,index)=>card(item,index,direct?file(direct.project,'Скачать заготовку проекта (.xlsx)')+file(direct.example,'Скачать готовый пример (.xlsx)'):file(item.taskPath,'Скачать задание')+file(item.projectPath,projectLabel(item.projectPath))+file(item.starterPath,projectLabel(item.starterPath,true)))).join('')}
     </section>`
   }else if(check){
     html=`<section class="practice-pack panel" aria-label="Самопроверка">

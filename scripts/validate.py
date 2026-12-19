@@ -575,11 +575,38 @@ if pack_dir.exists():
                 check=lesson_pack['check']
                 assert set(check)=={'title','body','path'}
                 assert (check['title'],check['body'])==strip_title(pack_file(check['path'],'.md').read_text('utf-8-sig'))
+direct_books=json.loads(Path('src/lesson-downloads.json').read_text('utf8'))
+direct_paths=set()
+for lesson,files in direct_books.items():
+    record=L[lesson]
+    assert record['courseId']=='pc-user' and record['displayNumber'] in ('27','28'),lesson
+    assert set(files)=={'practice','project','example'},lesson
+    n=record['displayNumber']
+    for key,suffix in [('practice','practice'),('project','project'),('example','solved')]:
+        path=files[key]
+        assert path==f'lesson-packs/pc-06/{n}/excel-{n}-{suffix}.xlsx',path
+        x=local(path)
+        assert x not in direct_paths and x.stat().st_size<120000,path
+        with ZipFile(x) as z:
+            names=z.namelist()
+            assert z.testzip() is None and len(names)==len(set(names)),path
+            assert '[Content_Types].xml' in names and 'xl/workbook.xml' in names,path
+            for name in names:
+                member=PurePosixPath(name)
+                assert not member.is_absolute() and '..' not in member.parts and chr(92) not in name
+                assert not re.search(r'vba|externalLink|embeddings|ActiveX|connections',name,re.I),name
+                assert name.endswith(('.xml','.rels')),name
+                body=z.read(name)
+                if name.endswith('.rels'):assert not re.search(br'TargetMode="External"',body),name
+                check_text(name,body)
+        direct_paths.add(x)
+public.update(direct_paths)
 assert archives|pack_archives==set(p.rglob('*.zip'))
 assert set(p.rglob('demo.py'))=={local(a['demo']['path']) for a in materials if a['id'] in demos}
 for f in p.rglob('*'):
     assert not f.is_symlink() and not forbidden(f),f
     if not f.is_file(): continue
+    if f in direct_paths: continue
     assert f.suffix in ('.json','.md','.py','.png','.svg','.zip','.gif','.wav','.mp4','.xml','.csv','.txt'), f
     assert f.relative_to(p).parts[0] in ('data','licenses','courses','assets','lesson-packs')
     if f.parent==p/'data': assert f.stem in ('courses','categories','lessons','materials')

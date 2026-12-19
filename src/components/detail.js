@@ -65,10 +65,14 @@ function external(m){
 const copy=(key,label)=>`<button class="btn" data-copy="${key}">${icon('Copy',17)}${label}</button>`
 function authored(m){
   const downloads=m.downloadFiles.filter(path=>!m.solutionPaths.includes(path))
+  const approvedDirect=m.courseId==='python'&&['python-0021','python-0103','python-0105'].includes(m.id)
+    ?m.solutionPaths.find(path=>path.endsWith('.py')):null
   return `<section class="panel block" id="demo">
     ${m.guide?russianGuide(m):`<h2>Ожидаемый результат</h2><p>${esc(m.expectedResult)}</p>`}
+    ${approvedDirect&&!approved[m.id]?'<p class="hint">Ниже вывод проверенного прогона. Это пример работы, не интерактив в браузере.</p>':''}
     ${demoPreview(m)}
     ${approved[m.id]?consoleView(m):`<p class="hint local">${icon('Monitor')}Запуск на компьютере · инструкция ниже</p>`}
+    ${approvedDirect?`<div class="actions">${download(approvedDirect,'Скачать программу (.py)')}</div><p class="hint">На Windows открой терминал в папке скачивания и введи <code>py -3 solution.py</code>. Нужен Python 3; отдельные пакеты для этой программы не нужны.</p>`:''}
     </section>
     <section class="panel block" id="task">
       <h2>Задание для ученика</h2>
@@ -79,7 +83,7 @@ function authored(m){
       <summary>${icon('CodeXml',22)}<span class="closed">Показать решение</span><span class="opened">Скрыть решение</span>${icon('ChevronDown',20)}</summary>
       ${m.solutionPaths.map((path,i)=>`<div class="source"><h3>${esc(path.split('/').pop())}</h3>
         <pre tabindex="0"><code data-file="code${i}">Загрузка…</code></pre>
-        <div class="actions">${copy('code'+i,'Скопировать код')}${download(path,'Скачать решение')}</div></div>`).join('')}
+        <div class="actions">${copy('code'+i,'Скопировать код')}${path===approvedDirect?'':download(path,'Скачать решение')}</div></div>`).join('')}
     </details>
     <section class="panel block"><h2>Как запустить на компьютере</h2>
       ${downloads.length?`<div class="actions">${downloads.map(path=>download(path,path.endsWith('.zip')?'Скачать проект':path.split('/').pop())).join('')}</div>`:''}
