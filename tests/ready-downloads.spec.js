@@ -35,10 +35,9 @@ test('a verified single-file Python program is directly downloadable beside a br
   expect(readFileSync(await file.path())).toEqual(readFileSync('public-content/courses/python/materials/python-0021/solution.py'))
 })
 
-test('Word practice, extras and project offer real editable DOCX files',async({page})=>{
+for(const [id,p] of Object.entries(direct).filter(([,p])=>p.practice.endsWith('.docx')))test('Word practice and project offer real editable DOCX files: '+id,async({page})=>{
   await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fallback.csv}))
   await page.setViewportSize({width:390,height:844})
-  const [id,p]=Object.entries(direct).find(([,p])=>p.practice.endsWith('.docx'))
   await page.goto('./#/course/pc-user/lesson/'+id)
   const check=async(link,path,label)=>{
     await expect(link).toHaveText(label)

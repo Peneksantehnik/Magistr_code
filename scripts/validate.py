@@ -579,17 +579,22 @@ direct_books=json.loads(Path('src/lesson-downloads.json').read_text('utf8'))
 direct_paths=set()
 for lesson,files in direct_books.items():
     record=L[lesson]
-    if lesson=='pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye':
-        assert record['courseId']=='pc-user' and record['displayNumber']=='17'
+    word_lessons={'pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye':'17',
+                  'pc-user-drive-1LTwgJcFdAn5o81PBJzHbu2Hp0oNfrZJ2':'18'}
+    if lesson in word_lessons:
+        n=word_lessons[lesson]
+        assert record['courseId']=='pc-user' and record['displayNumber']==n
         assert set(files)=={'practice','extra','project','example'}
         for key,path in files.items():
-            assert path==f'lesson-packs/pc-04/17/word-17-{key}.docx'
+            assert path==f'lesson-packs/pc-04/{n}/word-{n}-{key}.docx'
             f=local(path)
             assert f not in direct_paths and f.stat().st_size<120000
             with ZipFile(f) as z:
                 names=z.namelist()
                 assert z.testzip() is None and len(names)==len(set(names))
                 assert {'[Content_Types].xml','word/document.xml','word/styles.xml','word/numbering.xml'}<=set(names)
+                image_paths={'word/media/image1.png','word/media/image2.png'} if n=='18' and key=='example' else set()
+                assert {name for name in names if name.startswith('word/media/')}==image_paths
                 for name in names:
                     member=PurePosixPath(name)
                     assert not member.is_absolute() and '..' not in member.parts and chr(92) not in name
@@ -597,13 +602,24 @@ for lesson,files in direct_books.items():
                     if name=='docProps/thumbnail.jpeg':
                         assert z.read(name).startswith(bytes.fromhex('ffd8'))
                         continue
+                    if name in image_paths:
+                        image=z.read(name)
+                        assert image.startswith(bytes.fromhex('89504e470d0a1a0a'))
+                        assert int.from_bytes(image[16:20],'big')==480 and int.from_bytes(image[20:24],'big')==280
+                        continue
                     assert name.endswith(('.xml','.rels')),name
                     data=z.read(name)
                     assert not re.search(br'TargetMode="External"|<w:object|<w:altChunk|<w:instrText',data,re.I),name
                     check_text(name,data)
-                body=' '.join(ET.fromstring(z.read('word/document.xml')).itertext())
-                if key=='project':assert 'транспарт' in body and '8 карточек' in body
-                if key=='example':assert 'транспарт' not in body and 'восемь карточек' in body
+                tree=ET.fromstring(z.read('word/document.xml'))
+                body=' '.join(tree.itertext())
+                if n=='17' and key=='project':assert 'транспарт' in body and '8 карточек' in body
+                if n=='17' and key=='example':assert 'транспарт' not in body and 'восемь карточек' in body
+                if n=='18' and key in ('project','example'):assert 'Последний сигнал' in body
+                if image_paths:
+                    assert 'Рисунок 2.' in body
+                    assert sum(el.tag.endswith('}wrapSquare') for el in tree.iter())==1
+                    assert sum(bool(el.get('descr')) for el in tree.iter() if el.tag.endswith('}docPr'))==2
             direct_paths.add(f)
         continue
     assert record['courseId']=='pc-user' and record['displayNumber'] in ('27','28'),lesson
