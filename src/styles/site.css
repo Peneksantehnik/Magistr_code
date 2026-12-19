@@ -394,3 +394,9 @@ header{background:var(--bg)}
 .editor-lab-preview[data-layout="wide"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .editor-lab-preview h4 { margin: 0 0 .25rem; }
 .editor-lab-art { display: grid; place-items: center; min-height: 3rem; padding: .25rem; background: #263d6a; color: #fff; font-weight: 750; border-radius: .4rem; }
+
+.level-lab-path { position: relative; min-height: 7rem; padding: .6rem; color:#142741; background: #ddecff; border: 1px solid #9db6d2; border-radius:.6rem; }
+.level-lab-back { display:block; font-size:.85rem; }
+.level-lab-trail { position:absolute; z-index:1; top:3rem; left:.6rem; right:.6rem; padding:.3rem; background:#fff; border:1px solid #28436a; }
+.level-lab-tree { position:absolute; z-index:2; top:2rem; left:45%; padding:.75rem .4rem; color:#fff; background:#215d49; border-radius:.45rem; }
+.level-lab-path[data-depth="clear"] .level-lab-trail { z-index:3; }

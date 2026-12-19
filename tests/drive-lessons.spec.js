@@ -71,12 +71,37 @@ test('PC resources open from their category and from a lesson even without the l
   await page.goto(path+'/categories')
   await page.getByRole('link',{name:/Игры и интерактивы/}).click()
   await expect(page.locator('article.resource-card')).toHaveCount(25)
-  const title='Find the File: найди файл по пути'
+  const title='Файловый квест: найди афишу по точному пути'
   await page.getByRole('link',{name:title,exact:true}).click()
   await expect(page.getByRole('heading',{name:'Задание ученику',exact:true})).toBeVisible()
-  await expect(page.getByRole('link',{name:'Открыть упражнение'})).toHaveAttribute('href','https://willowbrain.com/digital-life/files-folders/find')
+  await expect(page.getByRole('heading',{name:'Открой афишу в нужной папке',exact:true})).toBeVisible()
+  await expect(page.locator('.resource-primary a')).toHaveCount(0)
   await page.goto(path)
   await page.getByRole('link',{name:/^9 Работа с Файлами /}).click()
   await page.getByRole('link',{name:'Доп. материалы',exact:true}).click()
   await expect(page.getByRole('link',{name:title,exact:true})).toBeVisible()
+})
+
+
+test('Unity Drive numbering aliases nine workshops without duplicating them after sync', async({page})=>{
+  const workshopIds=[
+    '1msAtSQacQ3DKHC1ws98cDxrjLYNcG180','15NmhPC64qwynmPCc1mVFV9V2rYL8L4B2',
+    '1P04zb35gxA12O8DtSb-4hZp3YIpeeHMO','1XfkbDhGuTf-Np2MuXTaemmRVPanR-g0m',
+    '1EFE_Nhoe0QqvmB9l2GvRnuqgZ2nPt4m9','1JRb1SpFhDyGmmYmjTM5KN8Q9rMNzbQzi',
+    '15vnSb7LDYEWjqJK7HCgqKS47IT0ez_vW','1hdBLxxao7VDmJA_OTqxQenerlK2uD_G-',
+    '1Rppp0dZB_sqG7uQvjTlAnasEFAJmZEJD']
+  const unity='Разработка игр на Unity'
+  const rows=workshopIds.map((id,i)=>lesson(unity,49+i,'Drive folder '+(49+i),link(id)))
+  rows.push([unity,'49','Задания','Тест алиаса мастерской','https://example.com/fixture','',''].join(','))
+  await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:[header,...rows].join('\n')}))
+  await page.goto('./#/course/unity-development')
+  await expect(page.locator('.topics a.entry')).toHaveCount(57)
+  const a=page.locator('.topics a.entry').filter({hasText:'МК 1'})
+  await expect(a).toHaveCount(1)
+  await a.click()
+  await page.locator('[data-lesson-disclosure=group-tasks] > summary').click()
+  await expect(page.getByText('Тест алиаса мастерской',{exact:true})).toBeVisible()
+  await expect(page.getByRole('link',{name:'Открыть папку',exact:true})).toHaveAttribute('href',link(workshopIds[0]))
+  await page.goto('./#/course/unity-development')
+  await expect(page.locator('.topics .entry')).toHaveCount(57)
 })

@@ -1,5 +1,7 @@
 import {db,types,levels,approved,strong} from '../model.js'
 import {icon,esc,crumbs,download,topic,courseUrl,catalog} from './ui.js'
+import {levelLab,bindLevelLab} from './level-lab.js'
+import {fileLabMarkup,bindFileLab} from './file-lab.js'
 import {editorLab,bindEditorLab} from './editor-labs.js'
 import {consoleView,mount} from '../runner/controller.js'
 
@@ -39,6 +41,8 @@ function external(m){
     <div class="resource-primary"><span class="library-kicker">Практика на русском</span>${onPage?'<span class="hint">Выполни по инструкции ниже</span>':action}</div>
     ${russianGuide(m)}
     ${editorLab(m.id)}
+    ${fileLabMarkup(m.id)}
+    ${levelLab(m.id)}
     ${m.preview.type==='text'?'':demoPreview(m)}
     <details class="resource-access"><summary>Язык и условия доступа</summary>
       <ul>${restrictions.map(r=>`<li>${esc(r)}</li>`).join('')}${language}${registration}
@@ -100,6 +104,8 @@ export function detail(m,back){
 export function bindDetail(m,auto){
   const container=document.querySelector('.detail')
   bindEditorLab(container)
+  bindFileLab(container)
+  bindLevelLab(container)
   const controller=new AbortController()
   const cleanup=approved[m.id]?mount(m,auto):null
   const sources=new Map()

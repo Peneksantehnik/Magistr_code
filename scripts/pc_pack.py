@@ -95,6 +95,31 @@ def writeblock(block,drafts,public,program=None,positions=None,prefix='pc'):
         packs[route]=group
     (public/'lesson-packs'/f'{name}.json').write_text(json.dumps({'lessons':packs},ensure_ascii=False,indent=2)+'\n','utf-8')
 
+def validate_scratch_sample(data,check_text):
+    # Only the one generated .sb3 is allowed here. Validate the container without executing it.
+    assert len(data) < 40000
+    simple={'event_whenflagclicked','event_whenkeypressed','event_whenthisspriteclicked',
+            'motion_gotoxy','motion_changexby','motion_xposition','data_setvariableto',
+            'data_changevariableby','control_if','control_if_else','operator_and',
+            'operator_gt','operator_equals','looks_say'}
+    with ZipFile(io.BytesIO(data)) as z:
+        names=z.namelist()
+        assert len(names)==5 and len(set(names))==5 and 'project.json' in names
+        assert all(x.file_size < 50000 for x in z.infolist()) and z.testzip() is None
+        doc=json.loads(z.read('project.json'))
+        assert doc.get('extensions')==[] and len(doc['targets'])==4
+        costumes=[]
+        for t in doc['targets']:
+            assert not t['sounds']
+            assert all(v.get('opcode') in simple for v in t['blocks'].values())
+            costumes.extend(t['costumes'])
+        assets={c['md5ext'] for c in costumes}
+        assert set(names)=={'project.json'}|assets and len(assets)==4
+        check_text('project.json',z.read('project.json'))
+        for name in assets:
+            assert re.fullmatch(r'[0-9a-f]{32}\.svg',name)
+            check_text(name,z.read(name))
+
 def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=None,positions=None):
     program=read_program() if program is None else program
     block=int(manifest.stem.rsplit('-',1)[1])
@@ -121,7 +146,11 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
             assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
             for name in z.namelist():
                 assert okpath(name)
-                check_text(name,z.read(name))
+                data=z.read(name)
+                if manifest.stem=='game-03' and n==15 and path=='project-solutions.zip' and name=='solution/Поездка-робота.sb3':
+                    validate_scratch_sample(data,check_text)
+                else:
+                    check_text(name,data)
             return z
         for key,short,count in [('tasks','tasks',8),('extra','extras',4)]:
             g=lesson[key]

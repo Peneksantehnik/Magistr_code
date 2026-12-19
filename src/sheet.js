@@ -65,6 +65,9 @@ function lessonFor(value,lessons){
     (l.displayNumber&&number(l.displayNumber)===n))
   if(exact.length===1)return exact[0]
   if(exact.length>1)return
+  const aliases=lessons.filter(l=>l.driveAliases?.includes(n))
+  if(aliases.length===1)return aliases[0]
+  if(aliases.length>1)return
   const headed=n.match(/^(\d+(?:\.\d+|[-]\d+)?)\s*\.?\s+(?=\p{L})/u)
   if(headed)return lessonFor(headed[1],lessons)
   if(!/^\d+$/.test(n))return
@@ -162,6 +165,18 @@ export function withDriveLessons(text,courses,base){
   for(const [key,{c,n,title,href,folderId}] of candidates){
     if(duplicates.has(key))continue
     const i=combined.findIndex(l=>l.courseId===c.id&&number(l.displayNumber)===n)
+    const sameFolder=combined.findIndex(l=>l.courseId===c.id&&(
+      l.id===c.id+'-drive-'+folderId||
+      folderUrl(c,l).split('?')[0]==='https://drive.google.com/drive/folders/'+folderId))
+    // The published number (e.g. «МК 1») wins over the number used to name
+    // a Drive folder (e.g. «49»). Keep that alternate number for sheet links.
+    if(sameFolder>=0){
+      const canonical=combined[sameFolder]
+      if(i<0&&number(canonical.displayNumber)!==n&&!canonical.driveAliases?.includes(n)){
+        combined[sameFolder]={...canonical,driveAliases:[...(canonical.driveAliases??[]),n]}
+      }
+      continue
+    }
     if(i>=0){
       const current=combined[i]
       if(!folderUrl(c,current))combined[i]={...current,driveFolder:href}

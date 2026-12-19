@@ -9,7 +9,7 @@ for(const width of [1440,390])test('Russian supplemental guide at '+width,async(
   const relight=managedItems.find(m=>m.id==='python-0001')
   await page.goto('./#/course/python/lesson/'+relight.lessonIds[0]+'?section=resources')
   const row=page.locator('.resource-row').filter({hasText:guides[relight.id].title})
-  await expect(row).toContainText('Робот доходит до конца')
+  await expect(row).toContainText(guides[relight.id].result)
   await row.getByRole('link',{name:'Открыть карточку'}).click()
   await expect(page.getByRole('heading',{level:1})).toHaveText(guides[relight.id].title)
   await expect(page.getByRole('heading',{name:'Как проверить результат'})).toBeVisible()

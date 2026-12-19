@@ -6,7 +6,7 @@ from zipfile import ZipFile
 PACKS = Path('public-content/lesson-packs')
 DOC_EXTENSIONS = {'.md', '.txt', '.pdf'}
 
-def doc_only_paths():
+def document_kinds():
     for manifest in sorted(PACKS.glob('*.json')):
         lessons = json.loads(manifest.read_text(encoding='utf-8'))['lessons']
         for lesson in lessons.values():
@@ -18,7 +18,7 @@ def doc_only_paths():
                     with ZipFile(PACKS.parent / path) as archive:
                         members = [Path(m.filename) for m in archive.infolist() if not m.is_dir()]
                     if members and all(m.suffix.lower() in DOC_EXTENSIONS for m in members):
-                        yield path
+                        yield path, 'text-materials' if any(m.suffix.lower()=='.txt' and m.stem.casefold()!='readme' for m in members) else 'brief'
 
 if __name__ == '__main__':
-    print(json.dumps(sorted(set(doc_only_paths())), ensure_ascii=False))
+    print(json.dumps(dict(sorted(document_kinds())), ensure_ascii=False))

@@ -44,7 +44,7 @@ export async function load(){
   indexData([],initialLessons)
 }
 let data, previous='', inflight
-const sheetFingerprint=(items,lessons)=>JSON.stringify([items,lessons.map(l=>[l.id,l.displayNumber,l.title,l.driveFolder])])
+const sheetFingerprint=(items,lessons)=>JSON.stringify([items,lessons.map(l=>[l.id,l.displayNumber,l.title,l.driveFolder,l.driveAliases])])
 function indexData(sheetItems,loadedLessons=data.lessons){
   const {courses,categories}=data
   const lessons=[...loadedLessons]

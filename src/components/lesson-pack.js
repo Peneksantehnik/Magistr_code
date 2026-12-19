@@ -5,10 +5,12 @@ const titleKey=value=>String(value??'').normalize('NFC').trim().toLowerCase().re
 const localPath=value=>typeof value==='string'&&value.startsWith('lesson-packs/')&&
   value.split('/').every(part=>/^[\p{L}\p{N}_-][\p{L}\p{N} ._-]*$/u.test(part))
 const file=(path,label)=>localPath(path)?download(path,label):''
-const documentArchives=new Set(typeof __DOCUMENT_ARCHIVES__!=='undefined'?__DOCUMENT_ARCHIVES__:[])
-const projectLabel=(path,starter=false)=>documentArchives.has(path)
-  ?starter?'Скачать условия для старта':'Скачать описание проекта'
-  :starter?'Скачать стартовый комплект':'Скачать проект'
+const documentArchives=typeof __DOCUMENT_ARCHIVES__!=='undefined'?__DOCUMENT_ARCHIVES__:{}
+const projectLabel=(path,starter=false)=>{
+  if(documentArchives[path]==='brief')return starter?'Скачать условия для старта':'Скачать описание проекта'
+  if(documentArchives[path]==='text-materials')return starter?'Скачать текстовые файлы для старта':'Скачать текстовые материалы проекта'
+  return starter?'Скачать стартовый комплект':'Скачать проект'
+}
 const entries=value=>Array.isArray(value)?value.filter(item=>item&&typeof item.title==='string'&&typeof item.body==='string'):[]
 const getPack=(packs,id)=>Object.hasOwn(packs,id)?packs[id]:null
 
