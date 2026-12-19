@@ -1,3 +1,4 @@
+import {tableLab,bindTableLab} from './table-lab.js'
 import {imageLab,bindImageLab} from './design-image-labs.js'
 import {designLab,bindDesignLab} from './design-labs.js'
 import {mergeLab,bindMergeLab} from './merge-lab.js'
@@ -48,6 +49,7 @@ function external(m){
     ${russianGuide(m)}
     ${editorLab(m.id)}
     ${mergeLab(m.id)}
+    ${tableLab(m.id)}
     ${designLab(m.id)}
     ${imageLab(m.id)}
     ${fileLabMarkup(m.id)}
@@ -119,6 +121,7 @@ export function bindDetail(m,auto){
   const container=document.querySelector('.detail')
   bindEditorLab(container)
   bindMergeLab(container)
+  bindTableLab(container)
   bindDesignLab(container)
   bindImageLab(container)
   bindFileLab(container)
