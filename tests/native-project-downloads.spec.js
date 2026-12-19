@@ -24,7 +24,32 @@ for(const [id,entry] of Object.entries(native)){
     await expect(group.getByRole('link',{name:'Скачать полный комплект (.zip)',exact:true})).toBeVisible()
     if(slug==='web-development'){
       const [popup]=await Promise.all([page.waitForEvent('popup'),group.getByRole('link',{name:'Посмотреть результат',exact:true}).click()])
-      await expect(popup.getByRole('heading',{level:1})).toHaveText(id.endsWith('-2')?'Карманное небо Pocket Sky':'Перед вечерним эфиром')
+      await expect(popup.getByRole('heading',{level:1})).toHaveText(({'2':'Карманное небо Pocket Sky','4':'Перед вечерним эфиром','12':'Игротека','17':'Чек-лист выездной записи','22':'Бумажный театр'})[id.split('-').at(-1)])
+      if(id.endsWith('-12')){
+        await popup.getByRole('link',{name:'Как взять «Орбиту»',exact:true}).click()
+        await expect(popup.getByText('На двоих, 20 минут. Игра доступна на стойке Б.')).toBeVisible()
+        await popup.getByRole('link',{name:'К списку игр',exact:true}).click()
+        await popup.getByRole('link',{name:'Когда вернётся «Дельта»',exact:true}).click()
+        await expect(popup.getByText('Игра выдана до 16:30. Вернись после 16:30.')).toBeVisible()
+        await popup.getByRole('link',{name:'К списку игр',exact:true}).click()
+        await expect(popup.getByRole('heading',{name:'Игротека',exact:true})).toBeVisible()
+      }
+      if(id.endsWith('-17')){
+        await popup.getByRole('radio',{name:'Вечер'}).check()
+        await popup.getByRole('checkbox',{name:'Аккумулятор заряжен'}).check()
+        await popup.getByText('Что проверить при шуме?',{exact:true}).click()
+        await expect(popup.getByText(/Запиши пять секунд тишины/)).toBeVisible()
+        await popup.getByRole('button',{name:'Сбросить отметки'}).click()
+        await expect(popup.getByRole('radio',{name:'Утро'})).toBeChecked()
+        await expect(popup.getByRole('checkbox',{name:'Аккумулятор заряжен'})).not.toBeChecked()
+        await expect(popup.getByRole('checkbox',{name:'План записи распечатан'})).toBeChecked()
+      }
+      if(id.endsWith('-22')){
+        await expect(popup.getByText('10 июня · 16:00',{exact:true})).toBeVisible()
+        await expect(popup.getByText(/от 10 лет/)).toBeVisible()
+        await expect(popup.getByText(/зал 6/)).toBeVisible()
+      }
+      expect(await popup.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
       await popup.close()
     }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)

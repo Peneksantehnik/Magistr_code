@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Чек-лист выездной записи</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 1.5rem auto;
+        padding: 0 1rem;
+        max-width: 62rem;
+        font:
+          1rem/1.5 system-ui,
+          sans-serif;
+        color: #172635;
+        background: #f5f8fc;
+      }
+      :focus-visible {
+        outline: 3px solid #004ca6;
+        outline-offset: 3px;
+      }
+      label,
+      button,
+      summary {
+        padding: 0.35rem;
+        width: fit-content;
+      }
+      label {
+        display: block;
+      }
+      fieldset {
+        margin: 0.5rem 0;
+        min-inline-size: 0;
+        background: #e8f0fc;
+        border: 1px solid #607c9a;
+      }
+      .stages {
+        display: grid;
+        gap: 0.5rem;
+      }
+      @media (min-width: 42rem) {
+        .stages {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Чек-лист выездной записи</h1>
+      <p>
+        Отметки предназначены для текущего осмотра: сохранение между визитами не
+        предусмотрено.
+      </p>
+      <form>
+        <fieldset>
+          <legend>Смена</legend>
+          <label><input name="shift" type="radio" checked /> Утро</label
+          ><label><input name="shift" type="radio" /> Вечер</label>
+        </fieldset>
+        <div class="stages">
+          <fieldset>
+            <legend>Перед выходом</legend>
+            <label><input type="checkbox" checked /> План записи распечатан</label
+            ><label><input type="checkbox" /> Аккумулятор заряжен</label
+            ><label><input type="checkbox" /> Наушники в сумке</label>
+          </fieldset>
+          <fieldset>
+            <legend>Перед записью</legend>
+            <label><input type="checkbox" /> Петличка подключена</label
+            ><label><input type="checkbox" /> Фоновый шум проверен</label
+            ><label><input type="checkbox" /> Файл назван</label>
+          </fieldset>
+        </div>
+        <p><button type="reset">Сбросить отметки</button></p>
+      </form>
+      <details>
+        <summary>Что проверить при шуме?</summary>
+        <p>
+          Запиши пять секунд тишины, прослушай в наушниках и отойди от вентилятора или
+          открытого окна.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

@@ -54,5 +54,29 @@
         "label": "Скачать готовый проект Scratch (.sb3)"
       }
     ]
+  },
+  "web-development-lesson-12": {
+    "lesson-packs/web-03/12/project-solutions.zip": [
+      {
+        "path": "lesson-packs/web-03/12/board-game-library.html",
+        "label": "Скачать готовую страницу (.html)"
+      }
+    ]
+  },
+  "web-development-lesson-17": {
+    "lesson-packs/web-04/17/project-solutions.zip": [
+      {
+        "path": "lesson-packs/web-04/17/field-recording-checklist.html",
+        "label": "Скачать готовую страницу (.html)"
+      }
+    ]
+  },
+  "web-development-lesson-22": {
+    "lesson-packs/web-05/22/project-solutions.zip": [
+      {
+        "path": "lesson-packs/web-05/22/paper-theatre.html",
+        "label": "Скачать готовую страницу (.html)"
+      }
+    ]
   }
 }

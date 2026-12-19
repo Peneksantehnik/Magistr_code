@@ -646,9 +646,13 @@ for lesson,files in direct_books.items():
 # Exact extracts of already validated archives, not an unrestricted public upload route.
 from pc_pack import validate_scratch_sample
 from web_practice import StaticHtml
+from web_later import ExampleHtml
 approved_project_extracts={
     'web-development-lesson-2':('web-01/2',{'museum-card.html':'index.html'}),
     'web-development-lesson-4':('web-01/4',{'film-crew-checklist.html':'index.html'}),
+    'web-development-lesson-12':('web-03/12',{'board-game-library.html':'index.html'}),
+    'web-development-lesson-17':('web-04/17',{'field-recording-checklist.html':'index.html'}),
+    'web-development-lesson-22':('web-05/22',{'paper-theatre.html':'index.html'}),
     'design-drive-1Cl2eSAvn50gk-sQPzo91fCVEVt5OmFse':('design-01/01',{f'{name}.svg':f'solution/{name}.svg' for name in ('books','cables','notes')}),
     'game-development-drive-1WBkM-GCZXpGhWINby2icqIQ8pABkY-B4':('game-03/15',{'robot-trip.sb3':'solution/Поездка-робота.sb3'}),
     'game-development-drive-1rNFNBVYCLjo69xnIUz7useR4OrnuDQfL':('game-01/03',{'river-crossing.sb3':'solution/river-crossing.sb3'}),
@@ -676,10 +680,17 @@ for lesson,(folder,members) in approved_project_extracts.items():
             if f.suffix=='.html':
                 check_text(f.name,data)
                 assert not re.search(br'http-equiv|url\s*\(',data,re.I)
-                parser=StaticHtml()
-                parser.feed(data.decode('utf8'))
-                parser.close()
-                assert not parser.links
+                if lesson in {'web-development-lesson-12','web-development-lesson-17','web-development-lesson-22'}:
+                    assert not re.search(br'<(?:script|iframe|object|embed|link|base)\b|formaction\s*=|src\s*=|action\s*=|<button(?![^>]*type=["\x27]reset["\x27])',data,re.I)
+                    parser=ExampleHtml()
+                    parser.feed(data.decode('utf8'))
+                    parser.close()
+                    assert all(ref.startswith('#') and ref[1:] in parser.ids for ref in parser.refs)
+                else:
+                    parser=StaticHtml()
+                    parser.feed(data.decode('utf8'))
+                    parser.close()
+                    assert not parser.links
             elif f.suffix=='.svg':
                 check_text(f.name,data)
                 assert not re.search(br'url\s*\((?!#)',data,re.I)
