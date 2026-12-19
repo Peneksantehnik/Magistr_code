@@ -148,5 +148,59 @@
     "courseId": "web-development",
     "title": "Тренажёры и задачники",
     "sortOrder": 2
+  },
+  {
+    "id": "web-r03",
+    "courseId": "web-development",
+    "title": "Полезные мини-проекты",
+    "sortOrder": 3
+  },
+  {
+    "id": "web-r04",
+    "courseId": "web-development",
+    "title": "Игровые проекты",
+    "sortOrder": 4
+  },
+  {
+    "id": "web-r05",
+    "courseId": "web-development",
+    "title": "Творческие веб-проекты",
+    "sortOrder": 5
+  },
+  {
+    "id": "web-r06",
+    "courseId": "web-development",
+    "title": "Автоматизация работы над сайтами",
+    "sortOrder": 6
+  },
+  {
+    "id": "web-r07",
+    "courseId": "web-development",
+    "title": "Готовые проекты и шаблоны для доработки",
+    "sortOrder": 7
+  },
+  {
+    "id": "web-r08",
+    "courseId": "web-development",
+    "title": "Челленджи",
+    "sortOrder": 8
+  },
+  {
+    "id": "web-r09",
+    "courseId": "web-development",
+    "title": "Веб-эксперименты",
+    "sortOrder": 9
+  },
+  {
+    "id": "web-r10",
+    "courseId": "web-development",
+    "title": "Интерактивные лаборатории и визуализаторы",
+    "sortOrder": 10
+  },
+  {
+    "id": "web-r11",
+    "courseId": "web-development",
+    "title": "Необычные веб-инструменты и технологии",
+    "sortOrder": 11
   }
 ]
