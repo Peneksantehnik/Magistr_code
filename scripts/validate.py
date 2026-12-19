@@ -721,18 +721,27 @@ approved_run_files={
     8:(2,'studio-dispatcher',5),12:(3,'stream-check',6),
     13:(3,'warehouse-robot',5),14:(3,'workshop-cost',5)
 }
-assert set(runs)=={f'python-lesson-{i}' for i in approved_run_files}
-for i,(block,stem,input_count) in approved_run_files.items():
+extended_runs={
+    '9–10':(2,'9-10',1,'europa-contact',3,set()),
+    '19':(4,'19',2,'rental-counter',7,set()),
+    '27':(5,'27',1,'electronic-sign',6,{'row','preview'}),
+    '31':(6,'31',1,'filming-schedule',6,{'plan'})
+}
+run_specs={str(i):(block,str(i),1,stem,inputs,{'base_cost','order_cost','show_quote'} if i==14 else set())
+           for i,(block,stem,inputs) in approved_run_files.items()}
+run_specs.update(extended_runs)
+assert set(runs)=={f'python-lesson-{i}' for i in run_specs}
+for i,(block,folder_number,archive_index,stem,input_count,desired_defs) in run_specs.items():
     lesson=f'python-lesson-{i}'
     run=runs[lesson]
     assert set(run)=={'projectPath','path','sha','inputs','expected'}
-    folder=f'lesson-packs/block-{block:02d}/{i}/'
-    assert run['projectPath']==folder+'project-1.zip'
+    folder=f'lesson-packs/block-{block:02d}/{folder_number}/'
+    assert run['projectPath']==folder+f'project-{archive_index}.zip'
     assert run['path']==folder+stem+'.py'
     f=local(run['path'])
     data=f.read_bytes()
     assert len(data)<2400 and f not in direct_paths
-    pack=json.loads(local(f'lesson-packs/block-{block:02d}.json').read_text('utf8'))['lessons'][lesson]['projects'][0]
+    pack=json.loads(local(f'lesson-packs/block-{block:02d}.json').read_text('utf8'))['lessons'][lesson]['projects'][archive_index-1]
     with ZipFile(local(run['projectPath'])) as z:
         assert data==z.read('solution.py' if block<3 else 'main.py') and pack['projectPath']==run['projectPath']
     check_text(f.name,data)
@@ -743,16 +752,18 @@ for i,(block,stem,input_count) in approved_run_files.items():
                 ast.AugAssign,ast.Compare,ast.Eq,ast.NotEq,ast.Gt,ast.Lt,ast.LtE,ast.If,
                 ast.BoolOp,ast.And,ast.Or,ast.For,ast.While,ast.UnaryOp,ast.Not,ast.USub,
                 ast.FunctionDef,ast.arg,ast.arguments,ast.Return)
-    assert all(isinstance(n,safe_nodes) for n in ast.walk(tree))
+    extended_nodes={'19':(ast.GtE,ast.Break,),
+                    '27':(ast.GtE,ast.Break,ast.NotIn,ast.Subscript,ast.Slice),
+                    '31':(ast.Break,ast.Subscript,)}
+    assert all(isinstance(n,safe_nodes+extended_nodes.get(i,())) for n in ast.walk(tree))
     assert all(not n.id.startswith('_') for n in ast.walk(tree) if isinstance(n,ast.Name))
-    desired_defs={'base_cost','order_cost','show_quote'} if i==14 else set()
     actual_defs={n.name for n in ast.walk(tree) if isinstance(n,ast.FunctionDef)}
     assert actual_defs==desired_defs
     assert all(not n.decorator_list and not n.returns for n in ast.walk(tree) if isinstance(n,ast.FunctionDef))
-    functions=desired_defs|{'input','print','int','min','max','range'}
+    functions=desired_defs|{'input','print','int','min','max','range'}|({'len'} if i in {'27','31'} else set())
     assert all(isinstance(n.func,ast.Name) and n.func.id in functions for n in ast.walk(tree) if isinstance(n,ast.Call))
     assert len(run['inputs'])==input_count and all(isinstance(v,str) and 0<len(v)<100 and v.isprintable() for v in run['inputs'])
-    assert isinstance(run['expected'],str) and 0<len(run['expected'])<300
+    assert isinstance(run['expected'],str) and 0<len(run['expected'])<(700 if i in extended_runs else 300)
     direct_paths.add(f)
 public.update(direct_paths)
 assert archives|pack_archives==set(p.rglob('*.zip'))
