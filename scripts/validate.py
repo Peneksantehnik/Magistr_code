@@ -582,9 +582,18 @@ for lesson,files in direct_books.items():
     presentation_lessons={'pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2':('pc-04',19),
                           'pc-user-drive-1VLSXM-cy0hyY8Bb6UicXLeSKU87gdkkN':('pc-05',22)}
     if lesson in presentation_lessons:
-        from pc_presentation import validate_presentation
+        from pc_presentation import validate_presentation,validate_presentation_practice
         group,n=presentation_lessons[lesson]
-        assert set(files)=={'project','example'} and record['courseId']=='pc-user' and record['displayNumber']==str(n)
+        expected={'project','example','practice','extra'} if n==19 else {'project','example'}
+        assert set(files)==expected and record['courseId']=='pc-user' and record['displayNumber']==str(n)
+        if n==19:
+            for key,suffix in [('practice','practice'),('extra','extras')]:
+                path=files[key]
+                assert path==f'lesson-packs/{group}/{n}/pc-{n}-{suffix}.pptx'
+                f=local(path)
+                assert f not in direct_paths
+                validate_presentation_practice(f,key,check_text)
+                direct_paths.add(f)
         for key,suffix in [('project','starter'),('example','example')]:
             path=files[key]
             assert path==f'lesson-packs/{group}/{n}/pc-{n}-{suffix}.pptx'

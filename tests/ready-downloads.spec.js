@@ -56,3 +56,21 @@ for(const [id,p] of Object.entries(direct).filter(([,p])=>p.practice?.endsWith('
   await check(project.locator('a[download]').first(),p.project,'Скачать заготовку проекта (.docx)')
   await check(project.getByRole('link',{name:'Скачать готовый пример (.docx)',exact:true}),p.example,'Скачать готовый пример (.docx)')
 })
+
+test('PowerPoint 19 tasks offer separate editable lesson decks',async({page})=>{
+  const id='pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2'
+  await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fallback.csv}))
+  await page.setViewportSize({width:390,height:844})
+  for(const [section,key,label] of [
+    ['tasks','practice','Скачать задания в PowerPoint (.pptx)'],
+    ['extra','extra','Скачать доп. задания в PowerPoint (.pptx)'],
+  ]){
+    await page.goto('./#/course/pc-user/lesson/'+id+'?section='+section)
+    const group=page.locator('[data-lesson-disclosure=group-'+section+']')
+    const link=group.getByRole('link',{name:label,exact:true})
+    await expect(link).toBeVisible()
+    await expect(link).toHaveAttribute('href',direct[id][key])
+    const [download]=await Promise.all([page.waitForEvent('download'),link.click()])
+    expect(readFileSync(await download.path())).toEqual(readFileSync('public-content/'+direct[id][key]))
+  }
+})

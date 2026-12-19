@@ -48,3 +48,34 @@ def validate_presentation(path, lesson, example, check_text):
                 assert len([e for e in s.findall('.//p:cNvPr',ns) if e.get('id')==target.get('spid') and e.get('name')=='Reveal answer'])==1
                 assert any(e.get('nodeType')=='clickEffect' for e in t.iter())
         assert len([name for name in names if re.fullmatch(r'ppt/slides/slide\d+\.xml',name)])==total
+
+def validate_presentation_practice(path, kind, check_text):
+    expected=6 if kind=='practice' else 4
+    assert path.stat().st_size<65000
+    with ZipFile(path) as z:
+        names=z.namelist()
+        assert z.testzip() is None and len(names)==len(set(names))
+        assert {'[Content_Types].xml','ppt/presentation.xml','ppt/_rels/presentation.xml.rels'}<=set(names)
+        for name in names:
+            member=PurePosixPath(name)
+            assert not member.is_absolute() and '..' not in member.parts and chr(92) not in name
+            assert not re.search(r'vba|externalLink|embeddings|ActiveX|connections',name,re.I)
+            data=z.read(name)
+            if name=='docProps/thumbnail.jpeg':
+                assert data[:2]==bytes.fromhex('ffd8')
+                continue
+            assert name.endswith(('.xml','.rels')),name
+            check_text(name,data)
+            assert not any(n.get('TargetMode','').lower()=='external' for n in ET.fromstring(data).iter())
+        main=ET.fromstring(z.read('ppt/presentation.xml'))
+        assert len(main.findall('./p:sldIdLst/p:sldId',ns))==expected
+        for num in range(1,expected+1):
+            s=ET.fromstring(z.read(f'ppt/slides/slide{num}.xml'))
+            assert s.find('./p:timing',ns) is None and not s.findall('.//p:pic',ns)
+            assert len(s.findall('.//p:sp',ns))>=6
+            assert all(t.text for t in s.findall('.//a:t',ns))
+        n=3
+        s=ET.fromstring(z.read(f'ppt/slides/slide{n}.xml'))
+        shapes={e.get('name') for e in s.findall('.//p:cNvPr',ns)}
+        required={'Model card A','Model card B','Model card C'} if kind=='practice' else {'Editable object 1','Editable object 2','Editable object 3'}
+        assert required<=shapes
