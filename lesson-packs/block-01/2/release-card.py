@@ -1,0 +1,8 @@
+name = input()
+version = input()
+date = input()
+change = input()
+print("РЕЛИЗ:", name)
+print("Версия:", version)
+print("Дата:", date)
+print("Новое:", change)
