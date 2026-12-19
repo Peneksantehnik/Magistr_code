@@ -35,11 +35,12 @@ export function createLessonPack(packs,id,section){
   const localProjects=Object.hasOwn(nativeProjects,id)?nativeProjects[id]:null
   const office=direct?.project.endsWith('.pptx')?'PowerPoint (.pptx)':direct?.project.endsWith('.docx')?'Word (.docx)':'Excel (.xlsx)'
   const extension=office.slice(office.indexOf('('))
+  const nativeFor=item=>localProjects&&Object.hasOwn(localProjects,item.projectPath)?localProjects[item.projectPath]:null
   const projectFiles=item=>{
     if(direct)return file(direct.project,'Скачать заготовку проекта '+extension)+file(direct.example,'Скачать готовый пример '+extension)+(direct.practice?'':file(item.taskPath,'Скачать условие'))
     if(projectRun?.projectPath===item.projectPath)return file(projectRun.path,'Скачать готовую программу (.py)')+
       file(item.taskPath,'Скачать условие')+file(item.projectPath,'Скачать полный комплект (.zip)')
-    const native=localProjects&&Object.hasOwn(localProjects,item.projectPath)?localProjects[item.projectPath]:null
+    const native=nativeFor(item)
     if(!native)return file(item.taskPath,'Скачать задание')+file(item.projectPath,projectLabel(item.projectPath))+file(item.starterPath,projectLabel(item.starterPath,true))
     const preview=native.find(asset=>localPath(asset.path)&&asset.path.endsWith('.html'))
     const see=preview?`<a class="btn" href="${esc(preview.path)}" target="_blank" rel="noopener">${icon('ExternalLink',17)}Посмотреть результат</a>`:''
@@ -66,6 +67,7 @@ export function createLessonPack(packs,id,section){
     const body=hasPreview?item.body.replace(/^!\[[^\]\n]*\]\((?:Изображения\/[^)\n]+|GIF\/[^)\n]+|Результат\.(?:png|gif))\) *$/gmu,''):item.body
     const lang=['bash','xml','plaintext'].includes(item.solutionLanguage)?item.solutionLanguage:'python'
     const token=`${section}-${key}`
+    const tkProgram=nativeFor(item)?.find(asset=>asset.path.endsWith('.py'))
     return `<details class="practice-card" name="lesson-pack-${esc(section)}" data-lesson-disclosure="card-${token}">
       <summary><span>${esc(item.title)}</span>${icon('ChevronDown',17)}</summary>
       <div class="practice-content">
@@ -75,6 +77,7 @@ export function createLessonPack(packs,id,section){
         ${item.projectPath&&projectRun?.projectPath===item.projectPath?`<p class="hint">На Windows запусти скачанный файл командой <code>py -3 ${esc(projectRun.path.split('/').at(-1))}</code> из этой папки. Нужен Python 3, дополнительные библиотеки не нужны.</p>
         ${projectRun.inputs.length?`<details><summary>Посмотреть данные примера</summary><pre aria-label="Что вводит ученик"><code>${esc(projectRun.inputs.join('\n'))}</code></pre></details>`:''}
         <div data-project-run="${esc(id)}">${consoleView({id},true)}</div>`:''}
+        ${tkProgram?`<p class="hint">Скачай программу и открой её командой <code>py -3 ${esc(tkProgram.path.split('/').at(-1))}</code> из папки загрузок. Нужен Python 3 с Tkinter. У программы откроется отдельное окно.</p>`:''}
         ${controls?`<div class="actions practice-actions">${controls}</div>`:''}
         ${solution?`<details class="practice-answer" data-lesson-disclosure="answer-${token}">
           <summary><span class="answer-show">Показать решение</span><span class="answer-hide">Скрыть решение</span>${icon('ChevronDown',16)}</summary>

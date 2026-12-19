@@ -1,0 +1,28 @@
+name: Python Windows pilot
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/python-windows-pilot.yml'
+      - 'tests/windows-build.lock'
+      - 'tests/windows-exhibit.ps1'
+      - 'public-content/lesson-packs/block-04/21/exhibit-planner.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.14'
+          architecture: x64
+      - name: Check window actions in the original Python
+        run: python tests/tk.py
+      - name: Build and verify Windows x64 pilot locally on the runner
+        run: ./tests/windows-exhibit.ps1

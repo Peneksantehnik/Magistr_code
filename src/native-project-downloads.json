@@ -150,5 +150,33 @@
         "label": "Скачать пример памятки (.svg)"
       }
     ]
+  },
+  "python-lesson-21": {
+    "lesson-packs/block-04/21/project-1.zip": [
+      {
+        "path": "lesson-packs/block-04/21/exhibit-planner.py",
+        "label": "Скачать «Планировщик стенда» (.py)"
+      }
+    ]
+  },
+  "python-lesson-22": {
+    "lesson-packs/block-04/22/project-1.zip": [
+      {
+        "path": "lesson-packs/block-04/22/contrast-lab.py",
+        "label": "Скачать «Лаборатория контраста» (.py)"
+      }
+    ],
+    "lesson-packs/block-04/22/project-2.zip": [
+      {
+        "path": "lesson-packs/block-04/22/light-pattern.py",
+        "label": "Скачать «Сборка светового узора» (.py)"
+      }
+    ],
+    "lesson-packs/block-04/22/project-3.zip": [
+      {
+        "path": "lesson-packs/block-04/22/battery-simulator.py",
+        "label": "Скачать «Симулятор аккумулятора» (.py)"
+      }
+    ]
   }
 }

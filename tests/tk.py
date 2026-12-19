@@ -81,3 +81,108 @@ def check_imitation(slug):
 
 for slug in ('text-glitch','stuck-progress','error-echo'):
     check_imitation(slug)
+
+# These are the exact .py files linked on the lesson pages, not reconstructions.
+def walk_widgets(widget):
+    for child in widget.winfo_children():
+        yield child
+        yield from walk_widgets(child)
+
+def check_downloaded_project(slug):
+    def interact(root):
+        try:
+            root.update()
+            widgets=list(walk_widgets(root))
+            buttons={w['text']:w for w in widgets if isinstance(w,tk.Button)}
+            labels=[w for w in widgets if isinstance(w,tk.Label)]
+            entries=[w for w in widgets if isinstance(w,tk.Entry)]
+            canvases=[w for w in widgets if isinstance(w,tk.Canvas)]
+
+            def click(name, times=1):
+                for _ in range(times):
+                    buttons[name].invoke()
+                    root.update()
+
+            def shows(*phrases):
+                output='\n'.join(w['text'] for w in labels)
+                assert all(p in output for p in phrases), (slug, phrases, output)
+
+            if slug=='exhibit-planner':
+                click('− Макет')
+                click('− Постер')
+                shows('Свободно: 12 / 12','Материалы: 0 ₽')
+                click('+ Макет',2)
+                click('+ Постер',10)
+                shows('Свободно: 0 / 12','Макеты: 2 • Постеры: 10','Материалы: 460 ₽','Стенд готов')
+                click('+ Макет')
+                shows('Макеты: 2 • Постеры: 10')
+                click('− Постер')
+                shows('Свободно: 1 / 12','Материалы: 430 ₽','Планирование')
+                click('Очистить план')
+                shows('Свободно: 12 / 12','Материалы: 0 ₽')
+            elif slug=='contrast-lab':
+                def set_values(fg,bg):
+                    for e,value in zip(entries,(fg,bg)):
+                        e.delete(0,'end')
+                        e.insert(0,value)
+                    click('Проверить')
+
+                sample=next(w for w in labels if w['text']=='Пример читаемого текста')
+                set_values('0','255')
+                shows('21.00 : 1 — Подходит')
+                assert (sample['fg'],sample['bg'])==('#000000','#ffffff')
+                click('Обмен')
+                assert [e.get() for e in entries]==['255','0']
+                assert (sample['fg'],sample['bg'])==('#ffffff','#000000')
+                set_values('128','128')
+                shows('1.00 : 1 — Недостаточно')
+                for bad in ('256', '-1', 'A', ''):
+                    set_values(bad,'0')
+                    shows('Введи целые 0–255')
+                    assert (sample['fg'],sample['bg'])==('#808080','#808080')
+            elif slug=='light-pattern':
+                canvas,=canvases
+                assert len(canvas.find_all())==12
+                click('Оранжевый')
+                canvas.event_generate('<Button-1>',x=15,y=15)
+                root.update()
+                shape,=canvas.find_withtag('cell0_0')
+                assert canvas.itemcget(shape,'fill')=='#d99462'
+                assert canvas.coords(shape)==[1,1,59,59]
+                canvas.event_generate('<Button-1>',x=359,y=239)
+                root.update()
+                assert len(canvas.find_withtag('cell300_180'))==1
+                click('Ластик')
+                canvas.event_generate('<Button-1>',x=15,y=15)
+                root.update()
+                shape,=canvas.find_withtag('cell0_0')
+                assert canvas.itemcget(shape,'fill')=='white'
+                click('Очистить')
+                assert len(canvas.find_all())==12 and not canvas.find_withtag('cell0_0')
+            elif slug=='battery-simulator':
+                shows('Заряд 60% • Часы 0','Расход 5%/ч')
+                click('Турбо')
+                click('Час',2)
+                shows('Заряд 0% • Часы 2','Расход 30%/ч • Разряжен')
+                assert str(buttons['Час']['state'])=='disabled'
+                click('Час')
+                shows('Заряд 0% • Часы 2')
+                click('Зарядить')
+                shows('Заряд 20% • Часы 2','Низкий заряд')
+                assert str(buttons['Час']['state'])=='normal'
+                click('Зарядить',5)
+                shows('Заряд 100%')
+                click('Новый день')
+                shows('Заряд 60% • Часы 0','Расход 5%/ч')
+            else:
+                raise AssertionError(slug)
+        finally:
+            root.destroy()
+    tk.Tk.mainloop=interact
+    number='21' if slug=='exhibit-planner' else '22'
+    file=Path('public-content/lesson-packs/block-04')/number/(slug+'.py')
+    runpy.run_path(str(file),run_name='__main__')
+    print(slug,'Tk OK')
+
+for slug in ('exhibit-planner','contrast-lab','light-pattern','battery-simulator'):
+    check_downloaded_project(slug)

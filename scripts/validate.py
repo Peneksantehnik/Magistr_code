@@ -678,6 +678,33 @@ approved_project_extracts={
     'game-development-drive-1FYzE534hANDbB7d8EruxI0xI_b44i2h2':('game-01/05',{f'signal-{name}':f'solution/signal-{name}' for name in ('sensor.sb3','base.png','frames.png')})
 }
 extracts=json.loads(Path('src/native-project-downloads.json').read_text('utf8'))
+tk_projects={
+    'python-lesson-21': {'21/exhibit-planner.py':1},
+    'python-lesson-22': {'22/contrast-lab.py':1,'22/light-pattern.py':2,'22/battery-simulator.py':3},
+}
+from ast import parse as parse_ast, walk as walk_ast, Import, ImportFrom
+for lesson,files in tk_projects.items():
+    pack=json.loads(local('lesson-packs/block-04.json').read_text('utf8'))['lessons'][lesson]
+    expected=set()
+    for name,n in files.items():
+        path='lesson-packs/block-04/'+name
+        archive=f'lesson-packs/block-04/{name.split("/")[0]}/project-{n}.zip'
+        expected.add(archive)
+        assert archive in {a.get('projectPath') for a in pack['projects']}
+        rows=extracts[lesson][archive]
+        assert len(rows)==1 and rows[0]['path']==path and set(rows[0])=={'path','label'}
+        assert re.fullmatch(r'Скачать [^<>]+ \(\.py\)',rows[0]['label']),path
+        f=local(path)
+        data=f.read_bytes()
+        with ZipFile(local(archive)) as z:
+            assert f not in direct_paths and len(data)<5000 and data==z.read('main.py')
+        check_text(name,data)
+        roots=[i.name for x in walk_ast(parse_ast(data)) if isinstance(x,Import) for i in x.names]
+        assert roots==['tkinter'] and not any(isinstance(x,ImportFrom) for x in walk_ast(parse_ast(data))),path
+        direct_paths.add(f)
+    assert set(extracts[lesson])==expected
+    del extracts[lesson]
+
 assert set(extracts)==set(approved_project_extracts)
 for lesson,(folder,members) in approved_project_extracts.items():
     group=folder.split('/')[0]
