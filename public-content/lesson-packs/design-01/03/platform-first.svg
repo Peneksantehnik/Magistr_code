@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="180" viewBox="0 0 380 180" role="img" aria-labelledby="title details">
+<title id="title">Экран изменения маршрута</title>
+<desc id="details">Сильнее выделена платформа 4.</desc>
+<rect x="0" y="0" width="380" height="180" rx="0" fill="#f7f7f7"/><g id="context" ><text x="24" y="48" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#333333">Новый путь</text><text x="24" y="153" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#333333">Автобус 14</text></g><g id="first" ><text x="24" y="81" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#333333">Перейдите на</text><text x="24" y="119" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#111111">платформу 4</text></g>
+</svg>

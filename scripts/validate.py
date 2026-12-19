@@ -668,6 +668,10 @@ approved_project_extracts={
     'web-development-lesson-17':('web-04/17',{'field-recording-checklist.html':'index.html'}),
     'web-development-lesson-22':('web-05/22',{'paper-theatre.html':'index.html'}),
     'design-drive-1Cl2eSAvn50gk-sQPzo91fCVEVt5OmFse':('design-01/01',{f'{name}.svg':f'solution/{name}.svg' for name in ('books','cables','notes')}),
+    'design-drive-1Dy-1GBmRfDHekV5DZ7eISTBdMPHGfX68':('design-01/02',{n:'solution/'+n for n in ('museum-starter.svg', 'museum-open.svg', 'museum-closed.svg')}),
+    'design-drive-1dshDxJH-FJmtu_0FpGRPu7enYgPefr9w':('design-01/03',{n:'solution/'+n for n in ('route-starter.svg', 'route-first.svg', 'platform-first.svg')}),
+    'design-drive-1i0p493Fb1Q28KsUHgEAdJE11Jz4KehZk':('design-01/04',{n:'solution/'+n for n in ('workshop-starter.svg', 'workshop-example.svg')}),
+    'design-drive-1yieCuyZm1f6tTr2R2Xr4VWqJ0upzR2ZV':('design-01/05',{n:'solution/'+n for n in ('fair-starter.svg', 'fair-example.svg')}),
     'game-development-drive-1WBkM-GCZXpGhWINby2icqIQ8pABkY-B4':('game-03/15',{'robot-trip.sb3':'solution/Поездка-робота.sb3'}),
     'game-development-drive-1rNFNBVYCLjo69xnIUz7useR4OrnuDQfL':('game-01/03',{'river-crossing.sb3':'solution/river-crossing.sb3'}),
     'game-development-drive-1M8n1eXyzrRa7Vosu7c0E6YZMWhWacNSI':('game-01/04',{'night-station.sb3':'solution/night-station.sb3'}),
@@ -709,6 +713,16 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif f.suffix=='.svg':
                 check_text(f.name,data)
                 assert not re.search(br'url\s*\((?!#)',data,re.I)
+                if folder in ('design-01/02','design-01/03','design-01/04','design-01/05'):
+                    size={'02':(360,180),'03':(380,180),'04':(320,240),'05':(360,260)}[folder[-2:]]
+                    e=ET.fromstring(data)
+                    assert e.tag=='{http://www.w3.org/2000/svg}svg'
+                    assert tuple(int(e.get(k)) for k in ('width','height'))==size
+                    assert e.get('viewBox')=='0 0 %d %d'%size
+                    for n in e.iter():
+                        assert n.tag.split('}')[-1] in {'svg','title','desc','rect','g','text'}
+                        assert not any(key.startswith('on') or 'href' in key for key in n.attrib)
+                    assert sum(n.tag.endswith('}text') for n in e.iter())>=3
             elif f.name in {'signal-sensor.sb3','signal-base.png','signal-frames.png'}:
                 from scratch_sensor import png_size,validate_sensor
                 if f.name=='signal-sensor.sb3':

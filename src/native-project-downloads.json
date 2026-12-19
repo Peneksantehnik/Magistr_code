@@ -94,5 +94,61 @@
         "label": "Скачать ленту из четырёх кадров (.png)"
       }
     ]
+  },
+  "design-drive-1Dy-1GBmRfDHekV5DZ7eISTBdMPHGfX68": {
+    "lesson-packs/design-01/02/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-01/02/museum-starter.svg",
+        "label": "Скачать заготовку табло (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-01/02/museum-open.svg",
+        "label": "Скачать пример «Вход открыт» (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-01/02/museum-closed.svg",
+        "label": "Скачать пример «Вход закрыт» (.svg)"
+      }
+    ]
+  },
+  "design-drive-1dshDxJH-FJmtu_0FpGRPu7enYgPefr9w": {
+    "lesson-packs/design-01/03/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-01/03/route-starter.svg",
+        "label": "Скачать заготовку табло (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-01/03/route-first.svg",
+        "label": "Скачать пример «Новый путь первым» (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-01/03/platform-first.svg",
+        "label": "Скачать пример «Платформа первой» (.svg)"
+      }
+    ]
+  },
+  "design-drive-1i0p493Fb1Q28KsUHgEAdJE11Jz4KehZk": {
+    "lesson-packs/design-01/04/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-01/04/workshop-starter.svg",
+        "label": "Скачать заготовку расписания (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-01/04/workshop-example.svg",
+        "label": "Скачать пример расписания (.svg)"
+      }
+    ]
+  },
+  "design-drive-1yieCuyZm1f6tTr2R2Xr4VWqJ0upzR2ZV": {
+    "lesson-packs/design-01/05/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-01/05/fair-starter.svg",
+        "label": "Скачать заготовку памятки (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-01/05/fair-example.svg",
+        "label": "Скачать пример памятки (.svg)"
+      }
+    ]
   }
 }

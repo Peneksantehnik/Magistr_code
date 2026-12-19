@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="180" viewBox="0 0 380 180" role="img" aria-labelledby="title details">
+<title id="title">Экран изменения маршрута</title>
+<desc id="details">Равные по размеру надписи. Выбери главный смысл и выдели его.</desc>
+<rect x="0" y="0" width="380" height="180" rx="0" fill="#fafafa"/><text x="24" y="52" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#172c42">Новый путь</text><text x="24" y="88" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#172c42">Автобус 14</text><text x="24" y="124" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#172c42">Перейдите на платформу 4</text>
+</svg>
