@@ -25763,7 +25763,7 @@
     },
     "demo": {
       "type": "external",
-      "url": "https://lil-teach.ru/trainer/design",
+      "url": "https://lil-teach.ru/course/design/urok-1-tri-voprosa-k-lyubomu-maketu#lesson-practice",
       "status": "prior-practical-route",
       "launchMode": "new-tab"
     },
@@ -25775,12 +25775,10 @@
       "url": "https://lil-teach.ru/trainer/design"
     },
     "restrictions": [
-      "Русский. Браузер; при запросе аккаунта сделай только самостоятельную часть.",
-      "Авторский каталог показывает задания с проверкой и модуль уровней важности; гостевую попытку не проверяли.",
-      "Доступ из школьной сети не проверялся."
+      "Русский. Задание на порядок отправляется без аккаунта; сохранение профиля и продвинутые задания могут требовать входа."
     ],
     "guide": {
-      "task": "В разделе иерархии реши доступное упражнение, затем расставь три уровня в тексте «Фестиваль макетов / 3 мая / зал 2», используя только размер и вес.",
+      "task": "Открой гостевой блок из шести задач. В упражнении на порядок расставь элементы по важности и проверь ответ. Потом расставь три уровня в тексте «Фестиваль макетов / 3 мая / зал 2», используя только размер и вес.",
       "result": "Экспорт без цвета.",
       "hint": "Наблюдатель без подсказки указывает заголовок, дату и место в ожидаемом порядке. Заголовок, дата и место различаются начертанием или размером, а не цветом."
     }
@@ -26034,10 +26032,10 @@
     "id": "design-7206",
     "courseId": "design",
     "slug": "design-adobe-clone",
-    "title": "Photoshop: штамп и повторяющаяся текстура",
+    "title": "GIMP: штамп и повторяющаяся текстура",
     "type": "trainer",
-    "description": "Штамп и повторяющаяся текстура.",
-    "expectedResult": "PSD и фрагмент на 100%.",
+    "description": "Убери пятна штампом, сохранив исходное фото.",
+    "expectedResult": "XCF, PNG и сравнение одного участка при масштабе 100%. Исходное фото остаётся на нижнем слое.",
     "lessonIds": [
       "design-drive-1lQzM5HoXsP1HbJ_ss9403JrLMrYDmwTO",
       "design-drive-1XNBOxWbbsbAfPRYOkjh5hcPQPuCE-tSN"
@@ -26062,33 +26060,31 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
-      "text": "PSD и фрагмент на 100%."
+      "text": "XCF, PNG и сравнение одного участка при масштабе 100%. Исходное фото остаётся на нижнем слое."
     },
     "demo": {
       "type": "external",
-      "url": "https://helpx.adobe.com/photoshop/desktop/repair-retouch/heal-clone/retouch-images-with-the-clone-stamp-tool.html",
+      "url": "https://docs.gimp.org/3.0/ru/gimp-tool-clone.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
       "attribution": "Ссылка на документацию или тренажёр; использовать собственные исходники и не перепубликовывать материалы источника."
     },
     "source": {
-      "url": "https://helpx.adobe.com/photoshop/desktop/repair-retouch/heal-clone/retouch-images-with-the-clone-stamp-tool.html"
+      "url": "https://docs.gimp.org/3.0/ru/gimp-tool-clone.html"
     },
     "restrictions": [
-      "Английский. Для выполнения нужна школьная лицензия Photoshop.",
-      "Открытая документация Adobe подтверждает Clone Stamp; редактор не запускали.",
-      "Доступ из школьной сети не проверялся."
+      "Редактор GIMP на компьютере, аккаунт и лицензия Photoshop не нужны. Справка на русском."
     ],
     "guide": {
-      "task": "На своём фото фактурной бумаги убери две точки штампом на пустом слое с выборкой видимых слоёв; для второй точки возьми другой образец.",
-      "result": "PSD и фрагмент на 100%.",
-      "hint": "Нет заметного повторного узора. Исходник восстанавливается отключением слоя."
+      "task": "В GIMP продублируй слой со своей фотографией фактурной бумаги. В инструменте «Штамп» удерживай Ctrl при выборе чистого участка, затем закрась первую точку на копии. Для второй точки выбери другой образец. Сохрани XCF и экспортируй PNG.",
+      "result": "XCF, PNG и сравнение одного участка при масштабе 100%. Исходное фото остаётся на нижнем слое.",
+      "hint": "Если заметен узор-повтор, возьми ещё один свежий участок. Отключение копии возвращает исходник."
     }
   },
   {
@@ -26343,8 +26339,8 @@
     "slug": "design-club-signup",
     "title": "Запись в школьный клуб",
     "type": "resource",
-    "description": "Практика по источнику «Figma: прототипирование». Итог: непубличный прототип на три экрана.",
-    "expectedResult": "Непубличный прототип на три экрана",
+    "description": "Сравни подтверждение и возврат в прототипе из трёх экранов.",
+    "expectedResult": "Два пройденных маршрута и схема из трёх экранов. На шаге «Назад» подтверждения нет.",
     "lessonIds": [
       "design-drive-1Cl2eSAvn50gk-sQPzo91fCVEVt5OmFse",
       "design-drive-1Dy-1GBmRfDHekV5DZ7eISTBdMPHGfX68",
@@ -26373,13 +26369,13 @@
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Непубличный прототип на три экрана"
+      "text": "Два пройденных маршрута и схема из трёх экранов. На шаге «Назад» подтверждения нет."
     },
     "demo": {
       "type": "external",
       "url": "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "on-page-guide"
     },
     "license": {
       "mode": "link-only",
@@ -26389,14 +26385,12 @@
       "url": "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma"
     },
     "restrictions": [
-      "Первоисточник на английском; задание на русском. Figma Design с учётной записью для редактирования; достаточно локального показа, публичный доступ не нужен",
-      "Проверка по первоисточнику. Гайд показывает соединения, точку старта и предпросмотр",
-      "Доступ из школьной сети не проверялся."
+      "Русский. Браузер без аккаунта и установки. Данные не отправляются. Справка Figma необязательна."
     ],
     "guide": {
-      "task": "В Figma сделай путь от афиши клуба до подтверждения: три фрейма, кнопки «Записаться», «Подтвердить» и «Назад». Используй вымышленные данные.",
-      "result": "Непубличный прототип на три экрана",
-      "hint": "Из афиши можно дойти до подтверждения. Из формы можно вернуться не подтверждая."
+      "task": "На этой странице пройди два маршрута: Афиша → Записаться → Назад и Афиша → Записаться → Подтвердить. Нарисуй схему переходов и придумай, как отличить последний экран от формы. Прототип в знакомом редакторе — необязательное продолжение.",
+      "result": "Два пройденных маршрута и схема из трёх экранов. На шаге «Назад» подтверждения нет.",
+      "hint": "Сначала отдели предпросмотр от факта записи; слова на кнопках должны это отражать."
     }
   },
   {
@@ -26467,8 +26461,8 @@
     "slug": "design-gear-card",
     "title": "Карточка для обмена настольными играми",
     "type": "resource",
-    "description": "Практика по источнику «Figma: включение Auto Layout». Итог: компонент карточки с двумя реальными тестовыми подстановками.",
-    "expectedResult": "Компонент карточки с двумя реальными тестовыми подстановками",
+    "description": "Проверь карточку настольной игры с длинным названием в узком контейнере.",
+    "expectedResult": "Два макета и сравнение короткого и длинного названий. Время, число игроков и статус остаются видимыми.",
     "lessonIds": [
       "design-drive-1yieCuyZm1f6tTr2R2Xr4VWqJ0upzR2ZV",
       "design-drive-1r4PcNBPKVF9vosVVoBNQc0PdN0RCQfdQ"
@@ -26496,13 +26490,13 @@
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Компонент карточки с двумя реальными тестовыми подстановками"
+      "text": "Два макета и сравнение короткого и длинного названий. Время, число игроков и статус остаются видимыми."
     },
     "demo": {
       "type": "external",
       "url": "https://help.figma.com/hc/en-us/articles/5731482952599-Toggle-on-auto-layout-in-designs",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "on-page-guide"
     },
     "license": {
       "mode": "link-only",
@@ -26512,14 +26506,12 @@
       "url": "https://help.figma.com/hc/en-us/articles/5731482952599-Toggle-on-auto-layout-in-designs"
     },
     "restrictions": [
-      "Первоисточник на английском; задание на русском. Учётная запись и права редактирования Figma; без платных библиотек",
-      "Проверка по первоисточнику. Официальный гайд показывает включение Auto Layout; тест ученика, не выполнен в Figma",
-      "Доступ из школьной сети не проверялся."
+      "Авторский бриф без регистрации. Можно выполнить на бумаге; справка Figma необязательна."
     ],
     "guide": {
-      "task": "Сверстай одну карточку с временем партии, числом игроков и отметкой «можно забрать». Подмени короткий заголовок длинным и сузь контейнер.",
-      "result": "Компонент карточки с двумя реальными тестовыми подстановками",
-      "hint": "Длинное название не выталкивает цену или статус. Карточки различимы по названию и числу игроков."
+      "task": "Нарисуй на бумаге две карточки шириной 360 и 320 px: название, время партии, число игроков, отметка «Можно забрать». Подмени короткий заголовок длинным и перенеси его на вторую строку. Сравни, не исчезли ли параметры. Можно повторить в любом доступном редакторе, но для этого не нужно создавать аккаунт.",
+      "result": "Два макета и сравнение короткого и длинного названий. Время, число игроков и статус остаются видимыми.",
+      "hint": "Реши, что идёт первым и что можно переносить. Не уменьшай размеры текста только ради одной строки."
     }
   },
   {
@@ -30327,9 +30319,9 @@
     "id": "design-7905",
     "courseId": "design",
     "slug": "design-compression-side-by-side",
-    "title": "Фото легче в пять раз: что потерялось?",
+    "title": "Насколько можно уменьшить фото без заметных потерь?",
     "type": "resource",
-    "description": "Сравни версии при контролируемых изменениях.",
+    "description": "Сравни два качества JPEG и выбери, какое подходит для твоего изображения.",
     "expectedResult": "Два JPEG и строка сравнения качества, веса и выбранного варианта.",
     "lessonIds": [
       "design-drive-1r4PcNBPKVF9vosVVoBNQc0PdN0RCQfdQ",
@@ -30376,14 +30368,12 @@
       "url": "https://squoosh.app/"
     },
     "restrictions": [
-      "Английский. Браузер; без платных инструментов, если использовать локальный макет. Англоязычный первоисточник, задание на русском.",
-      "Локальный контроль на своём тестовом узоре 480×256: JPEG q35 — 15 455 байт, q80 — 33 150; это проба механики, не тест интерфейса Squoosh.",
-      "Доступ из школьной сети не проверялся."
+      "Браузер, без входа. На встроенном образце проверено сжатие 2,79 МБ до 862 кБ при качестве 75; процент зависит от картинки."
     ],
     "guide": {
-      "task": "Экспортируй собственную фотографию с мелкими деталями в JPEG с двумя значениями качества. Открой оба на 100% и отметь одно заметное отличие.",
+      "task": "В Squoosh возьми встроенный образец или собственное несекретное фото. Сравни два качества JPEG при одинаковых размерах. Скачай оба файла локально, рассмотри одну и ту же область при 100% и запиши размер каждого.",
       "result": "Два JPEG и строка сравнения качества, веса и выбранного варианта.",
-      "hint": "Одни и те же размеры. сравнивается одинаковая область. не загружены чужие фотографии."
+      "hint": "Не стремись к одной заданной цифре. Реши, можно ли ещё сократить размер без неприемлемой потери деталей."
     }
   },
   {
@@ -57935,16 +57925,16 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Два файла FBX и паспорт настроек."
     },
     "demo": {
       "type": "external",
-      "url": "https://docs.blender.org/manual/de/4.3/addons/import_export/scene_fbx.html",
+      "url": "https://docs.blender.org/manual/en/4.3/addons/import_export/scene_fbx.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -58396,7 +58386,7 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/InputSystem/blob/develop/Assets/Samples/InGameHints/InGameHintsSampleScene.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
@@ -58406,7 +58396,7 @@
       "url": "https://github.com/Unity-Technologies/InputSystem/blob/develop/LICENSE.md"
     },
     "restrictions": [
-      "Для выполнения нужен установленный Unity Editor; ссылка открывает документацию, а не браузерное упражнение.",
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Публичная ветка develop: редактор 6000.0.69f1, URP 17.0.4, исходник пакета Input System 1.20.3. Это состояние репозитория, не обещание версии в школьном Package Manager. При другой версии сначала проверь наличие нужного Samples; не копировать сцену в основной проект.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка.",
@@ -58461,7 +58451,7 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/InputSystem/blob/develop/Assets/Samples/OnScreenControls/OnScreenControlsSample.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
@@ -58471,7 +58461,7 @@
       "url": "https://github.com/Unity-Technologies/InputSystem/blob/develop/LICENSE.md"
     },
     "restrictions": [
-      "Для выполнения нужен установленный Unity Editor; ссылка открывает документацию, а не браузерное упражнение.",
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Публичная ветка develop: редактор 6000.0.69f1, URP 17.0.4, исходник пакета Input System 1.20.3. Это состояние репозитория, не обещание версии в школьном Package Manager. При другой версии сначала проверь наличие нужного Samples; не копировать сцену в основной проект.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка.",
@@ -58517,7 +58507,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Одна короткая трасса и таблица моментов"
@@ -58526,7 +58516,7 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/InputSystem/blob/develop/Assets/Samples/InputRecorder/InputRecorderSample.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
@@ -58536,6 +58526,7 @@
       "url": "https://github.com/Unity-Technologies/InputSystem/blob/develop/LICENSE.md"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Публичная ветка develop: редактор 6000.0.69f1, URP 17.0.4, исходник пакета Input System 1.20.3. Это состояние репозитория, не обещание версии в школьном Package Manager. При другой версии сначала проверь наличие нужного Samples; не копировать сцену в основной проект.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка.",
@@ -58581,7 +58572,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Три состояния панели и четырёхстрочная таблица"
@@ -58590,7 +58581,7 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/InputSystem/blob/develop/Assets/Samples/RebindingUI/RebindingUISampleScene.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
@@ -58600,6 +58591,7 @@
       "url": "https://github.com/Unity-Technologies/InputSystem/blob/develop/LICENSE.md"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Публичная ветка develop: редактор 6000.0.69f1, URP 17.0.4, исходник пакета Input System 1.20.3. Это состояние репозитория, не обещание версии в школьном Package Manager. При другой версии сначала проверь наличие нужного Samples; не копировать сцену в основной проект.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка.",
@@ -58645,7 +58637,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Копия со схемой переходов и два прогона"
@@ -58654,7 +58646,7 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/InputSystem/blob/develop/Assets/Samples/UIvsGameInput/UIvsGameInput.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
@@ -58664,6 +58656,7 @@
       "url": "https://github.com/Unity-Technologies/InputSystem/blob/develop/LICENSE.md"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Публичная ветка develop: редактор 6000.0.69f1, URP 17.0.4, исходник пакета Input System 1.20.3. Это состояние репозитория, не обещание версии в школьном Package Manager. При другой версии сначала проверь наличие нужного Samples; не копировать сцену в основной проект.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка.",
@@ -58709,7 +58702,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Два локальных героя и таблица действий"
@@ -58718,7 +58711,7 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/InputSystem/blob/develop/Assets/Samples/SimpleMultiplayer/SimpleMultiplayerDemo.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
@@ -58728,6 +58721,7 @@
       "url": "https://github.com/Unity-Technologies/InputSystem/blob/develop/LICENSE.md"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Публичная ветка develop: редактор 6000.0.69f1, URP 17.0.4, исходник пакета Input System 1.20.3. Это состояние репозитория, не обещание версии в школьном Package Manager. При другой версии сначала проверь наличие нужного Samples; не копировать сцену в основной проект.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка.",
@@ -58773,7 +58767,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Новая разновидность и список изменённых файлов"
@@ -58782,16 +58776,17 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/game-programming-patterns-demo/blob/main/Assets/UnityTechnologies/_DesignPatterns/1_Factory/Factory.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
       "attribution": "В репозитории отдельный LICENSE не обнаружен; свободная лицензия не заявлена. Для отдельно скачиваемого официального пакета указана Standard Unity Asset Store EULA. Материалы не переиздаём."
     },
     "source": {
-      "url": "https://assetstore.unity.com/packages/templates/packs/design-patterns-solid-coding-sample-project-289616"
+      "url": "https://github.com/Unity-Technologies/game-programming-patterns-demo/blob/main/Assets/UnityTechnologies/_DesignPatterns/1_Factory/Factory.unity"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Репозиторий Unity 6000.0.9f1, URP 17.0.3. Сверена отдельно карточка бесплатного официального пакета 6000.0.11f1 (URP); для работы брать лицензированную школьную копию. Без аккаунта можно разобрать структуру публичного примера.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка. Пакет магазина отдельно не скачивался и не сверялся побайтно с веткой GitHub.",
@@ -58838,7 +58833,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Копия сцены и четыре позиции жетона"
@@ -58847,16 +58842,17 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/game-programming-patterns-demo/blob/main/Assets/UnityTechnologies/_DesignPatterns/4_Command/Command.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
       "attribution": "В репозитории отдельный LICENSE не обнаружен; свободная лицензия не заявлена. Для отдельно скачиваемого официального пакета указана Standard Unity Asset Store EULA. Материалы не переиздаём."
     },
     "source": {
-      "url": "https://assetstore.unity.com/packages/templates/packs/design-patterns-solid-coding-sample-project-289616"
+      "url": "https://github.com/Unity-Technologies/game-programming-patterns-demo/blob/main/Assets/UnityTechnologies/_DesignPatterns/4_Command/Command.unity"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Репозиторий Unity 6000.0.9f1, URP 17.0.3. Сверена отдельно карточка бесплатного официального пакета 6000.0.11f1 (URP); для работы брать лицензированную школьную копию. Без аккаунта можно разобрать структуру публичного примера.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка. Пакет магазина отдельно не скачивался и не сверялся побайтно с веткой GitHub.",
@@ -58903,7 +58899,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Три состояния и протокол двух конфликтов"
@@ -58912,16 +58908,17 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/game-programming-patterns-demo/blob/main/Assets/UnityTechnologies/_DesignPatterns/5_State/State.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
       "attribution": "В репозитории отдельный LICENSE не обнаружен; свободная лицензия не заявлена. Для отдельно скачиваемого официального пакета указана Standard Unity Asset Store EULA. Материалы не переиздаём."
     },
     "source": {
-      "url": "https://assetstore.unity.com/packages/templates/packs/design-patterns-solid-coding-sample-project-289616"
+      "url": "https://github.com/Unity-Technologies/game-programming-patterns-demo/blob/main/Assets/UnityTechnologies/_DesignPatterns/5_State/State.unity"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Репозиторий Unity 6000.0.9f1, URP 17.0.3. Сверена отдельно карточка бесплатного официального пакета 6000.0.11f1 (URP); для работы брать лицензированную школьную копию. Без аккаунта можно разобрать структуру публичного примера.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка. Пакет магазина отдельно не скачивался и не сверялся побайтно с веткой GitHub.",
@@ -58967,7 +58964,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Два подписчика и журнал включения/выключения"
@@ -58976,16 +58973,17 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/game-programming-patterns-demo/blob/main/Assets/UnityTechnologies/_DesignPatterns/6_Observer/Observer.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
       "attribution": "В репозитории отдельный LICENSE не обнаружен; свободная лицензия не заявлена. Для отдельно скачиваемого официального пакета указана Standard Unity Asset Store EULA. Материалы не переиздаём."
     },
     "source": {
-      "url": "https://assetstore.unity.com/packages/templates/packs/design-patterns-solid-coding-sample-project-289616"
+      "url": "https://github.com/Unity-Technologies/game-programming-patterns-demo/blob/main/Assets/UnityTechnologies/_DesignPatterns/6_Observer/Observer.unity"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Репозиторий Unity 6000.0.9f1, URP 17.0.3. Сверена отдельно карточка бесплатного официального пакета 6000.0.11f1 (URP); для работы брать лицензированную школьную копию. Без аккаунта можно разобрать структуру публичного примера.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка. Пакет магазина отдельно не скачивался и не сверялся побайтно с веткой GitHub.",
@@ -59032,7 +59030,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Карта ролей и два коротких изменения"
@@ -59041,16 +59039,17 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/game-programming-patterns-demo/blob/main/Assets/UnityTechnologies/_DesignPatterns/7_MVP/MVP.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
       "attribution": "В репозитории отдельный LICENSE не обнаружен; свободная лицензия не заявлена. Для отдельно скачиваемого официального пакета указана Standard Unity Asset Store EULA. Материалы не переиздаём."
     },
     "source": {
-      "url": "https://assetstore.unity.com/packages/templates/packs/design-patterns-solid-coding-sample-project-289616"
+      "url": "https://github.com/Unity-Technologies/game-programming-patterns-demo/blob/main/Assets/UnityTechnologies/_DesignPatterns/7_MVP/MVP.unity"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Репозиторий Unity 6000.0.9f1, URP 17.0.3. Сверена отдельно карточка бесплатного официального пакета 6000.0.11f1 (URP); для работы брать лицензированную школьную копию. Без аккаунта можно разобрать структуру публичного примера.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка. Пакет магазина отдельно не скачивался и не сверялся побайтно с веткой GitHub.",
@@ -59097,7 +59096,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Один префаб и два видеосравнения"
@@ -59106,16 +59105,17 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/game-programming-patterns-demo/blob/main/Assets/UnityTechnologies/_DesignPatterns/8_Strategy/Strategy.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
       "attribution": "В репозитории отдельный LICENSE не обнаружен; свободная лицензия не заявлена. Для отдельно скачиваемого официального пакета указана Standard Unity Asset Store EULA. Материалы не переиздаём."
     },
     "source": {
-      "url": "https://assetstore.unity.com/packages/templates/packs/design-patterns-solid-coding-sample-project-289616"
+      "url": "https://github.com/Unity-Technologies/game-programming-patterns-demo/blob/main/Assets/UnityTechnologies/_DesignPatterns/8_Strategy/Strategy.unity"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Репозиторий Unity 6000.0.9f1, URP 17.0.3. Сверена отдельно карточка бесплатного официального пакета 6000.0.11f1 (URP); для работы брать лицензированную школьную копию. Без аккаунта можно разобрать структуру публичного примера.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка. Пакет магазина отдельно не скачивался и не сверялся побайтно с веткой GitHub.",
@@ -59161,7 +59161,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Схема общей и индивидуальной части, два снимка"
@@ -59170,16 +59170,17 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/game-programming-patterns-demo/blob/main/Assets/UnityTechnologies/_DesignPatterns/9_Flyweight/Flyweight.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
       "attribution": "В репозитории отдельный LICENSE не обнаружен; свободная лицензия не заявлена. Для отдельно скачиваемого официального пакета указана Standard Unity Asset Store EULA. Материалы не переиздаём."
     },
     "source": {
-      "url": "https://assetstore.unity.com/packages/templates/packs/design-patterns-solid-coding-sample-project-289616"
+      "url": "https://github.com/Unity-Technologies/game-programming-patterns-demo/blob/main/Assets/UnityTechnologies/_DesignPatterns/9_Flyweight/Flyweight.unity"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Репозиторий Unity 6000.0.9f1, URP 17.0.3. Сверена отдельно карточка бесплатного официального пакета 6000.0.11f1 (URP); для работы брать лицензированную школьную копию. Без аккаунта можно разобрать структуру публичного примера.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка. Пакет магазина отдельно не скачивался и не сверялся побайтно с веткой GitHub.",
@@ -59225,7 +59226,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Журнал двух событий и числа пересчётов"
@@ -59234,16 +59235,17 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/game-programming-patterns-demo/blob/main/Assets/UnityTechnologies/_DesignPatterns/10_DirtyFlag/DirtyFlag.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
       "attribution": "В репозитории отдельный LICENSE не обнаружен; свободная лицензия не заявлена. Для отдельно скачиваемого официального пакета указана Standard Unity Asset Store EULA. Материалы не переиздаём."
     },
     "source": {
-      "url": "https://assetstore.unity.com/packages/templates/packs/design-patterns-solid-coding-sample-project-289616"
+      "url": "https://github.com/Unity-Technologies/game-programming-patterns-demo/blob/main/Assets/UnityTechnologies/_DesignPatterns/10_DirtyFlag/DirtyFlag.unity"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Репозиторий Unity 6000.0.9f1, URP 17.0.3. Сверена отдельно карточка бесплатного официального пакета 6000.0.11f1 (URP); для работы брать лицензированную школьную копию. Без аккаунта можно разобрать структуру публичного примера.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка. Пакет магазина отдельно не скачивался и не сверялся побайтно с веткой GitHub.",
@@ -59289,7 +59291,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Два одинаковых маршрута с разными режимами звука"
@@ -59298,7 +59300,7 @@
       "type": "external",
       "url": "https://github.com/UnityTechnologies/open-project-1/blob/main/UOP1_Project/Assets/Scenes/Examples/AudioExample.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
@@ -59308,6 +59310,7 @@
       "url": "https://github.com/UnityTechnologies/open-project-1/blob/main/LICENSE"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Архивный проект: открыть отдельно в Unity 2020.3.17f1, URP 10.6.0; Input System 1.0.2, Addressables 1.19.4, Localization 1.0.0-pre.9, Timeline 1.4.8. Нужны зависимости и Git LFS при полной загрузке; в Unity 6 переносить идею, а не весь проект.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка.",
@@ -59354,7 +59357,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Четыре состояния в коротком логе"
@@ -59363,7 +59366,7 @@
       "type": "external",
       "url": "https://github.com/UnityTechnologies/open-project-1/blob/main/UOP1_Project/Assets/Scenes/Examples/InventoryScene.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
@@ -59373,6 +59376,7 @@
       "url": "https://github.com/UnityTechnologies/open-project-1/blob/main/LICENSE"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Архивный проект: открыть отдельно в Unity 2020.3.17f1, URP 10.6.0; Input System 1.0.2, Addressables 1.19.4, Localization 1.0.0-pre.9, Timeline 1.4.8. Нужны зависимости и Git LFS при полной загрузке; в Unity 6 переносить идею, а не весь проект.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка.",
@@ -59419,7 +59423,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Четыре кадра и одна правка компоновки"
@@ -59428,7 +59432,7 @@
       "type": "external",
       "url": "https://github.com/UnityTechnologies/open-project-1/blob/main/UOP1_Project/Assets/Scenes/Examples/LocalizationTest.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
@@ -59438,6 +59442,7 @@
       "url": "https://github.com/UnityTechnologies/open-project-1/blob/main/LICENSE"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Архивный проект: открыть отдельно в Unity 2020.3.17f1, URP 10.6.0; Input System 1.0.2, Addressables 1.19.4, Localization 1.0.0-pre.9, Timeline 1.4.8. Нужны зависимости и Git LFS при полной загрузке; в Unity 6 переносить идею, а не весь проект.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка.",
@@ -59484,7 +59489,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Два прохода и таблица тайминга"
@@ -59493,7 +59498,7 @@
       "type": "external",
       "url": "https://github.com/UnityTechnologies/open-project-1/blob/main/UOP1_Project/Assets/Scenes/Examples/CutsceneExample.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
@@ -59503,6 +59508,7 @@
       "url": "https://github.com/UnityTechnologies/open-project-1/blob/main/LICENSE"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Архивный проект: открыть отдельно в Unity 2020.3.17f1, URP 10.6.0; Input System 1.0.2, Addressables 1.19.4, Localization 1.0.0-pre.9, Timeline 1.4.8. Нужны зависимости и Git LFS при полной загрузке; в Unity 6 переносить идею, а не весь проект.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка.",
@@ -59549,7 +59555,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Сравнение двух вариантов с общей шкалой"
@@ -59558,7 +59564,7 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/BoatAttack/blob/master/Assets/scenes/Testing/PrefabScene.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
@@ -59568,6 +59574,7 @@
       "url": "https://github.com/Unity-Technologies/BoatAttack/blob/master/LICENSE.md"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Архивный проект: Unity 2020.3.23f1, URP 10.7.0, Cinemachine 2.9.1 и Input System 1.1.1. Открывать отдельно; для Unity 6 годится разбор YAML и перенос приёма в свою сцену.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка.",
@@ -59613,7 +59620,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Схема и два кадра своей поверхности"
@@ -59622,7 +59629,7 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/BoatAttack/blob/master/Assets/scenes/Testing/Water.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
@@ -59632,6 +59639,7 @@
       "url": "https://github.com/Unity-Technologies/BoatAttack/blob/master/LICENSE.md"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Архивный проект: Unity 2020.3.23f1, URP 10.7.0, Cinemachine 2.9.1 и Input System 1.1.1. Открывать отдельно; для Unity 6 годится разбор YAML и перенос приёма в свою сцену.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка.",
@@ -59677,7 +59685,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "План облёта и два лога"
@@ -59686,7 +59694,7 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/BoatAttack/blob/master/Assets/scenes/Testing/benchmark_island-flythrough.unity",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-source"
     },
     "license": {
       "mode": "link-only",
@@ -59696,6 +59704,7 @@
       "url": "https://github.com/Unity-Technologies/BoatAttack/blob/master/LICENSE.md"
     },
     "restrictions": [
+      "Ссылка открывает исходный файл сцены. Просмотр без входа; для доработки нужен Unity Editor и подходящая версия проекта.",
       "Английский. Архивный проект: Unity 2020.3.23f1, URP 10.7.0, Cinemachine 2.9.1 и Input System 1.1.1. Открывать отдельно; для Unity 6 годится разбор YAML и перенос приёма в свою сцену.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Файл сцены прочитан как Unity YAML, версия редактора и пакеты сверены по ProjectVersion и manifest. Нативный редактор не запускался; новый сценарий — учебная доработка.",
@@ -62339,7 +62348,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.OnDrawGizmosSelected.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -62349,7 +62358,7 @@
       "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.OnDrawGizmosSelected.html"
     },
     "restrictions": [
-      "Для выполнения нужен установленный Unity Editor; ссылка открывает документацию, а не браузерное упражнение.",
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском; само упражнение на русском.. Unity 6.0 (6000.0) на школьном компьютере; упражнение выполняется локально на копии. В более новых/старых редакторах пункты могут называться иначе.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка. Полный нативный сценарий в Unity не запускался.",
@@ -62405,7 +62414,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Debug.DrawRay.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -62415,7 +62424,7 @@
       "url": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Debug.DrawRay.html"
     },
     "restrictions": [
-      "Для выполнения нужен установленный Unity Editor; ссылка открывает документацию, а не браузерное упражнение.",
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском; само упражнение на русском.. Unity 6.0 (6000.0) на школьном компьютере; упражнение выполняется локально на копии. В более новых/старых редакторах пункты могут называться иначе.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка. Полный нативный сценарий в Unity не запускался.",
@@ -62471,7 +62480,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/animeditor-UsingAnimationEditor.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -62481,7 +62490,7 @@
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/animeditor-UsingAnimationEditor.html"
     },
     "restrictions": [
-      "Для выполнения нужен установленный Unity Editor; ссылка открывает документацию, а не браузерное упражнение.",
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском; само упражнение на русском.. Unity 6.0 (6000.0) на школьном компьютере; упражнение выполняется локально на копии. В более новых/старых редакторах пункты могут называться иначе.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка. Полный нативный сценарий в Unity не запускался.",
@@ -62528,7 +62537,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Пара скриншотов и короткое наблюдение."
@@ -62537,7 +62546,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/features/rendering-debugger.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -62547,6 +62556,7 @@
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/features/rendering-debugger.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском; само упражнение на русском.. Unity 6.0 (6000.0) на школьном компьютере; упражнение выполняется локально на копии. В более новых/старых редакторах пункты могут называться иначе.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка. Полный нативный сценарий в Unity не запускался.",
@@ -62593,7 +62603,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Два снимка Timeline и таблица MS."
@@ -62602,7 +62612,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/ProfilerCPU.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -62612,6 +62622,7 @@
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/ProfilerCPU.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском; само упражнение на русском.. Unity 6.0 (6000.0) на школьном компьютере; упражнение выполняется локально на копии. В более новых/старых редакторах пункты могут называться иначе.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка. Полный нативный сценарий в Unity не запускался.",
@@ -62657,7 +62668,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Таблица сравнительных метрик и версия пакета."
@@ -62666,7 +62677,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/Packages/com.unity.performance.profile-analyzer@1.2/manual/index.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -62676,6 +62687,7 @@
       "url": "https://docs.unity3d.com/Packages/com.unity.performance.profile-analyzer@1.2/manual/index.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском; само упражнение на русском.. Юнити-редактор и совместимый установленный пакет школьного проекта. Документация привязана к указанной версии пакета; без него допустима отдельно помеченная схема. Публикация не требуется.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка. Полный нативный сценарий в Unity не запускался.",
@@ -62722,7 +62734,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Таблица присутствия одного asset и условий выгрузки."
@@ -62731,7 +62743,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/Packages/com.unity.memoryprofiler@1.1/manual/index.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -62741,6 +62753,7 @@
       "url": "https://docs.unity3d.com/Packages/com.unity.memoryprofiler@1.1/manual/index.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском; само упражнение на русском.. Юнити-редактор и совместимый установленный пакет школьного проекта. Документация привязана к указанной версии пакета; без него допустима отдельно помеченная схема. Публикация не требуется.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка. Полный нативный сценарий в Unity не запускался.",
@@ -62787,7 +62800,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Четыре подтверждённых состояния карты."
@@ -62796,7 +62809,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/Tilemap-Palette.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -62806,6 +62819,7 @@
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/Tilemap-Palette.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском; само упражнение на русском.. Unity 6.0 (6000.0) на школьном компьютере; упражнение выполняется локально на копии. В более новых/старых редакторах пункты могут называться иначе.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка. Полный нативный сценарий в Unity не запускался.",
@@ -62852,7 +62866,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Два снимка инспектора или подписанное дерево."
@@ -62861,7 +62875,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/UIE-ui-debugger.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -62871,6 +62885,7 @@
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/UIE-ui-debugger.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском; само упражнение на русском.. Unity 6.0 (6000.0) на школьном компьютере; упражнение выполняется локально на копии. В более новых/старых редакторах пункты могут называться иначе.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка. Полный нативный сценарий в Unity не запускался.",
@@ -62918,7 +62933,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Две подписанные картинки и список выбранных слоёв."
@@ -62927,7 +62942,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/class-RenderTexture.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -62937,6 +62952,7 @@
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/class-RenderTexture.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском; само упражнение на русском.. Unity 6.0 (6000.0) на школьном компьютере; упражнение выполняется локально на копии. В более новых/старых редакторах пункты могут называться иначе.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка. Полный нативный сценарий в Unity не запускался.",
@@ -62993,7 +63009,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/SceneViewNavigation.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -63003,7 +63019,7 @@
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/SceneViewNavigation.html"
     },
     "restrictions": [
-      "Для выполнения нужен установленный Unity Editor; ссылка открывает документацию, а не браузерное упражнение.",
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском; само упражнение на русском.. Unity 6.0 (6000.0) на школьном компьютере; упражнение выполняется локально на копии. В более новых/старых редакторах пункты могут называться иначе.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Локально проверен контрольный треугольник: при X=4 и Z=3 мировое расстояние 5. Scene View нативно не открывался.",
@@ -63050,7 +63066,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Схема размещения и две подписанные позиции."
@@ -63059,7 +63075,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/LightProbes.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -63069,6 +63085,7 @@
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/LightProbes.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском; само упражнение на русском.. Unity 6.0 (6000.0) на школьном компьютере; упражнение выполняется локально на копии. В более новых/старых редакторах пункты могут называться иначе.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка. Полный нативный сценарий в Unity не запускался.",
@@ -63181,7 +63198,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Таблица двух вызовов и скриншот Console."
@@ -63190,7 +63207,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/Console.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -63200,6 +63217,7 @@
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/Console.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском; само упражнение на русском.. Unity 6.0 (6000.0) на школьном компьютере; упражнение выполняется локально на копии. В более новых/старых редакторах пункты могут называться иначе.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка. Полный нативный сценарий в Unity не запускался.",
@@ -63247,7 +63265,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Два снимка со списком полей."
@@ -63256,7 +63274,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/InspectorOptions.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -63266,6 +63284,7 @@
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/InspectorOptions.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском, задание на русском.. Школьный Unity 6.0; локальная копия проекта, ничего не надо публиковать.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка; нативный редактор не запускался.",
@@ -63312,7 +63331,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Два ракурса и список ожидаемо видимых объектов."
@@ -63321,7 +63340,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/OcclusionCulling.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -63331,6 +63350,7 @@
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/OcclusionCulling.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском, задание на русском.. Школьный Unity 6.0; локальная копия проекта, ничего не надо публиковать.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка; нативный редактор не запускался.",
@@ -63377,7 +63397,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Снимок NavMesh и два измерения из Inspector."
@@ -63386,7 +63406,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshSurface.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -63396,6 +63416,7 @@
       "url": "https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshSurface.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском, задание на русском.. Школьный Unity 6.0 и совместимая версия указанного пакета; без пакета выполняется отдельно отмеченная схема. Публикация не требуется.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка; нативный редактор не запускался.",
@@ -63443,7 +63464,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Два кадра и две метрики на каждый."
@@ -63452,7 +63473,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/2d-physics/physics-profiler/physics-2d-profiler-module-reference.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -63462,6 +63483,7 @@
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/2d-physics/physics-profiler/physics-2d-profiler-module-reference.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском, задание на русском.. Школьный Unity 6.0; локальная копия проекта, ничего не надо публиковать.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка; нативный редактор не запускался.",
@@ -63508,7 +63530,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Снимок шкалы и отметка момента вызова или схема."
@@ -63517,7 +63539,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/AnimationEventsOnImportedClips.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -63527,6 +63549,7 @@
       "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/AnimationEventsOnImportedClips.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском, задание на русском.. Школьный Unity 6.0; локальная копия проекта, ничего не надо публиковать.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка; нативный редактор не запускался.",
@@ -63574,7 +63597,7 @@
     "prerequisites": [
       "Навыки по теме указанного урока"
     ],
-    "installRequired": false,
+    "installRequired": true,
     "preview": {
       "type": "text",
       "text": "Два списка результата под той же точкой."
@@ -63583,7 +63606,7 @@
       "type": "external",
       "url": "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/api/UnityEngine.EventSystems.EventSystem.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -63593,6 +63616,7 @@
       "url": "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/api/UnityEngine.EventSystems.EventSystem.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Официальная справка на английском, задание на русском.. Unity 6.0 и совместимый uGUI; API-справка для uGUI 2.0. В другой системе UI выполните схему без имитации прогонов.",
       "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
       "Подтверждена официальная справка; нативный редактор не запускался.",
@@ -63647,9 +63671,9 @@
     },
     "demo": {
       "type": "external",
-      "url": "https://learn.unity.com/tutorial/working-with-shapes-in-probuilder",
+      "url": "https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/shape-tool.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -63659,15 +63683,16 @@
       "url": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-probuilder"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Публичный урок. Для нативного упражнения нужен ProBuilder в копии Unity-проекта; без пакета используйте обычные кубы.",
       "Unity 6.0; проверьте предложенную версию ProBuilder в Package Manager. Геометрию не переносить вслепую между пакетами.",
       "Официальный урок показывает создание форм; нативная сцена не проверялась.",
       "Доступ из школьной сети не проверялся."
     ],
     "guide": {
-      "task": "Собери прямоугольную тестовую комнату, два прохода разной ширины и одну платформу. Увеличь только узкий проход, чтобы учебная капсула проходила не задевая стену. Сними два вида из одной камеры.",
+      "task": "Собери тестовую комнату 8×6 с двумя проходами 0,75 и 1,5 единицы и капсулой диаметра 1. Предскажи два результата и проверь их. Увеличь только узкий проход до 1,25 и повтори оба теста. Используй ProBuilder или кубы Unity без дополнительного пакета.",
       "result": "Две версии сцены и записанная ширина проходов.",
-      "hint": "Одинаковая капсула в обоих прогонах. Ширина изменена только у одного прохода. Рассказано, что исправлено и как проверили."
+      "hint": "Не меняй капсулу и начальные позиции. Сравни ширины, два результата и два вида из одной камеры."
     }
   },
   {
@@ -63715,7 +63740,7 @@
       "type": "external",
       "url": "https://docs.unity.cn/Packages/com.unity.splines%402.8/manual/animate-spline.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -63725,6 +63750,7 @@
       "url": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-splines"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Пакет Splines через разрешённый Package Manager. Вариант на бумаге не требует установки.",
       "Документация Splines 2.8; подберите пакет по точному редактору на школьной машине.",
       "Документация автора подтверждает Spline Animate; вручную нативный редактор не запускался.",
@@ -63780,7 +63806,7 @@
       "type": "external",
       "url": "https://docs.unity.cn/Packages/com.unity.2d.spriteshape%4010.0/manual/SSProfile.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -63790,6 +63816,7 @@
       "url": "https://docs.unity3d.com/cn/6000.0/Manual/com.unity.2d.spriteshape.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Unity 2D SpriteShape или сетка двух профилей на бумаге. Не требуются пакеты проекта одноклассника.",
       "Профиль задокументирован для 10.0; фактически доступную ветку проверьте в Unity 6 Package Manager.",
       "В документации Unity подтверждены профиль и заполнение углов. Нативный прогон учебных уклонов не заявлен.",
@@ -63845,7 +63872,7 @@
       "type": "external",
       "url": "https://docs.unity.cn/6000.0/Documentation/Manual/com.unity.2d.aseprite.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -63855,6 +63882,7 @@
       "url": "https://docs.unity.cn/6000.0/Documentation/Manual/com.unity.2d.aseprite.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Нужен существующий файл или локальные PNG; покупка Aseprite не обязательна.",
       "Unity 6000.0, импортёр 2D Aseprite; проверьте поддержку конкретного файла установленной версией.",
       "Официальный список Unity 6 подтверждает пакет импорта и формат. Нативная сцена не запускалась.",
@@ -63909,9 +63937,9 @@
     },
     "demo": {
       "type": "external",
-      "url": "https://unity.com/blog/engine-platform/how-to-use-timeline-signals",
+      "url": "https://docs.unity3d.com/Packages/com.unity.timeline@1.8/api/UnityEngine.Timeline.SignalEmitter.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -63921,6 +63949,7 @@
       "url": "https://docs.unity.cn/Packages/com.unity.timeline%401.8/manual/trk-add.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Нужен Timeline в копии проекта; можно сначала составить схему маркера и получателя на бумаге.",
       "Timeline 1.8 — ориентир документации; проверьте installed package и версию проекта.",
       "Официальный блог Unity объясняет Signal Emitter/Receiver. Нативное проигрывание не проверялось.",
@@ -63976,7 +64005,7 @@
       "type": "external",
       "url": "https://docs.unity.cn/Packages/com.unity.animation.rigging%401.3/manual/constraints/MultiAimConstraint.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -63986,6 +64015,7 @@
       "url": "https://docs.unity.cn/Packages/com.unity.animation.rigging%401.3/manual/ConstraintComponents.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Пакет Animation Rigging и учебный примитив, внешний риг покупать не нужно. Схема двух поз без установки допустима.",
       "Ориентир Animation Rigging 1.3; сверить набор ограничений у своей minor-версии Unity.",
       "Первичная документация описывает цель, ось и вес Multi-Aim. Риг в Unity не запускался.",
@@ -64040,7 +64070,7 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/Graphics/blob/master/Packages/com.unity.shadergraph/Documentation~/Create-Sub-Graph.md",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -64050,6 +64080,7 @@
       "url": "https://docs.unity.cn/Packages/com.unity.shadergraph%4016.0/manual/Sub-graph.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Нужна проектная копия с подходящим Shader Graph. Не меняйте pipeline действующего урока.",
       "Ссылка на текущий первоисточник; у Unity 6.0 обычно ветка Shader Graph 17.x, точную версию проверяйте в проекте. URP/HDRP/Built-In Target не взаимозаменяемы.",
       "Официальный открытый репозиторий описывает создание подграфа, из Unity в источнике взят принцип. Нативного прогона нет.",
@@ -64106,7 +64137,7 @@
       "type": "external",
       "url": "https://docs.unity.cn/Packages/com.unity.addressables%402.3/manual/ContentPackingAndLoadingSchema.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -64116,6 +64147,7 @@
       "url": "https://docs.unity.cn/Packages/com.unity.addressables%402.2/manual/builds-full-build.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Нужен Addressables и работа в копии проекта. Без пакета проверить таблицу ключей или словарь локально.",
       "Документация 2.2–2.3; выбирайте ветку из Package Manager, только Local Build/Load Paths.",
       "Изолированное C# правило поиска двух ключей/заглушки проверено. Это не проверка `LoadAssetAsync` или создания Addressables-бандла.",
@@ -64172,7 +64204,7 @@
       "type": "external",
       "url": "https://docs.unity.cn/Packages/com.unity.localization%401.4/manual/Smart/SmartStrings.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -64182,6 +64214,7 @@
       "url": "https://docs.unity.cn/6000.0/Documentation/Manual/com.unity.localization.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Localization при доступности в копии проекта, без облачных переводчиков, можно на бумаге.",
       "Документация Smart Strings 1.4.4; на Unity 6 проверьте свою версию Localization и размер Font Asset.",
       "В .NET 8 проверен локальный эталон восьми русских словоформ, не движок Smart Strings. Возможности источника сверены.",
@@ -64239,7 +64272,7 @@
       "type": "external",
       "url": "https://docs.unity.cn/Packages/com.unity.recorder%405.1/manual/RecordingVideo.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -64249,6 +64282,7 @@
       "url": "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/packages-all/pack-safe/com-unity-recorder"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Editor package только при наличии; заменяется локальными снимками без публикации.",
       "Ориентир Recorder 5.1. Установку согласуйте со школой; это запись из Editor, не игровой экранный рекордер в сборке.",
       "Документация Recorder описывает Movie и проверку параметров. Ролик Unity не записывался.",
@@ -64305,7 +64339,7 @@
       "type": "external",
       "url": "https://docs.unity.cn/Packages/com.unity.ugui%402.6/manual/TextMeshPro/Sprites.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -64315,6 +64349,7 @@
       "url": "https://github.com/Unity-Technologies/uGUI/blob/main/com.unity.ugui/Documentation~/TextMeshPro/Sprites.md"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Встроенная связка UI/TMP соответствующей версии, собственный мини-атлас. Нет необходимости покупать шрифт.",
       "В актуальном uGUI TMP-документация может быть внутри пакета; версии 3.x TextMeshPro и 2.x uGUI проверяйте отдельно.",
       "Первоисточник показывает Sprites в TMP. Импорт и рендер нативно не выполнялись.",
@@ -64370,7 +64405,7 @@
       "type": "external",
       "url": "https://docs.unity.cn/Packages/com.unity.2d.animation%409.2/manual/SL-Resolver.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -64380,6 +64415,7 @@
       "url": "https://learn.unity.com/article/how-to-animate-2d-characters"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Нужен Unity 2D Animation или собственный таймлайн из PNG. Внешний риг не требуется.",
       "Справка 2D Animation 9.2.2 (старшая версия может иначе назвать UI). Для Unity 6 ищите подходящую ветку Package Manager.",
       "Официальный документ описывает Category/Label и Sprite Resolver. Нативный сценарий не проходился.",
@@ -64437,7 +64473,7 @@
       "type": "external",
       "url": "https://docs.unity.cn/Packages/com.unity.inputsystem%401.11/manual/OnScreen.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -64447,6 +64483,7 @@
       "url": "https://docs.unity.cn/Packages/com.unity.inputsystem%401.7/manual/Installation.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Input System в копии; на старом Input Manager не включайте пакет автоматически. Можно сначала отладить таблицу маршрутов.",
       "Ориентир Input System 1.11. Проверьте Active Input Handling и EventSystem; не смешивайте со старым вводом.",
       "Документация Input System подтверждает On-Screen controls и заданный control path. Тап/нативный PlayerInput не запускались.",
@@ -64502,7 +64539,7 @@
       "type": "external",
       "url": "https://docs.unity.cn/Packages/com.unity.2d.tilemap.extras%401.5/manual/RuleTile.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -64512,6 +64549,7 @@
       "url": "https://docs.unity.cn/6000.1/Documentation/Manual/com.unity.2d.tilemap.extras.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. 2D Tilemap Extras или бумажная квадратная сетка. Не импортировать старую preview-версию поверх учебного проекта.",
       "Механика описана в старой 1.5 preview-справке; это не рекомендация устанавливать её. Для Unity 6 используйте совместимую актуальную ветку.",
       "Официальное описание Rule Tile объясняет проверку соседей. Схема адаптирована, Unity не запускалась.",
@@ -64568,7 +64606,7 @@
       "type": "external",
       "url": "https://docs.unity.com/en-us/engine/6000.0/manual/visual-effects/particle-systems/particle-system-modules/part-sys-tex-sheet-anim-module",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -64578,6 +64616,7 @@
       "url": "https://docs.unity.com/en-us/engine/6000.0/manual/visual-effects/particle-systems/particle-system-modules/part-sys-tex-sheet-anim-module"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Обычный Particle System в Unity и собственный атлас; VFX Graph не нужен.",
       "Unity 6.0 Particle System (Shuriken); проверяйте материал и прозрачность в текущем pipeline.",
       "Модуль Tile/Frame over Time сверён по Unity 6.0. Система частиц не запускалась.",
@@ -64634,7 +64673,7 @@
       "type": "external",
       "url": "https://docs.unity.com/en-us/engine/6000.0/manual/unity2d/2d-urp/2d-index/2d-light-properties-explained",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -64644,6 +64683,7 @@
       "url": "https://docs.unity.com/en-us/engine/6000.0/manual/unity2d/2d-urp/2d-index/2d-light-properties-explained"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Нужна копия проекта с URP 2D, либо бумажный план подсветки; старый pipeline менять не требуется.",
       "Unity 6 URP 2D. Built-In свет и URP 2D Light не взаимозаменяемы.",
       "Официальный материал Unity подтверждает типы 2D Light и Sorting Layers; нативный прогон отсутствует.",
@@ -64699,7 +64739,7 @@
       "type": "external",
       "url": "https://docs.unity.cn/Packages/com.unity.cinemachine%403.1/api/Unity.Cinemachine.CinemachineConfiner2D.html",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -64709,6 +64749,7 @@
       "url": "https://docs.unity.cn/Packages/com.unity.cinemachine%403.1/manual/CinemachineUpgradeFrom2.html"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Нужен совместимый Cinemachine; без него альтернативный фиксированный план.",
       "Ориентир Cinemachine 3.1, API и имена компонентов отличаются от 2.x.",
       "Документация подтверждает назначение Confiner2D, реальная сцена не запускалась.",
@@ -64764,7 +64805,7 @@
       "type": "external",
       "url": "https://github.com/Unity-Technologies/com.unity.cloud.gltfast/blob/main/Packages/com.unity.cloud.gltfast/Documentation~/ImportEditor.md",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -64774,6 +64815,7 @@
       "url": "https://github.com/Unity-Technologies/com.unity.cloud.gltfast/blob/main/Packages/com.unity.cloud.gltfast/Documentation~/ProjectSetup.md"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Blender/Unity packages только на разрешённом устройстве; не скачивать незнакомые модели.",
       "Unity cloud glTFast — отдельный пакет. Проверьте совместимость ветки и поддержки рендерера; обычный .glb не считаем встроенно доступным.",
       "Локально Blender 4.3.2 экспортировал собственный GLB и импортировал обратно: размеры 1×1×1, материал и базовый цвет совпали, файл 1976 байт. glTFast и Unity Editor не запускались.",
@@ -64829,7 +64871,7 @@
       "type": "external",
       "url": "https://docs.unity.com/en-us/engine/6000.0/manual/materials-and-shaders/textures/render-texture/output-to-render-texture",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -64839,6 +64881,7 @@
       "url": "https://docs.unity.com/en-us/engine/6000.0/manual/materials-and-shaders/textures/render-texture/output-to-render-texture"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Нужен учебный проект и доступ к Render Texture. Схема камер без установки допустима.",
       "Unity 6000.0; рендерер в основной и обзорной камерах проверить отдельно. Не обязательны эффекты URP/HDRP.",
       "Официальная справка подтверждает вывод в Target Texture. Сборка сцены не запускалась.",
@@ -64894,7 +64937,7 @@
       "type": "external",
       "url": "https://docs.unity.com/en-us/engine/6000.0/manual/cameras/occlusion-culling/occlusion-culling",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -64904,6 +64947,7 @@
       "url": "https://docs.unity.com/en-us/engine/6000.0/manual/cameras/occlusion-culling/occlusion-culling"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Встроенная система Unity, только синтетические простые объекты. Если bake не поддержан или нет времени, сдайте план эксперимента.",
       "Unity 6000.0; предзапечённый сценарий, подойдет не для любой динамической геометрии.",
       "Руководство Unity 6 подтверждает назначение Occlusion Culling и запекание для подходящих условий. Реальная Unity-оптимизация не измерялась.",
@@ -64959,7 +65003,7 @@
       "type": "external",
       "url": "https://docs.unity.com/en-us/engine/6000.0/manual/unity-editor/editor-windows-views-reference/using-the-scene-view/scene-view-navigation",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -64969,6 +65013,7 @@
       "url": "https://docs.unity.com/en-us/engine/6000.0/manual/unity-editor/editor-windows-views-reference/using-the-scene-view/scene-view-navigation"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Закрытая учебная копия Unity или схема на бумаге без установки и публикации.",
       "Базовые окна 6000.0, без пакетов.",
       "Frame Selected сверён по официальному справочнику, Unity Editor здесь не запускался.",
@@ -65027,7 +65072,7 @@
       "type": "external",
       "url": "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/serializereference",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -65037,6 +65082,7 @@
       "url": "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/serializereference"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Закрытая учебная копия Unity или схема на бумаге без установки и публикации.",
       "API 6000.3; для 6000.0 сверяйте правила сериализации. В поле не хранят произвольные UnityEngine.Object.",
       "Официальная справка подтверждает полиморфную managed-сериализацию. Нативное сохранение сцены не проверялось.",
@@ -65094,7 +65140,7 @@
       "type": "external",
       "url": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/physics2d/overlapbox",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -65104,6 +65150,7 @@
       "url": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/physics2d/overlapbox"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Закрытая учебная копия Unity или схема на бумаге без установки и публикации.",
       "Unity 6000.0, Physics2D, не настройки 3D Physics.",
       "Официальная сигнатура подтверждает область и фильтрацию; практика в редакторе не выполнялась.",
@@ -65161,7 +65208,7 @@
       "type": "external",
       "url": "https://docs.unity.com/en-us/engine/6000.6/manual/assets-and-media/presets/default",
       "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "launchMode": "open-guide"
     },
     "license": {
       "mode": "link-only",
@@ -65171,6 +65218,7 @@
       "url": "https://docs.unity.com/en-us/engine/6000.6/manual/assets-and-media/presets/default"
     },
     "restrictions": [
+      "Это инструкция для работы в Unity Editor, а не браузерное упражнение. Сверь версию редактора и пакетов.",
       "Английский. Закрытая учебная копия Unity или схема на бумаге без установки и публикации.",
       "Проверена официальная справка 6000.6; расположение Presets в 6000.0 проверяйте на копии.",
       "Справка Unity подтверждает назначение Preset; ручное применение в школьном редакторе не заявлено.",

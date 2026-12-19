@@ -1,5 +1,6 @@
 import {db,types,levels,approved,strong} from '../model.js'
 import {icon,esc,crumbs,download,topic,courseUrl,catalog} from './ui.js'
+import {prototypeLabMarkup,bindPrototypeLab} from './prototype-lab.js'
 import {levelLab,bindLevelLab} from './level-lab.js'
 import {fileLabMarkup,bindFileLab} from './file-lab.js'
 import {editorLab,bindEditorLab} from './editor-labs.js'
@@ -30,7 +31,9 @@ function russianGuide(m){
 }
 function external(m){
   const onPage=m.demo.launchMode==='on-page-guide'&&Boolean(m.guide)
-  const label=m.type==='simulation'?'Открыть симулятор':m.type==='external-guide'||m.demo.launchMode==='open-guide'?'Открыть руководство':'Открыть упражнение'
+  const label=m.demo.launchMode==='open-source'?'Посмотреть исходную сцену':
+    m.demo.launchMode==='open-guide'||m.type==='external-guide'?'Открыть руководство':
+      m.type==='simulation'?'Открыть симулятор':'Открыть упражнение'
   const host=new URL(m.demo.url).hostname
   const restrictions=m.restrictions||[]
   const info=restrictions.join(' ')
@@ -43,6 +46,7 @@ function external(m){
     ${editorLab(m.id)}
     ${fileLabMarkup(m.id)}
     ${levelLab(m.id)}
+    ${prototypeLabMarkup(m.id)}
     ${m.preview.type==='text'?'':demoPreview(m)}
     <details class="resource-access"><summary>Язык и условия доступа</summary>
       <ul>${restrictions.map(r=>`<li>${esc(r)}</li>`).join('')}${language}${registration}
@@ -106,6 +110,7 @@ export function bindDetail(m,auto){
   bindEditorLab(container)
   bindFileLab(container)
   bindLevelLab(container)
+  bindPrototypeLab(container)
   const controller=new AbortController()
   const cleanup=approved[m.id]?mount(m,auto):null
   const sources=new Map()
