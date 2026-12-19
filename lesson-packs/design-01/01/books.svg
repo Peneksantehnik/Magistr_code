@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="64" viewBox="0 0 160 64" role="img" aria-labelledby="label">
+  <title id="label">Метка «Книги»</title>
+  <rect x="1" y="1" width="158" height="62" rx="9" fill="#f3f6fb" stroke="#19345a"/>
+  <g id="mark" fill="none" stroke="#19345a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 43c-4-4-10-5-16-3V21c6-2 12-1 16 3 4-4 10-5 16-3v19c-6-2-12-1-16 3zm0-19v19"/></g>
+  <g id="name"><text x="60" y="37" fill="#19345a" font-family="sans-serif" font-size="15" font-weight="700">Книги</text></g>
+</svg>
