@@ -579,6 +579,33 @@ direct_books=json.loads(Path('src/lesson-downloads.json').read_text('utf8'))
 direct_paths=set()
 for lesson,files in direct_books.items():
     record=L[lesson]
+    if lesson=='pc-user-drive-15--yi4zIdSqTS6K82rMbjVDcuAmHRhye':
+        assert record['courseId']=='pc-user' and record['displayNumber']=='17'
+        assert set(files)=={'practice','extra','project','example'}
+        for key,path in files.items():
+            assert path==f'lesson-packs/pc-04/17/word-17-{key}.docx'
+            f=local(path)
+            assert f not in direct_paths and f.stat().st_size<120000
+            with ZipFile(f) as z:
+                names=z.namelist()
+                assert z.testzip() is None and len(names)==len(set(names))
+                assert {'[Content_Types].xml','word/document.xml','word/styles.xml','word/numbering.xml'}<=set(names)
+                for name in names:
+                    member=PurePosixPath(name)
+                    assert not member.is_absolute() and '..' not in member.parts and chr(92) not in name
+                    assert not re.search(r'vba|externalLink|embeddings|ActiveX|connections',name,re.I)
+                    if name=='docProps/thumbnail.jpeg':
+                        assert z.read(name).startswith(bytes.fromhex('ffd8'))
+                        continue
+                    assert name.endswith(('.xml','.rels')),name
+                    data=z.read(name)
+                    assert not re.search(br'TargetMode="External"|<w:object|<w:altChunk|<w:instrText',data,re.I),name
+                    check_text(name,data)
+                body=' '.join(ET.fromstring(z.read('word/document.xml')).itertext())
+                if key=='project':assert 'транспарт' in body and '8 карточек' in body
+                if key=='example':assert 'транспарт' not in body and 'восемь карточек' in body
+            direct_paths.add(f)
+        continue
     assert record['courseId']=='pc-user' and record['displayNumber'] in ('27','28'),lesson
     assert set(files)=={'practice','project','example'},lesson
     n=record['displayNumber']

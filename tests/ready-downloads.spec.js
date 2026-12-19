@@ -8,7 +8,7 @@ import {fixtureCSV} from './sheet-fixture.js'
 test('Excel practice and projects download actual XLSX, not internal metadata or a brief',async({page})=>{
   await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fallback.csv}))
   await page.setViewportSize({width:390,height:844})
-  for(const [id,p] of Object.entries(direct)){
+  for(const [id,p] of Object.entries(direct).filter(([,p])=>p.practice.endsWith('.xlsx'))){
     await page.goto('./#/course/pc-user/lesson/'+id)
     const tasks=page.locator('[data-lesson-disclosure=group-tasks]')
     await tasks.locator(':scope > summary').click()
@@ -33,4 +33,27 @@ test('a verified single-file Python program is directly downloadable beside a br
   const [file]=await Promise.all([page.waitForEvent('download'),a.click()])
   expect(file.suggestedFilename()).toBe('solution.py')
   expect(readFileSync(await file.path())).toEqual(readFileSync('public-content/courses/python/materials/python-0021/solution.py'))
+})
+
+test('Word practice, extras and project offer real editable DOCX files',async({page})=>{
+  await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fallback.csv}))
+  await page.setViewportSize({width:390,height:844})
+  const [id,p]=Object.entries(direct).find(([,p])=>p.practice.endsWith('.docx'))
+  await page.goto('./#/course/pc-user/lesson/'+id)
+  const check=async(link,path,label)=>{
+    await expect(link).toHaveText(label)
+    const [download]=await Promise.all([page.waitForEvent('download'),link.click()])
+    expect(download.suggestedFilename()).toMatch(/\.docx$/)
+    expect(readFileSync(await download.path())).toEqual(readFileSync('public-content/'+path))
+  }
+  for(const [key,path,label] of [['tasks',p.practice,'Скачать задания в Word (.docx)'],['extra',p.extra,'Скачать доп. задания в Word (.docx)']]){
+    const group=page.locator('[data-lesson-disclosure=group-'+key+']')
+    await group.locator(':scope > summary').click()
+    await check(group.locator('a[download]').first(),path,label)
+  }
+  const project=page.locator('[data-lesson-disclosure=group-projects]')
+  await project.locator(':scope > summary').click()
+  await project.locator('.practice-card > summary').click()
+  await check(project.locator('a[download]').first(),p.project,'Скачать заготовку проекта (.docx)')
+  await check(project.getByRole('link',{name:'Скачать готовый пример (.docx)',exact:true}),p.example,'Скачать готовый пример (.docx)')
 })

@@ -33,8 +33,10 @@ export function createLessonPack(packs,id,section){
   const direct=Object.hasOwn(directDownloads,id)?directDownloads[id]:null
   const projectRun=Object.hasOwn(projectRuns,id)?projectRuns[id]:null
   const localProjects=Object.hasOwn(nativeProjects,id)?nativeProjects[id]:null
+  const office=direct?.practice.endsWith('.docx')?'Word (.docx)':'Excel (.xlsx)'
+  const extension=office.slice(office.indexOf('('))
   const projectFiles=item=>{
-    if(direct)return file(direct.project,'Скачать заготовку проекта (.xlsx)')+file(direct.example,'Скачать готовый пример (.xlsx)')
+    if(direct)return file(direct.project,'Скачать заготовку проекта '+extension)+file(direct.example,'Скачать готовый пример '+extension)
     if(projectRun?.projectPath===item.projectPath)return file(projectRun.path,'Скачать готовую программу (.py)')+
       file(item.taskPath,'Скачать условие')+file(item.projectPath,'Скачать полный комплект (.zip)')
     const native=localProjects&&Object.hasOwn(localProjects,item.projectPath)?localProjects[item.projectPath]:null
@@ -84,7 +86,7 @@ export function createLessonPack(packs,id,section){
   let html=''
   if(exerciseItems.length){
     const files=direct
-      ?file(direct.practice,section==='extra'?'Скачать доп. задания в Excel (.xlsx)':'Скачать задания в Excel (.xlsx)')+file(group.solutionPath,'Скачать разборы')
+      ?file(section==='extra'?(direct.extra??direct.practice):direct.practice,'Скачать '+(section==='extra'?'доп. задания':'задания')+' в '+office)+file(group.solutionPath,'Скачать разборы')
       :file(group.taskPath,'Скачать все задания')+file(group.solutionPath,'Скачать решения')+file(group.assetsPath,dlLabel)
     html=`<section class="practice-pack panel" aria-label="${section==='tasks'?'Практические задания':'Дополнительные задания'}">
       ${files?`<div class="actions practice-downloads">${files}</div>`:''}

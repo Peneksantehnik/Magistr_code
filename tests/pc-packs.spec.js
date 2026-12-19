@@ -33,9 +33,9 @@ for(const name of blockNames) {
         }
       }
       const direct=directDownloads[id]
-      const paths=(direct?[direct.practice,direct.project,direct.example,p.tasks.solutionPath,p.extra.solutionPath]:[p.tasks.taskPath,p.tasks.solutionPath,p.extra.taskPath,p.extra.solutionPath,p.projects[0].taskPath,p.projects[0].projectPath,p.projects[0].starterPath]).filter(Boolean)
+      const paths=(direct?[direct.practice,direct.extra,direct.project,direct.example,p.tasks.solutionPath,p.extra.solutionPath]:[p.tasks.taskPath,p.tasks.solutionPath,p.extra.taskPath,p.extra.solutionPath,p.projects[0].taskPath,p.projects[0].projectPath,p.projects[0].starterPath]).filter(Boolean)
       for(const path of paths){
-        await expect(page.locator('a[href="'+path+'"]')).toHaveCount(path===direct?.practice?2:1)
+        await expect(page.locator('a[href="'+path+'"]')).toHaveCount(path===direct?.practice&&!direct?.extra?2:1)
         const r=await page.request.get(path)
         expect(r.ok(),path).toBe(true)
         expect((await r.body()).equals(readFileSync('public-content/'+path)),path).toBe(true)
