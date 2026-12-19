@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Игротека: выдача настольных игр</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;padding:1rem;background:#eef3f8;color:#14263c;font:1rem/1.5 system-ui,sans-serif}
+    main{max-width:38rem;margin:auto}
+    section{margin:1rem 0;padding:1rem;background:white;border:1px solid #8199ae;border-radius:.65rem}
+    h1,h2{line-height:1.2}
+    h2{margin:.2rem 0 .4rem}
+    a{color:#1454ad}
+    a:focus-visible{outline:3px solid #a34a00;outline-offset:3px}
+    .tag{font-weight:700}
+    .screen:not(:target){display:none}
+    main:has(.screen:target) #games{display:none}
+  </style>
+</head>
+<body>
+  <main>
+    <div id="games" class="catalog">
+      <h1>Игротека</h1>
+      <p>Учебный прототип. Здесь нельзя забронировать или заказать игру.</p>
+      <section>
+        <h2>Орбита</h2>
+        <p>2 игрока, 20 минут. <span class="tag">Доступна</span></p>
+        <a href="#orbit">Как взять «Орбиту»</a>
+      </section>
+      <section>
+        <h2>Дельта</h2>
+        <p>2–4 игрока, 35 минут. <span class="tag">Выдана</span></p>
+        <a href="#delta">Когда вернётся «Дельта»</a>
+      </section>
+    </div>
+    <section class="screen" id="orbit">
+      <h1>Орбита</h1>
+      <p>На двоих, 20 минут. Игра доступна на стойке Б.</p>
+      <p>Назови игру дежурному.</p>
+      <p><a href="#games">К списку игр</a></p>
+    </section>
+    <section class="screen" id="delta">
+      <h1>Дельта</h1>
+      <p>На 2–4 игроков, 35 минут.</p>
+      <p>Игра выдана до 16:30. Вернись после 16:30.</p>
+      <p><a href="#games">К списку игр</a></p>
+    </section>
+  </main>
+</body>
+</html>
