@@ -39,5 +39,81 @@
       "4"
     ],
     "expected": "Осталось: 15\nПартий: 4"
+  },
+  "python-lesson-6": {
+    "projectPath": "lesson-packs/block-02/6/project-1.zip",
+    "path": "lesson-packs/block-02/6/photo-print.py",
+    "sha": "c343536296eb789b1119b76a9638296d9f671c7b5f23f14dfd078d2740f2096d",
+    "inputs": [
+      "400",
+      "200",
+      "300",
+      "200"
+    ],
+    "expected": "Обычный: 300 150 15000\nПоворот: 100 200 40000"
+  },
+  "python-lesson-7": {
+    "projectPath": "lesson-packs/block-02/7/project-1.zip",
+    "path": "lesson-packs/block-02/7/video-edit-helper.py",
+    "sha": "bb6be3ff756eb491d4f86d1ebac9f82cdca7ac57f059eb35be6c72bbc53186e5",
+    "inputs": [
+      "45",
+      "32",
+      "1"
+    ],
+    "expected": "Удалить 13\n1080x1920"
+  },
+  "python-lesson-8": {
+    "projectPath": "lesson-packs/block-02/8/project-1.zip",
+    "path": "lesson-packs/block-02/8/studio-dispatcher.py",
+    "sha": "2e9f4ff62ad26a918bd662b5dbf321822763af648af88292a4f3ba48f2ac7d91",
+    "inputs": [
+      "60",
+      "45",
+      "1",
+      "public",
+      "0"
+    ],
+    "expected": "Сохранение: да\nПубликация: нет"
+  },
+  "python-lesson-12": {
+    "projectPath": "lesson-packs/block-03/12/project-1.zip",
+    "path": "lesson-packs/block-03/12/stream-check.py",
+    "sha": "ae310ac7410d1666ebf836bf3f7774dc507169e5f0d61f8a6d8bea8d07a1c20c",
+    "inputs": [
+      "5",
+      "80",
+      "210",
+      "240",
+      "150",
+      "90"
+    ],
+    "expected": "Шкала: GBBMG\nМин/макс/среднее: 80 240 154.0\nG/M/B: 2 1 2\nСерия B: 2"
+  },
+  "python-lesson-13": {
+    "projectPath": "lesson-packs/block-03/13/project-1.zip",
+    "path": "lesson-packs/block-03/13/warehouse-robot.py",
+    "sha": "89a5e6399046230e856b67295e5498662894db22be9072c5dd8ae144b5080f39",
+    "inputs": [
+      "r",
+      "r",
+      "r",
+      "r",
+      "r"
+    ],
+    "expected": "1 7\n2 6\n3 5\n4 4\n5 3\nДоставлено"
+  },
+  "python-lesson-14": {
+    "projectPath": "lesson-packs/block-03/14/project-1.zip",
+    "path": "lesson-packs/block-03/14/workshop-cost.py",
+    "sha": "df1e4c41b376bbea79f76fe1d8132946ed6603913826b32ddc25fba19b3fff69",
+    "inputs": [
+      "5",
+      "0",
+      "10",
+      "1",
+      "-1"
+    ],
+    "expected": "Партия: 5 Стоимость: 100\nПартия: 10 Стоимость: 192.0\nИтого: 292.0"
   }
 }

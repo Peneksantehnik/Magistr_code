@@ -73,6 +73,7 @@ export function createLessonPack(packs,id,section){
         ${preview?`<img class="practice-preview" loading="lazy" src="${esc(item.previewPath)}" alt="Пример результата: ${esc(item.title)}">`:''}
         ${animation&&!preview?file(item.previewPath,'Скачать GIF'):''}
         ${item.projectPath&&projectRun?.projectPath===item.projectPath?`<p class="hint">На Windows запусти скачанный файл командой <code>py -3 ${esc(projectRun.path.split('/').at(-1))}</code> из этой папки. Нужен Python 3, дополнительные библиотеки не нужны.</p>
+        ${projectRun.inputs.length?`<details><summary>Посмотреть данные примера</summary><pre aria-label="Что вводит ученик"><code>${esc(projectRun.inputs.join('\n'))}</code></pre></details>`:''}
         <div data-project-run="${esc(id)}">${consoleView({id},true)}</div>`:''}
         ${controls?`<div class="actions practice-actions">${controls}</div>`:''}
         ${solution?`<details class="practice-answer" data-lesson-disclosure="answer-${token}">

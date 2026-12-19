@@ -634,7 +634,9 @@ approved_project_extracts={
     'web-development-lesson-2':('web-01/2',{'museum-card.html':'index.html'}),
     'web-development-lesson-4':('web-01/4',{'film-crew-checklist.html':'index.html'}),
     'design-drive-1Cl2eSAvn50gk-sQPzo91fCVEVt5OmFse':('design-01/01',{f'{name}.svg':f'solution/{name}.svg' for name in ('books','cables','notes')}),
-    'game-development-drive-1WBkM-GCZXpGhWINby2icqIQ8pABkY-B4':('game-03/15',{'robot-trip.sb3':'solution/Поездка-робота.sb3'})
+    'game-development-drive-1WBkM-GCZXpGhWINby2icqIQ8pABkY-B4':('game-03/15',{'robot-trip.sb3':'solution/Поездка-робота.sb3'}),
+    'game-development-drive-1rNFNBVYCLjo69xnIUz7useR4OrnuDQfL':('game-01/03',{'river-crossing.sb3':'solution/river-crossing.sb3'}),
+    'game-development-drive-1M8n1eXyzrRa7Vosu7c0E6YZMWhWacNSI':('game-01/04',{'night-station.sb3':'solution/night-station.sb3'})
 }
 extracts=json.loads(Path('src/native-project-downloads.json').read_text('utf8'))
 assert set(extracts)==set(approved_project_extracts)
@@ -667,35 +669,48 @@ for lesson,(folder,members) in approved_project_extracts.items():
                 assert not re.search(br'url\s*\((?!#)',data,re.I)
             else:
                 assert f.suffix=='.sb3'
-                validate_scratch_sample(data,check_text)
+                flavor={'robot-trip.sb3':'robot','river-crossing.sb3':'river','night-station.sb3':'night'}[f.name]
+                validate_scratch_sample(data,check_text,flavor)
             direct_paths.add(f)
-# Only the first four introductory Python project programs were reviewed for this entry point.
+# Only these reviewed lesson projects may reach the browser's no-network runner.
 runs=json.loads(Path('src/lesson-project-runs.json').read_text('utf8'))
-approved_run_files={1:'console-trailer',2:'release-card',3:'video-memory',4:'upload-batches'}
+approved_run_files={
+    1:(1,'console-trailer',0),2:(1,'release-card',4),3:(1,'video-memory',3),
+    4:(1,'upload-batches',3),6:(2,'photo-print',4),7:(2,'video-edit-helper',3),
+    8:(2,'studio-dispatcher',5),12:(3,'stream-check',6),
+    13:(3,'warehouse-robot',5),14:(3,'workshop-cost',5)
+}
 assert set(runs)=={f'python-lesson-{i}' for i in approved_run_files}
-for i,stem in approved_run_files.items():
+for i,(block,stem,input_count) in approved_run_files.items():
     lesson=f'python-lesson-{i}'
     run=runs[lesson]
     assert set(run)=={'projectPath','path','sha','inputs','expected'}
-    folder=f'lesson-packs/block-01/{i}/'
+    folder=f'lesson-packs/block-{block:02d}/{i}/'
     assert run['projectPath']==folder+'project-1.zip'
     assert run['path']==folder+stem+'.py'
     f=local(run['path'])
     data=f.read_bytes()
-    assert len(data)<1000 and f not in direct_paths
-    pack=json.loads(local('lesson-packs/block-01.json').read_text('utf8'))['lessons'][lesson]['projects'][0]
+    assert len(data)<2400 and f not in direct_paths
+    pack=json.loads(local(f'lesson-packs/block-{block:02d}.json').read_text('utf8'))['lessons'][lesson]['projects'][0]
     with ZipFile(local(run['projectPath'])) as z:
-        assert data==z.read('solution.py') and pack['projectPath']==run['projectPath']
+        assert data==z.read('solution.py' if block<3 else 'main.py') and pack['projectPath']==run['projectPath']
     check_text(f.name,data)
     assert hashlib.sha256(data).hexdigest()==run['sha']
     tree=ast.parse(data)
     safe_nodes=(ast.Module,ast.Expr,ast.Call,ast.Load,ast.Store,ast.BinOp,ast.Add,ast.Sub,
-                ast.Mult,ast.FloorDiv,ast.Mod,ast.Constant,ast.Name,ast.Assign)
+                ast.Mult,ast.Div,ast.FloorDiv,ast.Mod,ast.Constant,ast.Name,ast.Assign,
+                ast.AugAssign,ast.Compare,ast.Eq,ast.NotEq,ast.Gt,ast.Lt,ast.LtE,ast.If,
+                ast.BoolOp,ast.And,ast.Or,ast.For,ast.While,ast.UnaryOp,ast.Not,ast.USub,
+                ast.FunctionDef,ast.arg,ast.arguments,ast.Return)
     assert all(isinstance(n,safe_nodes) for n in ast.walk(tree))
-    assert all(isinstance(n.func,ast.Name) and n.func.id in ('input','print','int')
-               for n in ast.walk(tree) if isinstance(n,ast.Call))
-    expected_input_count=sum(1 for n in ast.walk(tree) if isinstance(n,ast.Call) and n.func.id=='input')
-    assert len(run['inputs'])==expected_input_count and all(isinstance(v,str) and 0<len(v)<100 and v.isprintable() for v in run['inputs'])
+    assert all(not n.id.startswith('_') for n in ast.walk(tree) if isinstance(n,ast.Name))
+    desired_defs={'base_cost','order_cost','show_quote'} if i==14 else set()
+    actual_defs={n.name for n in ast.walk(tree) if isinstance(n,ast.FunctionDef)}
+    assert actual_defs==desired_defs
+    assert all(not n.decorator_list and not n.returns for n in ast.walk(tree) if isinstance(n,ast.FunctionDef))
+    functions=desired_defs|{'input','print','int','min','max','range'}
+    assert all(isinstance(n.func,ast.Name) and n.func.id in functions for n in ast.walk(tree) if isinstance(n,ast.Call))
+    assert len(run['inputs'])==input_count and all(isinstance(v,str) and 0<len(v)<100 and v.isprintable() for v in run['inputs'])
     assert isinstance(run['expected'],str) and 0<len(run['expected'])<300
     direct_paths.add(f)
 public.update(direct_paths)

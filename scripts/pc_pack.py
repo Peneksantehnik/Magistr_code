@@ -95,26 +95,30 @@ def writeblock(block,drafts,public,program=None,positions=None,prefix='pc'):
         packs[route]=group
     (public/'lesson-packs'/f'{name}.json').write_text(json.dumps({'lessons':packs},ensure_ascii=False,indent=2)+'\n','utf-8')
 
-def validate_scratch_sample(data,check_text):
-    # Only the one generated .sb3 is allowed here. Validate the container without executing it.
+def validate_scratch_sample(data,check_text,flavor='robot'):
+    # Validate just the explicitly listed teaching projects without executing them.
+    flavors={'robot':(4,4,set()),
+             'river':(3,3,{'motion_glidesecstoxy'}),
+             'night':(2,4,{'looks_switchbackdropto','looks_backdrops','looks_switchcostumeto','looks_costume','control_wait'})}
+    targets,asset_count,add=flavors[flavor]
     assert len(data) < 40000
     simple={'event_whenflagclicked','event_whenkeypressed','event_whenthisspriteclicked',
             'motion_gotoxy','motion_changexby','motion_xposition','data_setvariableto',
             'data_changevariableby','control_if','control_if_else','operator_and',
-            'operator_gt','operator_equals','looks_say'}
+            'operator_gt','operator_equals','looks_say'} | add
     with ZipFile(io.BytesIO(data)) as z:
         names=z.namelist()
-        assert len(names)==5 and len(set(names))==5 and 'project.json' in names
+        assert len(names)==asset_count+1 and len(set(names))==len(names) and 'project.json' in names
         assert all(x.file_size < 50000 for x in z.infolist()) and z.testzip() is None
         doc=json.loads(z.read('project.json'))
-        assert doc.get('extensions')==[] and len(doc['targets'])==4
+        assert doc.get('extensions')==[] and len(doc['targets'])==targets and (flavor=='robot' or not doc.get('monitors'))
         costumes=[]
         for t in doc['targets']:
             assert not t['sounds']
             assert all(v.get('opcode') in simple for v in t['blocks'].values())
             costumes.extend(t['costumes'])
         assets={c['md5ext'] for c in costumes}
-        assert set(names)=={'project.json'}|assets and len(assets)==4
+        assert set(names)=={'project.json'}|assets and len(assets)==asset_count
         check_text('project.json',z.read('project.json'))
         for name in assets:
             assert re.fullmatch(r'[0-9a-f]{32}\.svg',name)
@@ -147,10 +151,14 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
             for name in z.namelist():
                 assert okpath(name)
                 data=z.read(name)
-                if manifest.stem=='game-03' and n==15 and path=='project-solutions.zip' and name=='solution/Поездка-робота.sb3':
-                    validate_scratch_sample(data,check_text)
-                else:
-                    check_text(name,data)
+                approved={
+                    ('game-03',15,'solution/Поездка-робота.sb3'):'robot',
+                    ('game-01',3,'solution/river-crossing.sb3'):'river',
+                    ('game-01',4,'solution/night-station.sb3'):'night',
+                }
+                flavor=approved.get((manifest.stem,n,name)) if path=='project-solutions.zip' else None
+                if flavor:validate_scratch_sample(data,check_text,flavor)
+                else:check_text(name,data)
             return z
         for key,short,count in [('tasks','tasks',8),('extra','extras',4)]:
             g=lesson[key]
