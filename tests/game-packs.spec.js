@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test'
 import {readFileSync,readdirSync} from 'node:fs'
+import {healthLabLessonId} from '../src/components/health-lab.js'
 import config from '../src/sheet-config.json' with {type:'json'}
 import fallback from '../src/pc-folder-fallback.json' with {type:'json'}
 const dir='public-content/lesson-packs/'
@@ -17,6 +18,10 @@ for(const name of blockNames) {
       await expect(page.getByRole('link',{name:'Открыть папку',exact:true})).toHaveAttribute('href',new RegExp(id.slice((slug+'-drive-').length)))
       const groups=[['tasks',p.tasks.exercises],['extra',p.extra.exercises],['projects',p.projects]]
       for(const [type,items] of groups){
+        if(id===healthLabLessonId&&type==='extra'){
+          await expect(page.locator('[data-lesson-disclosure=group-extra]')).toHaveCount(0)
+          continue
+        }
         const group=page.locator('[data-lesson-disclosure=group-'+type+']')
         await group.locator(':scope > summary').click()
         const cards=group.locator('[data-lesson-disclosure^=card-'+type+'-]')
@@ -32,7 +37,7 @@ for(const name of blockNames) {
           expect((await solution.locator('.markdown').innerText()).trim()).not.toBe('')
         }
       }
-      const paths=[p.tasks.taskPath,p.tasks.solutionPath,p.extra.taskPath,p.extra.solutionPath,p.projects[0].taskPath,p.projects[0].projectPath,p.projects[0].starterPath].filter(Boolean)
+      const paths=[p.tasks.taskPath,p.tasks.solutionPath,...(id===healthLabLessonId?[]:[p.extra.taskPath,p.extra.solutionPath]),p.projects[0].taskPath,p.projects[0].projectPath,p.projects[0].starterPath].filter(Boolean)
       for(const path of paths){
         await expect(page.locator('a[href="'+path+'"]')).toHaveCount(1)
         const r=await page.request.get(path)

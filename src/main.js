@@ -1,4 +1,5 @@
 import {db,load,refreshSheet} from './model.js'
+import {bindHealthLab} from './components/health-lab.js'
 import {lessonPage} from './components/lesson.js'
 import {home,course,listing,results,controls} from './components/browse.js'
 import {detail,bindDetail} from './components/detail.js'
@@ -17,6 +18,7 @@ history.scrollRestoration='manual'
 
 function route({preserve=false}={}){
   const y=window.scrollY
+  const healthLab=preserve?main.querySelector('[data-health-lab]'):null
   const disclosures=preserve?[...main.querySelectorAll('details[data-lesson-disclosure]')]:[]
   const disclosureStates=new Map(disclosures.map(item=>[item.dataset.lessonDisclosure,item.open]))
   const focusedSummary=disclosures.find(item=>item.firstElementChild===document.activeElement)?.dataset.lessonDisclosure
@@ -45,6 +47,9 @@ function route({preserve=false}={}){
     main.innerHTML=detail(m,back)
     cleanup=bindDetail(m,autorun===hash)
   }else main.innerHTML='<h1>Страница не найдена</h1><a href="#/catalog">Открыть каталог</a>'
+  const newHealthLab=main.querySelector('[data-health-lab]')
+  if(healthLab&&newHealthLab)newHealthLab.replaceWith(healthLab)
+  else bindHealthLab(newHealthLab)
   autorun=null
   document.title=main.querySelector('h1').textContent+' · Магистр Кода'
   for(const item of main.querySelectorAll('details[data-lesson-disclosure]')){

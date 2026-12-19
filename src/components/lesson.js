@@ -1,5 +1,6 @@
 import {approved,db,lessonName,strong} from '../model.js'
 import {sections,findsName,folderUrl,rootFolderUrl,categoriesFolderUrl} from '../sheet.js'
+import {healthLabLessonId,healthLabMarkup} from './health-lab.js'
 import {createLessonPack} from './lesson-pack.js'
 import {address,courseUrl,crumbs,download,esc,icon} from './ui.js'
 
@@ -37,19 +38,27 @@ function entry(m){
 }
 
 export function lessonPage(course,lesson,active){
+  const healthPilot=lesson.id===healthLabLessonId
   const items=db.items.filter(m=>m.lessonIds.includes(lesson.id))
   const groups=Object.entries(sections).map(([key,name])=>{
     const pack=createLessonPack(db.lessonPacks,lesson.id,key)
     const rows=items.filter(m=>sectionOf(m)===key&&!pack?.hides(m))
     return {key,name,rows,pack}
   }).filter(({rows,pack})=>rows.length||pack?.html)
-  const practice=groups.filter(({key})=>key!=='resources')
-  const finds=groups.find(({key})=>key==='resources')
+  const practice=groups.filter(({key})=>key!=='resources'&&(!healthPilot||key!=='extra'))
+  const finds=groups.find(({key})=>key==='resources')||(healthPilot?{rows:[],name:findsName}:null)
   const projectsOnly=groups.length===1&&practice[0]?.key==='projects'
   const tabs=[...(practice.length?[['practice','Практика']]:[]),...(finds?[['resources',findsName]]:[])]
   const current=(active==='resources'&&finds)?'resources':practice.length?'practice':finds?'resources':null
   const groupContent=({name,rows,pack})=>(pack?.html||'')+
     (rows.length?`<ul class="panel sheet-list" aria-label="${esc(name)}">${rows.map(entry).join('')}</ul>`:'')
+  const playFirst=healthPilot&&finds?['unity-development-7408','unity-development-7409']
+    .map(id=>finds.rows.find(row=>row.id===id)).filter(Boolean):[]
+  const resourceContent=()=>healthPilot?
+    healthLabMarkup()+
+    (playFirst.length?'<h2>Собери свою игровую сцену в Unity</h2>'+groupContent({name:'Игровые сцены в Unity',rows:playFirst}):'')+
+    '<h2>Если хочешь разобраться глубже</h2>'+groupContent({...finds,name:findsName,rows:finds.rows.filter(row=>!playFirst.includes(row))}):
+    groupContent({...finds,name:findsName})
   const folder=folderUrl(course,lesson)
   const lessons=db.lessonPages.filter(row=>row.courseId===course.id)
   const lessonAt=lessons.findIndex(row=>row.id===lesson.id)
@@ -80,7 +89,7 @@ export function lessonPage(course,lesson,active){
       ${current==='practice'?practice.map(group=>`<details class="practice-group panel" data-lesson-disclosure="group-${group.key}" ${group.key===active?'open':''}>
         <summary><span>${esc(group.name)}</span>${icon('ChevronDown',18)}</summary>
         <div class="practice-group-content">${groupContent(group)}</div>
-      </details>`).join(''):groupContent({...finds,name:findsName})}`:
+      </details>`).join(''):resourceContent()}`:
       '<p class="sheet-notice">В этом уроке пока нет материалов.</p>'}
     </div></div>`
 }

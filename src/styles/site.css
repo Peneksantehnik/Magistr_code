@@ -363,3 +363,25 @@ header{background:var(--bg)}
 .resource-summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .resource-row p{margin:.25rem 0 0;font-size:.88rem}
 .resource-row .btn{width:max-content}
+
+/* Lesson 12 Unity pilot: optional, scoped to the lab. */
+.health-lab { margin: 0 0 1.15rem; overflow: hidden; }
+.health-lab-head { background: #e8f1ff; color: #172f54; padding: 1.25rem; }
+.health-lab h2 { margin: .35rem 0 .55rem; }
+.health-lab-head p { margin: 0; }
+.health-lab-board, .health-lab-explain { padding: 1rem 1.25rem; }
+.health-lab-hud, .health-lab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.health-lab-hud { margin: 0 0 .6rem; }
+.health-lab-hud > * { display: inline-block; background: #eef4fa; color: #172f54; border-radius: .4rem; padding: .3rem .6rem; }
+.health-lab-meter { display: flex; gap: .35rem; max-width: 17rem; margin-bottom: .65rem; }
+.health-lab-meter i { flex: 1; height: .7rem; background: #287359; border-radius: 6px; }
+.health-lab-meter .spent { background: #b8c5ce; }
+.health-lab-overflow [data-hp] { background: #fff1d2; color: #632907; }
+.health-lab-status { min-height: 2lh; margin: .6rem 0; }
+.health-lab-controls button { min-height: 44px; max-width: 100%; }
+.health-lab [hidden] { display: none !important; }
+.health-lab-controls button:disabled { opacity: .6; cursor: default; }
+.health-lab-rules { margin-top: 1rem; }
+.health-lab-explain { border-top: 1px solid #d5e0ee; }
+.health-lab-explain summary { cursor: pointer; font-weight: 650; }
+.health-lab-explain pre { overflow-x: auto; padding: .85rem; background: #eef4fa; color: #172f54; border-radius: .45rem; }
