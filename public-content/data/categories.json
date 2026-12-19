@@ -268,5 +268,71 @@
     "courseId": "design",
     "title": "Необычные инструменты и технологии",
     "sortOrder": 11
+  },
+  {
+    "id": "game-r01",
+    "courseId": "game-development",
+    "title": "Игры и интерактивы",
+    "sortOrder": 1
+  },
+  {
+    "id": "game-r02",
+    "courseId": "game-development",
+    "title": "Тренажёры и задачники",
+    "sortOrder": 2
+  },
+  {
+    "id": "game-r03",
+    "courseId": "game-development",
+    "title": "Полезные мини-проекты",
+    "sortOrder": 3
+  },
+  {
+    "id": "game-r04",
+    "courseId": "game-development",
+    "title": "Игровые проекты",
+    "sortOrder": 4
+  },
+  {
+    "id": "game-r05",
+    "courseId": "game-development",
+    "title": "Творческие проекты",
+    "sortOrder": 5
+  },
+  {
+    "id": "game-r06",
+    "courseId": "game-development",
+    "title": "Автоматизация разработки и производства игр",
+    "sortOrder": 6
+  },
+  {
+    "id": "game-r07",
+    "courseId": "game-development",
+    "title": "Готовые проекты и шаблоны для разбора и доработки",
+    "sortOrder": 7
+  },
+  {
+    "id": "game-r08",
+    "courseId": "game-development",
+    "title": "Челленджи",
+    "sortOrder": 8
+  },
+  {
+    "id": "game-r09",
+    "courseId": "game-development",
+    "title": "Игровые исследования и эксперименты",
+    "sortOrder": 9
+  },
+  {
+    "id": "game-r10",
+    "courseId": "game-development",
+    "title": "Виртуальные лаборатории и симуляторы",
+    "sortOrder": 10
+  },
+  {
+    "id": "game-r11",
+    "courseId": "game-development",
+    "title": "Необычные инструменты и технологии",
+    "sortOrder": 11
   }
 ]
