@@ -8,7 +8,7 @@ import {fixtureCSV} from './sheet-fixture.js'
 test('Excel practice and projects download actual XLSX, not internal metadata or a brief',async({page})=>{
   await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fallback.csv}))
   await page.setViewportSize({width:390,height:844})
-  for(const [id,p] of Object.entries(direct).filter(([,p])=>p.practice.endsWith('.xlsx'))){
+  for(const [id,p] of Object.entries(direct).filter(([,p])=>p.practice?.endsWith('.xlsx'))){
     await page.goto('./#/course/pc-user/lesson/'+id)
     const tasks=page.locator('[data-lesson-disclosure=group-tasks]')
     await tasks.locator(':scope > summary').click()
@@ -35,7 +35,7 @@ test('a verified single-file Python program is directly downloadable beside a br
   expect(readFileSync(await file.path())).toEqual(readFileSync('public-content/courses/python/materials/python-0021/solution.py'))
 })
 
-for(const [id,p] of Object.entries(direct).filter(([,p])=>p.practice.endsWith('.docx')))test('Word practice and project offer real editable DOCX files: '+id,async({page})=>{
+for(const [id,p] of Object.entries(direct).filter(([,p])=>p.practice?.endsWith('.docx')))test('Word practice and project offer real editable DOCX files: '+id,async({page})=>{
   await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fallback.csv}))
   await page.setViewportSize({width:390,height:844})
   await page.goto('./#/course/pc-user/lesson/'+id)
