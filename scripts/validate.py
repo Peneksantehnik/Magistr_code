@@ -725,11 +725,15 @@ terminal_projects = {
     27: {2: 'subtitle-editor'},
     28: {1: 'concert-setlist', 2: 'color-tokens'},
     29: {1: 'trip-expenses', 2: 'task-dependencies', 3: 'word-ladder'},
+    32: {1: 'mosaic-editor'},
+    33: {1: 'workstation-planner'},
+    35: {1: 'studio-booking'},
 }
-console_pack = json.loads(local('lesson-packs/block-05.json').read_text('utf8'))['lessons']
 for number, projects in terminal_projects.items():
+    block = 'block-05' if number <= 29 else 'block-06'
+    console_pack = json.loads(local(f'lesson-packs/{block}.json').read_text('utf8'))['lessons']
     lesson = f'python-lesson-{number}'
-    folder = f'lesson-packs/block-05/{number}/'
+    folder = f'lesson-packs/{block}/{number}/'
     expected = {}
     for card, filename in projects.items():
         project = console_pack[lesson]['projects'][card-1]
@@ -870,9 +874,9 @@ for i,(block,folder_number,archive_index,stem,input_count,desired_defs) in run_s
                 ast.FunctionDef,ast.arg,ast.arguments,ast.Return)
     extended_nodes={'19':(ast.GtE,ast.Break,ast.Try,ast.ExceptHandler,ast.Continue),
                     '27':(ast.GtE,ast.Break,ast.NotIn,ast.Subscript,ast.Slice),
-                    '31':(ast.Break,ast.Subscript,)}
+                    '31':(ast.Break,ast.Subscript,ast.Try,ast.ExceptHandler)}
     assert all(isinstance(n,safe_nodes+extended_nodes.get(i,())) for n in ast.walk(tree))
-    if i == '19':
+    if i in {'19','31'}:
         handlers = [n for n in ast.walk(tree) if isinstance(n, ast.ExceptHandler)]
         assert len(handlers) == 1 and isinstance(handlers[0].type, ast.Name)
         assert handlers[0].type.id == 'ValueError' and handlers[0].name is None

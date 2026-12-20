@@ -117,7 +117,7 @@ test('all three Python lesson 22 applications have separate direct downloads',as
 })
 
 
-for(const n of [27,28,29]){
+for(const n of [27,28,29,32,33,35]){
   test('Python terminal packages download the correct direct file: lesson '+n,async({page})=>{
     const id='python-lesson-'+n
     await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fallback.csv}))

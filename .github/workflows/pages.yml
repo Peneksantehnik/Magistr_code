@@ -28,6 +28,7 @@ jobs:
       - run: npm run build
       - run: python3 -m pip install -r tests/requirements.txt
       - run: npm run solutions
+      - run: python3 tests/test-python-06.py
       - run: xvfb-run -a python3 tests/tk.py
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test

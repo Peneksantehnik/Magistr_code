@@ -68,7 +68,7 @@ export function createLessonPack(packs,id,section){
     const lang=['bash','xml','plaintext'].includes(item.solutionLanguage)?item.solutionLanguage:'python'
     const token=`${section}-${key}`
     const pythonProgram=nativeFor(item)?.find(asset=>asset.path.endsWith('.py'))
-    const consoleProgram=pythonProgram?.path.startsWith('lesson-packs/block-05/')
+    const consoleProgram=pythonProgram && /^lesson-packs\/block-0[56]\//.test(pythonProgram.path)
     return `<details class="practice-card" name="lesson-pack-${esc(section)}" data-lesson-disclosure="card-${token}">
       <summary><span>${esc(item.title)}</span>${icon('ChevronDown',17)}</summary>
       <div class="practice-content">

@@ -340,5 +340,29 @@
         "label": "Скачать готовую программу (.py)"
       }
     ]
+  },
+  "python-lesson-32": {
+    "lesson-packs/block-06/32/project-1.zip": [
+      {
+        "path": "lesson-packs/block-06/32/mosaic-editor.py",
+        "label": "Скачать готовую программу (.py)"
+      }
+    ]
+  },
+  "python-lesson-33": {
+    "lesson-packs/block-06/33/project-1.zip": [
+      {
+        "path": "lesson-packs/block-06/33/workstation-planner.py",
+        "label": "Скачать готовую программу (.py)"
+      }
+    ]
+  },
+  "python-lesson-35": {
+    "lesson-packs/block-06/35/project-1.zip": [
+      {
+        "path": "lesson-packs/block-06/35/studio-booking.py",
+        "label": "Скачать готовую программу (.py)"
+      }
+    ]
   }
 }

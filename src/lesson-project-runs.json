@@ -159,7 +159,7 @@
   "python-lesson-31": {
     "projectPath": "lesson-packs/block-06/31/project-1.zip",
     "path": "lesson-packs/block-06/31/filming-schedule.py",
-    "sha": "2a9fce5d3488f965112d4e58963f2f351e1856bdb090d504e617fc036f3d6c4d",
+    "sha": "3834e202812bff7bad39e8c17ccb8ab713792eece9bf495ca3b1686af32ea7b9",
     "inputs": [
       "plan",
       "540",
@@ -168,6 +168,6 @@
       "15",
       "exit"
     ],
-    "expected": "plan/exit: Окна: 3\n540 560\n555 575\n570 590\nПоследнее окончание: 590"
+    "expected": "plan/exit: Начало, мин: Конец, мин: Длительность, мин: Шаг, мин: Окна: 3\n540 560\n555 575\n570 590\nПоследнее окончание: 590"
   }
 }
