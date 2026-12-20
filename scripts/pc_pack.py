@@ -158,6 +158,18 @@ def validate_scratch_sample(data,check_text,flavor='robot'):
             assert re.fullmatch(r'[0-9a-f]{32}\.svg',name)
             check_text(name,z.read(name))
 
+def validate_paint_png(name,data):
+    import hashlib
+    from scratch_sensor import png_size
+    exact={
+      "00-lighthouse-starter.png":"6a736053babb9007b3327c261f3f999811418ca788e82598a89f894586300a20",
+      "01-off.png":"e7e9d86af64c4a57cbe4f3977f7770130ff019341f767948e3c13b22b7be5a3b",
+      "02-on.png":"8653b6c878ccd82f0f4fc5726feb4fbce1ee6dad1b67813c88be8cc8992e7283",
+      "03-flash.png":"9f68cb82d80b7aae84005ac52d726b12ce6c4d3b728a6858cd77e3e2f7f1b103",
+    }
+    png_size(data,320,240)
+    assert data[24:29]==bytes([8,2,0,0,0]) and hashlib.sha256(data).hexdigest()==exact[name]
+
 def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=None,positions=None):
     program=read_program() if program is None else program
     block=int(manifest.stem.rsplit('-',1)[1])
@@ -203,6 +215,13 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                     else:
                         assert normalized in {'signal-base.png','signal-frames.png',*(f'frame-{i}.png' for i in range(4))}
                         png_size(data,96 if normalized=='signal-frames.png' else 24,24)
+                elif manifest.stem=='pc-01' and n==5 and name.endswith('.png'):
+                    allowed={
+                      'project-starter.zip':{'starter/00-lighthouse-starter.png'},
+                      'project-solutions.zip':{'solution/01-off.png','solution/02-on.png','solution/03-flash.png'},
+                    }
+                    assert name in allowed.get(path,set())
+                    validate_paint_png(name.split('/')[-1],data)
                 elif manifest.stem=='pc-07' and n in (33,34,35) and path=='project-solutions.zip' and name.startswith(('solution/paper-bird-','solution/window-','solution/lighthouse')):
                     from pc_visual import validate_layered_file
                     validate_layered_file(name.removeprefix('solution/'),data)

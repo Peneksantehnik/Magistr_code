@@ -42,3 +42,21 @@ for(const [number,filename] of [['1','robot-launch-log.txt'],['2','dispatch-pane
     await expect(card.getByRole('link',{name:'Скачать описание проекта',exact:true})).toHaveCount(0)
   })
 }
+
+test('Paint lesson 5 offers a direct blank PNG before separately labeled answer frames',async({page})=>{
+  await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fallback.csv}))
+  await page.goto('./#/course/pc-user/lesson/pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD?section=projects')
+  const card=page.locator('[data-lesson-disclosure=group-projects] .practice-card').first()
+  await card.locator(':scope > summary').click()
+  const directory='lesson-packs/pc-01/05/'
+  const labels=['Скачать заготовку для Paint (.png)','Скачать пример 1: выключен (.png)','Скачать пример 2: жёлтый (.png)','Скачать пример 3: вспышка (.png)','Скачать полный комплект (.zip)','Скачать стартовый комплект']
+  const names=['00-lighthouse-starter.png','01-off.png','02-on.png','03-flash.png','project-solutions.zip','project-starter.zip']
+  await expect(card.locator('a[download]').first()).toHaveText(labels[0])
+  for(const [i,label] of labels.entries()){
+    const link=card.getByRole('link',{name:label,exact:true})
+    await expect(link).toHaveAttribute('href',directory+names[i])
+    const [download]=await Promise.all([page.waitForEvent('download'),link.click()])
+    expect(download.suggestedFilename()).toBe(names[i])
+    expect(readFileSync(await download.path())).toEqual(readFileSync('public-content/'+directory+names[i]))
+  }
+})

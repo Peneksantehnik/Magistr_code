@@ -1,4 +1,24 @@
 {
+  "pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD": {
+    "lesson-packs/pc-01/05/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-01/05/00-lighthouse-starter.png",
+        "label": "Скачать заготовку для Paint (.png)"
+      },
+      {
+        "path": "lesson-packs/pc-01/05/01-off.png",
+        "label": "Скачать пример 1: выключен (.png)"
+      },
+      {
+        "path": "lesson-packs/pc-01/05/02-on.png",
+        "label": "Скачать пример 2: жёлтый (.png)"
+      },
+      {
+        "path": "lesson-packs/pc-01/05/03-flash.png",
+        "label": "Скачать пример 3: вспышка (.png)"
+      }
+    ]
+  },
   "game-development-drive-1UmYxhgFCbgPRCsl9gECox69db40CauOX": {
     "lesson-packs/game-02/08/project-solutions.zip": [
       {

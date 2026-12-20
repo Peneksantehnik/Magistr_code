@@ -830,6 +830,32 @@ for n,name in {36:'boardgame-exchange',38:'beacon-panel',40:'radio-club'}.items(
     assert data.count(b'<script>')==count and data.count(b'</script>')==count
     direct_paths.add(f)
 
+# Paint: the blank PNG belongs to the starter archive, never the answer ZIP.
+paint_lesson='pc-user-drive-1GEWK4QOnEbYEIwE11oVAyvmGGPa63LBD'
+paint_dir='lesson-packs/pc-01/05/'
+paint_solution=paint_dir+'project-solutions.zip'
+paint_starter=paint_dir+'project-starter.zip'
+paint_pack=json.loads(local('lesson-packs/pc-01.json').read_text('utf8'))['lessons'][paint_lesson]['projects'][0]
+assert paint_lesson in L and (paint_pack['starterPath'],paint_pack['projectPath'])==(paint_starter,paint_solution)
+paint_rows=extracts.pop(paint_lesson)
+assert set(paint_rows)=={paint_solution}
+paint_specs=(
+    ('00-lighthouse-starter.png','Скачать заготовку для Paint (.png)',paint_starter,'starter/'),
+    ('01-off.png','Скачать пример 1: выключен (.png)',paint_solution,'solution/'),
+    ('02-on.png','Скачать пример 2: жёлтый (.png)',paint_solution,'solution/'),
+    ('03-flash.png','Скачать пример 3: вспышка (.png)',paint_solution,'solution/'),
+)
+assert paint_rows[paint_solution]==[{'path':paint_dir+n,'label':label} for n,label,_,_ in paint_specs]
+from pc_pack import validate_paint_png
+for name,label,archive,member in paint_specs:
+    f=local(paint_dir+name)
+    assert f not in direct_paths
+    data=f.read_bytes()
+    validate_paint_png(name,data)
+    with ZipFile(local(archive)) as z:
+        assert data==z.read(member+name)
+    direct_paths.add(f)
+
 assert set(extracts)==set(approved_project_extracts)
 for lesson,(folder,members) in approved_project_extracts.items():
     group=folder.split('/')[0]
