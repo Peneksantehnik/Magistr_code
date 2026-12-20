@@ -174,7 +174,14 @@ test('Every card, Markdown file, solution and download',async({page})=>{
       location.hash='/material/'+m.courseId+'/'+m.slug
       await wait(()=>document.querySelector('.detail h1')?.textContent===m.displayTitle)
       if(document.documentElement.scrollWidth>innerWidth)bad.push([m.id,'width'])
-      if(m.taskPath){
+      if(m.demo.type==='standalone'){
+        await wait(()=>document.querySelector('#task [data-file=task] p')&&document.querySelector('[data-file=how] p'))
+        if(document.querySelector('#demo a[target=_blank]')?.getAttribute('href')!==m.demo.path)bad.push([m.id,'launch'])
+        if(document.querySelector('#solution'))bad.push([m.id,'unexpected solution panel'])
+        for(const path of new Set([m.demo.path,m.taskPath,...m.downloadFiles])){
+          if(!document.querySelector('a[download][href="'+path+'"]'))bad.push([m.id,path])
+        }
+      }else if(m.taskPath){
         document.querySelector('#solution summary').click()
         await wait(()=>document.querySelector('#task h3')&&document.querySelector('code[data-file=code0]').textContent!=='Загрузка…'&&document.querySelector('[data-file=how] p'))
         if(document.querySelector('#task h3').textContent!==m.title)bad.push([m.id,'task'])
@@ -212,7 +219,7 @@ for(const width of [1440,1280,768,390,320])test('Viewport '+width,async({page})=
 
 test('All task and project downloads match the checked-in originals',async({request})=>{
   test.setTimeout(180000)
-  const paths=items.flatMap(m=>m.taskPath?[m.taskPath,...m.solutionPaths,...m.downloadFiles]:[])
+  const paths=items.flatMap(m=>m.demo.type==='standalone'?[m.demo.path,m.taskPath,...m.downloadFiles]:m.taskPath?[m.taskPath,...m.solutionPaths,...m.downloadFiles]:[])
   for(const path of new Set(paths)){
     const response=await request.get(path)
     expect(response.status(),path).toBe(200)

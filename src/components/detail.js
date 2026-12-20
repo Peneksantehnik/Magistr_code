@@ -88,6 +88,9 @@ function standaloneLab(m){
       <div class="actions">${files.map(path=>download(path,'Скачать образец: '+path.split('/').pop())).join('')}</div>
       <div class="markdown" data-file="task">Загружаем задание…</div>
       ${download(m.taskPath,'Скачать задание')}
+    </section>
+    <section class="panel block"><h2>Как открыть и сохранить результат</h2>
+      <div class="markdown" data-file="how">Загружаем инструкцию…</div>
     </section>`
 }
 function authored(m){
@@ -152,6 +155,7 @@ export function bindDetail(m,auto){
   async function show(key,path,code=false){
     if(!path)return
     const el=container.querySelector('[data-file="'+key+'"]')
+    if(!el)return
     const btn=container.querySelector('[data-copy="'+key+'"]')
     if(btn)btn.disabled=true
     try{
