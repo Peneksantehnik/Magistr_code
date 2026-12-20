@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Стена или триггер?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#14233b;font:1rem/1.5 system-ui,sans-serif}
+main{width:min(44rem,100%);margin:auto;padding:1.5rem}h1{line-height:1.12;margin:.25rem 0 1rem}
+fieldset{border:1px solid #6f82a0;border-radius:.65rem;display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:1rem 0;padding:.6rem 1rem} label{padding:.2rem}
+.track{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem}
+.track li{border:1px solid #8193b2;border-radius:.5rem;text-align:center;padding:.5rem .15rem;min-height:5rem;overflow-wrap:anywhere}
+.track strong{display:block;color:#154070;margin-top:.4rem;font-size:.86rem}
+.track li[data-at=true]{outline:3px solid #164c95;outline-offset:-3px;background:#d8eaff}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem}button{font:inherit;font-weight:bold;padding:.55rem .85rem;border:1px solid #527399;border-radius:.5rem;background:white;color:#14233b}
+#step{background:#2258a0;color:white}#step:disabled{background:#c9d4e5;color:#14233b}
+:focus-visible{outline:3px solid #864003;outline-offset:3px}
+output{display:block;padding:.75rem 1rem;background:#fff;margin-top:1rem;border-radius:.5rem;border:1px solid #8193b2}
+</style>
+<main>
+<h1>Стена или триггер?</h1>
+<p>Пройди один и тот же коридор два раза. Сначала поставь стену, затем замени её на датчик: проверь, где остановится герой и в каком случае появится сигнал.</p>
+<fieldset>
+<legend>Что стоит на пути?</legend>
+<label><input name="mode" type="radio" value="wall" checked> Твёрдая стена</label>
+<label><input name="mode" type="radio" value="sensor"> Датчик</label>
+</fieldset>
+<ol class="track" aria-label="Клетки коридора"><li>Старт<strong></strong></li><li>Перед зоной<strong></strong></li><li><span id="middle">Стена</span><strong></strong></li><li>Выход<strong></strong></li></ol>
+<div class="actions"><button type="button" id="step">Сделать шаг</button><button type="button" id="reset">Начать заново</button></div>
+<output id="report" aria-live="polite"></output>
+<p>Как перенести идею в Unity: для стены нужен обычный коллайдер. Для датчика включают <code>Is Trigger</code>; событие входа можно использовать, например, чтобы включить лампу. Это учебная схема, не модель физики Unity.</p>
+</main>
+<script>
+const cells=[...document.querySelectorAll('.track li')], report=document.querySelector('#report');
+const next=document.querySelector('#step'), mid=document.querySelector('#middle');
+let mode='wall', pos=0, signals=0;
+function draw(s){
+ cells.forEach((c,i)=>{c.dataset.at=String(i===pos);c.querySelector('strong').textContent=i===pos?'Герой':''});
+ mid.textContent=mode==='wall'?'Стена':'Датчик';
+ report.textContent=s+' Сигналов: '+signals+'.';
+ next.disabled=pos===3;
+}
+function reset(){pos=0;signals=0;draw('Герой на старте.')}
+next.addEventListener('click',()=>{
+ if(pos===1&&mode==='wall'){draw('Стена остановила героя. Позиция не изменилась.');return}
+ if(pos===3)return;
+ pos++;
+ if(pos===2){signals++;draw('Датчик сработал, но не остановил героя.')}
+ else if(pos===3)draw('Герой дошёл до выхода. Новый сигнал не появился.');
+ else draw('Герой перед зоной.');
+});
+document.querySelector('#reset').addEventListener('click',reset);
+document.querySelectorAll('input[name=mode]').forEach(x=>x.addEventListener('change',()=>{mode=x.value;reset()}));
+reset();
+</script>
+</html>

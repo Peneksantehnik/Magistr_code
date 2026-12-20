@@ -51316,7 +51316,7 @@
     "slug": "unity-phet-collision-mass",
     "title": "PhET Collision Lab: обмен скоростью двух шаров",
     "type": "resource",
-    "description": "В модели можно сравнивать геометрическое столкновение тел разной массы.",
+    "description": "Сравни столкновение шаров равной и разной массы в браузерном симуляторе.",
     "expectedResult": "Таблица исходных масс и наблюдаемого движения после касания.",
     "lessonIds": [
       "unity-development-drive-1MXI8tkKNnZ3UpjGrcdpJ8TpPj9tiPxUY",
@@ -51364,15 +51364,12 @@
       "url": "https://phet.colorado.edu/en/simulations/collision-lab"
     },
     "restrictions": [
-      "Многоязычный. Веб-симулятор University of Colorado Boulder; без физических предметов или пакетов Unity.",
-      "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
-      "Учебный сценарий сверен с публичным ресурсом автора. Нативный запуск и доступ из школьной сети не заявляются.",
-      "Доступ из школьной сети не проверялся."
+      "Многоязычный веб-симулятор University of Colorado Boulder. Два прогона в Intro проверены без регистрации. Доступ из школьной сети не проверялся."
     ],
     "guide": {
-      "task": "Один шар неподвижен. Сравни два прогона при одинаковой исходной скорости другого шара: равные массы и разные. Сделай аналог плана проверки для кубиков в Unity.",
+      "task": "Открой Play Simulation → Intro → More Data и включи Values. Поставь упругость 100%, скорости +1 и −0,50 м/с. Сравни два прогона: массы 0,50 и 1,50 кг, затем 0,50 и 0,50 кг при тех же начальных скоростях.",
       "result": "Таблица исходных масс и наблюдаемого движения после касания.",
-      "hint": "Меняется масса одного шара. Старт одинаков. Скорость записана со знаком или стрелкой направления."
+      "hint": "Запиши знаки скоростей после удара. При равной массе скорости почти меняются местами: в проверенном прогоне −0,49 и +1,01 м/с. Ориентируйся на направление и округление."
     }
   },
   {
@@ -51570,10 +51567,10 @@
     "id": "unity-development-7116",
     "courseId": "unity-development",
     "slug": "unity-phys-trigger-visual-playcanvas",
-    "title": "PlayCanvas Collision and Triggers: пройти через зону и заметить сигнал",
-    "type": "resource",
-    "description": "На примере учебного проекта сталкиваемый объект и триггер различаются физической реакцией.",
-    "expectedResult": "Матрица двух объектов «контакт / перемещение / сообщение».",
+    "title": "Стена или триггер?",
+    "type": "interactive",
+    "description": "Проведи героя по коридору и проверь, что останавливает движение, а что только подаёт сигнал.",
+    "expectedResult": "Стена: герой перед зоной, 0 сигналов. Датчик: герой у выхода, 1 сигнал.",
     "lessonIds": [
       "unity-development-drive-1MXI8tkKNnZ3UpjGrcdpJ8TpPj9tiPxUY",
       "unity-development-drive-1fZG3lwuBSAB751JfvSX7cgvoSKyXZQxT",
@@ -51586,50 +51583,57 @@
       "unity-r01"
     ],
     "duration": {
-      "bucket": "15-30",
-      "minutes": 20,
+      "bucket": "5-15",
+      "minutes": 8,
       "estimated": true
     },
-    "difficulty": 2,
+    "difficulty": 1,
     "audience": [
-      "standard"
+      "beginner"
     ],
     "tags": [
       "Доп. материалы",
       "Игры и интерактивы"
     ],
     "prerequisites": [
-      "Навыки по теме указанного урока"
+      "Не требуются"
     ],
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Матрица двух объектов «контакт / перемещение / сообщение»."
+      "text": "Стена: герой перед зоной, 0 сигналов. Датчик: герой у выхода, 1 сигнал."
     },
     "demo": {
-      "type": "external",
-      "url": "https://developer.playcanvas.com/tutorials/collision-and-triggers/",
-      "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "type": "standalone",
+      "path": "courses/unity-development/materials/unity-development-7116/trigger-lab.html",
+      "status": "verified-offline-html"
     },
     "license": {
-      "mode": "link-only",
-      "attribution": "Прямая ссылка на ресурс автора. Исходные материалы не перепубликуются; ученик сдаёт собственные схемы и файлы."
+      "mode": "first-party",
+      "attribution": "Оригинальная браузерная схема «Магистр Кода». Справка PlayCanvas приведена для сравнения; её сцена и код не копируются."
     },
     "source": {
       "url": "https://developer.playcanvas.com/tutorials/collision-and-triggers/"
     },
     "restrictions": [
-      "Английский. Демонстрация PlayCanvas, не Unity и не источник кода для импорта. Если пример не грузится, поставь два бумажных случая «зона / стенка».",
-      "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
-      "Учебный сценарий сверен с публичным ресурсом автора. Нативный запуск и доступ из школьной сети не заявляются.",
-      "Доступ из школьной сети не проверялся."
+      "Русский. Браузер без регистрации; скачанный HTML работает без интернета.",
+      "Это учебная схема, не проект Unity. По ссылке на PlayCanvas можно посмотреть автоматическую демонстрацию, а не управлять героем."
     ],
     "guide": {
-      "task": "Сравни, что должно измениться при пересечении сигнального куба с триггером и при касании стены. Отдельно запиши сигнал события и отскок. Подготовь метки своей сцены Unity.",
-      "result": "Матрица двух объектов «контакт / перемещение / сообщение».",
-      "hint": "Стена действительно ограничивает ход в модели. Триггер не должен толкать. Реакции описаны раздельно."
-    }
+      "task": "Сделай два прохода. Со стеной дважды нажми «Сделать шаг». Замени стену на датчик и дойди до выхода. Сравни, где оказался герой и сколько сигналов появилось.",
+      "result": "Стена: герой перед зоной, 0 сигналов. Датчик: герой у выхода, 1 сигнал.",
+      "hint": "Переключение режима возвращает героя на старт. В Unity датчик не блокирует движение, если у его коллайдера включено Is Trigger."
+    },
+    "origin": "authored",
+    "taskPath": "courses/unity-development/materials/unity-development-7116/task.md",
+    "instructionsPath": "courses/unity-development/materials/unity-development-7116/instructions.md",
+    "solutionPaths": [
+      "courses/unity-development/materials/unity-development-7116/example.md"
+    ],
+    "downloadFiles": [
+      "courses/unity-development/materials/unity-development-7116/trigger-lab.html",
+      "courses/unity-development/materials/unity-development-7116/example.md"
+    ]
   },
   {
     "id": "unity-development-7117",
