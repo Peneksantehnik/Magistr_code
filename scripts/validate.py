@@ -697,6 +697,7 @@ approved_project_extracts={
     'design-drive-1dshDxJH-FJmtu_0FpGRPu7enYgPefr9w':('design-01/03',{n:'solution/'+n for n in ('route-starter.svg', 'route-first.svg', 'platform-first.svg')}),
     'design-drive-1i0p493Fb1Q28KsUHgEAdJE11Jz4KehZk':('design-01/04',{n:'solution/'+n for n in ('workshop-starter.svg', 'workshop-example.svg')}),
     'design-drive-1yieCuyZm1f6tTr2R2Xr4VWqJ0upzR2ZV':('design-01/05',{n:'solution/'+n for n in ('fair-starter.svg', 'fair-example.svg')}),
+    'design-drive-1lkyvbbkzZjmvUq11q1Fce6YHQVroB5fx':('design-02/06',{n:'solution/'+n for n in ('palette-starter.svg','palette-example.svg')}),
     'game-development-drive-1WBkM-GCZXpGhWINby2icqIQ8pABkY-B4':('game-03/15',{'robot-trip.sb3':'solution/Поездка-робота.sb3'}),
     'game-development-drive-1hkSeNYEQZwJuT0QLyf2gi9Yf_Qo69QTL':('game-01/01',{'robot-launch-log.txt':'solution/robot-launch-log.txt'}),
     'game-development-drive-1F0pEDNkSR2T-KXxU6RICD8JhJyMaamGI':('game-01/02',{'dispatch-panel.sb3':'solution/dispatch-panel.sb3'}),
@@ -894,8 +895,8 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif f.suffix=='.svg':
                 check_text(f.name,data)
                 assert not re.search(br'url\s*\((?!#)',data,re.I)
-                if folder in ('design-01/02','design-01/03','design-01/04','design-01/05'):
-                    size={'02':(360,180),'03':(380,180),'04':(320,240),'05':(360,260)}[folder[-2:]]
+                if folder in ('design-01/02','design-01/03','design-01/04','design-01/05','design-02/06'):
+                    size={'02':(360,180),'03':(380,180),'04':(320,240),'05':(360,260),'06':(1000,376)}[folder[-2:]]
                     e=ET.fromstring(data)
                     assert e.tag=='{http://www.w3.org/2000/svg}svg'
                     assert tuple(int(e.get(k)) for k in ('width','height'))==size

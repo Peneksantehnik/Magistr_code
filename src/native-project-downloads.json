@@ -456,5 +456,17 @@
         "label": "Скачать демо (.html)"
       }
     ]
+  },
+  "design-drive-1lkyvbbkzZjmvUq11q1Fce6YHQVroB5fx": {
+    "lesson-packs/design-02/06/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-02/06/palette-starter.svg",
+        "label": "Скачать заготовку медиатеки (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-02/06/palette-example.svg",
+        "label": "Скачать пример дневной и вечерней палитры (.svg)"
+      }
+    ]
   }
 }
