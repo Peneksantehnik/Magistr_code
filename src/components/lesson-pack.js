@@ -37,7 +37,7 @@ export function createLessonPack(packs,id,section){
   const extension=office.slice(office.indexOf('('))
   const nativeFor=item=>localProjects&&Object.hasOwn(localProjects,item.projectPath)?localProjects[item.projectPath]:null
   const projectFiles=item=>{
-    if(direct)return file(direct.project,'Скачать заготовку проекта '+extension)+file(direct.example,'Скачать готовый пример '+extension)+(direct.practice?'':file(item.taskPath,'Скачать условие'))
+    if(direct)return file(direct.project,'Скачать заготовку проекта '+extension)+file(direct.example,'Скачать готовый пример '+extension)+(direct.practice&&!direct.project.endsWith('.pptx')?'':file(item.taskPath,'Скачать условие'))
     if(projectRun?.projectPath===item.projectPath)return file(projectRun.path,'Скачать готовую программу (.py)')+
       file(item.taskPath,'Скачать условие')+file(item.projectPath,'Скачать полный комплект (.zip)')
     const native=nativeFor(item)

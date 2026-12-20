@@ -27,7 +27,11 @@ for(const [id,title] of Object.entries(projects)){
     await expect(group.getByRole('link',{name:'Скачать условие',exact:true})).toBeVisible()
     const tasks=page.locator('[data-lesson-disclosure=group-tasks]')
     await tasks.locator(':scope > summary').click()
-    await expect(tasks.getByRole('link',{name:'Скачать все задания',exact:true})).toBeVisible()
+    if(files[id].practice){
+      await expect(tasks.getByRole('link',{name:'Скачать задания в PowerPoint (.pptx)',exact:true})).toHaveAttribute('href',files[id].practice)
+    }else{
+      await expect(tasks.getByRole('link',{name:'Скачать все задания',exact:true})).toBeVisible()
+    }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
   })
 }
