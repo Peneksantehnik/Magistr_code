@@ -468,5 +468,21 @@
         "label": "Скачать пример дневной и вечерней палитры (.svg)"
       }
     ]
+  },
+  "design-drive-1_c5Ra2kc-thkgcfNvZPSQ6HNK3-lsZ3_": {
+    "lesson-packs/design-02/07/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-02/07/orbit-starter.svg",
+        "label": "Скачать заготовку эмблемы (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-02/07/orbit-example.svg",
+        "label": "Скачать векторный пример (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-02/07/orbit-example.png",
+        "label": "Скачать готовую эмблему (.png)"
+      }
+    ]
   }
 }

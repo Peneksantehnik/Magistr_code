@@ -706,6 +706,7 @@ approved_project_extracts={
     'design-drive-1i0p493Fb1Q28KsUHgEAdJE11Jz4KehZk':('design-01/04',{n:'solution/'+n for n in ('workshop-starter.svg', 'workshop-example.svg')}),
     'design-drive-1yieCuyZm1f6tTr2R2Xr4VWqJ0upzR2ZV':('design-01/05',{n:'solution/'+n for n in ('fair-starter.svg', 'fair-example.svg')}),
     'design-drive-1lkyvbbkzZjmvUq11q1Fce6YHQVroB5fx':('design-02/06',{n:'solution/'+n for n in ('palette-starter.svg','palette-example.svg')}),
+    'design-drive-1_c5Ra2kc-thkgcfNvZPSQ6HNK3-lsZ3_':('design-02/07',{n:'solution/'+n for n in ('orbit-starter.svg', 'orbit-example.svg', 'orbit-example.png')}),
     'game-development-drive-1WBkM-GCZXpGhWINby2icqIQ8pABkY-B4':('game-03/15',{'robot-trip.sb3':'solution/Поездка-робота.sb3'}),
     'game-development-drive-1hkSeNYEQZwJuT0QLyf2gi9Yf_Qo69QTL':('game-01/01',{'robot-launch-log.txt':'solution/robot-launch-log.txt'}),
     'game-development-drive-1F0pEDNkSR2T-KXxU6RICD8JhJyMaamGI':('game-01/02',{'dispatch-panel.sb3':'solution/dispatch-panel.sb3'}),
@@ -900,6 +901,29 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif folder in ('pc-07/33','pc-07/34','pc-07/35'):
                 from pc_visual import validate_layered_file
                 validate_layered_file(f.name,data)
+            elif folder=='design-02/07':
+                if f.name=='orbit-example.png':
+                    from pc_pack import validate_orbit_png
+                    validate_orbit_png(data)
+                else:
+                    check_text(f.name,data)
+                    e=ET.fromstring(data)
+                    assert e.tag=='{http://www.w3.org/2000/svg}svg'
+                    assert [e.get(k) for k in ('width','height','viewBox')]==['180','180','0 0 180 180']
+                    for n in e.iter():
+                        assert n.tag.split('}')[-1] in {'svg','title','defs','clipPath','mask','rect','circle','g','path','text'}
+                        assert not any(key.startswith('on') or 'href' in key or key in {'style','src'} for key in n.attrib)
+                        for val in n.attrib.values():
+                            assert not re.search(r'url\s*\((?!#(?:stripe-mask|planet-subtraction)\))',val,re.I)
+                    ids={n.get('id'):n for n in e.iter() if n.get('id')}
+                    assert [ids[k].get('r') for k in ('planet-66','cutout-54')]==['33','27']
+                    if f.name=='orbit-example.svg':
+                        assert ids['stripe-group'].get('clip-path')=='url(#stripe-mask)'
+                        assert ids['planet-66'].get('mask')=='url(#planet-subtraction)'
+                        assert 'z' not in ids['open-orbit'].get('d').lower()
+                    else:
+                        assert {'mask-shape-140','stripe-one','stripe-two','stripe-three'}<=ids.keys()
+                        assert not ({'stripe-mask','planet-subtraction','open-orbit'}&ids.keys())
             elif f.suffix=='.svg':
                 check_text(f.name,data)
                 assert not re.search(br'url\s*\((?!#)',data,re.I)

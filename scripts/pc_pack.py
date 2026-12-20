@@ -21,6 +21,12 @@ def read_program():
     assert set(result)==set(range(1,58))
     return result
 
+def validate_orbit_png(data):
+    assert 33<len(data)<20000
+    assert data[:16]==bytes.fromhex('89504e470d0a1a0a0000000d49484452')
+    assert data[16:24]==bytes.fromhex('000000b4000000b4')
+    assert data[-12:]==bytes.fromhex('0000000049454e44ae426082')
+
 def clean(v):
     assert isinstance(v,str) and v.strip() and '\x00' not in v
     return v.strip()
@@ -225,6 +231,8 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 elif manifest.stem=='pc-07' and n in (33,34,35) and path=='project-solutions.zip' and name.startswith(('solution/paper-bird-','solution/window-','solution/lighthouse')):
                     from pc_visual import validate_layered_file
                     validate_layered_file(name.removeprefix('solution/'),data)
+                elif manifest.stem=='design-02' and n==7 and path=='project-solutions.zip' and name=='solution/orbit-example.png':
+                    validate_orbit_png(data)
                 else:check_text(name,data)
             return z
         for key,short,count in [('tasks','tasks',8),('extra','extras',4)]:
