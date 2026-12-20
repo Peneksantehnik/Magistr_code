@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="376" viewBox="0 0 1000 376" role="img" aria-labelledby="title">
+<title id="title">Палитра медиатеки: заготовка</title>
+<rect x="0" y="0" width="1000" height="376" rx="0" fill="#D6DEE9"/><text x="10" y="31" fill="#18212E" font-family="Arial, sans-serif" font-size="17" font-weight="700">Дневной вариант</text><text x="510" y="31" fill="#18212E" font-family="Arial, sans-serif" font-size="17" font-weight="700">Вечерний вариант</text>
+<g transform="translate(10 46)"><g id="day">
+<rect x="0" y="0" width="480" height="320" rx="0" fill="#EEEEEE"/>
+<text x="26" y="46" fill="#202020" font-family="Arial, sans-serif" font-size="30" font-weight="700">Медиатека</text>
+<text x="26" y="75" fill="#202020" font-family="Arial, sans-serif" font-size="15" font-weight="400">Поиск по книгам, фильмам и музыке</text>
+<rect x="26" y="94" width="304" height="42" rx="8" fill="#FFFFFF"/>
+<text x="42" y="121" fill="#202020" font-family="Arial, sans-serif" font-size="16" font-weight="400">Например, космос</text>
+<rect x="344" y="94" width="110" height="42" rx="8" fill="#505050"/>
+<text x="369" y="121" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="16" font-weight="700">Найти</text>
+<rect x="26" y="146" width="428" height="42" rx="8" fill="#FFFFFF"/>
+<text x="42" y="173" fill="#202020" font-family="Arial, sans-serif" font-size="17" font-weight="400">—  Ничего не найдено</text>
+<rect x="26" y="196" width="428" height="42" rx="8" fill="#FFFFFF"/>
+<text x="42" y="223" fill="#202020" font-family="Arial, sans-serif" font-size="17" font-weight="700">✓  Найдено: 3</text>
+<text x="26" y="265" fill="#202020" font-family="Arial, sans-serif" font-size="15" font-weight="700">Цветовые роли</text>
+<text x="26" y="286" fill="#202020" font-family="Arial, sans-serif" font-size="13" font-weight="400">Фон</text>
+<text x="135" y="286" fill="#202020" font-family="Arial, sans-serif" font-size="13" font-weight="400">Текст</text>
+<text x="244" y="286" fill="#202020" font-family="Arial, sans-serif" font-size="13" font-weight="400">Действие</text>
+<text x="353" y="286" fill="#202020" font-family="Arial, sans-serif" font-size="13" font-weight="400">Поверхность</text>
+<text x="26" y="304" fill="#202020" font-family="Arial, sans-serif" font-size="13" font-weight="400">#______</text>
+<text x="135" y="304" fill="#202020" font-family="Arial, sans-serif" font-size="13" font-weight="400">#______</text>
+<text x="244" y="304" fill="#202020" font-family="Arial, sans-serif" font-size="13" font-weight="400">#______</text>
+<text x="353" y="304" fill="#202020" font-family="Arial, sans-serif" font-size="13" font-weight="400">#______</text>
+</g></g>
+<g transform="translate(510 46)"><g id="night">
+<rect x="0" y="0" width="480" height="320" rx="0" fill="#EEEEEE"/>
+<text x="26" y="46" fill="#202020" font-family="Arial, sans-serif" font-size="30" font-weight="700">Медиатека</text>
+<text x="26" y="75" fill="#202020" font-family="Arial, sans-serif" font-size="15" font-weight="400">Поиск по книгам, фильмам и музыке</text>
+<rect x="26" y="94" width="304" height="42" rx="8" fill="#FFFFFF"/>
+<text x="42" y="121" fill="#202020" font-family="Arial, sans-serif" font-size="16" font-weight="400">Например, космос</text>
+<rect x="344" y="94" width="110" height="42" rx="8" fill="#505050"/>
+<text x="369" y="121" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="16" font-weight="700">Найти</text>
+<rect x="26" y="146" width="428" height="42" rx="8" fill="#FFFFFF"/>
+<text x="42" y="173" fill="#202020" font-family="Arial, sans-serif" font-size="17" font-weight="400">—  Ничего не найдено</text>
+<rect x="26" y="196" width="428" height="42" rx="8" fill="#FFFFFF"/>
+<text x="42" y="223" fill="#202020" font-family="Arial, sans-serif" font-size="17" font-weight="700">✓  Найдено: 3</text>
+<text x="26" y="265" fill="#202020" font-family="Arial, sans-serif" font-size="15" font-weight="700">Цветовые роли</text>
+<text x="26" y="286" fill="#202020" font-family="Arial, sans-serif" font-size="13" font-weight="400">Фон</text>
+<text x="135" y="286" fill="#202020" font-family="Arial, sans-serif" font-size="13" font-weight="400">Текст</text>
+<text x="244" y="286" fill="#202020" font-family="Arial, sans-serif" font-size="13" font-weight="400">Действие</text>
+<text x="353" y="286" fill="#202020" font-family="Arial, sans-serif" font-size="13" font-weight="400">Поверхность</text>
+<text x="26" y="304" fill="#202020" font-family="Arial, sans-serif" font-size="13" font-weight="400">#______</text>
+<text x="135" y="304" fill="#202020" font-family="Arial, sans-serif" font-size="13" font-weight="400">#______</text>
+<text x="244" y="304" fill="#202020" font-family="Arial, sans-serif" font-size="13" font-weight="400">#______</text>
+<text x="353" y="304" fill="#202020" font-family="Arial, sans-serif" font-size="13" font-weight="400">#______</text>
+</g></g>
+</svg>
