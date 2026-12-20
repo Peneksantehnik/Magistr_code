@@ -364,5 +364,13 @@
         "label": "Скачать готовую программу (.py)"
       }
     ]
+  },
+  "python-lesson-34": {
+    "lesson-packs/block-06/34/project-1.zip": [
+      {
+        "path": "lesson-packs/block-06/34/project-1/Результат.gif",
+        "label": "Скачать готовую анимацию (.gif)"
+      }
+    ]
   }
 }

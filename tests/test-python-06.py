@@ -39,3 +39,50 @@ for number, (filename, inputs, outputs) in checks.items():
                 offset = p.stdout.index(line, offset) + len(line)
             assert set(Path(tmp).iterdir()) == {target}, (number, 'unexpected extra files')
     print(f'Python {number}: documented example and edge cases passed.')
+
+# Lesson 30 intentionally needs a separate editable data file, so keep its ZIP.
+with ZipFile(block / '30/project-1.zip') as archive, TemporaryDirectory() as tmp:
+    working = Path(tmp)
+    journal = working / 'sessions.txt'
+    main = working / 'main.py'
+    main.write_bytes(archive.read('main.py'))
+    journal.write_bytes(archive.read('sessions.txt'))
+    def command(entries):
+        result = subprocess.run([sys.executable, '-I', main], cwd=working, input=entries,
+                                text=True, capture_output=True, timeout=5)
+        assert not result.returncode and not result.stderr, result.stderr
+        return result.stdout
+    assert 'Минут: 45' in command('add\nЭскиз\n25\ntotal\nexit\n')
+    assert 'Минут: 45' in command('total\nexit\n')
+    journal.unlink()
+    nothing = command('show\ntotal\nexit\n')
+    assert 'Журнал пуст' in nothing and 'Минут: 0' in nothing and not journal.exists()
+    assert 'Сохранено' in command('add\nНовая\n3\nexit\n')
+    assert journal.read_text() == 'Новая;3\n'
+    journal.write_text('Целая;20\nошибка\nБитая;abc\nДругая;0\nПродолжение;7',encoding='utf8')
+    sums = command('total\nadd\nФинал\n5\ntotal\nexit\n')
+    assert sums.count('Испорченных строк пропущено: 3') == 2, sums
+    assert 'Минут: 27' in sums and 'Минут: 32' in sums, sums
+    assert journal.read_text().endswith('Продолжение;7\nФинал;5\n')
+    print('Python 30: documented example, reload, missing file, and damaged lines passed.')
+
+# Compare the actual rendered preview frame-by-frame to what the student downloads.
+from PIL import Image, ImageChops
+with ZipFile(block / '34/project-1.zip') as archive, TemporaryDirectory() as tmp:
+    working = Path(tmp)
+    main = working / 'main.py'
+    main.write_bytes(archive.read('main.py'))
+    sample = subprocess.run([sys.executable, '-I', main], cwd=working, text=True,
+                            capture_output=True, timeout=10)
+    assert sample.returncode == 0 and sample.stdout.strip() == 'GIF готов', sample.stderr
+    direct = block / '34/project-1/Результат.gif'
+    assert direct.read_bytes() == archive.read('Результат.gif')
+    with Image.open(working / 'Результат.gif') as rendered, Image.open(direct) as reference:
+        for image in (rendered, reference):
+            assert image.n_frames == 36 and image.size == (240,160) and image.info['loop'] == 0
+        for n in range(36):
+            rendered.seek(n)
+            reference.seek(n)
+            assert rendered.info['duration'] == reference.info['duration'] == 90
+            assert not ImageChops.difference(rendered.convert('RGB'), reference.convert('RGB')).getbbox(), n
+    print('Python 34: generated GIF matches all 36 reference frames and timings.')

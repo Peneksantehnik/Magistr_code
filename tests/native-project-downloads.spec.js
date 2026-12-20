@@ -138,3 +138,17 @@ for(const n of [27,28,29,32,33,35]){
     }
   })
 }
+
+test('Python lesson 34 downloads the finished animation without requiring Pillow',async({page})=>{
+  const id='python-lesson-34'
+  await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fallback.csv}))
+  await page.goto('./#/course/python/lesson/'+id+'?section=projects')
+  const card=page.locator('[data-lesson-disclosure=group-projects] .practice-card')
+  await card.locator(':scope > summary').click()
+  const asset=Object.values(native[id])[0][0]
+  const animation=card.getByRole('link',{name:asset.label,exact:true})
+  const [download]=await Promise.all([page.waitForEvent('download'),animation.click()])
+  expect(download.suggestedFilename()).toBe('Результат.gif')
+  expect(readFileSync(await download.path())).toEqual(readFileSync('public-content/'+asset.path))
+  await expect(card.getByRole('link',{name:'Скачать полный комплект (.zip)',exact:true})).toHaveAttribute('href','lesson-packs/block-06/34/project-1.zip')
+})

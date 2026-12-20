@@ -26,3 +26,17 @@ test('Blockly Maze brief starts with the two verified routes, not an unavailable
   await page.getByText('Язык и условия доступа',{exact:true}).click()
   await expect(page.getByText('Проверены два уровня:',{exact:false})).toBeVisible()
 })
+
+for (const [route,title] of [
+  ['design/design-shape-type','Shape Type'],
+  ['pc-user/shape-type-letter-contour','Shape Type: подправь контур буквы'],
+]){
+  test('Shape Type card offers the guest contour comparison: '+route,async({page})=>{
+    await page.goto('./#/material/'+route)
+    await expect(page.getByRole('heading',{name:title,exact:true})).toBeVisible()
+    await expect(page.getByText('Compare',{exact:false}).first()).toBeVisible()
+    await expect(page.locator('a[href="https://shape.method.ac/"]').first()).toBeVisible()
+    await page.getByText('Язык и условия доступа',{exact:true}).click()
+    await expect(page.getByText('В обеих пробах индикатор показал 0%',{exact:false})).toBeVisible()
+  })
+}

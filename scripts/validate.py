@@ -756,6 +756,18 @@ for number, projects in terminal_projects.items():
         direct_paths.add(f)
     assert extracts.pop(lesson) == expected
 
+# The exact tested GIF can be viewed without installing Python or Pillow.
+animation_folder = 'lesson-packs/block-06/34/project-1'
+animation_archive = animation_folder + '.zip'
+animation_path = animation_folder + '/Результат.gif'
+animation_project = json.loads(local('lesson-packs/block-06.json').read_text('utf8'))['lessons']['python-lesson-34']['projects'][0]
+assert animation_project['previewPath'] == animation_path and animation_project['projectPath'] == animation_archive
+assert extracts.pop('python-lesson-34') == {
+    animation_archive: [{'path': animation_path, 'label': 'Скачать готовую анимацию (.gif)'}]
+}
+with ZipFile(local(animation_archive)) as z:
+    assert z.read('Результат.gif') == local(animation_path).read_bytes()
+
 # Independently usable offline previews, not byte extracts of the split source ZIP.
 for n,name in {31:'volunteer-board',32:'exhibition-planner',33:'light-scenes',34:'workshop-inventory'}.items():
     lesson=f'web-development-lesson-{n}'
