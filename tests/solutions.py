@@ -43,6 +43,23 @@ def verify(m, folder, number):
         assert all('Результат: '+v in output for v in ('11','20'))
     elif number == 136:
         assert output.count('Ошибка меньше 1e-6') == 2
+    elif number == 215:
+        # The catalog preview summarizes two activities, not terminal output.
+        delivered = run(folder, [], '4 9\n8 3\n6 6\n0 5\n7 0\n\n')
+        results = [
+            line.split(': ')[-1] for line in delivered.splitlines()
+            if 'стойка,' in line
+        ]
+        assert results == [
+            'Левая стойка, 4 м.', 'Правая стойка, 3 м.', 'Левая стойка, 6 м.',
+            'Левая стойка, 0 м.', 'Правая стойка, 0 м.',
+        ], delivered
+        invalid = run(folder, [], '1\nслово 2\n-1 0\n8 3\n\n')
+        for message in ('Нужно ровно два числа.', 'Нужны целые числа.',
+                        'Расстояние не может быть отрицательным.', 'Правая стойка, 3 м.'):
+            assert message in invalid, invalid
+        assert delivered.endswith('Диспетчер завершил смену.\n')
+        assert invalid.endswith('Диспетчер завершил смену.\n')
     elif preview['type']=='text':
         assert ' '.join(preview['text'].split()) in ' '.join(output.split()), repr(output[:160])
     else:
