@@ -9,6 +9,12 @@ while True:
     cmd=input('plan/exit: ')
     if cmd=='exit': break
     if cmd=='plan':
-        start=int(input()); end=int(input()); duration=int(input()); step=int(input())
-        plan(start,end,duration,step)
+        start = input('Начало, мин: ')
+        end = input('Конец, мин: ')
+        duration = input('Длительность, мин: ')
+        step = input('Шаг, мин: ')
+        try:
+            plan(int(start), int(end), int(duration), int(step))
+        except ValueError:
+            print('Введи целое число, например 2.')
     else: print('Неизвестная команда')
