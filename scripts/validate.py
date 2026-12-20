@@ -114,6 +114,14 @@ for a in materials:
         assert text.count(b'<script>')==text.count(b'</script>')==1
         assert not re.search(br'http[s]?://|http-equiv|\burl\s*\(|<(?:iframe|object|embed|link|base)\b|\b(?:fetch|eval|XMLHttpRequest|WebSocket)\s*\(',text,re.I)
         standalone_paths.add(source)
+        if k=='unity-development-7116':
+            bundle=source.with_suffix('.zip')
+            assert bundle==local('courses/unity-development/materials/unity-development-7116/trigger-lab.zip')
+            assert bundle.relative_to(p).as_posix() in a['downloadFiles'] and bundle.stat().st_size<16000
+            with ZipFile(bundle) as z:
+                assert z.namelist()==[source.name] and z.getinfo(source.name).file_size==len(html)
+                assert z.testzip() is None and z.read(source.name)==html
+            standalone_paths.add(bundle)
     if d['type']=='pyodide':
         assert d['entryPolicy']=='trusted-catalog-only' and source.name=='demo.py'
         demos[k]=hashlib.sha256(source.read_bytes()).hexdigest()

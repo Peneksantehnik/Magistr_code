@@ -28,3 +28,12 @@ test('Unity trigger lab offers the exact offline HTML and contrasts two modes',a
   await expect(out).toContainText('Сигналов: 0')
   expect(await play.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
 })
+
+test('Unity trigger lab offers a one-file ZIP fallback for offline use',async({page})=>{
+  await page.goto('./#/material/unity-development/unity-phys-trigger-visual-playcanvas')
+  const link=page.getByRole('link',{name:'Скачать для работы без интернета (.zip)',exact:true})
+  const [file]=await Promise.all([page.waitForEvent('download'),link.click()])
+  expect(file.suggestedFilename()).toBe('trigger-lab.zip')
+  expect(readFileSync(await file.path())).toEqual(readFileSync('public-content/courses/unity-development/materials/unity-development-7116/trigger-lab.zip'))
+  await expect(page.getByText('Если HTML не скачивается',{exact:false})).toBeVisible()
+})
