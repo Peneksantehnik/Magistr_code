@@ -45,7 +45,7 @@ function external(m){
   const registration=/вход|аккаунт|гост[еья]|регистрац|учётн/i.test(info)?'':'<li>Необходимость регистрации не уточнена.</li>'
   const action=`<a class="btn primary" href="${esc(m.demo.url)}" target="_blank" rel="noopener noreferrer">${label}${icon('ExternalLink')}</a>`
   if(m.guide)return `<section class="panel block resource-detail">
-    <div class="resource-primary"><span class="library-kicker">Практика на русском</span>${onPage?'<span class="hint">Выполни по инструкции ниже</span>':action}</div>
+    <div class="resource-primary"><span class="library-kicker">Инструкция на русском</span>${onPage?'<span class="hint">Выполни по инструкции ниже</span>':action}</div>
     ${russianGuide(m)}
     ${editorLab(m.id)}
     ${mergeLab(m.id)}
