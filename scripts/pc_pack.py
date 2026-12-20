@@ -98,6 +98,7 @@ def writeblock(block,drafts,public,program=None,positions=None,prefix='pc'):
 def validate_scratch_sample(data,check_text,flavor='robot'):
     # Validate just the explicitly listed teaching projects without executing them.
     flavors={'dispatch':(2,2,set()),
+             'weather':(2,2,set()),
              'robot':(4,4,set()),
              'river':(3,3,{'motion_glidesecstoxy'}),
              'night':(2,4,{'looks_switchbackdropto','looks_backdrops','looks_switchcostumeto','looks_costume','control_wait'})}
@@ -112,7 +113,9 @@ def validate_scratch_sample(data,check_text,flavor='robot'):
         assert len(names)==asset_count+1 and len(set(names))==len(names) and 'project.json' in names
         assert all(x.file_size < 50000 for x in z.infolist()) and z.testzip() is None
         doc=json.loads(z.read('project.json'))
-        assert doc.get('extensions')==[] and len(doc['targets'])==targets and (flavor=='robot' or not doc.get('monitors'))
+        assert doc.get('extensions')==[] and len(doc['targets'])==targets and (flavor in ('robot','weather') or not doc.get('monitors'))
+        if flavor=='weather':
+            assert len(doc['monitors'])==1 and doc['monitors'][0]['opcode']=='data_variable'
         costumes=[]
         for t in doc['targets']:
             assert not t['sounds']
@@ -155,6 +158,7 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 approved={
                     ('game-03',15,'solution/Поездка-робота.sb3'):'robot',
                     ('game-01',2,'solution/dispatch-panel.sb3'):'dispatch',
+                    ('game-02',6,'solution/weather-tag-sorter.sb3'):'weather',
                     ('game-01',3,'solution/river-crossing.sb3'):'river',
                     ('game-01',4,'solution/night-station.sb3'):'night',
                 }
