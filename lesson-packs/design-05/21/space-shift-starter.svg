@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img"><title>Космическая смена: пустой шлем</title><g id="body">
+<path d="M253 100v-30" stroke="#fff" stroke-width="46" stroke-linecap="round"/>
+<circle cx="253" cy="55" r="20" fill="#fff"/><path d="M253 100v-30" stroke="#153052" stroke-width="15" stroke-linecap="round"/>
+<circle cx="253" cy="55" r="10" fill="#25bbce"/>
+<path d="M100 306H77q-24 0-24-24v-38q0-24 24-24h25m310 86h23q24 0 24-24v-38q0-24-24-24h-25" stroke="#fff" stroke-width="41" stroke-linecap="round" fill="none"/>
+<path d="M100 306H77q-24 0-24-24v-38q0-24 24-24h25m310 86h23q24 0 24-24v-38q0-24-24-24h-25" stroke="#153052" stroke-width="23" stroke-linecap="round" fill="none"/>
+<rect x="88" y="106" width="336" height="319" rx="113" fill="#deeffc" stroke="#fff" stroke-width="40"/>
+<rect x="88" y="106" width="336" height="319" rx="113" fill="#deeffc" stroke="#153052" stroke-width="14"/>
+<rect x="117" y="150" width="278" height="205" rx="77" fill="#10223d"/>
+<path d="M148 204q20-25 43-25" fill="none" stroke="#3b5870" stroke-width="12" stroke-linecap="round"/>
+<path d="M214 386h84" fill="none" stroke="#557692" stroke-width="11" stroke-linecap="round"/>
+</g></svg>

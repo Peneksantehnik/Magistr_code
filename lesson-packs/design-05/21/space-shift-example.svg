@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img"><title>Космическая смена: четыре статуса</title><g id="sticker-ready" transform="translate(0 0)"><g id="ready-body">
+<path d="M253 100v-30" stroke="#fff" stroke-width="46" stroke-linecap="round"/>
+<circle cx="253" cy="55" r="20" fill="#fff"/><path d="M253 100v-30" stroke="#153052" stroke-width="15" stroke-linecap="round"/>
+<circle cx="253" cy="55" r="10" fill="#25bbce"/>
+<path d="M100 306H77q-24 0-24-24v-38q0-24 24-24h25m310 86h23q24 0 24-24v-38q0-24-24-24h-25" stroke="#fff" stroke-width="41" stroke-linecap="round" fill="none"/>
+<path d="M100 306H77q-24 0-24-24v-38q0-24 24-24h25m310 86h23q24 0 24-24v-38q0-24-24-24h-25" stroke="#153052" stroke-width="23" stroke-linecap="round" fill="none"/>
+<rect x="88" y="106" width="336" height="319" rx="113" fill="#deeffc" stroke="#fff" stroke-width="40"/>
+<rect x="88" y="106" width="336" height="319" rx="113" fill="#deeffc" stroke="#153052" stroke-width="14"/>
+<rect x="117" y="150" width="278" height="205" rx="77" fill="#10223d"/>
+<path d="M148 204q20-25 43-25" fill="none" stroke="#3b5870" stroke-width="12" stroke-linecap="round"/>
+<path d="M214 386h84" fill="none" stroke="#557692" stroke-width="11" stroke-linecap="round"/>
+</g><g id="ready-icon-ready" fill="none" stroke="#8cf1c2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="m202 258 36 36 73-79"/></g></g><g id="sticker-pause" transform="translate(512 0)"><g id="pause-body">
+<path d="M253 100v-30" stroke="#fff" stroke-width="46" stroke-linecap="round"/>
+<circle cx="253" cy="55" r="20" fill="#fff"/><path d="M253 100v-30" stroke="#153052" stroke-width="15" stroke-linecap="round"/>
+<circle cx="253" cy="55" r="10" fill="#25bbce"/>
+<path d="M100 306H77q-24 0-24-24v-38q0-24 24-24h25m310 86h23q24 0 24-24v-38q0-24-24-24h-25" stroke="#fff" stroke-width="41" stroke-linecap="round" fill="none"/>
+<path d="M100 306H77q-24 0-24-24v-38q0-24 24-24h25m310 86h23q24 0 24-24v-38q0-24-24-24h-25" stroke="#153052" stroke-width="23" stroke-linecap="round" fill="none"/>
+<rect x="88" y="106" width="336" height="319" rx="113" fill="#deeffc" stroke="#fff" stroke-width="40"/>
+<rect x="88" y="106" width="336" height="319" rx="113" fill="#deeffc" stroke="#153052" stroke-width="14"/>
+<rect x="117" y="150" width="278" height="205" rx="77" fill="#10223d"/>
+<path d="M148 204q20-25 43-25" fill="none" stroke="#3b5870" stroke-width="12" stroke-linecap="round"/>
+<path d="M214 386h84" fill="none" stroke="#557692" stroke-width="11" stroke-linecap="round"/>
+</g><g id="pause-icon-pause" fill="none" stroke="#ffe493" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M231 214v80m50-80v80"/></g></g><g id="sticker-help" transform="translate(0 512)"><g id="help-body">
+<path d="M253 100v-30" stroke="#fff" stroke-width="46" stroke-linecap="round"/>
+<circle cx="253" cy="55" r="20" fill="#fff"/><path d="M253 100v-30" stroke="#153052" stroke-width="15" stroke-linecap="round"/>
+<circle cx="253" cy="55" r="10" fill="#25bbce"/>
+<path d="M100 306H77q-24 0-24-24v-38q0-24 24-24h25m310 86h23q24 0 24-24v-38q0-24-24-24h-25" stroke="#fff" stroke-width="41" stroke-linecap="round" fill="none"/>
+<path d="M100 306H77q-24 0-24-24v-38q0-24 24-24h25m310 86h23q24 0 24-24v-38q0-24-24-24h-25" stroke="#153052" stroke-width="23" stroke-linecap="round" fill="none"/>
+<rect x="88" y="106" width="336" height="319" rx="113" fill="#deeffc" stroke="#fff" stroke-width="40"/>
+<rect x="88" y="106" width="336" height="319" rx="113" fill="#deeffc" stroke="#153052" stroke-width="14"/>
+<rect x="117" y="150" width="278" height="205" rx="77" fill="#10223d"/>
+<path d="M148 204q20-25 43-25" fill="none" stroke="#3b5870" stroke-width="12" stroke-linecap="round"/>
+<path d="M214 386h84" fill="none" stroke="#557692" stroke-width="11" stroke-linecap="round"/>
+</g><g id="help-icon-help" fill="none" stroke="#ffacd4" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M224 227c0-25 64-35 65 0 1 27-32 24-32 48"/><circle cx="257" cy="302" r="9" stroke="none" fill="#ffacd4"/></g></g><g id="sticker-redo" transform="translate(512 512)"><g id="redo-body">
+<path d="M253 100v-30" stroke="#fff" stroke-width="46" stroke-linecap="round"/>
+<circle cx="253" cy="55" r="20" fill="#fff"/><path d="M253 100v-30" stroke="#153052" stroke-width="15" stroke-linecap="round"/>
+<circle cx="253" cy="55" r="10" fill="#25bbce"/>
+<path d="M100 306H77q-24 0-24-24v-38q0-24 24-24h25m310 86h23q24 0 24-24v-38q0-24-24-24h-25" stroke="#fff" stroke-width="41" stroke-linecap="round" fill="none"/>
+<path d="M100 306H77q-24 0-24-24v-38q0-24 24-24h25m310 86h23q24 0 24-24v-38q0-24-24-24h-25" stroke="#153052" stroke-width="23" stroke-linecap="round" fill="none"/>
+<rect x="88" y="106" width="336" height="319" rx="113" fill="#deeffc" stroke="#fff" stroke-width="40"/>
+<rect x="88" y="106" width="336" height="319" rx="113" fill="#deeffc" stroke="#153052" stroke-width="14"/>
+<rect x="117" y="150" width="278" height="205" rx="77" fill="#10223d"/>
+<path d="M148 204q20-25 43-25" fill="none" stroke="#3b5870" stroke-width="12" stroke-linecap="round"/>
+<path d="M214 386h84" fill="none" stroke="#557692" stroke-width="11" stroke-linecap="round"/>
+</g><g id="redo-icon-redo" fill="none" stroke="#a8deff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M299 235a49 49 0 1 0-3 49m7-81v39h-38"/></g></g></svg>
