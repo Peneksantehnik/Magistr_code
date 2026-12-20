@@ -67,7 +67,8 @@ export function createLessonPack(packs,id,section){
     const body=hasPreview?item.body.replace(/^!\[[^\]\n]*\]\((?:Изображения\/[^)\n]+|GIF\/[^)\n]+|Результат\.(?:png|gif))\) *$/gmu,''):item.body
     const lang=['bash','xml','plaintext'].includes(item.solutionLanguage)?item.solutionLanguage:'python'
     const token=`${section}-${key}`
-    const tkProgram=nativeFor(item)?.find(asset=>asset.path.endsWith('.py'))
+    const pythonProgram=nativeFor(item)?.find(asset=>asset.path.endsWith('.py'))
+    const consoleProgram=pythonProgram?.path.startsWith('lesson-packs/block-05/')
     return `<details class="practice-card" name="lesson-pack-${esc(section)}" data-lesson-disclosure="card-${token}">
       <summary><span>${esc(item.title)}</span>${icon('ChevronDown',17)}</summary>
       <div class="practice-content">
@@ -77,7 +78,7 @@ export function createLessonPack(packs,id,section){
         ${item.projectPath&&projectRun?.projectPath===item.projectPath?`<p class="hint">На Windows запусти скачанный файл командой <code>py -3 ${esc(projectRun.path.split('/').at(-1))}</code> из этой папки. Нужен Python 3, дополнительные библиотеки не нужны.</p>
         ${projectRun.inputs.length?`<details><summary>Посмотреть данные примера</summary><pre aria-label="Что вводит ученик"><code>${esc(projectRun.inputs.join('\n'))}</code></pre></details>`:''}
         <div data-project-run="${esc(id)}">${consoleView({id},true)}</div>`:''}
-        ${tkProgram?`<p class="hint">Скачай программу и открой её командой <code>py -3 ${esc(tkProgram.path.split('/').at(-1))}</code> из папки загрузок. Нужен Python 3 с Tkinter. У программы откроется отдельное окно.</p>`:''}
+        ${pythonProgram?`<p class="hint">Скачай программу и открой её командой <code>py -3 ${esc(pythonProgram.path.split('/').at(-1))}</code> из папки загрузок. ${consoleProgram?'Нужен Python 3.10 или новее. Программа работает в терминале, дополнительные файлы не нужны.':'Нужен Python 3 с Tkinter. У программы откроется отдельное окно.'}</p>`:''}
         ${controls?`<div class="actions practice-actions">${controls}</div>`:''}
         ${solution?`<details class="practice-answer" data-lesson-disclosure="answer-${token}">
           <summary><span class="answer-show">Показать решение</span><span class="answer-hide">Скрыть решение</span>${icon('ChevronDown',16)}</summary>

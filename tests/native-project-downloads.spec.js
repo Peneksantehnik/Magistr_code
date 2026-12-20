@@ -5,6 +5,7 @@ import config from '../src/sheet-config.json' with {type:'json'}
 import fallback from '../src/pc-folder-fallback.json' with {type:'json'}
 
 for(const [id,entry] of Object.entries(native)){
+  if(Object.keys(entry).some(path=>path.startsWith('lesson-packs/block-05/')))continue
   test('native project leads with its directly usable file: '+id,async({page})=>{
     const slug=id.split(/-drive-|-lesson-/)[0]
     await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fallback.csv}))
@@ -114,3 +115,26 @@ test('all three Python lesson 22 applications have separate direct downloads',as
     expect(readFileSync(await download.path())).toEqual(readFileSync('public-content/'+asset.path))
   }
 })
+
+
+for(const n of [27,28,29]){
+  test('Python terminal packages download the correct direct file: lesson '+n,async({page})=>{
+    const id='python-lesson-'+n
+    await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fallback.csv}))
+    await page.goto('./#/course/python/lesson/'+id+'?section=projects')
+    const group=page.locator('[data-lesson-disclosure=group-projects]')
+    for(const [archive,[asset]] of Object.entries(native[id])){
+      const index=Number(archive.match(/project-(\d+)\.zip$/)[1])-1
+      const card=group.locator('.practice-card').nth(index)
+      await card.locator(':scope > summary').click()
+      await expect(card.getByText('Программа работает в терминале',{exact:false})).toBeVisible()
+      await expect(card.getByText('Tkinter',{exact:false})).toHaveCount(0)
+      const first=card.locator('a[download]').first()
+      await expect(first).toHaveText(asset.label)
+      const [download]=await Promise.all([page.waitForEvent('download'),first.click()])
+      expect(download.suggestedFilename()).toBe(asset.path.split('/').at(-1))
+      expect(readFileSync(await download.path())).toEqual(readFileSync('public-content/'+asset.path))
+      await expect(card.getByRole('link',{name:'Скачать полный комплект (.zip)',exact:true})).toHaveAttribute('href',archive)
+    }
+  })
+}

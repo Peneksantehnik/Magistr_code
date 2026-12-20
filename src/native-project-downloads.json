@@ -298,5 +298,47 @@
         "label": "Скачать готовую программу (.py)"
       }
     ]
+  },
+  "python-lesson-27": {
+    "lesson-packs/block-05/27/project-2.zip": [
+      {
+        "path": "lesson-packs/block-05/27/subtitle-editor.py",
+        "label": "Скачать готовую программу (.py)"
+      }
+    ]
+  },
+  "python-lesson-28": {
+    "lesson-packs/block-05/28/project-1.zip": [
+      {
+        "path": "lesson-packs/block-05/28/concert-setlist.py",
+        "label": "Скачать готовую программу (.py)"
+      }
+    ],
+    "lesson-packs/block-05/28/project-2.zip": [
+      {
+        "path": "lesson-packs/block-05/28/color-tokens.py",
+        "label": "Скачать готовую программу (.py)"
+      }
+    ]
+  },
+  "python-lesson-29": {
+    "lesson-packs/block-05/29/project-1.zip": [
+      {
+        "path": "lesson-packs/block-05/29/trip-expenses.py",
+        "label": "Скачать готовую программу (.py)"
+      }
+    ],
+    "lesson-packs/block-05/29/project-2.zip": [
+      {
+        "path": "lesson-packs/block-05/29/task-dependencies.py",
+        "label": "Скачать готовую программу (.py)"
+      }
+    ],
+    "lesson-packs/block-05/29/project-3.zip": [
+      {
+        "path": "lesson-packs/block-05/29/word-ladder.py",
+        "label": "Скачать готовую программу (.py)"
+      }
+    ]
   }
 }

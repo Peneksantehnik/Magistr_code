@@ -106,5 +106,43 @@ with ZipFile(rental/'project-2.zip') as archive:
             assert bad.count('Операция отклонена') == 4, bad
             assert bad.count('Остаток 6 Выдано 0 Выручка 0') == 3 and bad.endswith('Итог 6 0\n'), bad
 print('Python 19 rental: valid and invalid sequences passed for the direct file and archive.')
+# Keep each terminal project's documented example in sync with its real download.
+import re
+console_root = base/'lesson-packs/block-05'
+console_cases = {
+    (27,2): ('subtitle-editor', '1\n00:60|bad\n1\n00:04|yes\n1\n00:03|older\n1\n00:08|a|b\n3\n4\n3\n0\n',
+             ('Ошибка формата','Время должно возрастать','Фраз: 1 | Символов: 3','Фраз: 0 | Символов: 0')),
+    (28,1): ('concert-setlist', '1\nTrack\n90\n3\n2\n1\n6\n1\nwrong\n5\n0\n',
+             ('Неверный номер','Ошибка данных','1 Track | старт: 0 | длительность: 90','Итого: 90 с')),
+    (28,2): ('color-tokens', '1\n\n1\n9\n2\n0\n',
+             ('Неверная позиция','Ходов осталось: 10','Обменяй позиции 1 и 2')),
+    (29,1): ('trip-expenses', '1\nА\n1\nБ\n2\n1\n101\n4\n4\n3\n0\n',
+             ('Б -> А : 50 руб.','1 А | баланс: 50','2 Б | баланс: -50')),
+    (29,2): ('task-dependencies', '1\nА\n0\n2\n1\n1\n4\n0\n',
+             ('Ошибка данных','Выполнить: 1 А','План готов: 1 задач')),
+    (29,3): ('word-ladder', '1\nGOLD\n1\nCOLD\n1\nGOLF\n1\n3\n4\n3\n0\n',
+             ('Недопустимый ход','Тупик: допустимых ходов нет','Раунд завершён','COLD -> GOLD -> GOLF','Перезапуск')),
+}
+for (number,card),(name,edge,checks) in console_cases.items():
+    project_folder = console_root/str(number)
+    brief = (project_folder/f'project-{card}.md').read_text('utf8')
+    sample, expected = re.findall(r'```text\n(.*?)\n```',brief,re.S)[:2]
+    data = (project_folder/(name+'.py')).read_bytes()
+    with ZipFile(project_folder/f'project-{card}.zip') as archive:
+        assert data == archive.read('main.py')
+    with TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        (folder/'solution.py').write_bytes(data)
+        actual = run(folder, [], sample+'\n')
+        offset = 0
+        for line in expected.splitlines():
+            offset = actual.index(line, offset) + len(line)
+        actual = run(folder, [], edge)
+        assert all(line in actual for line in checks), (name,actual)
+        if name == 'trip-expenses':
+            assert actual.count('Б -> А : 50 руб.') == 2, actual
+        if name == 'color-tokens':
+            assert actual.count('Ходов осталось: 10') == 4, actual
+print('Python 27–29: all six documented examples and six extra scenarios passed.')
 print(f'Passed {count} solutions and {packages} archives, {len(errors)} failed.')
 sys.exit(bool(errors))

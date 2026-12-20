@@ -720,6 +720,38 @@ for lesson,files in tk_projects.items():
     assert set(extracts[lesson])==expected
     del extracts[lesson]
 
+# Pure terminal projects, each an exact copy of its verified solution archive.
+terminal_projects = {
+    27: {2: 'subtitle-editor'},
+    28: {1: 'concert-setlist', 2: 'color-tokens'},
+    29: {1: 'trip-expenses', 2: 'task-dependencies', 3: 'word-ladder'},
+}
+console_pack = json.loads(local('lesson-packs/block-05.json').read_text('utf8'))['lessons']
+for number, projects in terminal_projects.items():
+    lesson = f'python-lesson-{number}'
+    folder = f'lesson-packs/block-05/{number}/'
+    expected = {}
+    for card, filename in projects.items():
+        project = console_pack[lesson]['projects'][card-1]
+        archive = folder + f'project-{card}.zip'
+        path = folder + filename + '.py'
+        assert project['projectPath'] == archive
+        expected[archive] = [{'path':path,'label':'Скачать готовую программу (.py)'}]
+        f = local(path)
+        data = f.read_bytes()
+        assert f not in direct_paths and len(data) < 4000
+        check_text(path, data)
+        nodes = list(ast.walk(ast.parse(data)))
+        assert not any(isinstance(n,(ast.Import,ast.ImportFrom)) for n in nodes)
+        assert not any(isinstance(n,ast.Name) and n.id in {'open','exec','eval','compile','__import__','getattr'} for n in nodes)
+        assert project['solution'].strip() == data.decode().strip()
+        with ZipFile(local(archive)) as z:
+            assert set(z.namelist()) == {'main.py','Задание.md','README.md'}
+            assert z.read('main.py') == data
+            assert z.read('Задание.md') == local(project['taskPath']).read_bytes()
+        direct_paths.add(f)
+    assert extracts.pop(lesson) == expected
+
 # Independently usable offline previews, not byte extracts of the split source ZIP.
 for n,name in {31:'volunteer-board',32:'exhibition-planner',33:'light-scenes',34:'workshop-inventory'}.items():
     lesson=f'web-development-lesson-{n}'
