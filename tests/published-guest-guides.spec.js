@@ -3,7 +3,7 @@ import cfg from '../src/sheet-config.json' with {type:'json'}
 import fallback from '../src/pc-folder-fallback.json' with {type:'json'}
 import {readFileSync} from 'node:fs'
 
-const ids=['pc-user-0104','pc-user-0112','unity-development-7113','unity-development-7115','design-7101','design-7107','design-7109']
+const ids=['pc-user-0104','pc-user-0109','pc-user-0112','unity-development-7113','unity-development-7115','design-7101','design-7107','design-7109']
 const rows=JSON.parse(readFileSync('public-content/data/materials.json'))
 for(const id of ids){
  const r=rows.find(m=>m.id===id)
