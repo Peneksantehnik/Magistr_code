@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Ретранслятор: где поставить точку повтора</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1325;color:#e5edf8;font:1rem/1.5 system-ui,sans-serif}
+main{width:min(740px,100%);margin:auto;padding:clamp(16px,5vw,36px)}h1{font-size:clamp(1.65rem,6vw,2.7rem);line-height:1.03;margin:.25rem 0 1rem}
+.k{color:#8ed4fe;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:1.3rem 0}
+.cell{background:#223755;border:2px solid #395775;border-radius:12px;padding:8px;display:grid;align-content:space-between;min-height:84px;font-size:clamp(.65rem,2.7vw,.96rem)}
+.cell[data-kind=bad]{background:#4b2744;border-color:#82476b}.cell[data-kind=relay]{background:#174d58;border-color:#3a8b92}.cell[data-kind=park]{background:#244534;border-color:#537f66}.cell[data-current=true]{outline:3px solid #fff4aa;outline-offset:1px}.token{font-weight:750;color:#fff4aa}
+.controls,.modes{display:flex;flex-wrap:wrap;gap:7px;margin:.65rem 0}.controls{justify-content:center}button{font:inherit;font-weight:600;background:#273e60;border:1px solid #7598c8;border-radius:9px;color:#f5f8ff;padding:.55rem .75rem;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:#a4d5ff;color:#152743}button:focus-visible,summary:focus-visible{outline:3px solid #fff4aa;outline-offset:2px}button:disabled{opacity:.57;cursor:default}
+strong{color:#bce5fd}.readout{border:1px solid #47658d;border-radius:12px;padding:.7rem 1rem;background:#172941}.readout p{margin:.25rem 0}.metrics{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem}
+summary{cursor:pointer}details{margin-top:20px}a{color:#a7daff}footer{margin-top:1rem;color:#bed0e7;font-size:.9rem}</style>
+<main>
+<header><p class="k">Unity · Игровая лаборатория</p><h1>Ретранслятор: где поставить точку повтора</h1>
+<p>Доведи робота до станции. Сравни, сколько шагов придётся повторить, если он соскользнёт на узком мостике. В Unity такая точка повторного старта называется <strong>checkpoint</strong>.</p></header>
+<div class="modes" aria-label="Расположение точки повтора">
+ <button id="far" aria-pressed="true">У склада</button><button id="near" aria-pressed="false">Перед мостиком</button><button id="reset">Начать заново</button>
+</div>
+<div class="board" id="board" aria-label="Карта из трёх рядов по четыре клетки"></div>
+<div class="controls" aria-label="Управление роботом">
+<button data-step="up">↑ Вверх</button><button data-step="left">← Влево</button><button data-step="down">↓ Вниз</button><button data-step="right">→ Вправо</button>
+</div>
+<div class="readout"><p id="status" role="status">Робот на стартовой площадке. Точка повтора ещё не активна.</p>
+<p class="metrics"><span>Шаги: <strong id="steps">0</strong></span><span>Срывы: <strong id="falls">0</strong></span><span>Повторено до мостика: <strong id="repeat">0</strong></span></p></div>
+<details><summary>Как сравнить два варианта</summary><p>В обоих вариантах пройди от старта три клетки вправо до мостика. Спустись на клетку «Трещина». Робот вернётся к последней посещённой точке повтора. Снова доберись до мостика и сравни счётчики.</p><p>Чтобы закончить, с мостика поверни вверх. Попробуй и безопасный обход: поднимись со старта и пройди по верхнему ряду.</p><p><strong>Перенеси в Unity:</strong> в своей копии сцены поставь безопасную точку возврата после длинного, уже пройденного участка. Проверь три случая: сбой до первого чекпоинта, сбой после него и полное начало новой попытки.</p></details>
+<footer>Авторская браузерная модель. Unity, скачивание пакетов и регистрация не нужны; это не проект Unity.</footer>
+</main>
+<script>
+'use strict';
+const tiles = [
+ ['Обход','park'],['Площадка','park'],['Настил','park'],['Станция','relay'],
+ ['Старт','park'],['Склад','normal'],['Изгиб','normal'],['Мостик','normal'],
+ ['Камни','bad'],['Трещина','bad'],['Камни','bad'],['Трещина','bad']
+];
+const origin=4, bridge=7, finish=3;
+const labels=['верхний','средний','нижний'];
+const moves={up:[-1,0],left:[0,-1],down:[1,0],right:[0,1]};
+const el = id=>document.getElementById(id);
+let mode='far', at, flag, steps, falls, repeat, pending, ended;
+function reset(){
+ at=origin;flag=origin;steps=0;falls=0;repeat=0;pending=false;ended=false;
+ el('status').textContent='Робот на стартовой площадке. Точка повтора ещё не активна.';
+ render();
+}
+function render(){
+ const point=mode==='far'?5:6;
+ for(const [i,tile] of tiles.entries()){
+  const node=el('board').children[i];
+  node.dataset.current=at===i;
+  node.firstChild.textContent=tile[0]+(point===i?(flag===i?' · точка активна':' · точка повтора'):'');
+  node.lastChild.textContent=at===i?'Робот':'';
+  node.setAttribute('aria-label',labels[Math.floor(i/4)]+' ряд, клетка '+(i%4+1)+': '+node.textContent);
+ }
+ for(const id of ['steps','falls','repeat'])el(id).textContent=({steps,falls,repeat})[id];
+ for(const d of ['far','near'])el(d).setAttribute('aria-pressed',mode===d);
+ for(const button of document.querySelectorAll('[data-step]'))button.disabled=ended;
+}
+function move(direction){
+ if(ended || !Object.hasOwn(moves,direction))return;
+ const [dr,dc]=moves[direction], row=Math.floor(at/4)+dr,col=at%4+dc;
+ if(row<0||row>=3||col<0||col>=4){el('status').textContent='Дальше край карты.';return;}
+ const next=row*4+col, point=mode==='far'?5:6;
+ steps++;
+ if(tiles[next][1]==='bad'){
+  falls++;at=flag;pending=true;
+  el('status').textContent='Робот соскользнул. Возврат: «'+tiles[at][0]+'».';
+ } else {
+  if(pending)repeat++;
+  at=next;
+  if(at===bridge || at===finish)pending=false;
+  if(at===point && flag!==point){
+   flag=point;el('status').textContent='Точка повтора активна: «'+tiles[at][0]+'».';
+  } else if(at===finish){
+   ended=true;el('status').textContent='Ретранслятор доставлен. Сравни шаги по двум маршрутам.';
+  } else el('status').textContent='Робот: «'+tiles[at][0]+'».';
+ }
+ render();
+}
+for(const [,kind] of tiles){
+ const node=document.createElement('div');node.className='cell';node.dataset.kind=kind;
+ const label=document.createElement('span'), token=document.createElement('span');token.className='token';
+ node.append(label,token);el('board').append(node);
+}
+for(const d of ['far','near'])el(d).addEventListener('click',()=>{mode=d;reset()});
+el('reset').addEventListener('click',reset);
+for(const button of document.querySelectorAll('[data-step]'))button.addEventListener('click',()=>move(button.dataset.step));
+const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
+document.addEventListener('keydown',e=>{if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&Object.hasOwn(keys,e.key)){e.preventDefault();move(keys[e.key])}});
+reset();
+</script></html>
