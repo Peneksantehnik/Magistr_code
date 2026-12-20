@@ -189,8 +189,12 @@ test('Block 05 shows shared exercise instructions, Python code and three project
   const rows=projects.locator('.practice-card')
   await expect(rows).toHaveCount(3)
   await rows.first().locator(':scope>summary').click()
-  const path=await rows.first().getByRole('link',{name:'Скачать проект'}).getAttribute('href')
-  expect((await request.get(path)).ok()).toBe(true)
+  const direct=rows.first().getByRole('link',{name:'Скачать готовую программу (.py)',exact:true})
+  const archive=rows.first().getByRole('link',{name:'Скачать полный комплект (.zip)',exact:true})
+  await expect(direct).toHaveAttribute('href','lesson-packs/block-05/29/trip-expenses.py')
+  await expect(archive).toHaveAttribute('href','lesson-packs/block-05/29/project-1.zip')
+  expect((await request.get(await direct.getAttribute('href'))).ok()).toBe(true)
+  expect((await request.get(await archive.getAttribute('href'))).ok()).toBe(true)
 })
 
 test('Block 06 offers starter files and original GIFs without auto-motion when reduced',async({page,request})=>{

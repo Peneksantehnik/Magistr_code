@@ -1,0 +1,28 @@
+import {test, expect} from '@playwright/test'
+
+test('Color Game gives the verified Hue route and a non-timed alternative',async({page})=>{
+  await page.goto('./#/material/design/design-color-method')
+  await expect(page.getByRole('heading',{name:'Color Game',exact:true})).toBeVisible()
+  await expect(page.getByText('После пяти попыток можно остановиться на экране Saturation.',{exact:false})).toBeVisible()
+  await expect(page.getByText('Если цвет или таймер мешают',{exact:false})).toBeVisible()
+  await page.getByText('Язык и условия доступа',{exact:true}).click()
+  await expect(page.getByText('Дальнейшие этапы и экспериментальный Color blind assist не проверены.',{exact:false})).toBeVisible()
+  await expect(page.locator('a[href="https://color.method.ac/"]').first()).toBeVisible()
+})
+
+test('Unity contact activity gives the verified pair of settings and a paper alternative',async({page})=>{
+  await page.goto('./#/material/unity-development/unity-feel-hitstop-visibility')
+  await expect(page.getByRole('heading',{name:'Game feel: пауза кадра без дрожания экрана',exact:true})).toBeVisible()
+  await expect(page.getByText('Повтори при 90 мс.',{exact:false})).toBeVisible()
+  await expect(page.getByText('нарисуй три кадра контакта на бумаге',{exact:false})).toBeVisible()
+  await page.getByText('Язык и условия доступа',{exact:true}).click()
+  await expect(page.getByText('В гостевом браузере проверены переключатель Juice',{exact:false})).toBeVisible()
+})
+
+test('Blockly Maze brief starts with the two verified routes, not an unavailable loop',async({page})=>{
+  await page.goto('./#/material/game-development/game-blockly-maze')
+  await expect(page.getByRole('heading',{name:'Blockly Maze: от поворотов к правилу',exact:true})).toBeVisible()
+  await expect(page.getByText('На втором уровне сначала проведи путь пальцем и отметь оба поворота.',{exact:false})).toBeVisible()
+  await page.getByText('Язык и условия доступа',{exact:true}).click()
+  await expect(page.getByText('Проверены два уровня:',{exact:false})).toBeVisible()
+})
