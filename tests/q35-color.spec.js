@@ -61,3 +61,13 @@ test('Unity easing activity compares two verified timings with equal endpoints',
   await page.locator('.resource-hint summary').click()
   await expect(page.getByText('сравни неподвижные схемы',{exact:false})).toBeVisible()
 })
+
+test('Formula Lab guide explains how to commit the criterion and check results',async({page})=>{
+  await page.goto('./#/material/pc-user/formula-lab-change-one-condition')
+  await expect(page.getByRole('heading',{name:'Formula Lab: измени один критерий',exact:true})).toBeVisible()
+  await expect(page.getByText('East — 1515,25',{exact:false})).toBeVisible()
+  await expect(page.getByText('West — 2301,67',{exact:false})).toBeVisible()
+  await page.locator('.resource-hint summary').click()
+  await expect(page.getByText('не завершает ввод: нажми Enter',{exact:false})).toBeVisible()
+  await expect(page.getByRole('link',{name:'Открыть упражнение'})).toHaveAttribute('href','https://spreadsheetpractice.com/lab')
+})
