@@ -717,6 +717,23 @@ for lesson,files in tk_projects.items():
     assert set(extracts[lesson])==expected
     del extracts[lesson]
 
+# Independently usable offline previews, not byte extracts of the split source ZIP.
+for n,name in {31:'volunteer-board',32:'exhibition-planner',33:'light-scenes',34:'workshop-inventory'}.items():
+    lesson=f'web-development-lesson-{n}'
+    folder=f'lesson-packs/web-07/{n}/'
+    archive=folder+'project-solutions.zip'
+    pack=json.loads(local('lesson-packs/web-07.json').read_text('utf8'))['lessons'][lesson]
+    assert lesson in L and archive in {a.get('projectPath') for a in pack['projects']}
+    path=folder+name+'.html'
+    assert extracts.pop(lesson)=={archive:[{'label':'Скачать готовый проект (.html)','path':path}]}
+    f=local(path)
+    data=f.read_bytes()
+    check_text(f.name,data)
+    assert f not in direct_paths and len(data)<10000
+    assert len(re.findall(br'<script>',data))==1 and data.count(b'</script>')==1
+    assert not re.search(br'http[s]?://|http-equiv|url\s*\(|<(?:iframe|object|embed|link|base)\b|\b(?:src|href|action|formaction|on[a-z]+)\s*=|\b(?:fetch|eval|XMLHttpRequest|WebSocket)\s*\(',data,re.I)
+    direct_paths.add(f)
+
 assert set(extracts)==set(approved_project_extracts)
 for lesson,(folder,members) in approved_project_extracts.items():
     group=folder.split('/')[0]

@@ -250,5 +250,37 @@
         "label": "Скачать таблицу задержек (.csv)"
       }
     ]
+  },
+  "web-development-lesson-31": {
+    "lesson-packs/web-07/31/project-solutions.zip": [
+      {
+        "label": "Скачать готовый проект (.html)",
+        "path": "lesson-packs/web-07/31/volunteer-board.html"
+      }
+    ]
+  },
+  "web-development-lesson-32": {
+    "lesson-packs/web-07/32/project-solutions.zip": [
+      {
+        "label": "Скачать готовый проект (.html)",
+        "path": "lesson-packs/web-07/32/exhibition-planner.html"
+      }
+    ]
+  },
+  "web-development-lesson-33": {
+    "lesson-packs/web-07/33/project-solutions.zip": [
+      {
+        "label": "Скачать готовый проект (.html)",
+        "path": "lesson-packs/web-07/33/light-scenes.html"
+      }
+    ]
+  },
+  "web-development-lesson-34": {
+    "lesson-packs/web-07/34/project-solutions.zip": [
+      {
+        "label": "Скачать готовый проект (.html)",
+        "path": "lesson-packs/web-07/34/workshop-inventory.html"
+      }
+    ]
   }
 }

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>План стендов</title>
+    <style>
+      :root { color-scheme: light; font-family: system-ui, sans-serif; color: #14284c; background: #eaf0fa; }
+      body { margin: 0; padding: 1rem; }
+      main { box-sizing: border-box; max-width: 720px; margin: 1rem auto; padding: clamp(1rem, 5vw, 2rem); background: white; border-radius: 1rem; }
+      h1 { margin-top: 0; font-size: clamp(1.6rem, 6vw, 2.4rem); line-height: 1.15; }
+      p, li { line-height: 1.6; }
+      section { margin-block: 1rem; padding: .75rem 1rem; background: #f0f5ff; border-radius: .65rem; }
+      button, input, textarea { font: inherit; max-width: 100%; }
+      button { margin: .25rem .25rem .25rem 0; border: 0; border-radius: .5rem; padding: .55rem .85rem; background: #174b93; color: white; cursor: pointer; }
+      :focus-visible { outline: 3px solid #995226; outline-offset: 3px; }
+      textarea { box-sizing: border-box; width: 100%; margin-top: .25rem; padding: .5rem; border: 1px solid #6983aa; border-radius: .4rem; }
+      input[type=number] { width: 7rem; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .7rem; background: #f0f5ff; }
+      output, [role=status] { font-weight: 650; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>План стендов</h1>
+      <p>Введи ширину площадки. Каждый стенд занимает 80 см, ещё 20 см оставляем сбоку.</p>
+      <ul id="plan"></ul>
+      <label for="width">Твоя площадка, см</label>
+      <input id="width" type="number" step="any" value="250">
+      <button id="calculate" type="button">Посчитать</button>
+      <p id="total" role="status"></p>
+    </main>
+    <script>
+      function placeWidth(width, reserve) {
+        return width + reserve;
+      }
+      function fit(zone, place) {
+        if (!Number.isFinite(zone) || zone < 0 || !Number.isFinite(place) || place <= 0)
+          return null;
+        const count = Math.floor(zone / place);
+        return { count, remainder: zone - count * place };
+      }
+      function describe(name, result) {
+        if (result === null) return name + ': проверьте размер';
+        return name + ': стендов ' + result.count + ', остаток ' + result.remainder + ' см';
+      }
+      const zones = [
+        ['Большая зона', 350],
+        ['Малая зона', 170],
+        ['Неуточнённая зона', -1],
+      ];
+      const list = document.querySelector('#plan');
+      for (const [name, zone] of zones) {
+        const item = document.createElement('li');
+        item.textContent = describe(name, fit(zone, placeWidth(80, 20)));
+        list.append(item);
+      }
+      const width = document.querySelector('#width');
+      function calculate() {
+        document.querySelector('#total').textContent =
+          describe('Твоя площадка', fit(width.valueAsNumber, placeWidth(80, 20)));
+      }
+      document.querySelector('#calculate').addEventListener('click', calculate);
+      width.addEventListener('keydown', event => { if (event.key === 'Enter') calculate(); });
+      calculate();
+    </script>
+  </body>
+</html>

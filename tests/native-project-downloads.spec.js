@@ -25,7 +25,7 @@ for(const [id,entry] of Object.entries(native)){
     await expect(card.getByRole('link',{name:'Скачать полный комплект (.zip)',exact:true})).toBeVisible()
     if(slug==='web-development'){
       const [popup]=await Promise.all([page.waitForEvent('popup'),group.getByRole('link',{name:'Посмотреть результат',exact:true}).click()])
-      await expect(popup.getByRole('heading',{level:1})).toHaveText(({'2':'Карманное небо Pocket Sky','4':'Перед вечерним эфиром','12':'Игротека','17':'Чек-лист выездной записи','22':'Бумажный театр'})[id.split('-').at(-1)])
+      await expect(popup.getByRole('heading',{level:1})).toHaveText(({'2':'Карманное небо Pocket Sky','4':'Перед вечерним эфиром','12':'Игротека','17':'Чек-лист выездной записи','22':'Бумажный театр','31':'Штаб волонтёров','32':'План стендов','33':'Пульт световых сцен','34':'Инвентарь мастерских'})[id.split('-').at(-1)])
       if(id.endsWith('-12')){
         await popup.getByRole('link',{name:'Как взять «Орбиту»',exact:true}).click()
         await expect(popup.getByText('На двоих, 20 минут. Игра доступна на стойке Б.')).toBeVisible()
@@ -49,6 +49,47 @@ for(const [id,entry] of Object.entries(native)){
         await expect(popup.getByText('10 июня · 16:00',{exact:true})).toBeVisible()
         await expect(popup.getByText(/от 10 лет/)).toBeVisible()
         await expect(popup.getByText(/зал 6/)).toBeVisible()
+      }
+      if(id.endsWith('-31')){
+        await expect(popup.locator('#here li')).toHaveCount(2)
+        await popup.getByRole('button',{name:'Отметить: Юра на месте'}).click()
+        await expect(popup.locator('#here li')).toHaveCount(3)
+        await expect(popup.locator('#road li')).toHaveCount(1)
+        await expect(popup.getByText('Юра · навигатор гостей',{exact:true})).toHaveCount(1)
+        await popup.getByRole('button',{name:'Отметить: Юра едет'}).click()
+        await expect(popup.locator('#road li')).toHaveCount(2)
+      }
+      if(id.endsWith('-32')){
+        await expect(popup.getByText(/стендов 3, остаток 50/)).toBeVisible()
+        await expect(popup.getByText(/стендов 1, остаток 70/)).toBeVisible()
+        const width=popup.getByRole('spinbutton',{name:'Твоя площадка, см'})
+        await width.fill('-1')
+        await width.press('Enter')
+        await expect(popup.getByRole('status')).toHaveText(/проверьте размер/)
+        await width.fill('99')
+        await popup.getByRole('button',{name:'Посчитать'}).click()
+        await expect(popup.getByRole('status')).toHaveText(/стендов 0, остаток 99/)
+      }
+      if(id.endsWith('-33')){
+        await popup.getByRole('button',{name:'Вечер'}).press('Space')
+        await expect(popup.locator('#readout')).toHaveText('30%')
+        await popup.getByRole('slider',{name:'Яркость'}).press('ArrowRight')
+        await expect(popup.locator('#readout')).toHaveText('35%')
+        await expect(popup.locator('#scene')).toHaveText('Вечер')
+        await popup.getByRole('button',{name:'День'}).press('Enter')
+        await expect(popup.locator('#readout')).toHaveText('80%')
+      }
+      if(id.endsWith('-34')){
+        const box=popup.getByRole('textbox',{name:'Вторая мастерская'})
+        await expect(popup.getByText('Кисть: 5',{exact:true})).toBeVisible()
+        await box.fill('[{"id":"A1","name":"Кисть","count":7}]')
+        await popup.getByRole('button',{name:'Объединить'}).click()
+        const output=popup.locator('#result')
+        expect(JSON.parse(await output.textContent())).toEqual([{id:'A1',name:'Кисть',count:9},{id:'B1',name:'Ножницы',count:1}])
+        await box.fill('{')
+        await popup.getByRole('button',{name:'Объединить'}).click()
+        await expect(popup.getByRole('status')).toHaveText(/ошибка в записи JSON/)
+        await expect(output).toBeEmpty()
       }
       expect(await popup.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
       await popup.close()
