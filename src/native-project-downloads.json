@@ -484,5 +484,21 @@
         "label": "Скачать готовую эмблему (.png)"
       }
     ]
+  },
+  "design-drive-153u4h4lkxNajDL3GFZCt8sBUP3fXQ02g": {
+    "lesson-packs/design-05/21/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-05/21/space-shift-starter.svg",
+        "label": "Скачать заготовку шлема (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-05/21/space-shift-example.svg",
+        "label": "Скачать векторный лист стикеров (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-05/21/preview-64-gray.png",
+        "label": "Скачать чёрно-белую проверку (.png)"
+      }
+    ]
   }
 }
