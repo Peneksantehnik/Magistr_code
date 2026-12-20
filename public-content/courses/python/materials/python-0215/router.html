@@ -1,0 +1,60 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Диспетчер выставки: робот и две стойки</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111b2e;color:#edf4ff;font:1rem/1.5 system-ui,sans-serif}
+main{width:min(680px,100%);margin:auto;padding:clamp(16px,5vw,36px)}h1{font-size:clamp(1.7rem,6vw,2.85rem);line-height:1.04;margin:.4rem 0 1rem}
+.k{font-size:.8rem;color:#b1d5ff;text-transform:uppercase;letter-spacing:.09em}.track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:1.25rem 0}
+.stand{padding:.75rem;background:#253c62;border:2px solid #6d8cb4;border-radius:12px}.stand strong{color:#d1e6ff;font-size:1.35rem}
+.stand.active{outline:2px solid #ffe7a4;outline-offset:2px}.dist{display:block;color:#a8e7c8}
+.controls{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}.controls button{font:inherit;background:#f4f8ff;color:#122541;border:1px solid #8daadc;border-radius:8px;cursor:pointer;min-height:44px;padding:.5rem .85rem}
+button:disabled{opacity:.55;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #ffe7a4;outline-offset:3px}
+#status{border-left:4px solid #92d3ff;background:#1a2c46;padding:.6rem .8rem;min-height:3.4rem}
+#progress{color:#b4d7ff;font-weight:650}summary{cursor:pointer}code{color:#e6d5ff}
+</style>
+<main><p class="k">Python · Условия</p><h1>Диспетчер выставки</h1>
+<p>Робот несёт коробку сразу к ближайшей стойке. При равных расстояниях программа должна выбрать <strong>левую</strong>. Проверь правило на пяти ситуациях.</p>
+<div class="track" aria-label="Две стойки выставки">
+<div id="leftStand" class="stand"><strong>Левая</strong><span class="dist" id="left"></span></div>
+<div id="rightStand" class="stand"><strong>Правая</strong><span class="dist" id="right"></span></div>
+</div>
+<p id="progress"></p>
+<div class="controls"><button id="L">Выбрать левую</button><button id="R">Выбрать правую</button><button id="next" disabled>Следующая доставка</button><button id="reset">Начать снова</button></div>
+<p id="status" role="status">Выбери ближайшую стойку.</p>
+<details><summary>Как перенести правило в Python</summary>
+<p>Функция получает два целых числа: <code>left</code> и <code>right</code>. Скачай заготовку из карточки, допиши выбор внутри <code>choose_stand</code> и запусти файл. Он сам прогонит те же пять ситуаций.</p>
+<p>Три ключевых случая: слева ближе; справа ближе; расстояния равны. Когда проблема именно в последнем случае, проверь знак равенства в условии.</p></details>
+</main>
+<script>
+'use strict';
+const rounds=[[4,9],[8,3],[6,6],[0,5],[7,0]];
+const $=id=>document.getElementById(id);
+let index=0, correct=0, locked=false;
+function render(){
+ const [l,r]=rounds[index];
+ $('left').textContent=l+' м';$('right').textContent=r+' м';
+ $('progress').textContent='Доставка '+(index+1)+' из 5 · верно '+correct;
+ $('L').disabled=locked;$('R').disabled=locked;
+ $('next').disabled=!locked||index===rounds.length-1;
+}
+function choose(side){
+ if(locked)return;
+ const [l,r]=rounds[index], expected=l<=r?'L':'R';
+ if(side===expected)correct++;
+ const route=expected==='L'?'левая стойка':'правая стойка';
+ const reason=l===r?'Расстояния равны: выбираем левую.':'Ближе '+route+'.';
+ const outcome=side===expected?'Верно. ':'Проверь сравнение. ';
+ const finish=index===rounds.length-1?' Проверка завершена: '+correct+' из 5.':'';
+ $(expected==='L'?'leftStand':'rightStand').classList.add('active');
+ $('status').textContent=outcome+reason+finish;locked=true;render();
+}
+function clear(){
+ locked=false;
+ $('leftStand').classList.remove('active');$('rightStand').classList.remove('active');
+ $('status').textContent='Выбери ближайшую стойку.';render();
+}
+$('L').addEventListener('click',()=>choose('L'));$('R').addEventListener('click',()=>choose('R'));
+$('next').addEventListener('click',()=>{if(locked&&index<rounds.length-1){index++;clear();$('L').focus()}});
+$('reset').addEventListener('click',()=>{index=0;correct=0;clear();$('L').focus()});
+render();
+</script></html>

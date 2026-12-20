@@ -5754,6 +5754,76 @@
     "expectedResult": "Прочитайте два расстояния и выберите ближайшее. Пройдите встроенные тесты одиночного упражнения."
   },
   {
+    "id": "python-0215",
+    "courseId": "python",
+    "slug": "robot-stand-dispatch",
+    "title": "Диспетчер выставки: робот и две стойки",
+    "description": "Выбери ближайшую стойку для робота, а затем запиши то же правило в Python. Проверь левую, правую и одинаково далёкие стойки.",
+    "categoryIds": [
+      "games"
+    ],
+    "type": "educational-game",
+    "lessonIds": [
+      "python-lesson-7"
+    ],
+    "earliestLessonId": "python-lesson-7",
+    "difficulty": 2,
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 15,
+      "estimated": true
+    },
+    "prerequisites": [
+      "Сравнения и if; для заготовки достаточно дописать одно условие в готовой функции"
+    ],
+    "tags": [
+      "игровая практика",
+      "браузер"
+    ],
+    "audience": [
+      "beginner"
+    ],
+    "source": {
+      "url": "https://docs.python.org/3/tutorial/controlflow.html#if-statements",
+      "relation": "reference"
+    },
+    "license": {
+      "mode": "first-party",
+      "attribution": "Оригинальная учебная игра «Магистр Кода». Сюжет, набор ситуаций и код самостоятельные."
+    },
+    "demo": {
+      "type": "standalone",
+      "path": "courses/python/materials/python-0215/router.html",
+      "status": "verified-offline-html"
+    },
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Пять верных доставок в игре и 5 из 5 встроенных тестов в заготовке Python."
+    },
+    "restrictions": [
+      "Русский. Браузерная игра работает без интернета и аккаунта. Для запуска двух .py локально нужен Python 3.",
+      "Автопроверка в заготовке и примеры программы проверены отдельно."
+    ],
+    "expectedResult": "Пять верных доставок в игре и 5 из 5 встроенных тестов в заготовке Python.",
+    "guide": {
+      "task": "Пройди пять доставок, потом скачай starter.py, допиши выбор внутри функции и запусти файл. Он автоматически прогонит те же случаи.",
+      "result": "Пять верных доставок в игре и 5 из 5 встроенных тестов в заготовке Python.",
+      "hint": "Если два числа равны, всё равно нужно выбрать одну стойку. Левая имеет приоритет только при равенстве, а не при любом вводе."
+    },
+    "origin": "authored",
+    "taskPath": "courses/python/materials/python-0215/task.md",
+    "instructionsPath": "courses/python/materials/python-0215/instructions.md",
+    "solutionPaths": [
+      "courses/python/materials/python-0215/solution.py"
+    ],
+    "downloadFiles": [
+      "courses/python/materials/python-0215/router.html",
+      "courses/python/materials/python-0215/starter.py",
+      "courses/python/materials/python-0215/solution.py"
+    ]
+  },
+  {
     "id": "python-0162",
     "courseId": "python",
     "slug": "python-challenge-opening",
