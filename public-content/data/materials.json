@@ -50726,10 +50726,10 @@
     "id": "unity-development-7104",
     "courseId": "unity-development",
     "slug": "unity-unity-explorer-checkpoint",
-    "title": "Unity 3D Game Kit: старт и точка повторной попытки",
-    "type": "resource",
-    "description": "Разметка контрольных точек относится к состоянию прохождения, а не только к геометрии уровня.",
-    "expectedResult": "Схема двух возвратов и журнал активной контрольной точки.",
+    "title": "Ретранслятор: где поставить точку повтора",
+    "type": "interactive",
+    "description": "Пройди маленькую карту и сравни, как расположение точки повтора меняет количество повторных шагов.",
+    "expectedResult": "Два замера повторных шагов и выбор безопасной точки возврата.",
     "lessonIds": [
       "unity-development-drive-1jIV7pNYwKdaogK3P8xDcVPE2Ei6B9-YU",
       "unity-development-drive-1v2tr74JwXVSiHvYWcuPSSyGuoQhyyhyj",
@@ -50742,8 +50742,8 @@
       "unity-r01"
     ],
     "duration": {
-      "bucket": "15-30",
-      "minutes": 20,
+      "bucket": "5-15",
+      "minutes": 12,
       "estimated": true
     },
     "difficulty": 1,
@@ -50755,37 +50755,44 @@
       "Игры и интерактивы"
     ],
     "prerequisites": [
-      "Навыки по теме указанного урока"
+      "Не требуются"
     ],
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Схема двух возвратов и журнал активной контрольной точки."
+      "text": "Два замера повторных шагов и выбор безопасной точки возврата."
     },
     "demo": {
-      "type": "external",
-      "url": "https://learn.unity.com/tutorial/3d-game-kit-reference-guide?version=2020.3",
-      "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "type": "standalone",
+      "path": "courses/unity-development/materials/unity-development-7104/checkpoint-lab.html",
+      "status": "verified-offline-html"
     },
     "license": {
-      "mode": "link-only",
-      "attribution": "Прямая ссылка на ресурс автора. Исходные материалы не перепубликуются; ученик сдаёт собственные схемы и файлы."
+      "mode": "first-party",
+      "attribution": "Оригинальная браузерная модель «Магистр Кода». Справочник Unity приведён как источник принципа; сцены, ассеты и код Unity не копируются."
     },
     "source": {
       "url": "https://learn.unity.com/tutorial/3d-game-kit-reference-guide?version=2020.3"
     },
     "restrictions": [
-      "Английский. Публичное руководство Unity Learn отмечено Unity 2020.3. Unity 6: не импортируй старый набор без проверки. Задание можно выполнить на своей нейтральной 3D сцене или бумажной трассе.",
-      "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
-      "Учебный сценарий сверен с публичным ресурсом автора. Нативный запуск и доступ из школьной сети не заявляются.",
-      "Доступ из школьной сети не проверялся."
+      "Русский. Браузер без интернета и регистрации. Устанавливать Unity для этого практикума не нужно.",
+      "Проверено в Chromium без интернета: обе точки, возврат к старту, безопасный обход, управление и сброс. Справка Unity 2020.3 на английском, открывать её для игры не обязательно."
     ],
     "guide": {
-      "task": "В своей локальной трассе из трёх комнат отметь начальную позицию, точку B и безопасную позицию после повтора. Сравни сброс до регистрации B и после неё, исключив из задачи любые боевые механики.",
-      "result": "Схема двух возвратов и журнал активной контрольной точки.",
-      "hint": "До точки B возвращаемся к старту. После точки B возвращаемся к B. Зона возврата не пересекается с физическим препятствием."
-    }
+      "task": "Сравни две точки повтора на одной и той же трассе. Трижды шагни вправо, с мостика уйди вниз, затем вернись на мостик и поднимись на станцию. Повтори для другого режима.",
+      "result": "Два замера повторных шагов и выбор безопасной точки возврата.",
+      "hint": "Если точка повтора ещё не активна, возврат идёт на старт. Где ближе всего безопасно возобновить движение?"
+    },
+    "origin": "authored",
+    "taskPath": "courses/unity-development/materials/unity-development-7104/task.md",
+    "instructionsPath": "courses/unity-development/materials/unity-development-7104/instructions.md",
+    "solutionPaths": [
+      "courses/unity-development/materials/unity-development-7104/example.md"
+    ],
+    "downloadFiles": [
+      "courses/unity-development/materials/unity-development-7104/checkpoint-lab.html",
+      "courses/unity-development/materials/unity-development-7104/example.md"
+    ]
   },
   {
     "id": "unity-development-7105",
