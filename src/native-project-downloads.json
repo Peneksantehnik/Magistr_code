@@ -1,4 +1,20 @@
 {
+  "game-development-drive-1F0pEDNkSR2T-KXxU6RICD8JhJyMaamGI": {
+    "lesson-packs/game-01/02/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-01/02/dispatch-panel.sb3",
+        "label": "Скачать готовый проект Scratch (.sb3)"
+      }
+    ]
+  },
+  "game-development-drive-1hkSeNYEQZwJuT0QLyf2gi9Yf_Qo69QTL": {
+    "lesson-packs/game-01/01/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-01/01/robot-launch-log.txt",
+        "label": "Скачать готовый журнал (.txt)"
+      }
+    ]
+  },
   "web-development-lesson-2": {
     "lesson-packs/web-01/2/project-solutions.zip": [
       {

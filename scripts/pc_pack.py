@@ -97,7 +97,8 @@ def writeblock(block,drafts,public,program=None,positions=None,prefix='pc'):
 
 def validate_scratch_sample(data,check_text,flavor='robot'):
     # Validate just the explicitly listed teaching projects without executing them.
-    flavors={'robot':(4,4,set()),
+    flavors={'dispatch':(2,2,set()),
+             'robot':(4,4,set()),
              'river':(3,3,{'motion_glidesecstoxy'}),
              'night':(2,4,{'looks_switchbackdropto','looks_backdrops','looks_switchcostumeto','looks_costume','control_wait'})}
     targets,asset_count,add=flavors[flavor]
@@ -153,6 +154,7 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 data=z.read(name)
                 approved={
                     ('game-03',15,'solution/Поездка-робота.sb3'):'robot',
+                    ('game-01',2,'solution/dispatch-panel.sb3'):'dispatch',
                     ('game-01',3,'solution/river-crossing.sb3'):'river',
                     ('game-01',4,'solution/night-station.sb3'):'night',
                 }
