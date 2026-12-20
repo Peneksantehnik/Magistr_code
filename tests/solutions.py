@@ -91,5 +91,20 @@ for m in catalog:
             else:
                 count += not packed
                 packages += packed
+# Python 19: exercise the exact published file and the ZIP's runnable copy.
+rental = base/'lesson-packs/block-04/19'
+with ZipFile(rental/'project-2.zip') as archive:
+    assert archive.read('main.py') == (rental/'rental-counter.py').read_bytes()
+    with TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        for data in ((rental/'rental-counter.py').read_bytes(), archive.read('main.py')):
+            (folder/'solution.py').write_bytes(data)
+            clean = run(folder, [], '1\n2\n3\n2\n1\n4\n')
+            assert 'Остаток 4 Выдано 2 Выручка 240' in clean and clean.endswith('Итог 5 240\n')
+            bad = run(folder, [], '1\n\n3\n2\nдва\n3\n1\n0\n1\n-1\n1\n7\n2\n1\n3\n4\n')
+            assert bad.count('Введи целое число, например 2.') == 2, bad
+            assert bad.count('Операция отклонена') == 4, bad
+            assert bad.count('Остаток 6 Выдано 0 Выручка 0') == 3 and bad.endswith('Итог 6 0\n'), bad
+print('Python 19 rental: valid and invalid sequences passed for the direct file and archive.')
 print(f'Passed {count} solutions and {packages} archives, {len(errors)} failed.')
 sys.exit(bool(errors))

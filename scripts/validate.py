@@ -836,10 +836,17 @@ for i,(block,folder_number,archive_index,stem,input_count,desired_defs) in run_s
                 ast.AugAssign,ast.Compare,ast.Eq,ast.NotEq,ast.Gt,ast.Lt,ast.LtE,ast.If,
                 ast.BoolOp,ast.And,ast.Or,ast.For,ast.While,ast.UnaryOp,ast.Not,ast.USub,
                 ast.FunctionDef,ast.arg,ast.arguments,ast.Return)
-    extended_nodes={'19':(ast.GtE,ast.Break,),
+    extended_nodes={'19':(ast.GtE,ast.Break,ast.Try,ast.ExceptHandler,ast.Continue),
                     '27':(ast.GtE,ast.Break,ast.NotIn,ast.Subscript,ast.Slice),
                     '31':(ast.Break,ast.Subscript,)}
     assert all(isinstance(n,safe_nodes+extended_nodes.get(i,())) for n in ast.walk(tree))
+    if i == '19':
+        handlers = [n for n in ast.walk(tree) if isinstance(n, ast.ExceptHandler)]
+        assert len(handlers) == 1 and isinstance(handlers[0].type, ast.Name)
+        assert handlers[0].type.id == 'ValueError' and handlers[0].name is None
+        tries = [n for n in ast.walk(tree) if isinstance(n, ast.Try)]
+        assert len(tries) == 1 and not tries[0].orelse and not tries[0].finalbody
+        assert pack['solution'].strip() == data.decode().strip()
     assert all(not n.id.startswith('_') for n in ast.walk(tree) if isinstance(n,ast.Name))
     actual_defs={n.name for n in ast.walk(tree) if isinstance(n,ast.FunctionDef)}
     assert actual_defs==desired_defs
