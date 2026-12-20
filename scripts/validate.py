@@ -785,6 +785,33 @@ for n,name in {31:'volunteer-board',32:'exhibition-planner',33:'light-scenes',34
     assert not re.search(br'http[s]?://|http-equiv|url\s*\(|<(?:iframe|object|embed|link|base)\b|\b(?:src|href|action|formaction|on[a-z]+)\s*=|\b(?:fetch|eval|XMLHttpRequest|WebSocket)\s*\(',data,re.I)
     direct_paths.add(f)
 
+# Ready-to-open Web project downloads and exact source parity.
+for n,name in {36:'boardgame-exchange',38:'beacon-panel',40:'radio-club'}.items():
+    lesson=f'web-development-lesson-{n}'
+    folder=f'lesson-packs/web-08/{n}/'
+    archive=folder+'project-solutions.zip'
+    pack=json.loads(local('lesson-packs/web-08.json').read_text('utf8'))['lessons'][lesson]
+    assert lesson in L and archive in {a.get('projectPath') for a in pack['projects']}
+    path=folder+name+'.html'
+    label='Скачать демо (.html)' if n==40 else 'Скачать готовый проект (.html)'
+    assert extracts.pop(lesson)=={archive:[{'label':label,'path':path}]}
+    f=local(path)
+    data=f.read_bytes()
+    check_text(f.name,data)
+    unexpected=br'http[s]?://|http-equiv|url\s*\(|<(?:iframe|object|embed|link|base)\b|\b(?:src|href|action|formaction|on[a-z]+)\s*=|\b(?:fetch|eval|XMLHttpRequest|WebSocket)\s*\('
+    assert f not in direct_paths and len(data)<6000 and not re.search(unexpected,data,re.I)
+    with ZipFile(local(archive)) as z:
+        expected=z.read('index.html')
+        if n==40:
+            for script in ('data.js','render.js'):
+                tag=f'<script src="{script}"></script>'.encode('ascii')
+                assert expected.count(tag)==1
+                expected=expected.replace(tag,b'<script>\n'+z.read(script).strip()+b'\n    </script>')
+        assert expected==data
+    count=2 if n==40 else 1
+    assert data.count(b'<script>')==count and data.count(b'</script>')==count
+    direct_paths.add(f)
+
 assert set(extracts)==set(approved_project_extracts)
 for lesson,(folder,members) in approved_project_extracts.items():
     group=folder.split('/')[0]

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Радиокружок</title>
+  </head>
+  <body>
+    <h1>Эфиры радиокружка</h1>
+    <ul id="stations"></ul>
+    <p id="empty" hidden>Эфиров пока нет.</p>
+    <script>
+const stations = [
+  { title: 'Вечерний эфир', visible: true },
+  { title: 'Запись интервью', visible: true },
+  { title: 'Черновик', visible: false },
+];
+    </script>
+    <script>
+const list = document.querySelector('#stations');
+const visible = stations.filter((station) => station.visible);
+for (const station of visible) {
+  const item = document.createElement('li');
+  item.textContent = station.title;
+  list.append(item);
+}
+document.querySelector('#empty').hidden = visible.length > 0;
+    </script>
+  </body>
+</html>

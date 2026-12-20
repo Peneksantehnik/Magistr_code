@@ -372,5 +372,29 @@
         "label": "Скачать готовую анимацию (.gif)"
       }
     ]
+  },
+  "web-development-lesson-36": {
+    "lesson-packs/web-08/36/project-solutions.zip": [
+      {
+        "path": "lesson-packs/web-08/36/boardgame-exchange.html",
+        "label": "Скачать готовый проект (.html)"
+      }
+    ]
+  },
+  "web-development-lesson-38": {
+    "lesson-packs/web-08/38/project-solutions.zip": [
+      {
+        "path": "lesson-packs/web-08/38/beacon-panel.html",
+        "label": "Скачать готовый проект (.html)"
+      }
+    ]
+  },
+  "web-development-lesson-40": {
+    "lesson-packs/web-08/40/project-solutions.zip": [
+      {
+        "path": "lesson-packs/web-08/40/radio-club.html",
+        "label": "Скачать демо (.html)"
+      }
+    ]
   }
 }

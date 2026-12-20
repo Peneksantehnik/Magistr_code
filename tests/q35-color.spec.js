@@ -50,3 +50,14 @@ test('Magna-Puzzle replaces a download-only game and gives a checked browser rou
   await expect(page.getByText('Остальные уровни и школьная сеть не проверены.',{exact:false})).toBeVisible()
   await expect(page.locator('a[href*="untitled-magnet-game"]')).toHaveCount(0)
 })
+
+test('Unity easing activity compares two verified timings with equal endpoints',async({page})=>{
+  await page.goto('./#/material/unity-development/unity-math-curves-ui')
+  await expect(page.getByRole('heading',{name:/CSS Easing Demo:/})).toBeVisible()
+  await expect(page.getByText('Duration — 3 секунды.',{exact:false})).toBeVisible()
+  await expect(page.getByRole('link',{name:'Открыть упражнение'})).toHaveAttribute('href','https://jvinhit.github.io/tools/css-easing-demo/')
+  await page.getByText('Язык и условия доступа',{exact:true}).click()
+  await expect(page.getByText('оба бегунка оказались в одной позиции.',{exact:false})).toBeVisible()
+  await page.locator('.resource-hint summary').click()
+  await expect(page.getByText('сравни неподвижные схемы',{exact:false})).toBeVisible()
+})

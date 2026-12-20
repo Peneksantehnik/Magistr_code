@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Настолки на обмен</title>
+    <style>
+      main {
+        max-width: 40rem;
+        margin: auto;
+        padding: 1rem;
+      }
+      button {
+        margin: 0.25rem;
+        padding: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Настолки на обмен</h1>
+      <p>Пункт 2 · Возьми одну игру, принеси одну игру.</p>
+      <fieldset>
+        <legend>Время визита</legend>
+        <button type="button" data-time="15:30">15:30</button>
+        <button type="button" data-time="16:00">16:00</button>
+        <button id="reset" type="button">Сбросить выбор</button>
+      </fieldset>
+      <p id="status" role="status">Время ещё не выбрано.</p>
+    </main>
+    <script>
+      const status = document.querySelector('#status');
+      for (const button of document.querySelectorAll('[data-time]')) {
+        button.addEventListener('click', () => {
+          status.textContent = `Вы выбрали ${button.dataset.time}. Это не бронь.`;
+        });
+      }
+      document.querySelector('#reset').addEventListener('click', () => {
+        status.textContent = 'Время ещё не выбрано.';
+      });
+    </script>
+  </body>
+</html>

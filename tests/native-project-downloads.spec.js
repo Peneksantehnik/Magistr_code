@@ -26,7 +26,7 @@ for(const [id,entry] of Object.entries(native)){
     await expect(card.getByRole('link',{name:'Скачать полный комплект (.zip)',exact:true})).toBeVisible()
     if(slug==='web-development'){
       const [popup]=await Promise.all([page.waitForEvent('popup'),group.getByRole('link',{name:'Посмотреть результат',exact:true}).click()])
-      await expect(popup.getByRole('heading',{level:1})).toHaveText(({'2':'Карманное небо Pocket Sky','4':'Перед вечерним эфиром','12':'Игротека','17':'Чек-лист выездной записи','22':'Бумажный театр','31':'Штаб волонтёров','32':'План стендов','33':'Пульт световых сцен','34':'Инвентарь мастерских'})[id.split('-').at(-1)])
+      await expect(popup.getByRole('heading',{level:1})).toHaveText(({'2':'Карманное небо Pocket Sky','4':'Перед вечерним эфиром','12':'Игротека','17':'Чек-лист выездной записи','22':'Бумажный театр','31':'Штаб волонтёров','32':'План стендов','33':'Пульт световых сцен','34':'Инвентарь мастерских','36':'Настолки на обмен','38':'Резервный маяк','40':'Эфиры радиокружка'})[id.split('-').at(-1)])
       if(id.endsWith('-12')){
         await popup.getByRole('link',{name:'Как взять «Орбиту»',exact:true}).click()
         await expect(popup.getByText('На двоих, 20 минут. Игра доступна на стойке Б.')).toBeVisible()
@@ -91,6 +91,27 @@ for(const [id,entry] of Object.entries(native)){
         await popup.getByRole('button',{name:'Объединить'}).click()
         await expect(popup.getByRole('status')).toHaveText(/ошибка в записи JSON/)
         await expect(output).toBeEmpty()
+      }
+      if(id.endsWith('-36')){
+        await popup.getByRole('button',{name:'16:00',exact:true}).press('Space')
+        await expect(popup.getByRole('status')).toHaveText('Вы выбрали 16:00. Это не бронь.')
+        await popup.getByRole('button',{name:'15:30',exact:true}).press('Enter')
+        await expect(popup.getByRole('status')).toContainText('15:30')
+        await popup.getByRole('button',{name:'Сбросить выбор',exact:true}).press('Space')
+        await expect(popup.getByRole('status')).toHaveText('Время ещё не выбрано.')
+      }
+      if(id.endsWith('-38')){
+        await popup.getByRole('button',{name:'Юг',exact:true}).press('Enter')
+        await expect(popup.getByRole('status')).toHaveText('Юг: 3 из 4')
+        await expect(popup.locator('.meter .lit')).toHaveCount(3)
+        await popup.getByRole('button',{name:'Север',exact:true}).press('Space')
+        await expect(popup.getByRole('status')).toHaveText('Север: 1 из 4')
+        await expect(popup.locator('.meter .lit')).toHaveCount(1)
+      }
+      if(id.endsWith('-40')){
+        await expect(popup.getByRole('listitem')).toHaveText(['Вечерний эфир','Запись интервью'])
+        await expect(popup.getByText('Черновик',{exact:true})).toHaveCount(0)
+        await expect(popup.getByText('Эфиров пока нет.',{exact:true})).not.toBeVisible()
       }
       expect(await popup.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
       await popup.close()
