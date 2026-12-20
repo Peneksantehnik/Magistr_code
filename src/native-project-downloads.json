@@ -202,5 +202,53 @@
         "label": "Скачать табличку «15:00» (.png)"
       }
     ]
+  },
+  "pc-user-drive-1prjXu9LOb9nWOtxqrXroIU4wdvtzItAH": {
+    "lesson-packs/pc-07/34/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-07/34/window-starter.psd",
+        "label": "Скачать заготовку Photoshop (.psd)"
+      },
+      {
+        "path": "lesson-packs/pc-07/34/window-starter.xcf",
+        "label": "Скачать заготовку GIMP (.xcf)"
+      },
+      {
+        "path": "lesson-packs/pc-07/34/window-example.xcf",
+        "label": "Скачать готовый проект GIMP (.xcf)"
+      },
+      {
+        "path": "lesson-packs/pc-07/34/window-open.png",
+        "label": "Скачать витрину «Открыто» (.png)"
+      },
+      {
+        "path": "lesson-packs/pc-07/34/window-closed.png",
+        "label": "Скачать витрину «Закрыто» (.png)"
+      },
+      {
+        "path": "lesson-packs/pc-07/34/window-object.png",
+        "label": "Скачать предмет на прозрачном фоне (.png)"
+      }
+    ]
+  },
+  "pc-user-drive-1COcJC-76C1k-q4ljezNE0VA2SjlTpalf": {
+    "lesson-packs/pc-07/35/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-07/35/lighthouse-frames.psd",
+        "label": "Скачать слои для Photoshop (.psd)"
+      },
+      {
+        "path": "lesson-packs/pc-07/35/lighthouse.xcf",
+        "label": "Скачать проект покадровой анимации GIMP (.xcf)"
+      },
+      {
+        "path": "lesson-packs/pc-07/35/lighthouse.gif",
+        "label": "Скачать готовую анимацию (.gif)"
+      },
+      {
+        "path": "lesson-packs/pc-07/35/lighthouse-timing.csv",
+        "label": "Скачать таблицу задержек (.csv)"
+      }
+    ]
   }
 }

@@ -165,7 +165,7 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                     else:
                         assert normalized in {'signal-base.png','signal-frames.png',*(f'frame-{i}.png' for i in range(4))}
                         png_size(data,96 if normalized=='signal-frames.png' else 24,24)
-                elif (manifest.stem,n,path)==('pc-07',33,'project-solutions.zip') and name.startswith('solution/paper-bird-'):
+                elif manifest.stem=='pc-07' and n in (33,34,35) and path=='project-solutions.zip' and name.startswith(('solution/paper-bird-','solution/window-','solution/lighthouse')):
                     from pc_visual import validate_layered_file
                     validate_layered_file(name.removeprefix('solution/'),data)
                 else:check_text(name,data)

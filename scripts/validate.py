@@ -671,6 +671,8 @@ from pc_pack import validate_scratch_sample
 from web_practice import StaticHtml
 from web_later import ExampleHtml
 approved_project_extracts={
+    'pc-user-drive-1prjXu9LOb9nWOtxqrXroIU4wdvtzItAH':('pc-07/34',{n:'solution/'+n for n in ('window-starter.psd', 'window-starter.xcf', 'window-example.xcf', 'window-open.png', 'window-closed.png', 'window-object.png')}),
+    'pc-user-drive-1COcJC-76C1k-q4ljezNE0VA2SjlTpalf':('pc-07/35',{n:'solution/'+n for n in ('lighthouse-frames.psd', 'lighthouse.xcf', 'lighthouse.gif', 'lighthouse-timing.csv')}),
     'web-development-lesson-2':('web-01/2',{'museum-card.html':'index.html'}),
     'pc-user-drive-1FWzs7r7urYNG7HXTkfJl4ORDUkaleuj1':('pc-07/33',{n:'solution/'+n for n in ('paper-bird-starter.psd', 'paper-bird-starter.xcf', 'paper-bird-example.xcf', 'paper-bird-1430.png', 'paper-bird-1500.png')}),
     'web-development-lesson-4':('web-01/4',{'film-crew-checklist.html':'index.html'}),
@@ -732,7 +734,7 @@ for lesson,(folder,members) in approved_project_extracts.items():
             f=local(row['path'])
             assert row['label'].endswith(f'({f.suffix})') and f not in direct_paths
             data=f.read_bytes()
-            assert data==z.read(members[f.name]) and len(data)<(100000 if folder=='pc-07/33' else 40000)
+            assert data==z.read(members[f.name]) and len(data)<(140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 40000)
             if f.suffix=='.html':
                 check_text(f.name,data)
                 assert not re.search(br'http-equiv|url\s*\(',data,re.I)
@@ -747,7 +749,7 @@ for lesson,(folder,members) in approved_project_extracts.items():
                     parser.feed(data.decode('utf8'))
                     parser.close()
                     assert not parser.links
-            elif folder=='pc-07/33':
+            elif folder in ('pc-07/33','pc-07/34','pc-07/35'):
                 from pc_visual import validate_layered_file
                 validate_layered_file(f.name,data)
             elif f.suffix=='.svg':
