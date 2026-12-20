@@ -21,7 +21,7 @@ test('project download labels distinguish an actual project from a ZIP with only
 })
 
 
-for(const [number,filename] of [['1','robot-launch-log.txt'],['2','dispatch-panel.sb3'],['6','weather-tag-sorter.sb3']]){
+for(const [number,filename] of [['1','robot-launch-log.txt'],['2','dispatch-panel.sb3'],['6','weather-tag-sorter.sb3'],['9','polar-station.sb3']]){
   test('game lesson '+number+' offers the native project before the ZIP',async({page})=>{
     await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fallback.csv}))
     const manifest=JSON.parse(readFileSync('public-content/data/lessons.json','utf8'))
@@ -30,7 +30,7 @@ for(const [number,filename] of [['1','robot-launch-log.txt'],['2','dispatch-pane
     const card=page.locator('[data-lesson-disclosure=group-projects] .practice-card').first()
     await card.locator(':scope > summary').click()
     const first=card.locator('a[download]').first()
-    const directory='lesson-packs/'+(number==='6'?'game-02':'game-01')+'/0'+number+'/'
+    const directory='lesson-packs/'+(['6','9'].includes(number)?'game-02':'game-01')+'/0'+number+'/'
     const path=directory+filename
     await expect(first).toHaveAttribute('href',path)
     const [download]=await Promise.all([page.waitForEvent('download'),first.click()])

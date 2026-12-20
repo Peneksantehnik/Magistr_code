@@ -98,6 +98,7 @@ def writeblock(block,drafts,public,program=None,positions=None,prefix='pc'):
 def validate_scratch_sample(data,check_text,flavor='robot'):
     # Validate just the explicitly listed teaching projects without executing them.
     flavors={'dispatch':(2,2,set()),
+             'polar':(4,7,{'looks_switchbackdropto','looks_backdrops','looks_switchcostumeto','looks_costume','control_wait','event_broadcast','event_whenbroadcastreceived','looks_show','looks_hide'}),
              'weather':(2,2,set()),
              'robot':(4,4,set()),
              'river':(3,3,{'motion_glidesecstoxy'}),
@@ -114,6 +115,18 @@ def validate_scratch_sample(data,check_text,flavor='robot'):
         assert all(x.file_size < 50000 for x in z.infolist()) and z.testzip() is None
         doc=json.loads(z.read('project.json'))
         assert doc.get('extensions')==[] and len(doc['targets'])==targets and (flavor in ('robot','weather') or not doc.get('monitors'))
+        if flavor=='polar':
+            stage,button,antenna,note=doc['targets']
+            assert stage['isStage'] and not any(t['isStage'] for t in (button,antenna,note))
+            assert [t['name'] for t in (button,antenna,note)]==['Открыть','Антенна','Записка']
+            assert stage['broadcasts']=={'open-polar':'открыть'}
+            assert [len(t['costumes']) for t in doc['targets']]==[2,1,3,1]
+            assert button['blocks']['go']['inputs']=={'BROADCAST_INPUT':[1,[11,'открыть','open-polar']]}
+            for t in (stage,antenna,note):
+                assert t['blocks']['open']['fields']=={'BROADCAST_OPTION':['открыть','open-polar']}
+            for i in ('1','2'):
+                assert antenna['blocks']['wait'+i]['inputs']=={'DURATION':[1,[4,'0.5']]}
+            assert note['blocks']['say']['inputs']=={'MESSAGE':[1,[10,'Связь есть']]}
         if flavor=='weather':
             assert len(doc['monitors'])==1 and doc['monitors'][0]['opcode']=='data_variable'
         costumes=[]
@@ -158,6 +171,7 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 approved={
                     ('game-03',15,'solution/Поездка-робота.sb3'):'robot',
                     ('game-01',2,'solution/dispatch-panel.sb3'):'dispatch',
+                    ('game-02',9,'solution/polar-station.sb3'):'polar',
                     ('game-02',6,'solution/weather-tag-sorter.sb3'):'weather',
                     ('game-01',3,'solution/river-crossing.sb3'):'river',
                     ('game-01',4,'solution/night-station.sb3'):'night',

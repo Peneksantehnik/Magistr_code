@@ -700,6 +700,7 @@ approved_project_extracts={
     'game-development-drive-1WBkM-GCZXpGhWINby2icqIQ8pABkY-B4':('game-03/15',{'robot-trip.sb3':'solution/Поездка-робота.sb3'}),
     'game-development-drive-1hkSeNYEQZwJuT0QLyf2gi9Yf_Qo69QTL':('game-01/01',{'robot-launch-log.txt':'solution/robot-launch-log.txt'}),
     'game-development-drive-1F0pEDNkSR2T-KXxU6RICD8JhJyMaamGI':('game-01/02',{'dispatch-panel.sb3':'solution/dispatch-panel.sb3'}),
+    'game-development-drive-1SqySepIRBFb-2olfGI_HJo_OCFelGN_1':('game-02/09',{'polar-station.sb3':'solution/polar-station.sb3'}),
     'game-development-drive-1wKkSkQMoNtsJV_oPazLsauNOWzT8n_uj':('game-02/06',{'weather-tag-sorter.sb3':'solution/weather-tag-sorter.sb3'}),
     'game-development-drive-1rNFNBVYCLjo69xnIUz7useR4OrnuDQfL':('game-01/03',{'river-crossing.sb3':'solution/river-crossing.sb3'}),
     'game-development-drive-1M8n1eXyzrRa7Vosu7c0E6YZMWhWacNSI':('game-01/04',{'night-station.sb3':'solution/night-station.sb3'}),
@@ -888,7 +889,7 @@ for lesson,(folder,members) in approved_project_extracts.items():
                 else:png_size(data,24 if f.name=='signal-base.png' else 96,24)
             else:
                 assert f.suffix=='.sb3'
-                flavor={'weather-tag-sorter.sb3':'weather','dispatch-panel.sb3':'dispatch','robot-trip.sb3':'robot','river-crossing.sb3':'river','night-station.sb3':'night'}[f.name]
+                flavor={'polar-station.sb3':'polar','weather-tag-sorter.sb3':'weather','dispatch-panel.sb3':'dispatch','robot-trip.sb3':'robot','river-crossing.sb3':'river','night-station.sb3':'night'}[f.name]
                 validate_scratch_sample(data,check_text,flavor)
             direct_paths.add(f)
 # Only these reviewed lesson projects may reach the browser's no-network runner.
