@@ -186,3 +186,67 @@ def check_downloaded_project(slug):
 
 for slug in ('exhibit-planner','contrast-lab','light-pattern','battery-simulator'):
     check_downloaded_project(slug)
+
+# These two direct files are byte-for-byte copies of the original project programs.
+import turtle
+
+def audited_lesson(l, name):
+    folder=Path(f'public-content/lesson-packs/block-04/{l}')
+    path=folder/f'{name}.py'
+    with ZipFile(folder/'project-1.zip') as archive:
+        assert path.read_bytes()==archive.read('main.py')
+    return path
+
+wave=audited_lesson(19,'wave-lab')
+def check_wave(screen):
+    root=screen.getcanvas().winfo_toplevel()
+    canvas=screen.getcanvas()._canvas
+    def state(a,p):
+        root.update()
+        assert any(canvas.itemcget(i,'text')==f'Амплитуда: {a}   Период: {p}'
+                   for i in canvas.find_all() if canvas.type(i)=='text')
+    def key(key,n=1):
+        for _ in range(n):
+            canvas.event_generate(f'<KeyPress-{key}>')
+            canvas.event_generate(f'<KeyRelease-{key}>')
+            root.update()
+    try:
+        canvas.focus_force()
+        state(60,120)
+        key('Down',7)
+        state(0,120)
+        coords=max((canvas.coords(i) for i in canvas.find_all()
+                    if canvas.type(i)=='line' and canvas.itemcget(i,'fill')=='#355d80'),key=len)
+        assert len(coords)>20 and max(coords[1::2])-min(coords[1::2])==0
+        key('Right',10)
+        state(0,300)
+        key('Up',13)
+        state(120,300)
+        key('r')
+        state(60,120)
+    finally:
+        screen.bye()
+
+turtle._Screen.mainloop=check_wave
+runpy.run_path(str(wave))
+print(wave.name,'Turtle OK')
+
+def check_volunteer(root):
+    try:
+        root.update()
+        assert root.title()=='Волонтёрский центр'
+        widgets=list(walk_widgets(root))
+        metrics=[w for w in widgets if isinstance(w,tk.Label) and w['text'] in ('18\nЗаявок','4\nКоманды')]
+        assert len(metrics)==2 and all(w.winfo_ismapped() for w in metrics)
+        assert any(isinstance(w,tk.Label) and 'Сбор книг' in w['text'] for w in widgets)
+        widths=[w.winfo_width() for w in metrics]
+        root.geometry('920x500')
+        root.update()
+        assert all(w.winfo_width()>before for w,before in zip(metrics,widths))
+    finally:
+        root.destroy()
+
+tk.Tk.mainloop=check_volunteer
+volunteer=audited_lesson(20,'volunteer-center')
+runpy.run_path(str(volunteer))
+print(volunteer.name,'Tk OK')

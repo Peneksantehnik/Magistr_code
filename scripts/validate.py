@@ -691,6 +691,8 @@ approved_project_extracts={
 }
 extracts=json.loads(Path('src/native-project-downloads.json').read_text('utf8'))
 tk_projects={
+    'python-lesson-19': {'19/wave-lab.py':1},
+    'python-lesson-20': {'20/volunteer-center.py':1},
     'python-lesson-21': {'21/exhibit-planner.py':1},
     'python-lesson-22': {'22/contrast-lab.py':1,'22/light-pattern.py':2,'22/battery-simulator.py':3},
 }
@@ -712,7 +714,8 @@ for lesson,files in tk_projects.items():
             assert f not in direct_paths and len(data)<5000 and data==z.read('main.py')
         check_text(name,data)
         roots=[i.name for x in walk_ast(parse_ast(data)) if isinstance(x,Import) for i in x.names]
-        assert roots==['tkinter'] and not any(isinstance(x,ImportFrom) for x in walk_ast(parse_ast(data))),path
+        expected_imports=['turtle','math'] if name=='19/wave-lab.py' else ['tkinter']
+        assert roots==expected_imports and not any(isinstance(x,ImportFrom) for x in walk_ast(parse_ast(data))),path
         direct_paths.add(f)
     assert set(extracts[lesson])==expected
     del extracts[lesson]

@@ -282,5 +282,21 @@
         "path": "lesson-packs/web-07/34/workshop-inventory.html"
       }
     ]
+  },
+  "python-lesson-19": {
+    "lesson-packs/block-04/19/project-1.zip": [
+      {
+        "path": "lesson-packs/block-04/19/wave-lab.py",
+        "label": "Скачать готовую программу (.py)"
+      }
+    ]
+  },
+  "python-lesson-20": {
+    "lesson-packs/block-04/20/project-1.zip": [
+      {
+        "path": "lesson-packs/block-04/20/volunteer-center.py",
+        "label": "Скачать готовую программу (.py)"
+      }
+    ]
   }
 }
