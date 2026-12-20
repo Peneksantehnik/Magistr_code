@@ -98,6 +98,7 @@ def writeblock(block,drafts,public,program=None,positions=None,prefix='pc'):
 def validate_scratch_sample(data,check_text,flavor='robot'):
     # Validate just the explicitly listed teaching projects without executing them.
     flavors={'dispatch':(2,2,set()),
+             'lunar':(3,3,{'sensing_keypressed','sensing_keyoptions','sensing_of','sensing_of_object_menu','motion_changeyby','control_repeat','control_forever','control_wait_until','control_stop','operator_not'}),
              'polar':(4,7,{'looks_switchbackdropto','looks_backdrops','looks_switchcostumeto','looks_costume','control_wait','event_broadcast','event_whenbroadcastreceived','looks_show','looks_hide'}),
              'weather':(2,2,set()),
              'robot':(4,4,set()),
@@ -114,7 +115,23 @@ def validate_scratch_sample(data,check_text,flavor='robot'):
         assert len(names)==asset_count+1 and len(set(names))==len(names) and 'project.json' in names
         assert all(x.file_size < 50000 for x in z.infolist()) and z.testzip() is None
         doc=json.loads(z.read('project.json'))
-        assert doc.get('extensions')==[] and len(doc['targets'])==targets and (flavor in ('robot','weather') or not doc.get('monitors'))
+        assert doc.get('extensions')==[] and len(doc['targets'])==targets and (flavor in ('robot','weather','lunar') or not doc.get('monitors'))
+        if flavor=='lunar':
+            stage,rover,barrier=doc['targets']
+            assert stage['isStage'] and not any(t['isStage'] for t in (rover,barrier))
+            assert [t['name'] for t in (rover,barrier)]==['Ровер','Барьер']
+            assert stage['variables']=={'lunar-score':['Очки',0]}
+            assert len(doc['monitors'])==1 and doc['monitors'][0]['params']=={'VARIABLE':'Очки'}
+            assert doc['monitors'][0]['opcode']=='data_variable' and doc['monitors'][0]['id']=='lunar-score'
+            assert (rover['x'],rover['y'],barrier['x'])==(-110,-60,180)
+            assert all(not t['sounds'] and not t['broadcasts'] for t in doc['targets'])
+            rb=list(rover['blocks'].values()); bb=list(barrier['blocks'].values())
+            assert not set(rover['blocks']) & set(barrier['blocks'])
+            assert [v['inputs']['DY'] for v in rb if v['opcode']=='motion_changeyby']==[[1,[4,'7']],[1,[4,'-7']]]
+            assert [v['fields']['KEY_OPTION'] for v in rb if v['opcode']=='sensing_keyoptions']==[['space',None]]*2
+            assert [v['inputs']['DX'] for v in bb if v['opcode']=='motion_changexby']==[[1,[4,'-5']]]
+            assert [v['fields']['STOP_OPTION'] for v in bb if v['opcode']=='control_stop']==[['all',None]]
+            assert {v['opcode'] for v in bb}>={'data_setvariableto','data_changevariableby','event_whenflagclicked'}
         if flavor=='polar':
             stage,button,antenna,note=doc['targets']
             assert stage['isStage'] and not any(t['isStage'] for t in (button,antenna,note))
@@ -171,6 +188,7 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 approved={
                     ('game-03',15,'solution/Поездка-робота.sb3'):'robot',
                     ('game-01',2,'solution/dispatch-panel.sb3'):'dispatch',
+                    ('game-02',8,'solution/lunar-jump.sb3'):'lunar',
                     ('game-02',9,'solution/polar-station.sb3'):'polar',
                     ('game-02',6,'solution/weather-tag-sorter.sb3'):'weather',
                     ('game-01',3,'solution/river-crossing.sb3'):'river',
