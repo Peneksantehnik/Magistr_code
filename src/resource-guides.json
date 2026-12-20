@@ -191,11 +191,12 @@
   "python-0163": {
     "originalTitle": "Python Farmer: автоматизация грядки",
     "originalSource": "https://www.onlinepython.dev/python-coding-games/python-farming-game/",
-    "title": "Автоматизируй одинаковые действия на грядке",
-    "task": "В Python Farmer пройди First Harvest, Radish Row и Giant Sunflower. Выбери участок с повторяющимися действиями и замени копии команд циклом.",
-    "result": "Вариант с циклом даёт тот же игровой результат, но блок действий записан один раз.",
-    "hint": "Измени число повторений на одно и сравни, какая клетка осталась незакрытой.",
-    "originalDescription": "Пройдите First Harvest, Radish Row и Giant Sunflower; сравните повтор команд с циклом."
+    "title": "Python Farmer: сколько повторов нужно для урожая?",
+    "task": "В First Harvest нажми Run на готовых командах. Для урока 6 разберись, зачем дважды нужны полив и ночь: писать свои функции не надо. Для урока 12 открой Radish Row: поменяй только первое range(6) на range(5), запусти и верни range(6). На Giant Sunflower проверь, где программа берёт число ночей.",
+    "result": "First Harvest: 1 морковь. Radish Row: при пяти посадках 5/6, при шести 6/6. Giant Sunflower: 1/1; темп задаёт значение grow_days().",
+    "hint": "Выключи Auto, чтобы запускать уже дописанный код кнопкой Run. Переходи дальше кнопкой Next quest после сообщения об урожае. 20.12.2026 эти три уровня проверены в гостевом браузере.",
+    "originalDescription": "Пройдите First Harvest, Radish Row и Giant Sunflower; сравните повтор команд с циклом.",
+    "correctedSource": "https://www.onlinepython.dev/python-coding-games/python-farming-game/play/"
   },
   "python-0164": {
     "originalTitle": "Loop Factory: условие завершения",

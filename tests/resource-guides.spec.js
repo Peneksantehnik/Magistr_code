@@ -28,3 +28,19 @@ for(const width of [1440,390])test('Russian supplemental guide at '+width,async(
   await page.locator('#solution summary').click()
   await expect(page.locator('#solution pre code').first()).not.toContainText('Загрузка…')
 })
+
+test('Python Farmer guide matches both CSV lesson placements and the verified guest route',async({page})=>{
+  const farm=managedItems.find(m=>m.id==='python-0163')
+  expect(farm.lessonIds).toEqual(['python-lesson-12','python-lesson-6'])
+  await page.route(config.csv,r=>r.fulfill({body:fixtureCSV(),contentType:'text/csv; charset=utf-8',headers:{'access-control-allow-origin':'*'}}))
+  for (const lesson of farm.lessonIds) {
+    await page.goto('./#/course/python/lesson/'+lesson+'?section=resources')
+    const row=page.locator('.resource-row').filter({hasText:guides[farm.id].title})
+    await row.getByRole('link',{name:'Открыть карточку'}).click()
+    await expect(page.getByRole('heading',{level:1})).toHaveText(guides[farm.id].title)
+    await expect(page.getByText('при пяти посадках 5/6, при шести 6/6',{exact:false})).toBeVisible()
+    await expect(page.getByRole('link',{name:'Открыть упражнение'})).toHaveAttribute('href',guides[farm.id].correctedSource)
+    await page.locator('.resource-hint summary').click()
+    await expect(page.getByText('Выключи Auto',{exact:false})).toBeVisible()
+  }
+})

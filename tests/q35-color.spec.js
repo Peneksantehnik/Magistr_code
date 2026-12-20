@@ -40,3 +40,13 @@ for (const [route,title] of [
     await expect(page.getByText('В обеих пробах индикатор показал 0%',{exact:false})).toBeVisible()
   })
 }
+
+test('Magna-Puzzle replaces a download-only game and gives a checked browser route',async({page})=>{
+  await page.goto('./#/material/game-development/game-more-magnet-safe-lesson')
+  await expect(page.getByRole('heading',{name:'Magna-Puzzle: сначала попробуй, потом реши',exact:true})).toBeVisible()
+  await expect(page.getByRole('link',{name:'Открыть упражнение'})).toHaveAttribute('href','https://man-o-valor.itch.io/magna-puzzle')
+  await expect(page.getByText('цифра 1 стала зелёной',{exact:false}).first()).toBeVisible()
+  await page.getByText('Язык и условия доступа',{exact:true}).click()
+  await expect(page.getByText('Остальные уровни и школьная сеть не проверены.',{exact:false})).toBeVisible()
+  await expect(page.locator('a[href*="untitled-magnet-game"]')).toHaveCount(0)
+})
