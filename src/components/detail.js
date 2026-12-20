@@ -71,6 +71,25 @@ function external(m){
     <p class="hint">Перед занятием проверьте условия использования платформы в частном учебном центре.</p></section>`
 }
 const copy=(key,label)=>`<button class="btn" data-copy="${key}">${icon('Copy',17)}${label}</button>`
+function standaloneLab(m){
+  const files=m.downloadFiles.filter(path=>path!==m.demo.path)
+  return `<section class="panel block" id="demo">
+      <div class="actions">
+        <a class="btn primary" href="${esc(m.demo.path)}" target="_blank" rel="noopener noreferrer">Открыть практикум${icon('ExternalLink')}</a>
+        ${download(m.demo.path,'Скачать практикум (.html)')}
+      </div>
+      ${russianGuide(m)}
+      <p class="hint">Файл .html открывается в браузере без интернета и регистрации.</p>
+      <details class="resource-access"><summary>Язык и условия доступа</summary>
+        <ul>${(m.restrictions||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+      </details>
+    </section>
+    <section class="panel block" id="task"><h2>Примеры файлов</h2>
+      <div class="actions">${files.map(path=>download(path,'Скачать образец: '+path.split('/').pop())).join('')}</div>
+      <div class="markdown" data-file="task">Загружаем задание…</div>
+      ${download(m.taskPath,'Скачать задание')}
+    </section>`
+}
 function authored(m){
   const downloads=m.downloadFiles.filter(path=>!m.solutionPaths.includes(path))
   const approvedDirect=m.courseId==='python'&&['python-0021','python-0103','python-0105'].includes(m.id)
@@ -107,7 +126,7 @@ export function detail(m,back){
     <div class="info">${icon('ChartNoAxesColumn')}${levels[m.difficulty]} ${icon('Clock')}≈ ${m.duration.minutes} мин</div>
     <div class="knowledge"><p><b>Тема</b> <a href="${catalog({course:c.id,lesson:m.earliestLessonId})}">${topic(m)}</a></p>
     <p><b>Нужные знания</b> ${esc(m.prerequisites.join(', '))}</p></div>
-    ${externalLink?external(m):authored(m)}
+    ${externalLink?external(m):m.demo.type==='standalone'?standaloneLab(m):authored(m)}
     <section class="rights"><h2>Источник и права</h2>
       <a target="_blank" rel="noopener noreferrer" href="${esc(m.source.url)}">${externalLink&&m.demo.launchMode!=='on-page-guide'?'Оригинальный ресурс':'Источник идеи'} · ${esc(new URL(m.source.url).hostname)} ${icon('ExternalLink',15)}</a>
       ${m.license.attribution?`<p>${esc(m.license.attribution)}</p>`:''}

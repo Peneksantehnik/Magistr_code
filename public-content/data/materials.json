@@ -28879,10 +28879,10 @@
     "id": "design-7701",
     "courseId": "design",
     "slug": "design-design-07-pencil",
-    "title": "Переоформить компонент из дизайн-системы Pencil",
-    "type": "resource",
-    "description": "Рабочая библиотека Penpot показывает, как набор состояний связывают одним стилем.",
-    "expectedResult": "Лист с аннотированным исходником и тремя состояниями нового компонента.",
+    "title": "Одна кнопка, три состояния",
+    "type": "interactive",
+    "description": "Поменяй надпись и акцент в макете кнопки. Сравни обычное состояние, фокус клавиатуры и недоступное состояние — размеры все три раза одинаковые.",
+    "expectedResult": "Редактируемый SVG с тремя состояниями и короткое объяснение различий кроме цвета.",
     "lessonIds": [
       "design-drive-1Cl2eSAvn50gk-sQPzo91fCVEVt5OmFse",
       "design-drive-1lkyvbbkzZjmvUq11q1Fce6YHQVroB5fx",
@@ -28906,36 +28906,44 @@
       "Готовые проекты и шаблоны для разбора и доработки"
     ],
     "prerequisites": [
-      "Навыки по теме указанного урока"
+      "Базовые навыки работы с векторной графикой"
     ],
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Лист с аннотированным исходником и тремя состояниями нового компонента."
+      "text": "Редактируемый SVG с тремя состояниями и короткое объяснение различий кроме цвета."
     },
     "demo": {
-      "type": "external",
-      "url": "https://penpot.app/penpothub/libraries-templates/penpot-design-system",
-      "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "type": "standalone",
+      "path": "courses/design/materials/design-7701/component-lab.html",
+      "status": "verified-offline-html"
     },
     "license": {
-      "mode": "link-only",
-      "attribution": "Репозиторий Penpot Files: проверяйте лицензию конкретного файла перед публикацией. Исходник не перепубликуем."
+      "mode": "first-party",
+      "attribution": "Оригинальный учебный макет «Магистр Кода». Материалы и файлы Penpot не копируются. Ссылка ведёт на необязательный источник идеи."
     },
     "source": {
       "url": "https://penpot.app/penpothub/libraries-templates/penpot-design-system"
     },
     "restrictions": [
-      "Английский. Страница публична; для облачного редактирования нужен аккаунт Penpot.",
-      "Страница автора подтверждает редактируемый файл и принадлежность системе Penpot; облачный импорт не выполнялся.",
-      "Доступ из школьной сети не проверялся."
+      "Русский. Браузер без интернета и регистрации. Penpot нужен только для самостоятельного разбора необязательного оригинального источника.",
+      "Проверено в Chromium без интернета: смена надписи и акцента, экспорт и повторное открытие SVG с тремя состояниями, одинаковые размеры 194 × 36, отдельный контур фокуса. SVG открыт и экспортирован в Inkscape."
     ],
     "guide": {
-      "task": "Выберите кнопку или поле. Пометьте в исходной копии повторяющиеся отступы; затем соберите варианты для своего кружка, изменив токен акцента.",
-      "result": "Лист с аннотированным исходником и тремя состояниями нового компонента.",
-      "hint": "Три состояния различимы. Отступы сохранены сознательно. Видна связь между цветом и состоянием."
-    }
+      "task": "Замени надпись и акцент в практикуме, скачай SVG. В своём редакторе повтори приём для ещё одной кнопки. Если тема урока Tilda, достаточно схемы — ничего публиковать не нужно.",
+      "result": "Редактируемый SVG с тремя состояниями и короткое объяснение различий кроме цвета.",
+      "hint": "У фокуса есть контур. Кнопки сохраняют высоту, ширину и отступы; этот SVG — макет, не работающая кнопка."
+    },
+    "origin": "authored",
+    "taskPath": "courses/design/materials/design-7701/task.md",
+    "instructionsPath": "courses/design/materials/design-7701/instructions.md",
+    "solutionPaths": [
+      "courses/design/materials/design-7701/button-states.svg"
+    ],
+    "downloadFiles": [
+      "courses/design/materials/design-7701/component-lab.html",
+      "courses/design/materials/design-7701/button-states.svg"
+    ]
   },
   {
     "id": "design-7702",
@@ -29438,10 +29446,10 @@
     "id": "design-7710",
     "courseId": "design",
     "slug": "design-design-07-penmark",
-    "title": "Переделать исходник перьевой ручки в пиктограмму",
-    "type": "resource",
-    "description": "Из учебного файла с векторной ручкой можно выделить узнаваемые части и упростить их сохранив характер предмета.",
-    "expectedResult": "SVG и контрольные изображения на 24 и 64 px.",
+    "title": "Из пера в пиктограмму",
+    "type": "interactive",
+    "description": "Сравни один контур в размерах 24 и 64 px. Убери мелкий декор, сохрани SVG и проверь оба PNG.",
+    "expectedResult": "Редактируемый SVG и два PNG — 24 × 24 и 64 × 64 px.",
     "lessonIds": [
       "design-drive-1Cl2eSAvn50gk-sQPzo91fCVEVt5OmFse",
       "design-drive-1_c5Ra2kc-thkgcfNvZPSQ6HNK3-lsZ3_",
@@ -29466,36 +29474,46 @@
       "Готовые проекты и шаблоны для разбора и доработки"
     ],
     "prerequisites": [
-      "Навыки по теме указанного урока"
+      "Базовые навыки работы с векторной графикой"
     ],
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "SVG и контрольные изображения на 24 и 64 px."
+      "text": "Редактируемый SVG и два PNG — 24 × 24 и 64 × 64 px."
     },
     "demo": {
-      "type": "external",
-      "url": "https://penpot.app/courses/block-1/make-your-mark/",
-      "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "type": "standalone",
+      "path": "courses/design/materials/design-7710/pen-nib-lab.html",
+      "status": "verified-offline-html"
     },
     "license": {
-      "mode": "link-only",
-      "attribution": "На странице указана CC BY; проверьте, относится ли пометка к скачанному файлу, перед распространением копии."
+      "mode": "first-party",
+      "attribution": "Оригинальный учебный макет «Магистр Кода». Материалы и файлы Penpot не копируются. Ссылка ведёт на необязательный источник идеи."
     },
     "source": {
       "url": "https://penpot.app/courses/block-1/make-your-mark/"
     },
     "restrictions": [
-      "Английский. Страница и .penpot демо публичны; для облачного импорта нужен аккаунт. Можно разобрать пример и перерисовать его в знакомом редакторе.",
-      "Авторы дают конкретный редактируемый демонстрационный файл и объясняют векторные инструменты; импорт не выполнялся.",
-      "Доступ из школьной сети не проверялся."
+      "Русский. Браузер без интернета и регистрации. Penpot нужен только для самостоятельного разбора необязательного оригинального источника.",
+      "Проверено в Chromium без интернета: цвет, выключение трёх декоративных деталей, экспорт и повторное открытие SVG и точные размеры двух PNG. SVG открыт и экспортирован в Inkscape."
     ],
     "guide": {
-      "task": "Сравните контур ручки в демо с новой компактной версией. Уберите мелкие детали и оставьте только то, что считывается при 24 px.",
-      "result": "SVG и контрольные изображения на 24 и 64 px.",
-      "hint": "Узнаваемо перо. Контуры редактируемы. Детали на малом размере не сливаются."
-    }
+      "task": "Поменяй цвет пера и включи «Убрать мелкий декор». Сравни 24 и 64 px. Скачай SVG и оба PNG. Затем упрости собственный контур в знакомом редакторе; для урока анимации это эскиз, а не готовая анимация.",
+      "result": "Редактируемый SVG и два PNG — 24 × 24 и 64 × 64 px.",
+      "hint": "Посмотри на оба PNG при масштабе 100%: должны читаться силуэт, отверстие и центральная прорезь."
+    },
+    "origin": "authored",
+    "taskPath": "courses/design/materials/design-7710/task.md",
+    "instructionsPath": "courses/design/materials/design-7710/instructions.md",
+    "solutionPaths": [
+      "courses/design/materials/design-7710/pen-nib.svg"
+    ],
+    "downloadFiles": [
+      "courses/design/materials/design-7710/pen-nib-lab.html",
+      "courses/design/materials/design-7710/pen-nib.svg",
+      "courses/design/materials/design-7710/pen-nib-24.png",
+      "courses/design/materials/design-7710/pen-nib-64.png"
+    ]
   },
   {
     "id": "design-7801",

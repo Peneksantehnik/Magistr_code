@@ -1,0 +1,31 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Одна кнопка, три состояния</title><style>*{box-sizing:border-box}body{margin:0;background:#f2f5fc;color:#18244a;font:16px/1.5 system-ui,sans-serif}main{max-width:780px;padding:24px;margin:auto}h1{font-size:clamp(26px,5vw,39px);line-height:1.15}section{border:1px solid #c9d4eb;border-radius:16px;padding:18px;margin-block:16px;background:white}label{display:block;margin:10px 0}button,select,input{font:inherit}button{background:#162e58;color:white;border:0;border-radius:7px;padding:8px 14px;cursor:pointer;margin:6px 6px 6px 0}input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #2f67cb;outline-offset:3px}.preview{padding:10px;background:#f7faff;border-radius:10px;overflow:auto}.preview svg{display:block;margin:10px auto}#preview svg{max-width:100%;height:auto}.sizes{display:flex;align-items:end;gap:22px;flex-wrap:wrap}.sizes figure{margin:6px;text-align:center}.sizes figcaption{font-size:.875rem}output{font-weight:bold}footer{font-size:.875rem}</style><main><h1>Одна кнопка, три состояния</h1><p>Придумай кнопку для своего кружка. Посмотри, как единый цвет меняется в разных состояниях, не перестраивая компонент.</p><section><h2>Настрой общий стиль</h2><label>Надпись <input id="caption" value="Записаться" maxlength="20"></label><label>Основной акцент <select id="accent"><option value="blue">Синий</option><option value="violet">Фиолетовый</option><option value="emerald">Изумрудный</option></select></label><div class="preview" id="preview"></div><p><output id="contrast" for="accent"></output></p><button id="save">Скачать SVG с тремя состояниями</button></section><section><h2>Проверь результат</h2><ol><li>Поменяй надпись и выбери другой акцент. Убедись, что три варианта сохранили ширину, высоту и отступы.</li><li>Назови отличия состояний, кроме цвета: у фокуса есть контур, недоступное состояние имеет отдельную подпись на чертеже. Это макет, не работающая кнопка.</li><li>Открой скачанный SVG. Повтори приём для второго компонента в редакторе. Для Tilda достаточно схемы, ничего публиковать не нужно.</li></ol></section><footer>Учебная заготовка «Магистр Кода». Интернета и аккаунта не требуется. SVG можно открыть в локальном редакторе и продолжить работу.</footer></main><script>const $=id=>document.getElementById(id);
+function download(name,data,type){
+ const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');
+ a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(u),1500);
+}
+function xml(x){return x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'})[c]);}
+
+const w=349,h=204;
+const colors={
+ blue:['#174EA6','#103778'],
+ violet:['#5A2A9F','#3C1D70'],
+ emerald:['#075A43','#06402F']
+};
+function component(text, pair, state, y){
+  const [base,dark]=pair;
+  const stroke=state===1?' stroke="#122748" stroke-width="2"':'';
+  const fill=[base,dark,'#E6E9F0'][state];
+  const textFill=state===2?'#49556F':'#FFFFFF';
+  const extra=state===1?'<rect x="7" y="2" width="204" height="46" rx="11" fill="none" stroke="#214B83" stroke-width="2"/>':'';
+  return `<g id="state-${state}" transform="translate(0 ${y})">${extra}<rect x="12" y="7" width="194" height="36" rx="7" fill="${fill}"${stroke}/><text x="109" y="30" text-anchor="middle" fill="${textFill}" font-size="15" font-weight="700">${xml(text)}</text><text x="230" y="30" fill="#213052" font-size="13">${['Обычное','Фокус','Недоступно'][state]}</text></g>`;
+}
+function chart(){
+ const text=$('caption').value.trim().slice(0,20)||'Записаться';
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Три состояния кнопки"><title>Три состояния кнопки</title><rect width="${w}" height="${h}" rx="14" fill="#FFFFFF"/><g font-family="sans-serif"><text x="12" y="27" fill="#213052" font-size="14">Одинаковая высота: 36 px</text>${[0,1,2].map((s)=>component(text,colors[$('accent').value],s,40+50*s)).join('')}</g></svg>`;
+}
+function luma(hex){ const a=hex.slice(1).match(/.{2}/g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return a[0]*.2126+a[1]*.7152+a[2]*.0722;}
+function render(){const [base,dark]=colors[$('accent').value];$('preview').innerHTML=chart();$('contrast').value='Белый текст: '+(1.05/(luma(base)+.05)).toFixed(2)+':1 (обычное), '+(1.05/(luma(dark)+.05)).toFixed(2)+':1 (фокус).';}
+$('caption').addEventListener('input',render);$('accent').addEventListener('change',render);
+$('save').onclick=()=>download('button-states.svg',chart(),'image/svg+xml');render();
+</script></html>

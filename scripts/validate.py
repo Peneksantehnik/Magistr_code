@@ -62,8 +62,11 @@ for x in lessons+categories:
 for l in lessons:
     assert l['status'] in ('confirmed','provisional','enrichment')
 valid_demo={'external':{'prior-practical-check','prior-practical-route'},
-            'pyodide':{'verified-pyodide-console','requires-integration-test'},'local':{'verified-cpython'}}
+            'pyodide':{'verified-pyodide-console','requires-integration-test'},'local':{'verified-cpython'}, 'standalone':{'verified-offline-html'}}
 archives, demos = set(), {}
+standalone_paths=set()
+standalone_labs={'design-7701':'component-lab.html','design-7710':'pen-nib-lab.html'}
+standalone_csp = b'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src blob:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">'
 public={p/'data'/(n+'.json') for n in ('courses','categories','lessons','materials')}
 public.update(local(c['icon']) for c in courses if c.get('icon'))
 for a in materials:
@@ -101,6 +104,16 @@ for a in materials:
     source=local(d['path'])
     public.update((local(a['taskPath']),local(a['instructionsPath']),source))
     assert source.parent==root
+    if d['type']=='standalone':
+        assert cid=='design' and source.name==standalone_labs.get(k) and d['path'] in a['downloadFiles']
+        assert set(d)=={'path','status','type'}
+        html=source.read_bytes()
+        assert len(html)<14000 and html.count(standalone_csp)==1
+        check_text(source.name,html)
+        text=html.replace(standalone_csp,b'').replace(b'http://www.w3.org/2000/svg',b'')
+        assert text.count(b'<script>')==text.count(b'</script>')==1
+        assert not re.search(br'http[s]?://|http-equiv|\burl\s*\(|<(?:iframe|object|embed|link|base)\b|\b(?:fetch|eval|XMLHttpRequest|WebSocket)\s*\(',text,re.I)
+        standalone_paths.add(source)
     if d['type']=='pyodide':
         assert d['entryPolicy']=='trusted-catalog-only' and source.name=='demo.py'
         demos[k]=hashlib.sha256(source.read_bytes()).hexdigest()
@@ -576,7 +589,7 @@ if pack_dir.exists():
                 assert set(check)=={'title','body','path'}
                 assert (check['title'],check['body'])==strip_title(pack_file(check['path'],'.md').read_text('utf-8-sig'))
 direct_books=json.loads(Path('src/lesson-downloads.json').read_text('utf8'))
-direct_paths=set()
+direct_paths=set(standalone_paths)
 for lesson,files in direct_books.items():
     record=L[lesson]
     presentation_lessons={'pc-user-drive-1eGJvLzHgHKshDMFZoFnyEoOmgznIggB2':('pc-04',19),
