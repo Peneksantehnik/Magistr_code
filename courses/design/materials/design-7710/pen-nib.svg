@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Перо"> <title>Перо</title><g id="pen-nib"><path id="silhouette" fill="#16624E" d="M32 5 L52 35 L43 55 H21 L12 35 Z"/><circle id="hole" cx="32" cy="32" r="4" fill="#fff"/><path id="slit" d="M32 6 V28" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g></svg>
