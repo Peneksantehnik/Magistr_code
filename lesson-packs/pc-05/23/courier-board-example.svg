@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="640" viewBox="0 0 800 640" role="img" aria-labelledby="name description">
+<title id="name">Курьер и три пропуска</title>
+<desc id="description">Поле 5 на 5 с редактируемыми фишками. С — старт, × — закрытый проход.</desc>
+<rect width="800" height="640" fill="#ffffff"/>
+<text x="42" y="54" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="bold" fill="#173158">Курьер и три пропуска</text>
+<text x="42" y="88" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" fill="#173158">Печатное поле 5 × 5. Координаты: столбец, строка.</text>
+<text x="125" y="118" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158" text-anchor="middle">1</text>
+<text x="195" y="118" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158" text-anchor="middle">2</text>
+<text x="265" y="118" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158" text-anchor="middle">3</text>
+<text x="335" y="118" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158" text-anchor="middle">4</text>
+<text x="405" y="118" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158" text-anchor="middle">5</text>
+<text x="68" y="171" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158" text-anchor="middle">1</text>
+<text x="68" y="241" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158" text-anchor="middle">2</text>
+<text x="68" y="311" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158" text-anchor="middle">3</text>
+<text x="68" y="381" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158" text-anchor="middle">4</text>
+<text x="68" y="451" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158" text-anchor="middle">5</text>
+<rect x="90" y="130" width="70" height="70" fill="#DBEBFA" stroke="#A2B3C9"/>
+<text x="125" y="171" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" fill="#173158" text-anchor="middle">С</text>
+<rect x="90" y="200" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="90" y="270" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="90" y="340" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="90" y="410" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="160" y="130" width="70" height="70" fill="#E9F6EB" stroke="#A2B3C9"/>
+<text x="213" y="151" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" fill="#173158" text-anchor="middle">1</text>
+<rect x="160" y="200" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="160" y="270" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="160" y="340" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="160" y="410" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="230" y="130" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="230" y="200" width="70" height="70" fill="#FFE4DD" stroke="#A2B3C9"/>
+<text x="265" y="241" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="bold" fill="#173158" text-anchor="middle">×</text>
+<rect x="230" y="270" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="230" y="340" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="230" y="410" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="300" y="130" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="300" y="200" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="300" y="270" width="70" height="70" fill="#E9F6EB" stroke="#A2B3C9"/>
+<text x="353" y="291" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" fill="#173158" text-anchor="middle">2</text>
+<rect x="300" y="340" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="300" y="410" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="370" y="130" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="370" y="200" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="370" y="270" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="370" y="340" width="70" height="70" fill="#ffffff" stroke="#A2B3C9"/>
+<rect x="370" y="410" width="70" height="70" fill="#E9F6EB" stroke="#A2B3C9"/>
+<text x="423" y="431" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" fill="#173158" text-anchor="middle">3</text>
+<polyline points="132,172 202,172 202,242 202,312 272,312 342,312 342,382 342,452 412,452" fill="none" stroke="#167457" stroke-width="5" stroke-dasharray="9 5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="117,157 187,157 257,157 257,227" fill="none" stroke="#AA3D2B" stroke-width="5" stroke-dasharray="4 6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="474" y="153" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" fill="#173158">Фишки для игры</text>
+<g id="token-494"><circle cx="494" cy="195" r="22" fill="#DBEBFA" stroke="#47658B" stroke-width="2"/>
+<text x="494" y="202" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#173158" text-anchor="middle">К</text>
+</g>
+<g id="token-556"><circle cx="556" cy="195" r="22" fill="#E9F6EB" stroke="#47658B" stroke-width="2"/>
+<text x="556" y="202" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#173158" text-anchor="middle">П</text>
+</g>
+<g id="token-618"><circle cx="618" cy="195" r="22" fill="#FFEEC9" stroke="#47658B" stroke-width="2"/>
+<text x="618" y="202" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#173158" text-anchor="middle">1</text>
+</g>
+<g id="token-680"><circle cx="680" cy="195" r="22" fill="#FFEEC9" stroke="#47658B" stroke-width="2"/>
+<text x="680" y="202" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#173158" text-anchor="middle">2</text>
+</g>
+<text x="474" y="252" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158">К — курьер; П — пропуск.</text>
+<text x="474" y="285" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158">1 и 2 — две жизни.</text>
+<text x="474" y="318" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158">С — старт (1,1).</text>
+<text x="474" y="351" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158">× — проход (3,2).</text>
+<text x="474" y="384" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158">1–3 на поле — порядок</text>
+<text x="474" y="417" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158">появления пропуска.</text>
+<text x="474" y="466" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#173158">Зелёный: победа.</text>
+<text x="474" y="499" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="bold" fill="#173158">Красный: дважды в ×.</text>
+<text x="42" y="564" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158">На поле одновременно один пропуск. После сбора перенеси фишку.</text>
+<text x="42" y="597" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" fill="#173158">Закрытый проход забирает одну жизнь и возвращает в старт.</text>
+</svg>

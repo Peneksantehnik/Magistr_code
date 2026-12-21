@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'"><title>Пост наблюдения: окно открыток</title>
+<style>body{margin:0;background:#eff4fc;color:#142747;font:1rem/1.5 system-ui}main{max-width:620px;margin:auto;padding:1rem}h1{line-height:1.15}section{padding:1rem;background:white;border:1px solid #afbed6;border-radius:12px}svg{display:block;width:100%;height:auto;max-height:250px}.buttons{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}button{font:inherit;min-height:40px;padding:.3rem .6rem;color:#142747;background:#f8fbff;border:1px solid #7385a4;border-radius:6px;max-width:100%}button:focus-visible{outline:3px solid #2759d9}#status{background:#e8f1ff;padding:.5rem;min-height:1.5rem}#log{max-height:14rem;overflow:auto}</style>
+<main><h1>Пост наблюдения: окно открыток</h1><p>Unity 25 · офлайн-модель. Не заменяет проверку в Unity Editor.</p><section><p>Два музейных стенда готовят открытки за 0,4 и 0,8 с. Закажи просмотр, отмени или дождись и проверь повторный заказ. Это спокойный музейный таймер без игровой боевой логики.</p>
+<svg id="panorama" viewBox="0 0 320 128" role="img" aria-label="Пост наблюдения: окно открыток"><rect width="100%" height="128" rx="8" fill="#172f52"/><rect x="34" y="52" width="93" height="61" fill="#435d7e"/><rect x="193" y="52" width="93" height="61" fill="#435d7e"/><circle id="lampA" cx="81" cy="50" r="13"/><circle id="lampB" cx="240" cy="50" r="13"/><text x="74" y="89" fill="white">A</text><text x="234" y="89" fill="white">B</text></svg>
+<p id="stats"></p><div class="buttons"><button type="button" id="fast">Заказать A</button><button type="button" id="slow">Заказать B</button><button type="button" id="cancel">Отменить оба заказа</button><button type="button" id="tick">+0,2 с</button><button type="button" id="reset">Сначала</button></div><p id="status" role="status">Начни проверку.</p></section><h2>Журнал</h2><ol id="log"></ol></main>
+<script>'use strict';const by=id=>document.getElementById(id);
+let t=0;let a,b;
+const make=delay=>({delay,phase:'свободен',until:0,n:0});
+function reset(){t=0;a=make(2);b=make(4);}
+function advance(s){if(s.phase==='подготовка'&&t>=s.until){s.phase='перерыв';s.until=t+5;s.n++;}if(s.phase==='перерыв'&&t>=s.until)s.phase='свободен';}
+function press(id){if(id==='reset'){reset();return 'Новая попытка.'}if(id==='tick'){t++;advance(a);advance(b);return 'Часы продвинуты.'}if(id==='cancel'){for(const w of [a,b])if(w.phase==='подготовка')w.phase='свободен';return 'Незавершённые заказы отменены.'}const s=id==='fast'?a:b;if(s.phase!=='свободен')return 'Стенд пока занят.';s.phase='подготовка';s.until=t+s.delay;return 'Заказ принят.'}
+function stage(s,id){by(id).setAttribute('fill',{'подготовка':'#ffd973','перерыв':'#91c7fa','свободен':'#a9ebc8'}[s.phase]);return s.phase+' · открыток '+s.n}
+function stat(){return 'Время '+String(t/5).replace('.',',')+' с · A: '+stage(a,'lampA')+' · B: '+stage(b,'lampB')}
+reset();
+
+function activate(id){const result=press(id);by('stats').textContent=stat();by('status').textContent=result;const row=document.createElement('li');row.textContent=result+' '+stat();by('log').prepend(row);if(by('log').children.length>12)by('log').lastElementChild.remove();}
+by('stats').textContent=stat();document.querySelectorAll('button').forEach(button=>button.onclick=()=>activate(button.id));
+</script></html>
