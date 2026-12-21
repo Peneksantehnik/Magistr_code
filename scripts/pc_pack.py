@@ -200,6 +200,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
             archives.add(expected)
             z=ZipFile(expected)
             assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+            if manifest.stem=='design-04' and n==19 and path=='project-solutions.zip':
+                from maple_pack import validate_archive
+                validate_archive(z,check_text)
+                return z
             if manifest.stem=='design-05' and n==21 and path=='project-solutions.zip':
                 from sticker_pack import validate_archive
                 validate_archive(z,check_text)

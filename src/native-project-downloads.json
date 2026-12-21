@@ -500,5 +500,21 @@
         "label": "Скачать чёрно-белую проверку (.png)"
       }
     ]
+  },
+  "design-drive-13cqQgqnPMVnnMksLVLm4V5vT5r3huU6w": {
+    "lesson-packs/design-04/19/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-04/19/maple-book-starter.svg",
+        "label": "Скачать заготовку знака (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-04/19/maple-versions.svg",
+        "label": "Скачать лист с тремя вариантами (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-04/19/maple-avatar.png",
+        "label": "Скачать аватарку 256×256 (.png)"
+      }
+    ]
   }
 }
