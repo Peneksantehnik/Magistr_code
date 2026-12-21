@@ -632,5 +632,41 @@
         "label": "Скачать три кадра симуляции (.png)"
       }
     ]
+  },
+  "design-drive-1mqm7rOhxIs3e4xhgf7a4EBrqzp7TrX6u": {
+    "lesson-packs/design-05/22/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-05/22/signal-base.vox",
+        "label": "Скачать заготовку основания (.vox)"
+      },
+      {
+        "path": "lesson-packs/design-05/22/signal-stop.vox",
+        "label": "Скачать состояние «Стоп» (.vox)"
+      },
+      {
+        "path": "lesson-packs/design-05/22/signal-go.vox",
+        "label": "Скачать состояние «Проход» (.vox)"
+      }
+    ]
+  },
+  "design-drive-1hSZtmNENsxfpwtkmAwF9MyYv0CBq3kQh": {
+    "lesson-packs/design-05/23/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-05/23/label-base.vox",
+        "label": "Скачать заготовку метки (.vox)"
+      },
+      {
+        "path": "lesson-packs/design-05/23/label-relief.vox",
+        "label": "Скачать редактируемую метку (.vox)"
+      },
+      {
+        "path": "lesson-packs/design-05/23/label-relief.stl",
+        "label": "Скачать модель для слайсера (.stl)"
+      },
+      {
+        "path": "lesson-packs/design-05/23/label-sections.png",
+        "label": "Скачать чертёж сечений (.png)"
+      }
+    ]
   }
 }
