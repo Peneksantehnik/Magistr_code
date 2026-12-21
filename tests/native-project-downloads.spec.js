@@ -89,7 +89,15 @@ for(const [id,entry] of Object.entries(native)){
       }
       await popup.close()
     }
-    if(slug==='web-development'){
+    if(id==='web-development-lesson-20'){
+      await expect(group.getByRole('link',{name:'Посмотреть результат',exact:true})).toHaveCount(0)
+      const [download]=await Promise.all([page.waitForEvent('download'),bundle.click()])
+      const local=await download.path()
+      expect(readFileSync(local)).toEqual(readFileSync('public-content/'+archive))
+      const script=files.find(asset=>asset.path.endsWith('/git-lab.sh'))
+      expect(script).toBeTruthy()
+      expect(execFileSync('unzip',['-p',local,'git-lab.sh'])).toEqual(readFileSync('public-content/'+script.path))
+    }else if(slug==='web-development'){
       const [popup]=await Promise.all([page.waitForEvent('popup'),group.getByRole('link',{name:'Посмотреть результат',exact:true}).click()])
       await expect(popup.getByRole('heading',{level:1})).toHaveText(({'2':'Карманное небо Pocket Sky','4':'Перед вечерним эфиром','12':'Игротека','17':'Чек-лист выездной записи','22':'Бумажный театр','31':'Штаб волонтёров','32':'План стендов','33':'Пульт световых сцен','34':'Инвентарь мастерских','36':'Настолки на обмен','38':'Резервный маяк','40':'Эфиры радиокружка'})[id.split('-').at(-1)])
       if(id.endsWith('-12')){

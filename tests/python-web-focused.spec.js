@@ -34,3 +34,12 @@ test('web-7002 tutorial includes the extra global-frame step',async({page})=>{
   await expect(page.locator('main')).toContainText('глобальный кадр показывает a = 6')
   await expect(page.locator('main')).not.toContainText('e permanent link')
 })
+
+
+test('python-0189 old published Drive marker still launches the real game',async({page})=>{
+  const original='https://github.com/kitao/pyxel/blob/main/python/pyxel/examples/02_jump_game.py'
+  await installFeed(page,managedItems.map(x=>x.id==='python-0189'?{...x,demo:{...x.demo,url:original}}:x))
+  await page.goto('./#/material/python/pyxel-jump')
+  await expect(page.getByRole('link',{name:'Запустить игру',exact:true})).toHaveAttribute('href','https://kitao.dev/pyxel/showcase/examples/02-jump-game')
+  await expect(page.getByRole('link',{name:/Оригинальный ресурс/})).toHaveAttribute('href',original)
+})

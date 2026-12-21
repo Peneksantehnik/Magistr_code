@@ -35,16 +35,20 @@ function russianGuide(m){
 }
 function external(m){
   const onPage=m.demo.launchMode==='on-page-guide'&&Boolean(m.guide)
-  const browserPyxel=m.id==='python-0189'&&m.demo.url==='https://kitao.dev/pyxel/showcase/examples/02-jump-game'
+  const pyxelDemo='https://kitao.dev/pyxel/showcase/examples/02-jump-game'
+  const pyxelOriginal='https://github.com/kitao/pyxel/blob/main/python/pyxel/examples/02_jump_game.py'
+  // Until Drive's published feed catches up, the exact old official source link still identifies this vetted demo.
+  const browserPyxel=m.id==='python-0189'&&m.source.url===pyxelOriginal&&(m.demo.url===pyxelDemo||m.demo.url===pyxelOriginal)
+  const demoUrl=browserPyxel?pyxelDemo:m.demo.url
   const label=browserPyxel?'Запустить игру':m.demo.launchMode==='open-source'?'Посмотреть исходную сцену':
     m.demo.launchMode==='open-guide'||m.type==='external-guide'?'Открыть руководство':
       m.type==='simulation'?'Открыть симулятор':'Открыть упражнение'
-  const host=new URL(m.demo.url).hostname
+  const host=new URL(demoUrl).hostname
   const restrictions=m.restrictions||[]
   const info=restrictions.join(' ')
   const language=/английск|язык|русском|французск/i.test(info)?'':'<li>Язык интерфейса не подтверждён.</li>'
   const registration=/вход|аккаунт|гост[еья]|регистрац|учётн/i.test(info)?'':'<li>Необходимость регистрации не уточнена.</li>'
-  const action=`<a class="btn primary" href="${esc(m.demo.url)}" target="_blank" rel="noopener noreferrer">${label}${icon('ExternalLink')}</a>`
+  const action=`<a class="btn primary" href="${esc(demoUrl)}" target="_blank" rel="noopener noreferrer">${label}${icon('ExternalLink')}</a>`
   if(m.guide)return `<section class="panel block resource-detail">
     <div class="resource-primary"><span class="library-kicker">Инструкция на русском</span>${onPage?'<span class="hint">Выполни по инструкции ниже</span>':action}</div>
     ${russianGuide(m)}
@@ -65,7 +69,7 @@ function external(m){
   return `<section class="panel block">
     <h2>Что попробовать</h2><p>${esc(m.description)}</p>
     ${demoPreview(m)}
-    <div class="actions"><a class="btn primary" href="${esc(m.demo.url)}" target="_blank" rel="noopener noreferrer">${label}${icon('ExternalLink')}</a><small>${esc(host)} · новая вкладка</small></div>
+    <div class="actions"><a class="btn primary" href="${esc(demoUrl)}" target="_blank" rel="noopener noreferrer">${label}${icon('ExternalLink')}</a><small>${esc(host)} · новая вкладка</small></div>
     <h3>Условия доступа</h3>
     <ul>${restrictions.map(r=>`<li>${esc(r)}</li>`).join('')}${language}${registration}
     ${m.installRequired?'<li>Для полной практики нужна локальная установка.</li>':''}</ul>
