@@ -722,5 +722,98 @@
         "previewOnly": true
       }
     ]
+  },
+  "design-drive-1MLXVYcQoaCqgaSei2g5uyxMFytoInC09": {
+    "lesson-packs/design-07/31/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-07/31/passport-starter.svg",
+        "label": "Скачать пустой паспорт (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-07/31/passport-example.svg",
+        "label": "Скачать заполненный паспорт (.svg)"
+      }
+    ]
+  },
+  "design-drive-1mpFMb2foiYs5o1tq3odBQc6p7SgnDPZo": {
+    "lesson-packs/design-07/32/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-07/32/board-starter.svg",
+        "label": "Скачать заготовку доски (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-07/32/board-example.svg",
+        "label": "Скачать доску с двумя эскизами (.svg)"
+      }
+    ]
+  },
+  "design-drive-12GI5renLih3KEL56eXuMuVqGAnfSzZOn": {
+    "lesson-packs/design-07/33/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-07/33/mark-grid.svg",
+        "label": "Скачать сетку 100 × 100 (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-07/33/mark.svg",
+        "label": "Скачать основной знак (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-07/33/mark-horizontal.svg",
+        "label": "Скачать горизонтальный знак (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-07/33/mark-inverse.svg",
+        "label": "Скачать инверсный знак (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-07/33/mark-size-check.png",
+        "label": "Скачать сравнение 16 и 48 px (.png)"
+      }
+    ]
+  },
+  "design-drive-1PAeRFwx80gdHli5qZ_cmwoTLk7ovPFsr": {
+    "lesson-packs/design-07/34/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-07/34/touchpoint-starter.svg",
+        "label": "Скачать заготовку плана (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-07/34/touchpoint-plan.svg",
+        "label": "Скачать план носителей (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-07/34/wayfinding.svg",
+        "label": "Скачать указатель (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-07/34/bookmark.svg",
+        "label": "Скачать закладку (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-07/34/hours.svg",
+        "label": "Скачать табличку с часами (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-07/34/thanks.svg",
+        "label": "Скачать карточку благодарности (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-07/34/announcement.svg",
+        "label": "Скачать цифровой анонс (.svg)"
+      }
+    ]
+  },
+  "design-drive-1p8xAio6t_S8s45mA8b4AVSQGm9VnFtxW": {
+    "lesson-packs/design-07/35/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-07/35/defense-checklist.svg",
+        "label": "Скачать чек-лист защиты (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-07/35/defense-preview.html",
+        "label": "Скачать пример защиты (.html)",
+        "previewOnly": true
+      }
+    ]
   }
 }

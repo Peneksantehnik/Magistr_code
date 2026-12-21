@@ -717,6 +717,11 @@ approved_project_extracts={
     'design-drive-1RqLOpuY69K-kbViEuCvZlS9ZXdHP3ecO':('design-06/28',{k:'solution/'+k for k in ('radio-starter.svg', 'radio-example.svg', 'radio-preview.html')}),
     'design-drive-1sb4nlS5QZIayWJ-zcx82T5Lo9YtZNcK4':('design-06/29',{k:'solution/'+k for k in ('quiet-map-grid.svg', 'quiet-map.svg')}),
     'design-drive-14_b80hFEZfBaH93Lrne0DH-3LwnnhpbA':('design-06/30',{k:'solution/'+k for k in ('quiet-960-starter.svg', 'quiet-360-starter.svg', 'quiet-960-example.svg', 'quiet-360-example.svg', 'quiet-preview.html')}),
+    'design-drive-1MLXVYcQoaCqgaSei2g5uyxMFytoInC09':('design-07/31',{k:'solution/'+k for k in ('passport-starter.svg', 'passport-example.svg')}),
+    'design-drive-1mpFMb2foiYs5o1tq3odBQc6p7SgnDPZo':('design-07/32',{k:'solution/'+k for k in ('board-starter.svg', 'board-example.svg')}),
+    'design-drive-12GI5renLih3KEL56eXuMuVqGAnfSzZOn':('design-07/33',{k:'solution/'+k for k in ('mark-grid.svg', 'mark.svg', 'mark-horizontal.svg', 'mark-inverse.svg', 'mark-size-check.png')}),
+    'design-drive-1PAeRFwx80gdHli5qZ_cmwoTLk7ovPFsr':('design-07/34',{k:'solution/'+k for k in ('touchpoint-starter.svg', 'touchpoint-plan.svg', 'wayfinding.svg', 'bookmark.svg', 'hours.svg', 'thanks.svg', 'announcement.svg')}),
+    'design-drive-1p8xAio6t_S8s45mA8b4AVSQGm9VnFtxW':('design-07/35',{k:'solution/'+k for k in ('defense-checklist.svg', 'defense-preview.html')}),
     'design-drive-1vecwh2-em9CxDQ51x8iDmRi3zlUC6j-6':('design-06/27',{n:'solution/'+n for n in ('kinetic-starter.blend', 'kinetic-example.blend', 'kinetic-preview.png')}),
     'design-drive-1mZBBmLKYeJhvth2Ux7XPldEQT2npiDEL':('design-06/26',{n:'solution/'+n for n in ('switch-render-scene.blend', 'panel-gallery.png', 'panel-close.png')}),
     'design-drive-1ZczegGqVjgQzB-kuKKjBNvZZPvhXRKzP':('design-05/24',{n:'solution/'+n for n in ('signal-shader-starter.blend', 'signal-shader-example.blend', 'signal-comparison.png')}),
@@ -898,6 +903,7 @@ for lesson,(folder,members) in approved_project_extracts.items():
                 assert (folder,row['path']) in {
                     ('design-06/28',directory+'radio-preview.html'),
                     ('design-06/30',directory+'quiet-preview.html'),
+                    ('design-07/35',directory+'defense-preview.html'),
                 }
             else:
                 assert set(row)=={'path','label'}
@@ -906,7 +912,10 @@ for lesson,(folder,members) in approved_project_extracts.items():
             assert row['label'].endswith(f'({f.suffix})') and f not in direct_paths
             data=f.read_bytes()
             assert data==z.read(members[f.name]) and len(data)<(140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder in ('design-05/22','design-05/23','design-05/24','design-05/25','design-06/26','design-06/27') else 40000)
-            if folder in ('design-06/28','design-06/29','design-06/30'):
+            if folder.startswith('design-07/'):
+                from design_brand_pack import validate_asset
+                validate_asset(f.name,data,check_text)
+            elif folder in ('design-06/28','design-06/29','design-06/30'):
                 from design_tilda_pack import validate_asset
                 validate_asset(f.name,data,check_text)
             elif f.suffix=='.html':

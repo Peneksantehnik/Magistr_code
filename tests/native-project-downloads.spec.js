@@ -38,6 +38,8 @@ for(const [id,entry] of Object.entries(native)){
       const [popup]=await Promise.all([page.waitForEvent('popup'),card.getByRole('link',{name:'Посмотреть результат',exact:true}).click()])
       const route=filename==='radio-preview.html'
         ?{heading:'Радиостанция на перемене',link:'К программе эфира ↓',target:'program'}
+        :filename==='defense-preview.html'
+          ?{heading:'Переплёт',link:'Носители',target:'use'}
         :{heading:'Тихая карта города',link:'Выбрать маршрут ↓',target:'routes'}
       await expect(popup.getByRole('heading',{level:1})).toHaveText(route.heading)
       await popup.getByRole('link',{name:route.link,exact:true}).press('Enter')
