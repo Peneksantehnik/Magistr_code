@@ -711,6 +711,7 @@ approved_project_extracts={
     'design-drive-1jJ217Uopr7zhTKuTDZ8tq3Uir98IerwX':('design-02/10',{n:'solution/'+n for n in ('forms-sketches.svg', 'forms-poster-example.svg', 'forms-poster-example.png', 'forms-decision-log.txt')}),
     'design-drive-1Fh0Uc6H5F-It-bBZRjxWWmoShkJS0kP8':('design-02/08',{n:'solution/'+n for n in ('cassette-poster-starter.svg', 'cassette-poster-sketches.svg', 'cassette-poster-example.svg', 'cassette-poster-example.png')}),
     'design-drive-13cqQgqnPMVnnMksLVLm4V5vT5r3huU6w':('design-04/19',{n:'solution/'+n for n in ('maple-book-starter.svg', 'maple-versions.svg', 'maple-avatar.png')}),
+    'design-drive-1ZczegGqVjgQzB-kuKKjBNvZZPvhXRKzP':('design-05/24',{n:'solution/'+n for n in ('signal-shader-starter.blend', 'signal-shader-example.blend', 'signal-comparison.png')}),
     'design-drive-153u4h4lkxNajDL3GFZCt8sBUP3fXQ02g':('design-05/21',{n:'solution/'+n for n in ('space-shift-starter.svg', 'space-shift-example.svg', 'preview-64-gray.png')}),
     'game-development-drive-1WBkM-GCZXpGhWINby2icqIQ8pABkY-B4':('game-03/15',{'robot-trip.sb3':'solution/Поездка-робота.sb3'}),
     'game-development-drive-1hkSeNYEQZwJuT0QLyf2gi9Yf_Qo69QTL':('game-01/01',{'robot-launch-log.txt':'solution/robot-launch-log.txt'}),
@@ -888,7 +889,7 @@ for lesson,(folder,members) in approved_project_extracts.items():
             f=local(row['path'])
             assert row['label'].endswith(f'({f.suffix})') and f not in direct_paths
             data=f.read_bytes()
-            assert data==z.read(members[f.name]) and len(data)<(140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 40000)
+            assert data==z.read(members[f.name]) and len(data)<(140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder=='design-05/24' else 40000)
             if f.suffix=='.html':
                 check_text(f.name,data)
                 assert not re.search(br'http-equiv|url\s*\(',data,re.I)
@@ -918,6 +919,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                 if f.name=='maple-book-starter.svg':
                     with ZipFile(local(directory+'project-starter.zip')) as starter:
                         assert data==starter.read('starter/книга.svg')
+            elif folder=='design-05/24':
+                from blender_signal_pack import validate_asset
+                validate_asset(f.name,data,check_text)
             elif folder=='design-05/21':
                 from sticker_pack import validate_asset
                 validate_asset(f.name,data,check_text)

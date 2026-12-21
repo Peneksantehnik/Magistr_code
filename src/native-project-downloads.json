@@ -572,5 +572,21 @@
         "label": "Скачать журнал решений (.txt)"
       }
     ]
+  },
+  "design-drive-1ZczegGqVjgQzB-kuKKjBNvZZPvhXRKzP": {
+    "lesson-packs/design-05/24/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-05/24/signal-shader-starter.blend",
+        "label": "Скачать заготовку Blender (.blend)"
+      },
+      {
+        "path": "lesson-packs/design-05/24/signal-shader-example.blend",
+        "label": "Скачать сцену с материалами (.blend)"
+      },
+      {
+        "path": "lesson-packs/design-05/24/signal-comparison.png",
+        "label": "Скачать сравнение индикатора (.png)"
+      }
+    ]
   }
 }
