@@ -1938,5 +1938,41 @@
         "label": "Скачать заполненный пример (.svg)"
       }
     ]
+  },
+  "game-development-drive-1crgapI6dg4StIpAWhaQe1qdlENydd05l": {
+    "lesson-packs/game-08/36/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-08/36/run-summary-starter.svg",
+        "label": "Скачать редактируемую заготовку (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-08/36/run-summary-example.svg",
+        "label": "Скачать заполненный пример (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1j4TgC_NYI_uucdxjf_6XWofpCktpR61s": {
+    "lesson-packs/game-08/37/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-08/37/shape-classifier-starter.svg",
+        "label": "Скачать редактируемую заготовку (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-08/37/shape-classifier-example.svg",
+        "label": "Скачать заполненный пример (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1pX5Y6uWuMvEwFWtDD3iM38IpcY_OMbBV": {
+    "lesson-packs/game-08/38/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-08/38/lamp-return-starter.svg",
+        "label": "Скачать редактируемую заготовку (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-08/38/lamp-return-example.svg",
+        "label": "Скачать заполненный пример (.svg)"
+      }
+    ]
   }
 }

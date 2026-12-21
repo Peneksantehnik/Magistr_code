@@ -762,6 +762,9 @@ from pc_pack import validate_scratch_sample
 from web_practice import StaticHtml
 from web_later import ExampleHtml
 approved_project_extracts={
+    'game-development-drive-1crgapI6dg4StIpAWhaQe1qdlENydd05l':('game-08/36', {'run-summary-starter.svg': 'solution/run-summary-starter.svg', 'run-summary-example.svg': 'solution/run-summary-example.svg'}),
+    'game-development-drive-1j4TgC_NYI_uucdxjf_6XWofpCktpR61s':('game-08/37', {'shape-classifier-starter.svg': 'solution/shape-classifier-starter.svg', 'shape-classifier-example.svg': 'solution/shape-classifier-example.svg'}),
+    'game-development-drive-1pX5Y6uWuMvEwFWtDD3iM38IpcY_OMbBV':('game-08/38', {'lamp-return-starter.svg': 'solution/lamp-return-starter.svg', 'lamp-return-example.svg': 'solution/lamp-return-example.svg'}),
     'game-development-drive-1qfgMtPxpGRfdOoNnjDR1lOaVBTlgJ8GA':('game-07/32', {'postal-grid-starter.svg': 'solution/postal-grid-starter.svg', 'postal-grid-example.svg': 'solution/postal-grid-example.svg'}),
     'game-development-drive-1b1SY8ZhAVeKLZ9CvZRxpgeNEMH3GbY9B':('game-07/33', {'token-trace-starter.svg': 'solution/token-trace-starter.svg', 'token-trace-example.svg': 'solution/token-trace-example.svg'}),
     'game-development-drive-1i5XSHc3x1NGfpkOhN48ovgRTT9XllCoG':('game-07/34', {'beacon-loop-starter.svg': 'solution/beacon-loop-starter.svg', 'beacon-loop-example.svg': 'solution/beacon-loop-example.svg'}),
@@ -1191,6 +1194,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                 validate_asset(f.name,data,check_text)
             elif folder in ('game-07/32', 'game-07/33', 'game-07/34', 'game-07/35'):
                 from game_algorithm_print_pack import validate_asset
+                validate_asset(f.name,data,check_text)
+            elif folder in ('game-08/36', 'game-08/37', 'game-08/38'):
+                from game_reasoning_print_pack import validate_asset
                 validate_asset(f.name,data,check_text)
             elif folder in ('game-11/54','game-11/55','game-12/56','game-12/57','game-12/58'):
                 from game_beacon_greenhouse_pack import validate_asset
