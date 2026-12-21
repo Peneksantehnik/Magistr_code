@@ -1,0 +1,15 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'"><title>Дежурные роботы</title>
+<style>body{margin:0;background:#eff4fc;color:#142747;font:1rem/1.5 system-ui}main{max-width:620px;margin:auto;padding:1rem}h1{line-height:1.15}section{padding:1rem;background:white;border:1px solid #afbed6;border-radius:12px}svg{display:block;width:100%;height:auto}.buttons{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}button{font:inherit;min-height:40px;padding:.3rem .6rem;color:#142747;background:#f8fbff;border:1px solid #7385a4;border-radius:6px;max-width:100%}button:focus-visible{outline:3px solid #2759d9}#status{background:#e8f1ff;padding:.5rem;min-height:1.5rem}#log{max-height:14rem;overflow:auto}</style>
+<main><h1>Дежурные роботы</h1><p>Unity 23 · самостоятельная браузерная модель. Не заменяет проверку в Unity Editor.</p><section><p>Две полосы, два темпа. Сравни, когда фигуры достигнут отметки B и вернутся к A. Модельный секундомер двигается по кнопке.</p>
+<svg viewBox="0 0 320 128" role="img" aria-label="Дежурные роботы"><rect width="320" height="128" rx="8" fill="#122843"/><path d="M30 48H294M30 96H294" stroke="#8cb9d1" stroke-width="2"/><text x="23" y="24" fill="white">A</text><text x="288" y="24" fill="white">B</text><circle id="marker" cy="48" r="11" fill="#ffda86"/><circle id="marker2" cy="96" r="11" fill="#87e2cc"/></svg>
+<p id="stats"></p><div class="buttons"><button type="button" id="a">+0,5 с</button><button type="button" id="b">+1 с</button><button type="button" id="c">+3 с</button><button type="button" id="reset">Сначала</button></div><p id="status" role="status">Начни проверку.</p></section><h2>Журнал</h2><ol id="log"></ol></main>
+<script>'use strict';const by=id=>document.getElementById(id);
+let t=0;
+function loc(duration,pause,span){const cycle=2*(duration+pause), u=t%cycle;return u<duration?[span*u/duration,false]:u<duration+pause?[span,true]:u<2*duration+pause?[span*(1-(u-duration-pause)/duration),false]:[0,true];}
+function press(id){if(id==='reset'){t=0;return 'Модельное время сброшено.'}t+={a:.5,b:1,c:3}[id];return 'Модельное время продвинуто.'}
+function fmt(v){return String(Math.round(v*100)/100).replace('.',',');}
+function stat(){const p=loc(3,0,6), q=loc(4,.5,4);by('marker').setAttribute('cx',30+p[0]*44);by('marker2').setAttribute('cx',30+q[0]*66);return 'Время '+fmt(t)+' с · первая '+fmt(p[0])+'/6'+(p[1]?' пауза':' движение')+' · вторая '+fmt(q[0])+'/4'+(q[1]?' пауза':' движение');}
+
+function activate(id){const result=press(id);by('stats').textContent=stat();by('status').textContent=result;const row=document.createElement('li');row.textContent=result+' '+stat();by('log').prepend(row);if(by('log').children.length>12)by('log').lastElementChild.remove();}
+by('stats').textContent=stat();document.querySelectorAll('button').forEach(button=>button.onclick=()=>activate(button.id));
+</script></html>
