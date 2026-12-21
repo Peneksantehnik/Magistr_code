@@ -35,7 +35,8 @@ function russianGuide(m){
 }
 function external(m){
   const onPage=m.demo.launchMode==='on-page-guide'&&Boolean(m.guide)
-  const label=m.demo.launchMode==='open-source'?'Посмотреть исходную сцену':
+  const browserPyxel=m.id==='python-0189'&&m.demo.url==='https://kitao.dev/pyxel/showcase/examples/02-jump-game'
+  const label=browserPyxel?'Запустить игру':m.demo.launchMode==='open-source'?'Посмотреть исходную сцену':
     m.demo.launchMode==='open-guide'||m.type==='external-guide'?'Открыть руководство':
       m.type==='simulation'?'Открыть симулятор':'Открыть упражнение'
   const host=new URL(m.demo.url).hostname
@@ -73,6 +74,7 @@ function external(m){
 const copy=(key,label)=>`<button class="btn" data-copy="${key}">${icon('Copy',17)}${label}</button>`
 function standaloneLab(m){
   const bundleName={
+    'python-0188':'lunar-threshold.zip',
     'unity-development-7116':'trigger-lab.zip',
     'unity-development-8125':'satellite-pulse-lab-offline.zip',
     'web-development-6112':'contrast-lab-offline.zip'

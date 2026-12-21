@@ -65,7 +65,7 @@ valid_demo={'external':{'prior-practical-check','prior-practical-route'},
             'pyodide':{'verified-pyodide-console','requires-integration-test'},'local':{'verified-cpython'}, 'standalone':{'verified-offline-html'}}
 archives, demos = set(), {}
 standalone_paths=set()
-standalone_labs={'design-7701':'component-lab.html','design-7710':'pen-nib-lab.html','unity-development-7104':'checkpoint-lab.html','unity-development-7116':'trigger-lab.html','python-0215':'router.html','web-development-6112':'contrast-lab.html','unity-development-8125':'satellite-pulse-lab.html'}
+standalone_labs={'python-0188':'lunar-threshold.html','design-7701':'component-lab.html','design-7710':'pen-nib-lab.html','unity-development-7104':'checkpoint-lab.html','unity-development-7116':'trigger-lab.html','python-0215':'router.html','web-development-6112':'contrast-lab.html','unity-development-8125':'satellite-pulse-lab.html'}
 standalone_csp = b'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src blob:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">'
 public={p/'data'/(n+'.json') for n in ('courses','categories','lessons','materials')}
 public.update(local(c['icon']) for c in courses if c.get('icon'))
@@ -118,6 +118,14 @@ for a in materials:
         assert text.count(b'<script>')==text.count(b'</script>')==1
         assert not re.search(br'http[s]?://|http-equiv|\burl\s*\(|<(?:iframe|object|embed|link|base)\b|\b(?:fetch|eval|XMLHttpRequest|WebSocket)\s*\(',text,re.I)
         standalone_paths.add(source)
+        if k=='python-0188':
+            bundle=local('courses/python/materials/python-0188/lunar-threshold.zip')
+            assert bundle.relative_to(p).as_posix() in a['downloadFiles'] and bundle.stat().st_size<16000
+            assert hashlib.sha256(bundle.read_bytes()).hexdigest()=='088eec6a44879f884ae7c68049595529e2842431e26041ccf522a3373f45ec24'
+            with ZipFile(bundle) as z:
+                assert z.namelist()==[source.name,'task.md','instructions.md','starter.py','solution.py']
+                assert z.testzip() is None and all(z.read(n)==(root/n).read_bytes() for n in z.namelist())
+            standalone_paths.add(bundle)
         if k=='unity-development-7116':
             bundle=source.with_suffix('.zip')
             assert bundle==local('courses/unity-development/materials/unity-development-7116/trigger-lab.zip')

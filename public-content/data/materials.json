@@ -7352,8 +7352,8 @@
     "id": "python-0188",
     "courseId": "python",
     "slug": "lunar-source",
-    "title": "Мягкая посадка в Turtle",
-    "description": "Сравните касание с малой и большой скоростью; измените порог успешной посадки и проверьте, что событие завершения не срабатывает дважды.",
+    "title": "Лунная станция: порог посадки",
+    "description": "В браузере сравни две скорости касания. Затем в заготовке Python добавь порог мягкой посадки и защити попытку от двойного завершения.",
     "categoryIds": [
       "game-development"
     ],
@@ -7370,10 +7370,9 @@
       "estimated": true
     },
     "prerequisites": [
-      "Turtle",
-      "события",
+      "условия",
       "функции",
-      "скорость"
+      "события"
     ],
     "tags": [
       "игровая логика",
@@ -7384,28 +7383,43 @@
     ],
     "source": {
       "url": "https://thepythoncodingbook.com/2022/04/24/python-lunar-landing-game-using-turtle-tutorial/",
-      "relation": "original"
+      "relation": "reference"
     },
     "license": {
-      "mode": "link-only",
-      "attribution": "Оригинальный источник по ссылке; исходник и ресурсы не распространяются"
+      "mode": "first-party",
+      "path": "licenses/authoring.md"
     },
     "demo": {
-      "type": "external",
-      "url": "https://thepythoncodingbook.com/2022/04/24/python-lunar-landing-game-using-turtle-tutorial/",
-      "status": "prior-practical-route",
-      "launchMode": "open-guide"
+      "type": "standalone",
+      "path": "courses/python/materials/python-0188/lunar-threshold.html",
+      "status": "verified-offline-html"
     },
-    "installRequired": true,
+    "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Сравните касание с малой и большой скоростью; измените порог успешной посадки и проверьте, что событие завершения не срабатывает дважды."
+      "text": "При пороге 3 скорость 2 проходит, 6 — нет. При равной порогу скорости результат мягкий. Повтор касания не завершает попытку ещё раз."
     },
     "restrictions": [
-      "Локальный графический Turtle/Tk; не Pyodide.",
-      "Доступ из РФ не перепроверен."
+      "Русский. Браузер без регистрации и интернета; собственный .py требует Python 3 без пакетов."
     ],
-    "expectedResult": "Сравните касание с малой и большой скоростью; измените порог успешной посадки и проверьте, что событие завершения не срабатывает дважды."
+    "expectedResult": "При пороге 3 скорость 2 проходит, 6 — нет. При равной порогу скорости результат мягкий. Повтор касания не завершает попытку ещё раз.",
+    "origin": "authored",
+    "guide": {
+      "task": "В браузере сравни две скорости касания. Затем в заготовке Python добавь порог мягкой посадки и защити попытку от двойного завершения.",
+      "result": "При пороге 3 скорость 2 проходит, 6 — нет. При равной порогу скорости результат мягкий. Повтор касания не завершает попытку ещё раз.",
+      "hint": "Проверку <= выполни после проверки, завершалась ли попытка. В оригинальной статье автора порог скорости не реализован."
+    },
+    "taskPath": "courses/python/materials/python-0188/task.md",
+    "instructionsPath": "courses/python/materials/python-0188/instructions.md",
+    "solutionPaths": [
+      "courses/python/materials/python-0188/solution.py"
+    ],
+    "downloadFiles": [
+      "courses/python/materials/python-0188/lunar-threshold.html",
+      "courses/python/materials/python-0188/lunar-threshold.zip",
+      "courses/python/materials/python-0188/starter.py",
+      "courses/python/materials/python-0188/solution.py"
+    ]
   },
   {
     "id": "python-0189",
@@ -7450,7 +7464,7 @@
     },
     "demo": {
       "type": "external",
-      "url": "https://github.com/kitao/pyxel/blob/main/python/pyxel/examples/02_jump_game.py",
+      "url": "https://kitao.dev/pyxel/showcase/examples/02-jump-game",
       "status": "prior-practical-route",
       "launchMode": "open-guide"
     },
@@ -23741,11 +23755,11 @@
     },
     "restrictions": [
       "Английский. Гостевой прогон; для вычисления отправляется текст в сервис, используй только учебные данные.",
-      "Программа отправлена на визуализацию, предпросмотр открыл кадр исполнения: e permanent link\" button to make a URL of your code. Describe the expected behavior when running that code on your computer and how it differs from Python Tutor, then fill out this Google Form to report your bug or security issue. Python Tutor Keep this tool free for everyone! Donate Languages Python Java C and C++ JavaScript About Teacher Mode Docs Impact Help Report a Bug Unsupported Features Terms of Service Privacy Policy",
+      "Проверено без входа: на шаге вызова n = 3, при возврате значение 6; после добавления console.log(a) глобальный кадр показывает a = 6, локальный кадр исчезает.",
       "Доступ из школьной сети не проверялся."
     ],
     "guide": {
-      "task": "Открой образец либо введи function twice(n) {return n*2;} const a = twice(3);. Шагни внутрь вызова и назад; запиши n внутри функции и a после завершения.",
+      "task": "Вставь в JavaScript Tutor учебный пример: function twice(n) { return n * 2; } const a = twice(3); console.log(a); Нажми Visualize Execution. Кнопками Next и Prev найди n внутри вызова, затем a в глобальном кадре. Объясни, почему локальная n исчезает после возврата.",
       "result": "На шаге вызова n=3, после возврата a=6 и кадр функции исчез.",
       "hint": "Не переносить сюда DOM-код. График ссылок и стек — не HTML-дерево."
     }
