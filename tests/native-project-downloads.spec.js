@@ -27,6 +27,19 @@ for(const [id,entry] of Object.entries(native)){
     }
     const bundle=card.getByRole('link',{name:previewOnly?'Скачать комплект с HTML для работы без интернета (.zip)':'Скачать полный комплект (.zip)',exact:true})
     await expect(bundle).toBeVisible()
+    const introRoblox=/lesson-packs\/game-0[89]\/(39|40|41|42)\/project-solutions\.zip$/.test(archive)
+    if(introRoblox){
+      const path=archive.replace('project-solutions.zip','project.md')
+      const [condition]=await Promise.all([page.waitForEvent('download'),card.getByRole('link',{name:'Скачать условие',exact:true}).click()])
+      expect(readFileSync(await condition.path())).toEqual(readFileSync('public-content/'+path))
+      const [download]=await Promise.all([page.waitForEvent('download'),bundle.click()])
+      const local=await download.path()
+      expect(readFileSync(local)).toEqual(readFileSync('public-content/'+archive))
+      for(const asset of files){
+        const name=asset.path.split('/').at(-1)
+        expect(execFileSync('unzip',['-p',local,'solution/'+name])).toEqual(readFileSync('public-content/'+asset.path))
+      }
+    }
     if(previewOnly){
       const filename=previewOnly.path.split('/').at(-1)
       await expect(card.locator('a[download]').filter({hasText:previewOnly.label})).toHaveCount(0)

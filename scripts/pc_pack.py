@@ -209,6 +209,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 validate_archive(z,check_text)
                 return z
             folder=f'{manifest.stem}/{n:02}'
+            if folder in ('design-03/11','design-03/12','design-03/13') and path=='project-solutions.zip':
+                from design_powerpoint_pack import validate_archive
+                validate_archive(folder,z,check_text)
+                return z
             if folder in ('design-03/14','design-03/15','design-04/17') and path=='project-solutions.zip':
                 from design_photoshop_pack import validate_archive
                 validate_archive(folder,z,check_text)
@@ -220,6 +224,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
             if manifest.stem=='design-05' and n in (22,23) and path=='project-solutions.zip':
                 from design_voxel_pack import validate_archive
                 validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
+                return z
+            if (manifest.stem,n) in (('game-08',39),('game-08',40),('game-09',41),('game-09',42)) and path=='project-solutions.zip':
+                from roblox_intro_pack import validate_archive
+                validate_archive(n,z,check_text)
                 return z
             if manifest.stem=='game-05' and n in (21,22,23,24) and path=='project-solutions.zip':
                 from minecraft_plan_pack import validate_archive
@@ -247,6 +255,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 return z
             if (manifest.stem,n) in (('design-05',25),('design-06',26)) and path=='project-solutions.zip':
                 from blender_panel_pack import validate_archive
+                validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
+                return z
+            if (manifest.stem,n) in (('pc-05',21),('pc-11',51),('pc-11',52)) and path=='project-solutions.zip':
+                from pc_native_visual_pack import validate_archive
                 validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
                 return z
             if manifest.stem=='design-05' and n==24 and path=='project-solutions.zip':

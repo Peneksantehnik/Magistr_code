@@ -714,6 +714,16 @@ from pc_pack import validate_scratch_sample
 from web_practice import StaticHtml
 from web_later import ExampleHtml
 approved_project_extracts={
+    'design-drive-1zfbOPCdd4tXLE2ihQKIz92uKmoYnpycS':('design-03/11',{k:'solution/'+k for k in ('paper-navigator-starter.pptx', 'paper-navigator-example.pptx')}),
+    'design-drive-1XSNGRf2uAwpw0w4bulWv3XRsS0DznmTj':('design-03/12',{k:'solution/'+k for k in ('sort-animation-starter.pptx', 'sort-animation-example.pptx')}),
+    'design-drive-1Yd_RQgEuChCSxT3UB_ElltiE1NCrLOLL':('design-03/13',{k:'solution/'+k for k in ('exhibit-report-starter.pptx', 'exhibit-report-example.pptx')}),
+    'pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf':('pc-05/21',{k:"solution/"+k for k in ('class-signs-starter.svg', 'class-signs-example.svg', 'class-signs-example.png')}),
+    'pc-user-drive-1HucLvHM4fAsty1VCUSKhSva1wNQT7efW':('pc-11/51',{k:"solution/"+k for k in ('book-exchange-starter.blend', 'book-exchange-example.blend', 'book-exchange-front.svg', 'book-exchange-top.svg')}),
+    'pc-user-drive-1tMlj2xrLCCqRdGzgCMk7RAwbrkToBEQW':('pc-11/52',{k:"solution/"+k for k in ('mini-station-starter.blend', 'mini-station-example.blend', 'mini-station.png')}),
+    'game-development-drive-17NZdsJYokk2B8fXbjCLl3cJYglhJOGY5':('game-08/39',{k:'solution/'+k for k in ('entry-station-starter.rbxlx', 'entry-station-example.rbxlx', 'entry-station-plan.svg')}),
+    'game-development-drive-1miqB9yyMT8UMSfiduwb2godRrI15my5W':('game-08/40',{k:'solution/'+k for k in ('gap-bridge-starter.rbxlx', 'gap-bridge-example.rbxlx', 'gap-bridge-plan.svg')}),
+    'game-development-drive-1iUaeItJpyXcnkHqOcx6YhuJRDXFIMTMY':('game-09/41',{k:'solution/'+k for k in ('station-sensor-starter.rbxlx', 'station-sensor-example.rbxlx', 'station-sensor-plan.svg')}),
+    'game-development-drive-1vI288_B3h7mRRJjKRxYGrRibaZSeU0Vt':('game-09/42',{k:'solution/'+k for k in ('ravine-plan.svg', 'ravine-terrain.luau')}),
     'design-drive-1lQzM5HoXsP1HbJ_ss9403JrLMrYDmwTO':('design-03/14',{k:'solution/'+k for k in ('exhibit-badges-starter.psd', 'exhibit-badges.psd')}),
     'design-drive-1i4DlPex-eeN73pxzTcrVC9Z7e8ijNK4z':('design-03/15',{k:'solution/'+k for k in ('day-night-starter.psd', 'day-night.psd')}),
     'design-drive-17fG2-NCNHmV7ugnhwIpDYAoeYncHHiQJ':('design-04/17',{k:'solution/'+k for k in ('beacon-starter.psd', 'beacon-frames.psd', 'beacon-loop.gif')}),
@@ -950,8 +960,11 @@ for lesson,(folder,members) in approved_project_extracts.items():
             f=local(row['path'])
             assert row['label'].endswith(f'({f.suffix})') and f not in direct_paths
             data=f.read_bytes()
-            assert data==z.read(members[f.name]) and len(data)<=(370000 if folder in ('design-03/14','design-03/15','design-04/17') else 140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder in ('design-05/22','design-05/23','design-05/24','design-05/25','design-06/26','design-06/27','game-04/16','game-04/17') else 40000)
-            if folder in ('design-03/14','design-03/15','design-04/17'):
+            assert data==z.read(members[f.name]) and len(data)<=(230000 if folder in ('pc-05/21','pc-11/51','pc-11/52') else 370000 if folder in ('design-03/14','design-03/15','design-04/17') else 140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder in ('design-05/22','design-05/23','design-05/24','design-05/25','design-06/26','design-06/27','game-04/16','game-04/17') else 40000)
+            if folder in ('design-03/11','design-03/12','design-03/13'):
+                from design_powerpoint_pack import validate_asset
+                validate_asset(f.name,data,check_text)
+            elif folder in ('design-03/14','design-03/15','design-04/17'):
                 from design_photoshop_pack import validate_asset
                 validate_asset(f.name,data,check_text)
             elif folder.startswith('design-07/'):
@@ -977,6 +990,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                     parser.feed(data.decode('utf8'))
                     parser.close()
                     assert not parser.links
+            elif folder in ('pc-05/21','pc-11/51','pc-11/52'):
+                from pc_native_visual_pack import validate_asset
+                validate_asset(folder,f.name,data,check_text)
             elif folder in ('pc-07/33','pc-07/34','pc-07/35'):
                 from pc_visual import validate_layered_file
                 validate_layered_file(f.name,data)
@@ -1032,6 +1048,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                         assert not ({'stripe-mask','planet-subtraction','open-orbit'}&ids.keys())
             elif folder in ('game-05/21','game-05/22','game-05/23','game-05/24'):
                 from minecraft_plan_pack import validate_asset
+                validate_asset(f.name,data,check_text)
+            elif folder in ('game-08/39','game-08/40','game-09/41','game-09/42'):
+                from roblox_intro_pack import validate_asset
                 validate_asset(f.name,data,check_text)
             elif f.suffix=='.svg':
                 check_text(f.name,data)

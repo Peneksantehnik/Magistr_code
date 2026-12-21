@@ -1014,5 +1014,153 @@
         "label": "Скачать готовую анимацию маяка (.gif)"
       }
     ]
+  },
+  "design-drive-1zfbOPCdd4tXLE2ihQKIz92uKmoYnpycS": {
+    "lesson-packs/design-03/11/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-03/11/paper-navigator-starter.pptx",
+        "label": "Скачать редактируемую заготовку (.pptx)"
+      },
+      {
+        "path": "lesson-packs/design-03/11/paper-navigator-example.pptx",
+        "label": "Скачать готовый пример (.pptx)"
+      }
+    ]
+  },
+  "design-drive-1XSNGRf2uAwpw0w4bulWv3XRsS0DznmTj": {
+    "lesson-packs/design-03/12/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-03/12/sort-animation-starter.pptx",
+        "label": "Скачать редактируемую заготовку (.pptx)"
+      },
+      {
+        "path": "lesson-packs/design-03/12/sort-animation-example.pptx",
+        "label": "Скачать пример с анимацией (.pptx)"
+      }
+    ]
+  },
+  "design-drive-1Yd_RQgEuChCSxT3UB_ElltiE1NCrLOLL": {
+    "lesson-packs/design-03/13/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-03/13/exhibit-report-starter.pptx",
+        "label": "Скачать редактируемую заготовку (.pptx)"
+      },
+      {
+        "path": "lesson-packs/design-03/13/exhibit-report-example.pptx",
+        "label": "Скачать готовый пример (.pptx)"
+      }
+    ]
+  },
+  "pc-user-drive-1GaV-grcaOngoIoDvuqHSP-xcfwXTlRHf": {
+    "lesson-packs/pc-05/21/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-05/21/class-signs-starter.svg",
+        "label": "Скачать заготовку таблички (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-05/21/class-signs-example.svg",
+        "label": "Скачать редактируемый пример таблички (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-05/21/class-signs-example.png",
+        "label": "Скачать готовую табличку 480 × 280 (.png)"
+      }
+    ]
+  },
+  "pc-user-drive-1HucLvHM4fAsty1VCUSKhSva1wNQT7efW": {
+    "lesson-packs/pc-11/51/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-11/51/book-exchange-starter.blend",
+        "label": "Скачать заготовку Blender (.blend)"
+      },
+      {
+        "path": "lesson-packs/pc-11/51/book-exchange-example.blend",
+        "label": "Скачать готовую станцию Blender (.blend)"
+      },
+      {
+        "path": "lesson-packs/pc-11/51/book-exchange-front.svg",
+        "label": "Скачать контрольный вид спереди (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-11/51/book-exchange-top.svg",
+        "label": "Скачать контрольный вид сверху (.svg)"
+      }
+    ]
+  },
+  "pc-user-drive-1tMlj2xrLCCqRdGzgCMk7RAwbrkToBEQW": {
+    "lesson-packs/pc-11/52/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-11/52/mini-station-starter.blend",
+        "label": "Скачать заготовку сцены Blender (.blend)"
+      },
+      {
+        "path": "lesson-packs/pc-11/52/mini-station-example.blend",
+        "label": "Скачать готовую сцену Blender (.blend)"
+      },
+      {
+        "path": "lesson-packs/pc-11/52/mini-station.png",
+        "label": "Скачать готовый кадр 720 × 720 (.png)"
+      }
+    ]
+  },
+  "game-development-drive-17NZdsJYokk2B8fXbjCLl3cJYglhJOGY5": {
+    "lesson-packs/game-08/39/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-08/39/entry-station-starter.rbxlx",
+        "label": "Скачать заготовку Roblox Studio (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-08/39/entry-station-example.rbxlx",
+        "label": "Скачать готовый пример Roblox Studio (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-08/39/entry-station-plan.svg",
+        "label": "Скачать план для проверки (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1miqB9yyMT8UMSfiduwb2godRrI15my5W": {
+    "lesson-packs/game-08/40/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-08/40/gap-bridge-starter.rbxlx",
+        "label": "Скачать заготовку Roblox Studio (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-08/40/gap-bridge-example.rbxlx",
+        "label": "Скачать готовый пример Roblox Studio (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-08/40/gap-bridge-plan.svg",
+        "label": "Скачать план для проверки (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1iUaeItJpyXcnkHqOcx6YhuJRDXFIMTMY": {
+    "lesson-packs/game-09/41/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-09/41/station-sensor-starter.rbxlx",
+        "label": "Скачать заготовку Roblox Studio (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-09/41/station-sensor-example.rbxlx",
+        "label": "Скачать готовый пример Roblox Studio (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-09/41/station-sensor-plan.svg",
+        "label": "Скачать виды спереди и сверху (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1vI288_B3h7mRRJjKRxYGrRibaZSeU0Vt": {
+    "lesson-packs/game-09/42/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-09/42/ravine-plan.svg",
+        "label": "Скачать план ландшафта (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-09/42/ravine-terrain.luau",
+        "label": "Скачать исходник команды для Terrain (.luau)"
+      }
+    ]
   }
 }
