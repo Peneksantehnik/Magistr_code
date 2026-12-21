@@ -38447,23 +38447,21 @@
     "id": "game-development-8009",
     "courseId": "game-development",
     "slug": "game-gdevelop-sandbox",
-    "title": "GDevelop: режим предпросмотра учебной сцены",
+    "title": "GDevelop: проверь изменение счёта в платформере",
     "type": "resource",
-    "description": "Локальный прогон уровня без отправки проекта на публикацию.",
-    "expectedResult": "Два кадра предпросмотра или отмеченный офлайн-макет.",
+    "description": "Измени начальный счёт и проверь, что игра действительно запускается с новым значением, а не только показывает его в редакторе.",
+    "expectedResult": "Два кадра запущенной игры: «Score: 0» и «Score: 250».",
     "lessonIds": [
-      "game-development-drive-1jTUjBRqO9lJq40bUrjU15LTVdKMfmoOi",
-      "game-development-drive-1ADwaAVVrMb16gJtDOqhiCMBkEHPiRR_O",
-      "game-development-drive-1WBkM-GCZXpGhWINby2icqIQ8pABkY-B4",
+      "game-development-drive-1Ne7q-iO1nDuazhVnm4PIWc0yCHnXBzod",
       "game-development-drive-1OW-xUn7GeGSvw24J-gXPzHZbCsgH1CZ-"
     ],
-    "earliestLessonId": "game-development-drive-1jTUjBRqO9lJq40bUrjU15LTVdKMfmoOi",
+    "earliestLessonId": "game-development-drive-1Ne7q-iO1nDuazhVnm4PIWc0yCHnXBzod",
     "categoryIds": [
       "game-r10"
     ],
     "duration": {
       "bucket": "15-30",
-      "minutes": 20,
+      "minutes": 15,
       "estimated": true
     },
     "difficulty": 2,
@@ -38480,30 +38478,29 @@
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Два кадра предпросмотра или отмеченный офлайн-макет."
+      "text": "Два кадра запущенной игры: «Score: 0» и «Score: 250»."
     },
     "demo": {
       "type": "external",
-      "url": "https://wiki.gdevelop.io/gdevelop5/interface/preview/",
-      "status": "prior-practical-route",
+      "url": "https://gdevelop.io/game-example/free/platformer",
+      "status": "prior-practical-check",
       "launchMode": "new-tab"
     },
     "license": {
       "mode": "link-only",
-      "attribution": "Ссылочное использование; в работу брать только собственные исходники. Ресурс и его материалы не распространяются заново."
+      "attribution": "На странице шаблона издатель указал MIT. Библиотека даёт ссылку на оригинал, файлы шаблона не копирует."
     },
     "source": {
-      "url": "https://wiki.gdevelop.io/gdevelop5/interface/preview/"
+      "url": "https://gdevelop.io/game-example/free/platformer"
     },
     "restrictions": [
-      "Интерфейс или справка могут быть на английском; само задание на русском.. Открытая страница автора. Вход и условия редактора проверяются отдельно; публиковать проект не нужно.",
-      "Официальная страница открылась при проверке ссылки. Учебное задание авторское; нативный прогон редактора или полный сценарий симуляции не проводился.",
-      "Доступ из школьной сети не проверялся."
+      "Интерфейс проверялся на английском. Пример открывается без аккаунта, если выбрать «Don't save this project now». В облако сохранять и публиковать не нужно. Несохранённая копия может пропасть после закрытия редактора. Доступ из школьной сети не проверялся.",
+      "В гостевом браузере GDevelop 5.7.290 открыл шаблон, загрузил сцену Level, показал «Score: 0». После правки Score и нового Preview игровой экран показал «Score: 250». Сбор монет, сохранение и публикация не проверялись."
     ],
     "guide": {
-      "task": "Открой редактор, сделай сцену из двух видимых объектов и запусти предпросмотр. Сдвинь один объект и перезапусти. Если редактор недоступен, сравни два эскиза; не называй это тестом движка.",
-      "result": "Два кадра предпросмотра или отмеченный офлайн-макет.",
-      "hint": "Только один объект изменил положение. Локальный прогон не выдаётся за публикацию."
+      "task": "На странице шаблона нажми «Open in GDevelop» → «Don't save this project now» → «Create new game». Закрой окно новостей, если оно появится. В сцене Level нажми «Preview»: запиши начальный счёт. Закрой вкладку игры, затем в редакторе разверни «Scene Variables», у Score замени 0 на 250 и щёлкни вне поля. Открой новый Preview. Если кнопка ещё называется «Update», дождись, пока она снова станет «Preview».",
+      "result": "Два кадра запущенной игры: «Score: 0» и «Score: 250».",
+      "hint": "Счёт меняется на первом экране до сбора монет. Значение в панели редактора само по себе не доказательство. Если редактор не открылся, опиши ожидаемое различие двух запусков и отметь, что игра не проверена."
     }
   },
   {
