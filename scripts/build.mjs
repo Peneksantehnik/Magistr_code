@@ -49,11 +49,23 @@ for(const name of readdirSync('public-content/lesson-packs').filter(n=>/^(?:bloc
     lessonBlocks[id]=name.slice(0,-5)
   }
 }
+const pcTextPreviews={}
+for(const entries of Object.values(JSON.parse(read('src/native-project-downloads.json')))){
+  for(const [archive,assets] of Object.entries(entries)){
+    if(!/^lesson-packs\/(?:pc-03\/15|pc-04\/16|pc-05\/24|pc-06\/(?:26|29|30))\/project-solutions\.zip$/.test(archive))continue
+    for(const {path} of assets){
+      if(!/^lesson-packs\/pc-\d\d\/\d\d\/[a-z0-9-]+\.txt$/.test(path)||path.replace(/[^/]+$/,'project-solutions.zip')!==archive)continue
+      const content=read('public-content/'+path)
+      if(!content.trim()||Buffer.byteLength(content)>8192)throw new Error('Invalid PC text preview: '+path)
+      pcTextPreviews[path]=content
+    }
+  }
+}
 const documentArchives=execFileSync('python3',['scripts/document_archives.py'],{encoding:'utf8'}).trim()
 const result = await build({
   entryPoints: {main:'src/main.js',worker:'src/runner/worker.js',styles:'src/styles/site.css'},
   minify:true, bundle:true, splitting:true, format:'esm', target:'es2022',
-  outdir:'dist/app', entryNames:'[name]-[hash]', metafile:true, define:{__DEMOS__:JSON.stringify(demos),__RESOURCE_SLOTS__:JSON.stringify(slots),__LESSON_BLOCKS__:JSON.stringify(lessonBlocks),__DOCUMENT_ARCHIVES__:documentArchives},
+  outdir:'dist/app', entryNames:'[name]-[hash]', metafile:true, define:{__DEMOS__:JSON.stringify(demos),__RESOURCE_SLOTS__:JSON.stringify(slots),__LESSON_BLOCKS__:JSON.stringify(lessonBlocks),__DOCUMENT_ARCHIVES__:documentArchives,__PC_TEXT_PREVIEWS__:JSON.stringify(pcTextPreviews)},
   external:['../vendor/*'],legalComments:'eof'
 })
 let html=read('src/index.html')

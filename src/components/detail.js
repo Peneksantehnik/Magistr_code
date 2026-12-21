@@ -82,10 +82,15 @@ function standaloneLab(m){
     'python-0188':'lunar-threshold.zip',
     'unity-development-7116':'trigger-lab.zip',
     'unity-development-8125':'satellite-pulse-lab-offline.zip',
+    'unity-development-7810':'segment-belt-offline.zip',
     'web-development-6112':'contrast-lab-offline.zip'
   }[m.id]
   const offlineZip=bundleName?m.downloadFiles.find(path=>path===m.demo.path.replace(/[^/]+$/,bundleName)):null
   const files=m.downloadFiles.filter(path=>path!==m.demo.path&&path!==offlineZip)
+  const segmentLabel={
+    'SegmentBeltStarter.cs':'Скачать заготовку C# (.cs)',
+    'SegmentBeltExample.cs':'Скачать пример решения C# (.cs)'
+  }
   return `<section class="panel block" id="demo">
       <div class="actions">
         <a class="btn primary" href="${esc(m.demo.path)}" target="_blank" rel="noopener noreferrer">Открыть практикум${icon('ExternalLink')}</a>
@@ -99,7 +104,7 @@ function standaloneLab(m){
       </details>
     </section>
     <section class="panel block" id="task"><h2>Примеры файлов</h2>
-      <div class="actions">${files.map(path=>download(path,'Скачать образец: '+path.split('/').pop())).join('')}</div>
+      <div class="actions">${files.map(path=>download(path,(m.id==='unity-development-7810'?segmentLabel[path.split('/').pop()]:null)??'Скачать образец: '+path.split('/').pop())).join('')}</div>
       <div class="markdown" data-file="task">Загружаем задание…</div>
       ${download(m.taskPath,'Скачать задание')}
     </section>

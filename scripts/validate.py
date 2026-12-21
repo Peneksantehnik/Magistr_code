@@ -65,7 +65,7 @@ valid_demo={'external':{'prior-practical-check','prior-practical-route'},
             'pyodide':{'verified-pyodide-console','requires-integration-test'},'local':{'verified-cpython'}, 'standalone':{'verified-offline-html'}}
 archives, demos = set(), {}
 standalone_paths=set()
-standalone_labs={'python-0214':'fractal-gallery.html','python-0188':'lunar-threshold.html','design-7701':'component-lab.html','design-7710':'pen-nib-lab.html','unity-development-7104':'checkpoint-lab.html','unity-development-7116':'trigger-lab.html','python-0215':'router.html','web-development-6112':'contrast-lab.html','unity-development-8125':'satellite-pulse-lab.html'}
+standalone_labs={'python-0214':'fractal-gallery.html','python-0188':'lunar-threshold.html','design-7701':'component-lab.html','design-7710':'pen-nib-lab.html','unity-development-7104':'checkpoint-lab.html','unity-development-7116':'trigger-lab.html','python-0215':'router.html','web-development-6112':'contrast-lab.html','unity-development-8125':'satellite-pulse-lab.html','unity-development-7810':'segment-belt.html'}
 standalone_csp = b'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src blob:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">'
 public={p/'data'/(n+'.json') for n in ('courses','categories','lessons','materials')}
 public.update(local(c['icon']) for c in courses if c.get('icon'))
@@ -167,6 +167,23 @@ for a in materials:
                 assert z.namelist()==[source.name,'КАК-ОТКРЫТЬ.md']
                 assert z.testzip() is None and z.read(source.name)==html
                 assert z.read('КАК-ОТКРЫТЬ.md')==local(a['instructionsPath']).read_bytes()
+            standalone_paths.add(bundle)
+        if k=='unity-development-7810':
+            bundle=local('courses/unity-development/materials/unity-development-7810/segment-belt-offline.zip')
+            assert bundle.relative_to(p).as_posix() in a['downloadFiles'] and bundle.stat().st_size<12000
+            assert hashlib.sha256(bundle.read_bytes()).hexdigest()=='35af15894eb13fe1c8a07852cd34a23437d03ac22445c716b79ed77c44a6e000'
+            assert a['source']['url']=='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/arrays'
+            expected_members=[source.name,'SegmentBeltStarter.cs','SegmentBeltExample.cs','task.md','instructions.md']
+            with ZipFile(bundle) as z:
+                assert z.namelist()==expected_members
+                assert z.testzip() is None and all(z.read(n)==(root/n).read_bytes() for n in z.namelist())
+            for name in ('SegmentBeltStarter.cs','SegmentBeltExample.cs'):
+                code=local('courses/unity-development/materials/unity-development-7810/'+name)
+                assert code.relative_to(p).as_posix() in a['downloadFiles'] and code.stat().st_size<1600
+                data=code.read_bytes()
+                check_text(name,data)
+                assert b'namespace Magistr.SegmentBelt' in data and b'UnityEngine' not in data
+                standalone_paths.add(code)
             standalone_paths.add(bundle)
     if d['type']=='pyodide':
         assert d['entryPolicy']=='trusted-catalog-only' and source.name=='demo.py'
@@ -738,6 +755,11 @@ from pc_pack import validate_scratch_sample
 from web_practice import StaticHtml
 from web_later import ExampleHtml
 approved_project_extracts={
+    'game-development-drive-1sRHaygfygCxqDZnc9uaJCPdq8zKVODRS':('game-11/54',{'beacons-route-starter.rbxlx': 'solution/beacons-route-starter.rbxlx', 'beacons-route-example.rbxlx': 'solution/beacons-route-example.rbxlx', 'beacons-paths.svg': 'solution/beacons-paths.svg'}),
+    'game-development-drive-128v9QMQZehzmoqQIkNj1uNuuAEk-2x9O':('game-11/55',{'beacons-round-starter.rbxlx': 'solution/beacons-round-starter.rbxlx', 'beacons-round-example.rbxlx': 'solution/beacons-round-example.rbxlx'}),
+    'game-development-drive-1CjY2QbmHvN5YThga6X9bY2e7nr59yVa4':('game-12/56',{'exhibition-icons-starter.svg': 'solution/exhibition-icons-starter.svg', 'exhibition-icons-example.svg': 'solution/exhibition-icons-example.svg', 'exhibition-icons-preview.png': 'solution/exhibition-icons-preview.png'}),
+    'game-development-drive-17FWL5eIESfGnjf2QhZCWsZgMNSO7lXK_':('game-12/57',{'greenhouse-v1-starter.rbxlx': 'solution/greenhouse-v1-starter.rbxlx', 'greenhouse-v1-example.rbxlx': 'solution/greenhouse-v1-example.rbxlx'}),
+    'game-development-drive-18OcFmjS3EAJqQhxW-n_ofqqZFhe7e6Eq':('game-12/58',{'greenhouse-v2-starter.rbxlx': 'solution/greenhouse-v2-starter.rbxlx', 'greenhouse-v2-example.rbxlx': 'solution/greenhouse-v2-example.rbxlx', 'greenhouse-v1-comparison.rbxlx': 'solution/greenhouse-v1-comparison.rbxlx'}),
     'web-development-lesson-20':('web-04/20',{'git-lab.sh':'git-lab.sh'}),
     'pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK':('pc-03/15',{'state-code-starter.txt': 'solution/state-code-starter.txt', 'state-code-example.txt': 'solution/state-code-example.txt'}),
     'pc-user-drive-1HtAoehS8gg-XUBU5Q0jK7jrfTmwSA6p7':('pc-04/16',{'museum-cards-starter.txt': 'solution/museum-cards-starter.txt', 'bridge-starter.png': 'solution/bridge-starter.png', 'lighthouse-starter.png': 'solution/lighthouse-starter.png', 'bridge.png': 'solution/ready/bridge.png', 'lighthouse.png': 'solution/ready/lighthouse.png', 'museum-order.txt': 'solution/ready/museum-order.txt'}),
@@ -1121,6 +1143,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                 validate_asset(f.name,data,check_text)
             elif folder in ('game-10/49','game-10/50','game-11/51','game-11/52','game-11/53'):
                 from game_story_pack import validate_asset
+                validate_asset(f.name,data,check_text)
+            elif folder in ('game-11/54','game-11/55','game-12/56','game-12/57','game-12/58'):
+                from game_beacon_greenhouse_pack import validate_asset
                 validate_asset(f.name,data,check_text)
             elif f.suffix=='.svg':
                 check_text(f.name,data)

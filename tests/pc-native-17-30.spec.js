@@ -12,6 +12,7 @@ for (const [lesson,id] of Object.entries({
 })) {
   test('PC native project downloads every native file and full ZIP: lesson '+lesson,async({page})=>{
     await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fallback.csv}))
+    await page.setViewportSize({width:390,height:844})
     await page.goto('./#/course/pc-user/lesson/'+id)
     const group=page.locator('[data-lesson-disclosure=group-projects]')
     await group.locator(':scope > summary').click()
@@ -25,9 +26,25 @@ for (const [lesson,id] of Object.entries({
     expect(readFileSync(archivePath)).toEqual(readFileSync('public-content/'+archive))
     expect(execFileSync('unzip',['-t',archivePath],{encoding:'utf8'})).toContain('No errors detected')
     for (const [i,{label,path}] of files.entries()){
-      const link=card.locator('a[download]').nth(i)
+      const link=card.locator('a[download]').nth(i+(/^lesson-packs\/(?:pc-03\/15|pc-04\/16|pc-05\/24|pc-06\/(?:26|29|30))\//.test(archive)?1:0))
       await expect(link).toHaveText(label)
       const [d]=await Promise.all([page.waitForEvent('download'),link.click()])
+      if(path.endsWith('.txt')){
+        await expect(card.locator('a[download]').first()).toHaveAttribute('href',archive)
+        const preview=card.locator('details > summary').filter({hasText:label.replace(/^Скачать /,'Открыть ')})
+        const pre=preview.locator('..').locator('pre')
+        await expect(pre).toBeHidden()
+        await preview.focus()
+        await preview.press('Enter')
+        const content=readFileSync('public-content/'+path,'utf8').replace(/\r\n/g,'\n')
+        await expect(pre).toBeVisible()
+        expect(await pre.evaluate(el=>el.scrollWidth <= el.clientWidth + 1)).toBe(true)
+        const text=await pre.evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);return sel.toString()})
+        expect(await pre.textContent()).toBe(content)
+        expect(text.trimEnd()).toBe(content.trimEnd())
+        await preview.press('Space')
+        await expect(pre).toBeHidden()
+      }
       const basename=path.split('/').at(-1)
       const actual=readFileSync(await d.path())
       expect(d.suggestedFilename()).toBe(basename)

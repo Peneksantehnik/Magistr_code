@@ -1,0 +1,531 @@
+<roblox version="4">
+  <Item class="ServerScriptService" referent="0">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Script" referent="1">
+      <Properties>
+        <string name="Name">LessonServer</string>
+        <token name="RunContext">0</token>
+        <string name="Source"><![CDATA[-- Кооперативное включение ламп; один общий раунд, без боевых механик.
+local arena=workspace:WaitForChild("BeaconArena")
+local names={"North","Center","South"}
+local lamps={}
+local phase,count,tag,deadline="waiting",0,0,0
+local active={}
+for _,name in ipairs(names) do lamps[name]=arena:WaitForChild(name):WaitForChild("Lamp") end
+local function display()
+    local prefix=({waiting="Ожидание",running="Раунд 20 с",finished="Итог"})[phase]
+    arena:SetAttribute("RoundText",prefix.." · маяки "..count.."/3")
+end
+local function finish()
+    if phase~="running" then return end
+    phase="finished"
+    display()
+end
+local function begin()
+    if phase=="running" then
+        if workspace:GetServerTimeNow()<deadline then return end
+        finish()
+    end
+    tag+=1
+    local current=tag
+    deadline=workspace:GetServerTimeNow()+20
+    phase,count,active="running",0,{}
+    for _,lamp in pairs(lamps) do lamp.Material=Enum.Material.SmoothPlastic end
+    display()
+    task.delay(20,function()
+        if tag==current then finish() end
+    end)
+end
+arena:WaitForChild("StartRound"):WaitForChild("Prompt").Triggered:Connect(begin)
+for _,name in ipairs(names) do
+    arena:WaitForChild(name):WaitForChild("Prompt").Triggered:Connect(function()
+        if phase~="running" then return end
+        if workspace:GetServerTimeNow()>=deadline then finish();return end
+        if active[name] then return end
+        active[name]=true
+        count+=1
+        lamps[name].Material=Enum.Material.Neon
+        if count==3 then finish() else display() end
+    end)
+end
+display()
+]]></string>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="2">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="3">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="LocalScript" referent="4">
+        <Properties>
+          <string name="Name">LessonClient</string>
+          <string name="Source"><![CDATA[local player=game:GetService("Players").LocalPlayer
+local arena=workspace:WaitForChild("BeaconArena")
+local gui=Instance.new("ScreenGui")
+gui.Name="RoundNotice"
+gui.ResetOnSpawn=false
+gui.Parent=player:WaitForChild("PlayerGui")
+local label=Instance.new("TextLabel")
+label.AnchorPoint=Vector2.new(.5,0)
+label.Position=UDim2.fromScale(.5,.08)
+label.Size=UDim2.fromScale(.74,.11)
+label.TextScaled=true
+label.TextWrapped=true
+label.TextColor3=Color3.fromRGB(253,253,253)
+label.BackgroundColor3=Color3.fromRGB(23,43,65)
+label.Parent=gui
+local limit=Instance.new("UISizeConstraint")
+limit.MaxSize=Vector2.new(550,85)
+limit.Parent=label
+local function show() label.Text=arena:GetAttribute("RoundText") or "Ожидание · маяки 0/3" end
+arena:GetAttributeChangedSignal("RoundText"):Connect(show)
+show()
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="Workspace" referent="5">
+    <Properties>
+      <string name="Name">Workspace</string>
+      <bool name="NeedsPivotMigration">false</bool>
+    </Properties>
+    <Item class="Model" referent="6">
+      <Properties>
+        <string name="Name">BeaconArena</string>
+        <bool name="NeedsPivotMigration">false</bool>
+      </Properties>
+      <Item class="Part" referent="7">
+        <Properties>
+          <string name="Name">Floor</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">11716054</Color3uint8>
+          <Vector3 name="size">
+            <X>60</X>
+            <Y>1</Y>
+            <Z>60</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="SpawnLocation" referent="8">
+        <Properties>
+          <string name="Name">StartWest</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-25</X>
+            <Y>0.625</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">4754606</Color3uint8>
+          <float name="Duration">0</float>
+          <bool name="Enabled">true</bool>
+          <bool name="Neutral">true</bool>
+          <Vector3 name="size">
+            <X>4</X>
+            <Y>0.25</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="SpawnLocation" referent="9">
+        <Properties>
+          <string name="Name">StartEast</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>25</X>
+            <Y>0.625</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">6265719</Color3uint8>
+          <float name="Duration">0</float>
+          <bool name="Enabled">true</bool>
+          <bool name="Neutral">true</bool>
+          <Vector3 name="size">
+            <X>4</X>
+            <Y>0.25</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="10">
+        <Properties>
+          <string name="Name">WestRack</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-11</X>
+            <Y>2</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">5928337</Color3uint8>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>3</Y>
+            <Z>21</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="11">
+        <Properties>
+          <string name="Name">EastRack</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>11</X>
+            <Y>2</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">5928337</Color3uint8>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>3</Y>
+            <Z>21</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="12">
+        <Properties>
+          <string name="Name">NorthPath</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0.55</Y>
+            <Z>-17</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Color3uint8 name="Color3uint8">8504557</Color3uint8>
+          <Vector3 name="size">
+            <X>50</X>
+            <Y>0.1</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="13">
+        <Properties>
+          <string name="Name">SouthPath</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0.55</Y>
+            <Z>17</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Color3uint8 name="Color3uint8">10935473</Color3uint8>
+          <Vector3 name="size">
+            <X>50</X>
+            <Y>0.1</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="14">
+        <Properties>
+          <string name="Name">North</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>2</Y>
+            <Z>-17</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">3243430</Color3uint8>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>3</Y>
+            <Z>3</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="15">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Включить</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Северный маяк</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="16">
+          <Properties>
+            <string name="Name">Lamp</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>0</X>
+              <Y>4.1</Y>
+              <Z>-17</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <bool name="CanCollide">false</bool>
+            <Color3uint8 name="Color3uint8">3243430</Color3uint8>
+            <Vector3 name="size">
+              <X>1.2</X>
+              <Y>1.2</Y>
+              <Z>1.2</Z>
+            </Vector3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="17">
+        <Properties>
+          <string name="Name">Center</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>2</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">8413096</Color3uint8>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>3</Y>
+            <Z>3</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="18">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Включить</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Центральный маяк</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="19">
+          <Properties>
+            <string name="Name">Lamp</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>0</X>
+              <Y>4.1</Y>
+              <Z>0</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <bool name="CanCollide">false</bool>
+            <Color3uint8 name="Color3uint8">8413096</Color3uint8>
+            <Vector3 name="size">
+              <X>1.2</X>
+              <Y>1.2</Y>
+              <Z>1.2</Z>
+            </Vector3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="20">
+        <Properties>
+          <string name="Name">South</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>2</Y>
+            <Z>17</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">4357716</Color3uint8>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>3</Y>
+            <Z>3</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="21">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Включить</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Южный маяк</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="22">
+          <Properties>
+            <string name="Name">Lamp</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>0</X>
+              <Y>4.1</Y>
+              <Z>17</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <bool name="CanCollide">false</bool>
+            <Color3uint8 name="Color3uint8">4357716</Color3uint8>
+            <Vector3 name="size">
+              <X>1.2</X>
+              <Y>1.2</Y>
+              <Z>1.2</Z>
+            </Vector3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="23">
+        <Properties>
+          <string name="Name">StartRound</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>2</Y>
+            <Z>26</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">14132562</Color3uint8>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>3</Y>
+            <Z>3</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="24">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Начать / новый раунд</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Пульт раунда</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

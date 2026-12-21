@@ -414,3 +414,6 @@ header{background:var(--bg)}
 .table-lab-preview{border-collapse:collapse;min-width:min(16rem,100%);text-align:left}
 .table-lab-preview caption{text-align:left;font-weight:650;margin-bottom:.3rem}
 .table-lab-preview :is(th,td){border:1px solid var(--line,#a8b7ca);padding:.35rem .65rem}
+.pc-text-preview{flex:1 0 100%;min-width:0}
+.pc-text-preview>summary{cursor:pointer}
+.pc-text-preview>pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}

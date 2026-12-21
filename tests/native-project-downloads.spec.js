@@ -19,7 +19,7 @@ for(const [id,entry] of Object.entries(native)){
     const [[archive,files]]=Object.entries(entry)
     const previewOnly=files.find(asset=>asset.previewOnly===true)
     for(const [i,asset] of files.filter(asset=>asset.previewOnly!==true).entries()){
-      const link=card.locator('a[download]').nth(i)
+      const link=card.locator('a[download]').nth(i+(/^lesson-packs\/(?:pc-03\/15|pc-04\/16|pc-05\/24|pc-06\/(?:26|29|30))\//.test(archive)?1:0))
       await expect(link).toHaveText(asset.label)
       const [d]=await Promise.all([page.waitForEvent('download'),link.click()])
       expect(d.suggestedFilename()).toBe(asset.path.split('/').at(-1))
@@ -27,7 +27,7 @@ for(const [id,entry] of Object.entries(native)){
     }
     const bundle=card.getByRole('link',{name:previewOnly?'Скачать комплект с HTML для работы без интернета (.zip)':'Скачать полный комплект (.zip)',exact:true})
     await expect(bundle).toBeVisible()
-    const fullPack=/lesson-packs\/(?:game-0[89]\/(?:39|40|41|42|43)|game-10\/(?:46|47|48|49|50)|game-11\/(?:51|52|53))\/project-solutions\.zip$/.test(archive)
+    const fullPack=/lesson-packs\/(?:game-0[89]\/(?:39|40|41|42|43)|game-10\/(?:46|47|48|49|50)|game-11\/(?:51|52|53|54|55)|game-12\/(?:56|57|58))\/project-solutions\.zip$/.test(archive)
     if(fullPack){
       const path=archive.replace('project-solutions.zip','project.md')
       const [condition]=await Promise.all([page.waitForEvent('download'),card.getByRole('link',{name:'Скачать условие',exact:true}).click()])

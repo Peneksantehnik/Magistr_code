@@ -60406,9 +60406,9 @@
     "courseId": "unity-development",
     "slug": "unity-arrays-empty-safe",
     "title": "Очередь сегментов переживает пустой массив",
-    "type": "resource",
-    "description": "Функция и таблица проверок.",
-    "expectedResult": "Функция и таблица проверок",
+    "type": "trainer",
+    "description": "Настрой ленту игрового уровня, измени порядок декораций и проверь, какие индексы выбираются.",
+    "expectedResult": "Пустой массив ничего не выдаёт. Один элемент выбирается по индексу 0 дважды; три: 0 → 1 → 2 → 0.",
     "lessonIds": [
       "unity-development-drive-103NGmPjDqLxpQ_W0NiESO6xF1sGeNL38",
       "unity-development-drive-1-Q0SZr8OXSs4lJy2RlBmERjkK_gBsMFh",
@@ -60438,32 +60438,41 @@
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Функция и таблица проверок"
+      "text": "Пусто, один или три: проверь первую и последнюю выдачу без выхода за границы массива."
     },
     "demo": {
-      "type": "external",
-      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/arrays",
-      "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "type": "standalone",
+      "status": "verified-offline-html",
+      "path": "courses/unity-development/materials/unity-development-7810/segment-belt.html"
     },
     "license": {
-      "mode": "link-only",
-      "attribution": "Опираемся на принцип первоисточника, не переиздавая его текст и изображения. В упражнении используются собственные файлы."
+      "mode": "first-party",
+      "attribution": "Лента декораций и файлы C# созданы для библиотеки. Microsoft Learn — справочный источник; его материалы не скопированы."
     },
     "source": {
       "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/arrays"
     },
     "restrictions": [
-      "Английский. Справка открыта для чтения. Работа в локальной копии учебной сцены Unity 6 или в бумажном/текстовом прототипе, если редактор недоступен. Отправлять файлы на внешнюю площадку не нужно.",
-      "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
-      "Бриф составлен по указанному первоисточнику. Сценарий ученика новый; рабочая сцена Unity не запускалась. Аналог правила проверен в Node.js на синтетических входах; C# и Unity не запускались.",
-      "Доступ из школьной сети не проверялся."
+      "Интерфейс и задание на русском. Регистрация, сеть и Unity Editor не нужны для браузерной модели.",
+      "Для запуска скачанного примера C# нужен консольный проект .NET. Это не готовая сцена Unity."
     ],
     "guide": {
-      "task": "Напиши выбор сегмента по индексу из списка. Проверь пустой, один и три элемента; затем введи повторный выбор после последнего элемента.",
-      "result": "Функция и таблица проверок",
-      "hint": "Пустой массив не индексируется. Один элемент выбирается стабильно. Цикл завершает и повторяет список без пропуска."
-    }
+      "task": "Проверь три набора на ленте: пустой, один элемент и три. Поменяй порядок собственных декораций, затем повтори проверку в редактируемом C#.",
+      "result": "Пустой массив ничего не выдаёт. Один элемент выбирается по индексу 0 дважды; три: 0 → 1 → 2 → 0.",
+      "hint": "Сначала проверь длину. Только после этого читай текущий индекс; после последнего элемента сбрасывай индекс до 0."
+    },
+    "origin": "authored",
+    "taskPath": "courses/unity-development/materials/unity-development-7810/task.md",
+    "instructionsPath": "courses/unity-development/materials/unity-development-7810/instructions.md",
+    "solutionPaths": [
+      "courses/unity-development/materials/unity-development-7810/SegmentBeltExample.cs"
+    ],
+    "downloadFiles": [
+      "courses/unity-development/materials/unity-development-7810/segment-belt.html",
+      "courses/unity-development/materials/unity-development-7810/segment-belt-offline.zip",
+      "courses/unity-development/materials/unity-development-7810/SegmentBeltStarter.cs",
+      "courses/unity-development/materials/unity-development-7810/SegmentBeltExample.cs"
+    ]
   },
   {
     "id": "unity-development-7811",

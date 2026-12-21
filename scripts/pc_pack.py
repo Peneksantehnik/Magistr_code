@@ -241,6 +241,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 from game_story_pack import validate_archive
                 validate_archive(n,z,check_text)
                 return z
+            if (manifest.stem,n) in (('game-11',54),('game-11',55),('game-12',56),('game-12',57),('game-12',58)) and path=='project-solutions.zip':
+                from game_beacon_greenhouse_pack import validate_archive
+                validate_archive(n,z,check_text)
+                return z
             if manifest.stem=='game-05' and n in (21,22,23,24) and path=='project-solutions.zip':
                 from minecraft_plan_pack import validate_archive
                 validate_archive(n,z,check_text)

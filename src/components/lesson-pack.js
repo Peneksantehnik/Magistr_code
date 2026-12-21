@@ -11,6 +11,7 @@ const titleKey=value=>String(value??'').normalize('NFC').trim().toLowerCase().re
 const localPath=value=>typeof value==='string'&&value.startsWith('lesson-packs/')&&
   value.split('/').every(part=>/^[\p{L}\p{N}_-][\p{L}\p{N} ._-]*$/u.test(part))
 const file=(path,label)=>localPath(path)?download(path,label):''
+const pcTextPreviews=typeof __PC_TEXT_PREVIEWS__!=='undefined'?__PC_TEXT_PREVIEWS__:{}
 const documentArchives=typeof __DOCUMENT_ARCHIVES__!=='undefined'?__DOCUMENT_ARCHIVES__:{}
 const projectLabel=(path,starter=false)=>{
   if(documentArchives[path]==='brief')return starter?'Скачать условия для старта':'Скачать описание проекта'
@@ -64,6 +65,11 @@ export function createLessonPack(packs,id,section){
     const preview=native.find(asset=>localPath(asset.path)&&asset.path.endsWith('.html'))
     const see=preview?`<a class="btn" href="${esc(preview.path)}" target="_blank" rel="noopener">${icon('ExternalLink',17)}Посмотреть результат</a>`:''
     const bundleLabel=preview?.previewOnly===true?'Скачать комплект с HTML для работы без интернета (.zip)':'Скачать полный комплект (.zip)'
+    const texts=native.filter(asset=>asset.previewOnly!==true&&Object.hasOwn(pcTextPreviews,asset.path)&&asset.path.replace(/[^/]+$/,'project-solutions.zip')===item.projectPath)
+    if(texts.length)return file(item.projectPath,bundleLabel)+
+      native.filter(asset=>asset.previewOnly!==true).map(asset=>file(asset.path,asset.label)).join('')+
+      texts.map(asset=>`<details class="pc-text-preview"><summary>${esc(asset.label.replace(/^Скачать /,'Открыть '))}</summary><pre>${esc(pcTextPreviews[asset.path])}</pre></details>`).join('')+
+      file(item.taskPath,'Скачать условие')+file(item.starterPath,projectLabel(item.starterPath,true))
     return native.filter(asset=>asset.previewOnly!==true).map(asset=>file(asset.path,asset.label)).join('')+see+file(item.taskPath,'Скачать условие')+file(item.projectPath,bundleLabel)+file(item.starterPath,projectLabel(item.starterPath,true))
   }
   const group=section==='tasks'||section==='extra'?pack[section]:null
