@@ -729,6 +729,8 @@ approved_project_extracts={
     'game-development-drive-1WBkM-GCZXpGhWINby2icqIQ8pABkY-B4':('game-03/15',{'robot-trip.sb3':'solution/Поездка-робота.sb3'}),
     'game-development-drive-1hkSeNYEQZwJuT0QLyf2gi9Yf_Qo69QTL':('game-01/01',{'robot-launch-log.txt':'solution/robot-launch-log.txt'}),
     'game-development-drive-1F0pEDNkSR2T-KXxU6RICD8JhJyMaamGI':('game-01/02',{'dispatch-panel.sb3':'solution/dispatch-panel.sb3'}),
+    'game-development-drive-1jTUjBRqO9lJq40bUrjU15LTVdKMfmoOi':('game-03/13',{k:'solution/'+k for k in ('diver-archive-starter.sb3', 'diver-archive.sb3')}),
+    'game-development-drive-1ADwaAVVrMb16gJtDOqhiCMBkEHPiRR_O':('game-03/14',{k:'solution/'+k for k in ('weather-road-starter.sb3', 'weather-road.sb3')}),
     'game-development-drive-1UmYxhgFCbgPRCsl9gECox69db40CauOX':('game-02/08',{'lunar-jump.sb3':'solution/lunar-jump.sb3'}),
     'game-development-drive-1SqySepIRBFb-2olfGI_HJo_OCFelGN_1':('game-02/09',{'polar-station.sb3':'solution/polar-station.sb3'}),
     'game-development-drive-1wKkSkQMoNtsJV_oPazLsauNOWzT8n_uj':('game-02/06',{'weather-tag-sorter.sb3':'solution/weather-tag-sorter.sb3'}),
@@ -1001,6 +1003,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif f.name=='robot-launch-log.txt':
                 check_text(f.name,data)
                 assert data.decode('utf8').splitlines()==['Миссия 07: Снег','Старт: 09:05','Связь: OK','Финиш: 09:20']
+            elif folder in ('game-03/13','game-03/14'):
+                from scratch_routes_pack import validate_asset
+                validate_asset(f.name,data,check_text)
             elif f.name in {'signal-sensor.sb3','signal-base.png','signal-frames.png'}:
                 from scratch_sensor import png_size,validate_sensor
                 if f.name=='signal-sensor.sb3':
