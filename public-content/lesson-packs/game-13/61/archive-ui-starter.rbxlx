@@ -1,0 +1,374 @@
+<roblox version="4">
+  <Item class="ServerScriptService" referent="0">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Script" referent="1">
+      <Properties>
+        <string name="Name">ArchiveServer</string>
+        <token name="RunContext">0</token>
+        <string name="Source"><![CDATA[-- Архив штампов: прогресс локального учебного уровня хранится до выхода.
+local level=workspace:WaitForChild("StampArchive")
+local Players=game:GetService("Players")
+local names={"A","B","C"}
+local progress={}
+local function show(player,state,notice)
+    player:SetAttribute("ArchiveCount",state.count)
+    player:SetAttribute("ArchiveStamps",(state.A and "A " or "")..(state.B and "B " or "")..(state.C and "C" or ""))
+    player:SetAttribute("ArchiveDone",state.done==true)
+    player:SetAttribute("ArchiveNotice",notice)
+end
+local function reset(player)
+    local state={count=0}
+    progress[player]=state
+    show(player,state,"Найди три станции A, B и C.")
+end
+Players.PlayerAdded:Connect(reset)
+Players.PlayerRemoving:Connect(function(player) progress[player]=nil end)
+for _,player in ipairs(Players:GetPlayers()) do reset(player) end
+local function bind(name,fn)
+    local node=level:WaitForChild(name)
+    local prompt=node:WaitForChild("Prompt")
+    prompt.Triggered:Connect(function(player)
+        local state=progress[player]
+        local character=player.Character
+        local root=character and character:FindFirstChild("HumanoidRootPart")
+        if not state or not root or (root.Position-node.Position).Magnitude>prompt.MaxActivationDistance+1 then return end
+        fn(player,state)
+    end)
+end
+for _,name in ipairs(names) do
+    bind(name,function(player,state)
+        if state.done then show(player,state,"Архив закрыт. Можно начать заново.");return end
+        if state[name] then show(player,state,"Штамп "..name.." уже есть.");return end
+        state[name]=true
+        state.count+=1
+        show(player,state,state.count==3 and "Все штампы собраны. Иди к выходу." or "Добавлен штамп "..name..".")
+    end)
+end
+bind("Finish",function(player,state)
+    if state.count<3 then show(player,state,"Выход закрыт: нужны все три штампа.");return end
+    state.done=true
+    show(player,state,"Победа: архив заполнен.")
+end)
+bind("Reset",reset)
+]]></string>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="2">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="3">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="LocalScript" referent="4">
+        <Properties>
+          <string name="Name">ArchiveClient</string>
+          <string name="Source"><![CDATA[local enhanced=false
+local player=game:GetService("Players").LocalPlayer
+local gui=Instance.new("ScreenGui")
+gui.Name="ArchiveStatus"
+gui.ResetOnSpawn=false
+gui.Parent=player:WaitForChild("PlayerGui")
+local panel=Instance.new("Frame")
+panel.AnchorPoint=Vector2.new(.5,0)
+panel.Position=UDim2.fromScale(.5,.04)
+panel.Size=UDim2.new(.88,0,0,enhanced and 110 or 64)
+panel.BackgroundColor3=Color3.fromRGB(18,30,51)
+panel.Parent=gui
+local cap=Instance.new("UISizeConstraint")
+cap.MaxSize=Vector2.new(530,110)
+cap.Parent=panel
+local function label(y,h,color)
+    local t=Instance.new("TextLabel")
+    t.BackgroundTransparency=1
+    t.Position=UDim2.new(0,8,0,y)
+    t.Size=UDim2.new(1,-16,0,h)
+    t.TextWrapped=true
+    t.TextColor3=color
+    t.TextSize=enhanced and 17 or 15
+    t.Font=Enum.Font.GothamMedium
+    t.Parent=panel
+    return t
+end
+local status=label(4,26,Color3.fromRGB(255,255,255))
+local notice=label(30,enhanced and 43 or 30,Color3.fromRGB(238,244,251))
+local sign=enhanced and label(73,31,Color3.fromRGB(187,221,255))
+local function refresh()
+    local n=player:GetAttribute("ArchiveCount") or 0
+    local stamp=player:GetAttribute("ArchiveStamps") or ""
+    local done=player:GetAttribute("ArchiveDone")
+    status.Text=enhanced and ((done and "Архив заполнен" or "Паспорт штампов").." · "..n.."/3 · "..(stamp=="" and "—" or stamp)) or ("Штампы: "..n.."/3")
+    notice.Text=player:GetAttribute("ArchiveNotice") or "Загрузка уровня…"
+    if sign then
+        sign.Text=done and "Стойка «Новый заход» — у входа"
+            or (n==3 and "Следующий шаг: «Выход» на дальнем краю" or "A слева · B прямо · C справа · Подойди и нажми E")
+    end
+end
+for _,name in ipairs({"ArchiveCount","ArchiveStamps","ArchiveDone","ArchiveNotice"}) do
+    player:GetAttributeChangedSignal(name):Connect(refresh)
+end
+refresh()
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="Workspace" referent="5">
+    <Properties>
+      <string name="Name">Workspace</string>
+      <bool name="NeedsPivotMigration">false</bool>
+    </Properties>
+    <Item class="Model" referent="6">
+      <Properties>
+        <string name="Name">StampArchive</string>
+        <bool name="NeedsPivotMigration">false</bool>
+      </Properties>
+      <Item class="Part" referent="7">
+        <Properties>
+          <string name="Name">Floor</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">10858426</Color3uint8>
+          <Vector3 name="size">
+            <X>48</X>
+            <Y>1</Y>
+            <Z>48</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="SpawnLocation" referent="8">
+        <Properties>
+          <string name="Name">Start</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0.625</Y>
+            <Z>19</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">10858426</Color3uint8>
+          <float name="Duration">0</float>
+          <bool name="Enabled">true</bool>
+          <bool name="Neutral">true</bool>
+          <Vector3 name="size">
+            <X>5</X>
+            <Y>0.25</Y>
+            <Z>5</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="9">
+        <Properties>
+          <string name="Name">A</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-15</X>
+            <Y>2</Y>
+            <Z>2</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">10858426</Color3uint8>
+          <Vector3 name="size">
+            <X>4</X>
+            <Y>3</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="10">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Получить штамп</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Станция A</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="11">
+        <Properties>
+          <string name="Name">B</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>2</Y>
+            <Z>-5</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">10858426</Color3uint8>
+          <Vector3 name="size">
+            <X>4</X>
+            <Y>3</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="12">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Получить штамп</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Станция B</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="13">
+        <Properties>
+          <string name="Name">C</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>15</X>
+            <Y>2</Y>
+            <Z>2</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">10858426</Color3uint8>
+          <Vector3 name="size">
+            <X>4</X>
+            <Y>3</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="14">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Получить штамп</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Станция C</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="15">
+        <Properties>
+          <string name="Name">Finish</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>2</Y>
+            <Z>-19</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">10858426</Color3uint8>
+          <Vector3 name="size">
+            <X>6</X>
+            <Y>3</Y>
+            <Z>3</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="16">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Проверить паспорт</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Выход</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="17">
+        <Properties>
+          <string name="Name">Reset</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-10</X>
+            <Y>2</Y>
+            <Z>17</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">10858426</Color3uint8>
+          <Vector3 name="size">
+            <X>4</X>
+            <Y>3</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="18">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Начать заново</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Новый заход</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

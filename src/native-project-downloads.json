@@ -1642,5 +1642,109 @@
         "label": "Скачать прежнюю версию для сравнения (.rbxlx)"
       }
     ]
+  },
+  "pc-user-drive-1BhqI_xH259g9a9aRBptcF1W-8tYnxPtK": {
+    "lesson-packs/pc-04/20/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-04/20/exhibit-starter.pptx",
+        "label": "Скачать заготовку выставки (.pptx)"
+      },
+      {
+        "path": "lesson-packs/pc-04/20/exhibit-example.pptx",
+        "label": "Скачать готовую выставку (.pptx)"
+      },
+      {
+        "path": "lesson-packs/pc-04/20/exhibit-rubric-starter.docx",
+        "label": "Скачать таблицу сравнения и журнал (.docx)"
+      },
+      {
+        "path": "lesson-packs/pc-04/20/exhibit-rubric-example.docx",
+        "label": "Скачать заполненное сравнение (.docx)"
+      }
+    ]
+  },
+  "pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH": {
+    "lesson-packs/pc-05/23/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-05/23/courier-board-starter.svg",
+        "label": "Скачать поле с фишками (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-05/23/courier-board-example.svg",
+        "label": "Скачать схемы двух маршрутов (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-05/23/courier-trace-starter.txt",
+        "label": "Скачать карточку записи ходов (.txt)"
+      },
+      {
+        "path": "lesson-packs/pc-05/23/courier-trace-example.txt",
+        "label": "Скачать проверенные трассы (.txt)"
+      }
+    ]
+  },
+  "game-development-drive-1OW-xUn7GeGSvw24J-gXPzHZbCsgH1CZ-": {
+    "lesson-packs/game-12/59/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-12/59/archive-plan-starter.svg",
+        "label": "Скачать лист замысла (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-12/59/archive-plan-example.svg",
+        "label": "Скачать заполненный лист (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1LDCrV7Kmf3ecMMyjB_S2dLqkBtSvxa5m": {
+    "lesson-packs/game-12/60/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-12/60/archive-gray-starter.rbxlx",
+        "label": "Скачать серую заготовку Roblox Studio (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-12/60/archive-gray-example.rbxlx",
+        "label": "Скачать серый пример (.rbxlx)"
+      }
+    ]
+  },
+  "game-development-drive-1JP0VH4eXB5CArW1LCx1n9nV2GVnI2xmA": {
+    "lesson-packs/game-13/61/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-13/61/archive-ui-starter.rbxlx",
+        "label": "Скачать исходный прототип до улучшений (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-13/61/archive-ui-example.rbxlx",
+        "label": "Скачать пример с интерфейсом (.rbxlx)"
+      }
+    ]
+  },
+  "game-development-drive-1BvXxtWCe_5RV3r6rsMyoVsht3Ea9Qtjn": {
+    "lesson-packs/game-13/62/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-13/62/archive-test-template.csv",
+        "label": "Скачать паспорт тестов (.csv)"
+      }
+    ]
+  },
+  "game-development-drive-1dPOTBadk17JpREdZwFAOK4Bnah5lssri": {
+    "lesson-packs/game-13/63/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-13/63/archive-final.rbxlx",
+        "label": "Скачать финальный проект Roblox Studio (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-13/63/archive-frame-1.svg",
+        "label": "Скачать схему кадра 1 (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-13/63/archive-frame-2.svg",
+        "label": "Скачать схему кадра 2 (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-13/63/archive-frame-3.svg",
+        "label": "Скачать схему кадра 3 (.svg)"
+      }
+    ]
   }
 }

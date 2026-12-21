@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FAQ школьной мастерской — проверка клавиатурой</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3ff;color:#152242;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(100% - 2rem,42rem);margin:2rem auto}h1{font-size:clamp(1.65rem,6vw,2.4rem);line-height:1.15}
+details{margin:.8rem 0;border:1px solid #7283a6;border-radius:.75rem;background:white}
+summary,button{padding:.8rem 1rem;font:inherit;cursor:pointer}summary{font-weight:650}
+p.answer{padding:0 1rem;margin:0 0 1rem}button{border:2px solid #204082;border-radius:.6rem;background:white;color:#142c60}
+:focus-visible{outline:3px solid #a03100;outline-offset:3px}details[open] summary{color:#204082}
+#status{min-height:1.6em;margin:.7rem 0}main{overflow-wrap:anywhere}
+</style>
+<main>
+<h1>FAQ школьной мастерской</h1>
+<p>Пройди Tab до вопроса. Нажми Enter или пробел, а затем ту же клавишу ещё раз. Проверь, что рамка фокуса остаётся видна.</p>
+<details><summary>Когда открыта мастерская?</summary><p class="answer">По средам, с 16:00 до 17:30.</p></details>
+<details><summary>Что взять с собой?</summary><p class="answer">Блокнот и карандаш. Остальное выдадим на месте.</p></details>
+<details><summary>Можно прийти без опыта?</summary><p class="answer">Да. На первом занятии покажем инструменты и дадим простую заготовку.</p></details>
+<button type="button" id="reset">Закрыть все ответы</button>
+<p id="status" role="status"></p>
+</main>
+<script>
+const cards = [...document.querySelectorAll('details')];
+const status = document.querySelector('#status');
+const reset = document.querySelector('#reset');
+reset.addEventListener('click', () => {
+  for (const card of cards) card.open = false;
+  status.textContent = 'Все ответы закрыты.';
+});
+for (const card of cards) card.querySelector('summary').addEventListener('click', () => { status.textContent = ''; });
+</script>
+</html>

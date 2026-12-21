@@ -245,6 +245,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 from game_beacon_greenhouse_pack import validate_archive
                 validate_archive(n,z,check_text)
                 return z
+            if (manifest.stem,n) in (('game-12', 59), ('game-12', 60), ('game-13', 61), ('game-13', 62), ('game-13', 63)) and path=='project-solutions.zip':
+                from game_archive_pack import validate_archive
+                validate_archive(n,z,check_text)
+                return z
             if manifest.stem=='game-05' and n in (21,22,23,24) and path=='project-solutions.zip':
                 from minecraft_plan_pack import validate_archive
                 validate_archive(n,z,check_text)
@@ -287,6 +291,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 return z
             if (manifest.stem,n) in (('pc-06',29),('pc-06',30),('pc-11',55)) and path=='project-solutions.zip':
                 from pc_native_17_30_pack import validate_archive
+                validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
+                return z
+            if (manifest.stem,n) in (('pc-04',20),('pc-05',23)) and path=='project-solutions.zip':
+                from pc_native_20_23_pack import validate_archive
                 validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
                 return z
             if manifest.stem=='design-05' and n==24 and path=='project-solutions.zip':

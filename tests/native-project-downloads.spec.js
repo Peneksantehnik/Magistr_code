@@ -27,7 +27,7 @@ for(const [id,entry] of Object.entries(native)){
     }
     const bundle=card.getByRole('link',{name:previewOnly?'Скачать комплект с HTML для работы без интернета (.zip)':'Скачать полный комплект (.zip)',exact:true})
     await expect(bundle).toBeVisible()
-    const fullPack=/lesson-packs\/(?:game-0[89]\/(?:39|40|41|42|43)|game-10\/(?:46|47|48|49|50)|game-11\/(?:51|52|53|54|55)|game-12\/(?:56|57|58))\/project-solutions\.zip$/.test(archive)
+    const fullPack=/lesson-packs\/(?:game-0[89]\/(?:39|40|41|42|43)|game-10\/(?:46|47|48|49|50)|game-11\/(?:51|52|53|54|55)|game-12\/(?:56|57|58|59|60)|game-13\/(?:61|62|63))\/project-solutions\.zip$/.test(archive)
     if(fullPack){
       const path=archive.replace('project-solutions.zip','project.md')
       const [condition]=await Promise.all([page.waitForEvent('download'),card.getByRole('link',{name:'Скачать условие',exact:true}).click()])

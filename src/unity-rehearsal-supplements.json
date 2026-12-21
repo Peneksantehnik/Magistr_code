@@ -1,0 +1,34 @@
+{
+  "unity-development-drive-1uutEKME80c7NH7Gbtzd4o4LK2wpzC-kp": {
+    "condition": "lesson-packs/unity-05/25/project.md",
+    "original": "lesson-packs/unity-05/25/project-solutions.zip",
+    "source": "lesson-packs/unity-05/25/unity-lesson-25-editable-source.zip",
+    "lab": "lesson-packs/unity-05/25/unity-lesson-25-browser-lab.html",
+    "editable": "lesson-packs/unity-05/25/PreviewClock.cs",
+    "kind": "timers"
+  },
+  "unity-development-drive-19VVAQ5EVxZI3dy2tipW7AAwmk-_ZcmpR": {
+    "condition": "lesson-packs/unity-06/26/project.md",
+    "original": "lesson-packs/unity-06/26/project-solutions.zip",
+    "source": "lesson-packs/unity-06/26/unity-lesson-26-editable-source.zip",
+    "lab": "lesson-packs/unity-06/26/unity-lesson-26-browser-lab.html",
+    "editable": "lesson-packs/unity-06/26/ParallaxFrame.cs",
+    "kind": "parallax"
+  },
+  "unity-development-drive-1ToV13zqLTMrSreu25xxKJL6vkSbYJOcO": {
+    "condition": "lesson-packs/unity-06/27/project.md",
+    "original": "lesson-packs/unity-06/27/project-solutions.zip",
+    "source": "lesson-packs/unity-06/27/unity-lesson-27-editable-source.zip",
+    "lab": "lesson-packs/unity-06/27/unity-lesson-27-browser-lab.html",
+    "editable": "lesson-packs/unity-06/27/RegressionSamples.cs",
+    "kind": "regression"
+  },
+  "unity-development-drive-1YdSVtR3ZW3DiytLUN5eso9-n_umIZ_l0": {
+    "condition": "lesson-packs/unity-06/28/project.md",
+    "original": "lesson-packs/unity-06/28/project-solutions.zip",
+    "source": "lesson-packs/unity-06/28/unity-lesson-28-editable-source.zip",
+    "lab": "lesson-packs/unity-06/28/unity-lesson-28-browser-lab.html",
+    "editable": "lesson-packs/unity-06/28/demo-plan.md",
+    "kind": "rehearsal"
+  }
+}

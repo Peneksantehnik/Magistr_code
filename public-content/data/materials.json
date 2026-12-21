@@ -22847,8 +22847,8 @@
     "slug": "fm-faq-keyboard",
     "title": "FAQ, который работает и без мыши",
     "type": "resource",
-    "description": "Ответы открываются и закрываются с клавиатуры, фокус виден, текст читаем в узком окне.",
-    "expectedResult": "Ответы открываются и закрываются с клавиатуры, фокус виден, текст читаем в узком окне.",
+    "description": "Открой три ответа школьной мастерской мышью и с клавиатуры, затем сделай свой FAQ на основе готовой страницы.",
+    "expectedResult": "Три вопроса работают клавиатурой, фокус виден, на ширине 360 px нет горизонтальной прокрутки.",
     "lessonIds": [
       "web-development-lesson-18",
       "web-development-lesson-31",
@@ -22878,31 +22878,39 @@
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Ответы открываются и закрываются с клавиатуры, фокус виден, текст читаем в узком окне."
+      "text": "Открой три ответа школьной мастерской мышью и с клавиатуры, затем сделай свой FAQ на основе готовой страницы."
     },
     "demo": {
-      "type": "external",
-      "url": "https://www.frontendmentor.io/challenges/faq-accordion-wyfFdeBwBz",
-      "status": "prior-practical-check",
-      "launchMode": "new-tab"
+      "type": "standalone",
+      "path": "courses/web-development/materials/web-development-6806/faq-keyboard.html",
+      "status": "verified-offline-html"
     },
     "license": {
-      "mode": "link-only",
-      "attribution": "Указан первоисточник. Исходный код, макеты и изображения не перепубликуются."
+      "mode": "first-party",
+      "attribution": "Оригинальная страница «Магистра Кода»; внешние макеты и файлы не используются."
     },
     "source": {
-      "url": "https://www.frontendmentor.io/challenges/faq-accordion-wyfFdeBwBz"
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details"
     },
     "restrictions": [
-      "Открытый бриф или эталон. Для нашего задания аккаунт, отправка решений и платные файлы не требуются. Работай локально со своими материалами.",
-      "Открытый бриф и локальная проверка одного критерия, не отправка на платформу: два нажатия Enter открыли и закрыли нативный details.",
-      "Доступ из школьной сети не проверялся."
+      "Русский интерфейс; без аккаунта, отправки работ и подключения к интернету после скачивания."
     ],
     "guide": {
-      "task": "По публичному брифу создай три своих вопроса. Открывай ответ мышью и с Enter; выбери details или свой обработчик.",
-      "result": "Ответы открываются и закрываются с клавиатуры, фокус виден, текст читаем в узком окне.",
-      "hint": "Эталон и бриф открыты, дополнительные дизайны и стартовый архив не нужны. Не отправляй страницу на сайт."
-    }
+      "task": "Пройди три вопроса клавишами Tab, Enter и Пробел. Скачай страницу и замени вопросы и ответы своими.",
+      "result": "Три вопроса работают клавиатурой, фокус виден, на ширине 360 px нет горизонтальной прокрутки.",
+      "hint": "Нативные details и summary работают с клавиатурой. Проверь, что кнопка сброса закрывает несколько открытых ответов."
+    },
+    "origin": "authored",
+    "taskPath": "courses/web-development/materials/web-development-6806/task.md",
+    "instructionsPath": "courses/web-development/materials/web-development-6806/instructions.md",
+    "solutionPaths": [
+      "courses/web-development/materials/web-development-6806/example.md"
+    ],
+    "downloadFiles": [
+      "courses/web-development/materials/web-development-6806/faq-keyboard.html",
+      "courses/web-development/materials/web-development-6806/faq-keyboard-offline.zip",
+      "courses/web-development/materials/web-development-6806/example.md"
+    ]
   },
   {
     "id": "web-development-6807",

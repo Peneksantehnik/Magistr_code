@@ -65,7 +65,7 @@ valid_demo={'external':{'prior-practical-check','prior-practical-route'},
             'pyodide':{'verified-pyodide-console','requires-integration-test'},'local':{'verified-cpython'}, 'standalone':{'verified-offline-html'}}
 archives, demos = set(), {}
 standalone_paths=set()
-standalone_labs={'python-0214':'fractal-gallery.html','python-0188':'lunar-threshold.html','design-7701':'component-lab.html','design-7710':'pen-nib-lab.html','unity-development-7104':'checkpoint-lab.html','unity-development-7116':'trigger-lab.html','python-0215':'router.html','web-development-6112':'contrast-lab.html','unity-development-8125':'satellite-pulse-lab.html','unity-development-7810':'segment-belt.html'}
+standalone_labs={'python-0214':'fractal-gallery.html','python-0188':'lunar-threshold.html','design-7701':'component-lab.html','design-7710':'pen-nib-lab.html','unity-development-7104':'checkpoint-lab.html','unity-development-7116':'trigger-lab.html','python-0215':'router.html','web-development-6112':'contrast-lab.html','web-development-6806':'faq-keyboard.html','unity-development-8125':'satellite-pulse-lab.html','unity-development-7810':'segment-belt.html'}
 standalone_csp = b'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src blob:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">'
 public={p/'data'/(n+'.json') for n in ('courses','categories','lessons','materials')}
 public.update(local(c['icon']) for c in courses if c.get('icon'))
@@ -149,6 +149,13 @@ for a in materials:
             with ZipFile(bundle) as z:
                 assert z.namelist()==[source.name] and z.getinfo(source.name).file_size==len(html)
                 assert z.testzip() is None and z.read(source.name)==html
+            standalone_paths.add(bundle)
+        if k=='web-development-6806':
+            bundle=local('courses/web-development/materials/web-development-6806/faq-keyboard-offline.zip')
+            assert bundle.relative_to(p).as_posix() in a['downloadFiles'] and bundle.stat().st_size<16000
+            with ZipFile(bundle) as z:
+                assert z.namelist()==[source.name,'instructions.md'] and z.testzip() is None
+                assert z.read(source.name)==html and z.read('instructions.md')==local(a['instructionsPath']).read_bytes()
             standalone_paths.add(bundle)
         if k=='web-development-6112':
             bundle=local('courses/web-development/materials/web-development-6112/contrast-lab-offline.zip')
@@ -755,11 +762,18 @@ from pc_pack import validate_scratch_sample
 from web_practice import StaticHtml
 from web_later import ExampleHtml
 approved_project_extracts={
+    'game-development-drive-1OW-xUn7GeGSvw24J-gXPzHZbCsgH1CZ-':('game-12/59', {'archive-plan-starter.svg': 'solution/archive-plan-starter.svg', 'archive-plan-example.svg': 'solution/archive-plan-example.svg'}),
+    'game-development-drive-1LDCrV7Kmf3ecMMyjB_S2dLqkBtSvxa5m':('game-12/60', {'archive-gray-example.rbxlx': 'solution/archive-gray-example.rbxlx', 'archive-gray-starter.rbxlx': 'solution/archive-gray-starter.rbxlx'}),
+    'game-development-drive-1JP0VH4eXB5CArW1LCx1n9nV2GVnI2xmA':('game-13/61', {'archive-ui-example.rbxlx': 'solution/archive-ui-example.rbxlx', 'archive-ui-starter.rbxlx': 'solution/archive-ui-starter.rbxlx'}),
+    'game-development-drive-1BvXxtWCe_5RV3r6rsMyoVsht3Ea9Qtjn':('game-13/62', {'archive-test-template.csv': 'solution/archive-test-template.csv'}),
+    'game-development-drive-1dPOTBadk17JpREdZwFAOK4Bnah5lssri':('game-13/63', {'archive-final.rbxlx': 'solution/archive-final.rbxlx', 'archive-frame-1.svg': 'solution/archive-frame-1.svg', 'archive-frame-2.svg': 'solution/archive-frame-2.svg', 'archive-frame-3.svg': 'solution/archive-frame-3.svg'}),
     'game-development-drive-1sRHaygfygCxqDZnc9uaJCPdq8zKVODRS':('game-11/54',{'beacons-route-starter.rbxlx': 'solution/beacons-route-starter.rbxlx', 'beacons-route-example.rbxlx': 'solution/beacons-route-example.rbxlx', 'beacons-paths.svg': 'solution/beacons-paths.svg'}),
     'game-development-drive-128v9QMQZehzmoqQIkNj1uNuuAEk-2x9O':('game-11/55',{'beacons-round-starter.rbxlx': 'solution/beacons-round-starter.rbxlx', 'beacons-round-example.rbxlx': 'solution/beacons-round-example.rbxlx'}),
     'game-development-drive-1CjY2QbmHvN5YThga6X9bY2e7nr59yVa4':('game-12/56',{'exhibition-icons-starter.svg': 'solution/exhibition-icons-starter.svg', 'exhibition-icons-example.svg': 'solution/exhibition-icons-example.svg', 'exhibition-icons-preview.png': 'solution/exhibition-icons-preview.png'}),
     'game-development-drive-17FWL5eIESfGnjf2QhZCWsZgMNSO7lXK_':('game-12/57',{'greenhouse-v1-starter.rbxlx': 'solution/greenhouse-v1-starter.rbxlx', 'greenhouse-v1-example.rbxlx': 'solution/greenhouse-v1-example.rbxlx'}),
     'game-development-drive-18OcFmjS3EAJqQhxW-n_ofqqZFhe7e6Eq':('game-12/58',{'greenhouse-v2-starter.rbxlx': 'solution/greenhouse-v2-starter.rbxlx', 'greenhouse-v2-example.rbxlx': 'solution/greenhouse-v2-example.rbxlx', 'greenhouse-v1-comparison.rbxlx': 'solution/greenhouse-v1-comparison.rbxlx'}),
+    'pc-user-drive-1BhqI_xH259g9a9aRBptcF1W-8tYnxPtK':('pc-04/20',{'exhibit-starter.pptx': 'solution/exhibit-starter.pptx', 'exhibit-example.pptx': 'solution/exhibit-example.pptx', 'exhibit-rubric-starter.docx': 'solution/exhibit-rubric-starter.docx', 'exhibit-rubric-example.docx': 'solution/exhibit-rubric-example.docx'}),
+    'pc-user-drive-1JrVcNyFIbqPM6rWMKXx3MQz46Gtx25IH':('pc-05/23',{'courier-board-starter.svg': 'solution/courier-board-starter.svg', 'courier-board-example.svg': 'solution/courier-board-example.svg', 'courier-trace-starter.txt': 'solution/courier-trace-starter.txt', 'courier-trace-example.txt': 'solution/courier-trace-example.txt'}),
     'web-development-lesson-20':('web-04/20',{'git-lab.sh':'git-lab.sh'}),
     'pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK':('pc-03/15',{'state-code-starter.txt': 'solution/state-code-starter.txt', 'state-code-example.txt': 'solution/state-code-example.txt'}),
     'pc-user-drive-1HtAoehS8gg-XUBU5Q0jK7jrfTmwSA6p7':('pc-04/16',{'museum-cards-starter.txt': 'solution/museum-cards-starter.txt', 'bridge-starter.png': 'solution/bridge-starter.png', 'lighthouse-starter.png': 'solution/lighthouse-starter.png', 'bridge.png': 'solution/ready/bridge.png', 'lighthouse.png': 'solution/ready/lighthouse.png', 'museum-order.txt': 'solution/ready/museum-order.txt'}),
@@ -1079,6 +1093,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif folder in ('pc-06/29','pc-06/30','pc-11/55'):
                 from pc_native_17_30_pack import validate_asset
                 validate_asset(folder,f.name,data,check_text)
+            elif folder in ('pc-04/20','pc-05/23'):
+                from pc_native_20_23_pack import validate_asset
+                validate_asset(folder,f.name,data,check_text)
             elif folder in ('pc-07/33','pc-07/34','pc-07/35'):
                 from pc_visual import validate_layered_file
                 validate_layered_file(f.name,data)
@@ -1143,6 +1160,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                 validate_asset(f.name,data,check_text)
             elif folder in ('game-10/49','game-10/50','game-11/51','game-11/52','game-11/53'):
                 from game_story_pack import validate_asset
+                validate_asset(f.name,data,check_text)
+            elif folder in ('game-12/59', 'game-12/60', 'game-13/61', 'game-13/62', 'game-13/63'):
+                from game_archive_pack import validate_asset
                 validate_asset(f.name,data,check_text)
             elif folder in ('game-11/54','game-11/55','game-12/56','game-12/57','game-12/58'):
                 from game_beacon_greenhouse_pack import validate_asset
@@ -1250,6 +1270,11 @@ platformer_archives, platformer_assets = validate_unity_platformer_supplements(l
 pack_archives.update(platformer_archives)
 public.update(platformer_archives)
 direct_paths.update(platformer_assets)
+from unity_rehearsal_supplements import validate_unity_rehearsal_supplements
+rehearsal_archives, rehearsal_assets = validate_unity_rehearsal_supplements(local, check_text, L)
+pack_archives.update(rehearsal_archives)
+public.update(rehearsal_archives)
+direct_paths.update(rehearsal_assets)
 public.update(direct_paths)
 assert archives|pack_archives==set(p.rglob('*.zip'))
 assert set(p.rglob('demo.py'))=={local(a['demo']['path']) for a in materials if a['id'] in demos}
