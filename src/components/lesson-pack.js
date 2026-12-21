@@ -27,6 +27,13 @@ const assetFiles={
   'Скачать учебные данные':'Учебные данные'
 }
 
+// Drive keeps the old mini-stand titles for these three migrated projects.
+const legacyProjectTitles={
+  'game-development-drive-15ynYnDBDW5NJUp4BZCO8CDbyzWddjR-2':'Мини-стенд: световая станция',
+  'game-development-drive-1fqDTLMELrvIoPwU-zWLVKlExn-Kc0GMS':'Мини-стенд: ворота в музее',
+  'game-development-drive-1_CHjK7MRiQyVZanLI4gBU3MMfSRkCJTU':'Мини-стенд: возврат посылки'
+}
+
 export function createLessonPack(packs,id,section){
   const pack=getPack(packs,id)
   if(!pack||typeof pack!=='object')return null
@@ -58,6 +65,7 @@ export function createLessonPack(packs,id,section){
     ...((id.startsWith('web-development-')||id.startsWith('pc-user-drive-'))&&section==='tasks'&&group?.solutionPath?['Готовые решения']:[]),
     ...(group?.assetsPath?[assetFiles[dlLabel]]:[]),
     ...(section==='tasks'&&exerciseItems.some(item=>item.previewPath)?['Образцы рисунков']:[]),
+    ...(projects.length&&Object.hasOwn(legacyProjectTitles,id)?[legacyProjectTitles[id]]:[]),
     ...projects.flatMap(project=>project.starterPath?[project.title,project.title+' — стартовый комплект']:[project.title]),...((check||(section==='resources'&&selfCheck))?[selfCheck.title]:[])
   ].map(titleKey))
   const card=(item,key,controls,showSolution=true)=>{

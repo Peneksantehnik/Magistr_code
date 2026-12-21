@@ -1,0 +1,22 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Контраст афиши</title>
+<style>html{font:1rem/1.5 system-ui;color:#16274c;background:#eef3f8}body{margin:0}main{max-width:780px;padding:1rem;margin:auto}h1{line-height:1.15}fieldset{border:1px solid #7990af;padding:.8rem;margin:0 0 .6rem}label{display:block;font-weight:650;margin:.3rem 0}input,select,button{padding:.45rem;font:inherit;max-width:100%;border:1px solid #607caa;border-radius:.25rem;background:white;color:#16274c}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1642c4;outline-offset:2px}.poster{background:#fff;color:#8a8a8a;padding:1rem;border:1px solid #7990af;min-height:6rem;margin-bottom:.6rem}.poster strong{font-size:1.35rem}.poster span{display:block}button{margin:.25rem .25rem .25rem 0}ul{padding-inline-start:1.4rem}#ratio{font-weight:700}</style>
+<main><h1>Спаси читаемость афиши</h1><p>Выбери цвет подписи так, чтобы её было легко прочитать. Для обычного текста цель — не ниже 4,5:1. Здесь нет таймера и отправки результатов.</p>
+<fieldset><legend>Цвета афиши</legend><label for="scene">Сцена</label><select id="scene"><option value="light">Светлая афиша</option><option value="dark">Тёмная афиша</option><option value="own">Мои цвета</option></select><label for="fg">Цвет текста (#RRGGBB)</label><input id="fg" value="#8a8a8a" maxlength="7" spellcheck="false"><label for="bg">Цвет фона (#RRGGBB)</label><input id="bg" value="#ffffff" maxlength="7" spellcheck="false" readonly></fieldset>
+<div class="poster" id="poster" aria-label="Образец"><strong>Вечер настольных игр</strong><span>Пятница, 17:00 · зал 2</span></div>
+<p id="ratio" role="status"></p><button id="check">Проверить цвета</button><button id="save">Записать в журнал</button><button id="reset">Сбросить</button><p id="notice" role="status"></p><h2>Журнал проверки</h2><ul id="log"></ul><p>Порог относится к обычному тексту на сплошном непрозрачном фоне. Проверка не оценивает доступность всего сайта.</p></main>
+<script>
+'use strict';const by=id=>document.getElementById(id);
+const seeds={light:['#8a8a8a','#ffffff'],dark:['#4a4a4a','#141414'],own:['#222222','#ffffff']};const record=new Set();
+const valid=s=>/^#[0-9a-f]{6}$/i.test(s);
+function lum(s){const c=[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function format(n){return n.toFixed(3).replace('.',',')+':1'}
+function check(){let fg=by('fg').value.trim().toLowerCase(),bg=by('bg').value.trim().toLowerCase();if(!valid(fg)||!valid(bg)){by('ratio').textContent='Неверный формат. Введи #RRGGBB, например #767676.';return null;}
+ let l=lum(fg),m=lum(bg),ratio=(Math.max(l,m)+.05)/(Math.min(l,m)+.05),ok=ratio>=4.5;
+ by('poster').style.color=fg;by('poster').style.backgroundColor=bg;by('ratio').textContent=format(ratio)+' · '+(ok?'проходит':'не проходит');
+ return {fg,bg,ratio,ok};}
+function choose(){let s=by('scene').value;[by('fg').value,by('bg').value]=seeds[s];by('bg').readOnly=s!=='own';by('notice').textContent='';check()}
+by('scene').addEventListener('change',choose);
+by('check').onclick=()=>{by('notice').textContent='';check()};
+by('save').onclick=()=>{const r=check();if(!r)return;let s=by('scene');let k=[s.value,r.fg,r.bg].join('|');if(record.has(k)){by('notice').textContent='Эта пара уже в журнале.';return;}record.add(k);const li=document.createElement('li');li.textContent=s.selectedOptions[0].textContent+': '+r.fg+' на '+r.bg+' — '+format(r.ratio)+' ('+(r.ok?'проходит':'не проходит')+')';by('log').append(li);by('notice').textContent='Записано.'};
+by('reset').onclick=()=>{by('scene').value='light';record.clear();by('log').replaceChildren();choose()};choose();
+</script></html>
