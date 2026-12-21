@@ -681,7 +681,8 @@
       },
       {
         "path": "lesson-packs/design-06/28/radio-preview.html",
-        "label": "Скачать страницу с рабочей кнопкой (.html)"
+        "label": "Скачать страницу с рабочей кнопкой (.html)",
+        "previewOnly": true
       }
     ]
   },
@@ -717,7 +718,8 @@
       },
       {
         "path": "lesson-packs/design-06/30/quiet-preview.html",
-        "label": "Скачать адаптивную страницу (.html)"
+        "label": "Скачать адаптивную страницу (.html)",
+        "previewOnly": true
       }
     ]
   }

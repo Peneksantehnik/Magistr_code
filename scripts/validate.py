@@ -893,7 +893,15 @@ for lesson,(folder,members) in approved_project_extracts.items():
     assert len(rows)==len(members) and {row['path'] for row in rows}=={directory+n for n in members}
     with ZipFile(local(archive)) as z:
         for row in rows:
-            assert set(row)=={'path','label'} and re.fullmatch(r'Скачать [^<>]+ \(\.[a-z0-9]+\)',row['label'])
+            if 'previewOnly' in row:
+                assert set(row)=={'path','label','previewOnly'} and row['previewOnly'] is True
+                assert (folder,row['path']) in {
+                    ('design-06/28',directory+'radio-preview.html'),
+                    ('design-06/30',directory+'quiet-preview.html'),
+                }
+            else:
+                assert set(row)=={'path','label'}
+            assert re.fullmatch(r'Скачать [^<>]+ \(\.[a-z0-9]+\)',row['label'])
             f=local(row['path'])
             assert row['label'].endswith(f'({f.suffix})') and f not in direct_paths
             data=f.read_bytes()
