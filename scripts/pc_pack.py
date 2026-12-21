@@ -216,6 +216,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 from design_voxel_pack import validate_archive
                 validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
                 return z
+            if manifest.stem=='design-06' and n in (28,29,30) and path=='project-solutions.zip':
+                from design_tilda_pack import validate_archive
+                validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
+                return z
             if (manifest.stem,n)==('design-06',27) and path=='project-solutions.zip':
                 from blender_kinetic_pack import validate_archive
                 validate_archive(z,check_text)

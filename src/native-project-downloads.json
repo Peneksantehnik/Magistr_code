@@ -668,5 +668,57 @@
         "label": "Скачать чертёж сечений (.png)"
       }
     ]
+  },
+  "design-drive-1RqLOpuY69K-kbViEuCvZlS9ZXdHP3ecO": {
+    "lesson-packs/design-06/28/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-06/28/radio-starter.svg",
+        "label": "Скачать каркас (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-06/28/radio-example.svg",
+        "label": "Скачать готовый макет (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-06/28/radio-preview.html",
+        "label": "Скачать страницу с рабочей кнопкой (.html)"
+      }
+    ]
+  },
+  "design-drive-1sb4nlS5QZIayWJ-zcx82T5Lo9YtZNcK4": {
+    "lesson-packs/design-06/29/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-06/29/quiet-map-grid.svg",
+        "label": "Скачать заготовку с направляющими (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-06/29/quiet-map.svg",
+        "label": "Скачать образец обложки (.svg)"
+      }
+    ]
+  },
+  "design-drive-14_b80hFEZfBaH93Lrne0DH-3LwnnhpbA": {
+    "lesson-packs/design-06/30/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-06/30/quiet-960-starter.svg",
+        "label": "Скачать заготовку 960 px (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-06/30/quiet-360-starter.svg",
+        "label": "Скачать заготовку 360 px (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-06/30/quiet-960-example.svg",
+        "label": "Скачать пример 960 px (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-06/30/quiet-360-example.svg",
+        "label": "Скачать пример 360 px (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-06/30/quiet-preview.html",
+        "label": "Скачать адаптивную страницу (.html)"
+      }
+    ]
   }
 }

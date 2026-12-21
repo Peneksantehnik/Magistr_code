@@ -714,6 +714,9 @@ approved_project_extracts={
     'design-drive-1ksFv24wtkl2KM0s_fsnFLn6lhehuEmhM':('design-05/25',{n:'solution/'+n for n in ('switch-panel-starter.blend', 'switch-panel-example.blend')}),
     'design-drive-1mqm7rOhxIs3e4xhgf7a4EBrqzp7TrX6u':('design-05/22',{n:'solution/'+n for n in ('signal-base.vox', 'signal-stop.vox', 'signal-go.vox')}),
     'design-drive-1hSZtmNENsxfpwtkmAwF9MyYv0CBq3kQh':('design-05/23',{n:'solution/'+n for n in ('label-base.vox', 'label-relief.vox', 'label-relief.stl', 'label-sections.png')}),
+    'design-drive-1RqLOpuY69K-kbViEuCvZlS9ZXdHP3ecO':('design-06/28',{k:'solution/'+k for k in ('radio-starter.svg', 'radio-example.svg', 'radio-preview.html')}),
+    'design-drive-1sb4nlS5QZIayWJ-zcx82T5Lo9YtZNcK4':('design-06/29',{k:'solution/'+k for k in ('quiet-map-grid.svg', 'quiet-map.svg')}),
+    'design-drive-14_b80hFEZfBaH93Lrne0DH-3LwnnhpbA':('design-06/30',{k:'solution/'+k for k in ('quiet-960-starter.svg', 'quiet-360-starter.svg', 'quiet-960-example.svg', 'quiet-360-example.svg', 'quiet-preview.html')}),
     'design-drive-1vecwh2-em9CxDQ51x8iDmRi3zlUC6j-6':('design-06/27',{n:'solution/'+n for n in ('kinetic-starter.blend', 'kinetic-example.blend', 'kinetic-preview.png')}),
     'design-drive-1mZBBmLKYeJhvth2Ux7XPldEQT2npiDEL':('design-06/26',{n:'solution/'+n for n in ('switch-render-scene.blend', 'panel-gallery.png', 'panel-close.png')}),
     'design-drive-1ZczegGqVjgQzB-kuKKjBNvZZPvhXRKzP':('design-05/24',{n:'solution/'+n for n in ('signal-shader-starter.blend', 'signal-shader-example.blend', 'signal-comparison.png')}),
@@ -895,7 +898,10 @@ for lesson,(folder,members) in approved_project_extracts.items():
             assert row['label'].endswith(f'({f.suffix})') and f not in direct_paths
             data=f.read_bytes()
             assert data==z.read(members[f.name]) and len(data)<(140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder in ('design-05/22','design-05/23','design-05/24','design-05/25','design-06/26','design-06/27') else 40000)
-            if f.suffix=='.html':
+            if folder in ('design-06/28','design-06/29','design-06/30'):
+                from design_tilda_pack import validate_asset
+                validate_asset(f.name,data,check_text)
+            elif f.suffix=='.html':
                 check_text(f.name,data)
                 assert not re.search(br'http-equiv|url\s*\(',data,re.I)
                 if lesson in {'web-development-lesson-12','web-development-lesson-17','web-development-lesson-22'}:
