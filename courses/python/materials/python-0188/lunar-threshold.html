@@ -1,0 +1,62 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Лунная станция: порог посадки</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fc;color:#151f3a;font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px}h1{line-height:1.15;font-size:clamp(1.7rem,5vw,2.4rem);margin:.1em 0 .4em}
+section{padding:16px;background:white;border-radius:12px;border:1px solid #c8d3ec;margin:12px 0}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:.6em 0}
+button{border:1px solid #29447f;background:white;color:#1b2c52;border-radius:7px;padding:8px 11px;font:inherit;cursor:pointer}
+.primary{background:#234690;color:white}button:focus-visible,input:focus-visible{outline:3px solid #9a4800;outline-offset:3px}
+svg{width:100%;height:auto;max-height:230px;display:block;margin:auto;background:#182b5c;border-radius:8px}
+#status{padding:8px 10px;background:#edf2ff;border-radius:6px;min-height:44px}
+#log{padding-inline-start:1.7em}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e8eefc;padding:8px}
+</style></head><body><main>
+<h1>Лунная станция: порог посадки</h1>
+<p>Простой игровой макет. Сравни, как одно условие меняет результат при касании. Скорость здесь в условных игровых единицах, а не физическая величина.</p>
+<section><fieldset><legend>Параметры попытки</legend>
+<label for="lim">Порог мягкой посадки: <output id="lim-value" for="lim">3</output></label>
+<input id="lim" type="range" min="1" max="7" step="1" value="3">
+<div class="row"><button id="slow" class="primary">Медленно: 2</button><button id="fast" class="primary">Быстро: 6</button><button id="edge">Ровно порог</button></div>
+</fieldset>
+<svg viewBox="0 0 276 120" aria-hidden="true">
+<rect x="0" y="104" width="276" height="16" fill="#435a90"/>
+<path d="M92 101h92" stroke="#ffe096" stroke-width="4" stroke-linecap="round"/>
+<circle cx="23" cy="24" r="2" fill="#e1dded"/><circle cx="248" cy="18" r="2" fill="#e1dded"/><circle cx="220" cy="35" r="3" fill="#e1dded"/>
+<g id="craft" transform="translate(0 29)"><path d="M115 11l10-17h26l10 17v11h-46z" fill="#ffdb88"/><path d="M116 22l-5 7m49-7 5 7" stroke="#ffdb88" stroke-width="3"/><circle cx="138" cy="5" r="5" fill="#244586"/></g>
+</svg>
+<div class="row"><button id="touch">Повторить событие касания</button><button id="reset">Новая попытка</button></div>
+<p role="status" id="status">Выбери скорость первой попытки.</p>
+<p>Зафиксировано завершений в текущей попытке: <output id="count">0</output></p>
+</section>
+<section><h2>Журнал сравнений</h2><ol id="log"></ol>
+<p>Проверь: при пороге 3 скорость 2 проходит, 6 — нет. При пороге 6 скорость 6 проходит. Второй сигнал касания в той же попытке не добавляет записи.</p>
+</section></main>
+<script>
+'use strict';
+const by=(id)=>document.getElementById(id);
+let finished=false, count=0, speed=null, threshold=null;
+function reset(){
+ finished=false; count=0; speed=null; threshold=null;
+ by('count').value='0'; by('craft').setAttribute('transform','translate(0 29)');
+ by('status').textContent='Выбери скорость первой попытки.';
+}
+function finish(){
+ if(speed===null){by('status').textContent='Сначала выбери скорость попытки.';return;}
+ if(finished){by('status').textContent='Повтор проигнорирован: попытка уже завершена.';return;}
+ finished=true;count++;by('count').value=String(count);
+ by('craft').setAttribute('transform','translate(0 68)');
+ const result=speed<=threshold?'Мягкая посадка':'Слишком быстро';
+ by('status').textContent=result;
+ const line=document.createElement('li');
+ line.textContent=`Скорость ${speed}, порог ${threshold}: ${result}.`;
+ by('log').append(line);
+}
+function start(value){reset();threshold=+by('lim').value;speed=value;finish();}
+by('lim').addEventListener('input',()=>{by('lim-value').value=by('lim').value;});
+by('slow').addEventListener('click',()=>start(2));by('fast').addEventListener('click',()=>start(6));
+by('edge').addEventListener('click',()=>start(+by('lim').value));by('touch').addEventListener('click',finish);
+by('reset').addEventListener('click',reset);
+</script></body></html>
