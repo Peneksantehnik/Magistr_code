@@ -707,6 +707,7 @@ approved_project_extracts={
     'design-drive-1yieCuyZm1f6tTr2R2Xr4VWqJ0upzR2ZV':('design-01/05',{n:'solution/'+n for n in ('fair-starter.svg', 'fair-example.svg')}),
     'design-drive-1lkyvbbkzZjmvUq11q1Fce6YHQVroB5fx':('design-02/06',{n:'solution/'+n for n in ('palette-starter.svg','palette-example.svg')}),
     'design-drive-1_c5Ra2kc-thkgcfNvZPSQ6HNK3-lsZ3_':('design-02/07',{n:'solution/'+n for n in ('orbit-starter.svg', 'orbit-example.svg', 'orbit-example.png')}),
+    'design-drive-1Fh0Uc6H5F-It-bBZRjxWWmoShkJS0kP8':('design-02/08',{n:'solution/'+n for n in ('cassette-poster-starter.svg', 'cassette-poster-sketches.svg', 'cassette-poster-example.svg', 'cassette-poster-example.png')}),
     'design-drive-13cqQgqnPMVnnMksLVLm4V5vT5r3huU6w':('design-04/19',{n:'solution/'+n for n in ('maple-book-starter.svg', 'maple-versions.svg', 'maple-avatar.png')}),
     'design-drive-153u4h4lkxNajDL3GFZCt8sBUP3fXQ02g':('design-05/21',{n:'solution/'+n for n in ('space-shift-starter.svg', 'space-shift-example.svg', 'preview-64-gray.png')}),
     'game-development-drive-1WBkM-GCZXpGhWINby2icqIQ8pABkY-B4':('game-03/15',{'robot-trip.sb3':'solution/Поездка-робота.sb3'}),
@@ -903,6 +904,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif folder in ('pc-07/33','pc-07/34','pc-07/35'):
                 from pc_visual import validate_layered_file
                 validate_layered_file(f.name,data)
+            elif folder=='design-02/08':
+                from cassette_pack import validate_asset
+                validate_asset(f.name,data,check_text)
             elif folder=='design-04/19':
                 from maple_pack import validate_asset
                 validate_asset(f.name,data,check_text)

@@ -516,5 +516,25 @@
         "label": "Скачать аватарку 256×256 (.png)"
       }
     ]
+  },
+  "design-drive-1Fh0Uc6H5F-It-bBZRjxWWmoShkJS0kP8": {
+    "lesson-packs/design-02/08/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-02/08/cassette-poster-starter.svg",
+        "label": "Скачать схему кассеты (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-02/08/cassette-poster-sketches.svg",
+        "label": "Скачать два эскиза (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-02/08/cassette-poster-example.svg",
+        "label": "Скачать готовый постер (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-02/08/cassette-poster-example.png",
+        "label": "Скачать готовый постер (.png)"
+      }
+    ]
   }
 }
