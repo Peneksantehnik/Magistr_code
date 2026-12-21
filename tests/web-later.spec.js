@@ -33,6 +33,16 @@ for(const [id,{tasks,extra,projects}] of Object.entries(fixtures)){
       expect(await htmlInAnswer.evaluate(el=>getComputedStyle(el.parentElement).whiteSpace)).toBe('pre')
     }
     await expect(group.locator('.sheet-list')).toHaveCount(0)
+    // This offline supplement is linked from all four lessons, never mixed into their core work.
+    if(['18','31','33','36'].includes(n)){
+      const resourceTab=page.getByRole('link',{name:'Доп. материалы',exact:true})
+      await resourceTab.click()
+      const faq=page.getByRole('link',{name:'FAQ, который работает и без мыши',exact:true})
+      await expect(faq).toBeVisible()
+      await expect(faq).toHaveAttribute('href','#/material/web-development/fm-faq-keyboard')
+      await page.getByRole('link',{name:'Практика',exact:true}).click()
+      if(!await group.locator(':scope > summary').evaluate(e=>e.parentElement.open))await group.locator(':scope > summary').click()
+    }
     for(const [label,suffix] of [['Скачать все задания','.md'],['Скачать решения','.zip']]){
       const href=await group.getByRole('link',{name:label==='Скачать проект'?/^Скачать (?:проект|описание проекта)$/:label,exact:true}).getAttribute('href')
       const resource=await page.request.get(new URL(href,page.url()).href)
