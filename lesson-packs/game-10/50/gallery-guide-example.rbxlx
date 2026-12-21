@@ -1,0 +1,215 @@
+<roblox version="4">
+  <Item class="ReplicatedStorage" referent="0">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="RemoteEvent" referent="1">
+      <Properties>
+        <string name="Name">LessonMessage</string>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="2">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Script" referent="3">
+      <Properties>
+        <string name="Name">LessonServer</string>
+        <token name="RunContext">0</token>
+        <string name="Source"><![CDATA[-- Только выдача одной команды конкретному ученику, который подошёл к стойке.
+local channel = game:GetService("ReplicatedStorage"):WaitForChild("LessonMessage")
+local prompt = workspace:WaitForChild("GalleryGuide"):WaitForChild("Guide"):WaitForChild("Prompt")
+prompt.Triggered:Connect(function(player)
+    channel:FireClient(player, "open")
+end)
+]]></string>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="4">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="5">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="LocalScript" referent="6">
+        <Properties>
+          <string name="Name">LessonClient</string>
+          <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local channel = game:GetService("ReplicatedStorage"):WaitForChild("LessonMessage")
+local rows = {
+    start = { text="Куда вы хотите?", choices={{"Архив","archiveEnd"},{"Выход","exitEnd"},{"Позже","laterEnd"},{"Закрыть","closed"}} },
+    archiveEnd = { text="Спросите пропуск", choices={{"Назад","start"},{"Закрыть","closed"}} },
+    exitEnd = { text="Дверь на востоке", choices={{"Закрыть","closed"}} },
+    laterEnd = { text="До встречи", choices={{"Закрыть","closed"}} },
+}
+local screen = Instance.new("ScreenGui")
+screen.Name = "GalleryDialogue"
+screen.ResetOnSpawn = false
+screen.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+local panel = Instance.new("Frame")
+panel.AnchorPoint = Vector2.new(.5, .5)
+panel.Position = UDim2.fromScale(.5,.46)
+panel.Size = UDim2.fromScale(.8,.55)
+panel.BackgroundColor3 = Color3.fromRGB(25,41,63)
+panel.Visible = false
+panel.Parent = screen
+local limit = Instance.new("UISizeConstraint")
+limit.MaxSize = Vector2.new(560,370)
+limit.Parent = panel
+local text = Instance.new("TextLabel")
+text.Size = UDim2.fromScale(.9,.22)
+text.Position = UDim2.fromScale(.05,.04)
+text.BackgroundTransparency = 1
+text.TextColor3 = Color3.fromRGB(255,255,255)
+text.TextScaled = true
+text.TextWrapped = true
+text.Parent = panel
+local buttons = {}
+local state = "closed"
+local function show(key)
+    state = key
+    local row = rows[state]
+    panel.Visible = row ~= nil
+    if not row then return end
+    text.Text = row.text
+    for i, button in ipairs(buttons) do
+        local choice = row.choices[i]
+        button.Visible = choice ~= nil
+        button.Text = choice and choice[1] or ""
+    end
+end
+for i=1,4 do
+    local button = Instance.new("TextButton")
+    button.Name = "Choice" .. i
+    button.Size = UDim2.fromScale(.8,.145)
+    button.Position = UDim2.fromScale(.1,.30+(i-1)*.165)
+    button.BackgroundColor3 = Color3.fromRGB(228,243,255)
+    button.TextColor3 = Color3.fromRGB(24,41,63)
+    button.TextScaled = true
+    button.Parent = panel
+    button.Activated:Connect(function()
+        local row = rows[state]
+        local choice = row and row.choices[i]
+        if choice then show(choice[2]) end
+    end)
+    buttons[i] = button
+end
+channel.OnClientEvent:Connect(function(message)
+    if message == "open" then show("start") end
+end)
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="Workspace" referent="7">
+    <Properties>
+      <string name="Name">Workspace</string>
+      <bool name="NeedsPivotMigration">false</bool>
+    </Properties>
+    <Item class="Model" referent="8">
+      <Properties>
+        <string name="Name">GalleryGuide</string>
+        <bool name="NeedsPivotMigration">false</bool>
+      </Properties>
+      <Item class="Part" referent="9">
+        <Properties>
+          <string name="Name">Floor</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">13557232</Color3uint8>
+          <Vector3 name="size">
+            <X>20</X>
+            <Y>1</Y>
+            <Z>16</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="SpawnLocation" referent="10">
+        <Properties>
+          <string name="Name">Start</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0.625</Y>
+            <Z>4</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">4629879</Color3uint8>
+          <float name="Duration">0</float>
+          <bool name="Enabled">true</bool>
+          <bool name="Neutral">true</bool>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.25</Y>
+            <Z>3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="11">
+        <Properties>
+          <string name="Name">Guide</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>2</Y>
+            <Z>-3</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">16037247</Color3uint8>
+          <Vector3 name="size">
+            <X>5</X>
+            <Y>3</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="12">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Поговорить</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Гид выставки</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

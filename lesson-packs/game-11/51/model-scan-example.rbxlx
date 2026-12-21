@@ -1,0 +1,395 @@
+<roblox version="4">
+  <Item class="ReplicatedStorage" referent="0">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="RemoteEvent" referent="1">
+      <Properties>
+        <string name="Name">LessonMessage</string>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="StarterPack" referent="2">
+    <Properties>
+      <string name="Name">StarterPack</string>
+    </Properties>
+    <Item class="Tool" referent="3">
+      <Properties>
+        <string name="Name">Scanner</string>
+        <bool name="CanBeDropped">false</bool>
+        <bool name="NeedsPivotMigration">false</bool>
+        <bool name="RequiresHandle">true</bool>
+        <string name="ToolTip">Сканер учебных макетов</string>
+      </Properties>
+      <Item class="Part" referent="4">
+        <Properties>
+          <string name="Name">Handle</string>
+          <bool name="Anchored">false</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Color3uint8 name="Color3uint8">6260394</Color3uint8>
+          <bool name="Massless">true</bool>
+          <Vector3 name="size">
+            <X>1.2</X>
+            <Y>0.65</Y>
+            <Z>1.35</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="5">
+        <Properties>
+          <string name="Name">Lens</string>
+          <bool name="Anchored">false</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0</Y>
+            <Z>-0.8</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Color3uint8 name="Color3uint8">9362380</Color3uint8>
+          <bool name="Massless">true</bool>
+          <Vector3 name="size">
+            <X>0.85</X>
+            <Y>0.55</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+        <Item class="WeldConstraint" referent="6">
+          <Properties>
+            <string name="Name">LensWeld</string>
+            <Ref name="Part0Internal">4</Ref>
+            <Ref name="Part1Internal">5</Ref>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Script" referent="7">
+        <Properties>
+          <string name="Name">ModelScan</string>
+          <string name="Source"><![CDATA[-- Проверяются только три закреплённые карточки макетов. Игроки не являются целями.
+local Players = game:GetService("Players")
+local messages = game:GetService("ReplicatedStorage"):WaitForChild("LessonMessage")
+local targets = workspace:WaitForChild("ModelWorkshop"):WaitForChild("Targets")
+local tool = script.Parent
+local params = RaycastParams.new()
+params.FilterType = Enum.RaycastFilterType.Include
+params.FilterDescendantsInstances = {targets}
+local names = { ModelA="Модель A", ModelB="Модель B", ModelC="Модель C" }
+tool.Activated:Connect(function()
+    local character = tool.Parent
+    local player = Players:GetPlayerFromCharacter(character)
+    local root = player and character:FindFirstChild("HumanoidRootPart")
+    if not root then return end
+    local result = workspace:Raycast(root.Position, root.CFrame.LookVector * 20, params)
+    local name = result and names[result.Instance.Name]
+    if not name or result.Instance.Parent ~= targets then
+        messages:FireClient(player, "Нет карточки прямо перед сканером.")
+    elseif result.Distance > 6 then
+        messages:FireClient(player, "Слишком далеко: подойди на 6 studs или ближе.")
+    else
+        messages:FireClient(player, "Считано: " .. name)
+    end
+end)
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="8">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="9">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="LocalScript" referent="10">
+        <Properties>
+          <string name="Name">LessonClient</string>
+          <string name="Source"><![CDATA[local player = game:GetService("Players").LocalPlayer
+local channel = game:GetService("ReplicatedStorage"):WaitForChild("LessonMessage")
+local screen = Instance.new("ScreenGui")
+screen.Name = "LessonNotice"
+screen.ResetOnSpawn = false
+screen.Parent = player:WaitForChild("PlayerGui")
+local text = Instance.new("TextLabel")
+text.AnchorPoint = Vector2.new(.5, 1)
+text.Position = UDim2.fromScale(.5, .93)
+text.Size = UDim2.fromScale(.84, .13)
+text.BackgroundColor3 = Color3.fromRGB(25,41,63)
+text.TextColor3 = Color3.fromRGB(255,255,255)
+text.TextScaled = true
+text.TextWrapped = true
+text.Visible = false
+text.Parent = screen
+local limit = Instance.new("UISizeConstraint")
+limit.MaxSize = Vector2.new(650,105)
+limit.Parent = text
+channel.OnClientEvent:Connect(function(message)
+    if typeof(message) ~= "string" then return end
+    text.Text = message
+    text.Visible = true
+end)
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="Workspace" referent="11">
+    <Properties>
+      <string name="Name">Workspace</string>
+      <bool name="NeedsPivotMigration">false</bool>
+    </Properties>
+    <Item class="Model" referent="12">
+      <Properties>
+        <string name="Name">ModelWorkshop</string>
+        <bool name="NeedsPivotMigration">false</bool>
+      </Properties>
+      <Item class="Folder" referent="13">
+        <Properties>
+          <string name="Name">Targets</string>
+        </Properties>
+        <Item class="Part" referent="14">
+          <Properties>
+            <string name="Name">ModelA</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-12</X>
+              <Y>2.5</Y>
+              <Z>-5</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <bool name="CanCollide">true</bool>
+            <Color3uint8 name="Color3uint8">16037247</Color3uint8>
+            <Vector3 name="size">
+              <X>3</X>
+              <Y>4</Y>
+              <Z>1</Z>
+            </Vector3>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="15">
+          <Properties>
+            <string name="Name">ModelB</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>0</X>
+              <Y>2.5</Y>
+              <Z>-5</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <bool name="CanCollide">true</bool>
+            <Color3uint8 name="Color3uint8">8700401</Color3uint8>
+            <Vector3 name="size">
+              <X>3</X>
+              <Y>4</Y>
+              <Z>1</Z>
+            </Vector3>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="16">
+          <Properties>
+            <string name="Name">ModelC</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>12</X>
+              <Y>2.5</Y>
+              <Z>-10.5</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <bool name="CanCollide">true</bool>
+            <Color3uint8 name="Color3uint8">11972080</Color3uint8>
+            <Vector3 name="size">
+              <X>3</X>
+              <Y>4</Y>
+              <Z>1</Z>
+            </Vector3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="17">
+        <Properties>
+          <string name="Name">Floor</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">13557232</Color3uint8>
+          <Vector3 name="size">
+            <X>42</X>
+            <Y>1</Y>
+            <Z>32</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="SpawnLocation" referent="18">
+        <Properties>
+          <string name="Name">Start</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0.625</Y>
+            <Z>8</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">4629879</Color3uint8>
+          <float name="Duration">0</float>
+          <bool name="Enabled">true</bool>
+          <bool name="Neutral">true</bool>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.25</Y>
+            <Z>3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="19">
+        <Properties>
+          <string name="Name">PadA</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-12</X>
+            <Y>0.565</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Color3uint8 name="Color3uint8">16037247</Color3uint8>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.13</Y>
+            <Z>3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="20">
+        <Properties>
+          <string name="Name">PadB</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0.565</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Color3uint8 name="Color3uint8">8700401</Color3uint8>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.13</Y>
+            <Z>3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="21">
+        <Properties>
+          <string name="Name">PadC</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>12</X>
+            <Y>0.565</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <Color3uint8 name="Color3uint8">11972080</Color3uint8>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.13</Y>
+            <Z>3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

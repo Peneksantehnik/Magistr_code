@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="80" viewBox="0 0 240 80" role="img">
+  <title>Билет, маршрут и информация</title>
+  <desc>Билет имеет сквозное отверстие. Указатель объединён в один силуэт. Выноска замкнута пером.</desc>
+  <g id="ticket" transform="translate(0 0)" aria-label="Билет">
+    <path d="M16 23 H64 Q68 23 68 27 V53 Q68 57 64 57 H16 Q12 57 12 53 V27 Q12 23 16 23 Z M57 40 A5 5 0 1 0 47 40 A5 5 0 1 0 57 40 Z" fill="#18375b" fill-rule="evenodd"/>
+  </g>
+  <g id="route" transform="translate(80 0)" aria-label="Маршрут">
+    <path d="M12 34 H47 V25 L68 40 L47 55 V46 H12 Z" fill="#18375b" fill-rule="evenodd"/>
+  </g>
+  <g id="info" transform="translate(160 0)" aria-label="Информация">
+    <path d="M14 22 H66 V52 H40 L26 62 V52 H14 Z M42.3 29 A2.3 2.3 0 1 0 37.7 29 A2.3 2.3 0 1 0 42.3 29 Z M38 35 H42 V47 H38 Z" fill="#18375b" fill-rule="evenodd"/>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="128" viewBox="0 0 512 128" role="img">
+  <title>Ящик мастерской: четыре реакции</title>
+  <desc>Слева направо: готово, пауза, помощь, нужны детали.</desc>
+  <g id="done" transform="translate(0 0)" aria-label="Готово">
+    <g id="done-silhouette">
+      <path d="M37 33h54a13 13 0 0 1 13 13v41a11 11 0 0 1-11 11H35a11 11 0 0 1-11-11V46a13 13 0 0 1 13-13Z" fill="#42a591" stroke="#fff" stroke-width="7"/>
+      <path d="M56 33v-7l8-10 8 10v7" fill="none" stroke="#183444" stroke-width="6"/>
+    </g>
+    <g id="done-reaction">
+      <path d="M47 65l12 12 23-24" fill="none" stroke="#183444" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="pause" transform="translate(128 0)" aria-label="Пауза">
+    <g id="pause-silhouette">
+      <path d="M37 33h54a13 13 0 0 1 13 13v41a11 11 0 0 1-11 11H35a11 11 0 0 1-11-11V46a13 13 0 0 1 13-13Z" fill="#42a591" stroke="#fff" stroke-width="7"/>
+      <path d="M56 33v-7l8-10 8 10v7" fill="none" stroke="#183444" stroke-width="6"/>
+    </g>
+    <g id="pause-reaction">
+      <rect x="52" y="51" width="8" height="27" rx="2" fill="#183444"/>
+      <rect x="68" y="51" width="8" height="27" rx="2" fill="#183444"/>
+    </g>
+  </g>
+  <g id="help" transform="translate(256 0)" aria-label="Помощь">
+    <g id="help-silhouette">
+      <path d="M37 33h54a13 13 0 0 1 13 13v41a11 11 0 0 1-11 11H35a11 11 0 0 1-11-11V46a13 13 0 0 1 13-13Z" fill="#42a591" stroke="#fff" stroke-width="7"/>
+      <path d="M56 33v-7l8-10 8 10v7" fill="none" stroke="#183444" stroke-width="6"/>
+    </g>
+    <g id="help-reaction">
+      <path d="M55 57 Q56 47 65 47 C77 47 78 59 70 63 Q64 67 64 70" fill="none" stroke="#183444" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="64" cy="82" r="4" fill="#183444"/>
+    </g>
+  </g>
+  <g id="detail" transform="translate(384 0)" aria-label="Нужны детали">
+    <g id="detail-silhouette">
+      <path d="M37 33h54a13 13 0 0 1 13 13v41a11 11 0 0 1-11 11H35a11 11 0 0 1-11-11V46a13 13 0 0 1 13-13Z" fill="#42a591" stroke="#fff" stroke-width="7"/>
+      <path d="M56 33v-7l8-10 8 10v7" fill="none" stroke="#183444" stroke-width="6"/>
+    </g>
+    <g id="detail-reaction">
+      <rect x="60" y="47" width="19" height="19" rx="2" fill="none" stroke="#183444" stroke-width="4"/>
+      <rect x="46" y="73" width="19" height="16" rx="2" fill="#183444"/>
+    </g>
+  </g>
+</svg>

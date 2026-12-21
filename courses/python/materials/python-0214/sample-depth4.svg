@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="270" viewBox="0 0 360 270">
+<title>Живое дерево — учебный SVG</title>
+<rect width="360" height="270" rx="14" fill="#16293B"/>
+<line x1="24" y1="228" x2="336" y2="228" stroke="#688095" stroke-dasharray="4 5"/>
+<line class="branch" data-level="1" x1="180.00000" y1="228.00000" x2="180.00000" y2="166.00000" stroke="#E7B166" stroke-width="5.200" stroke-linecap="round"/>
+<line class="branch" data-level="2" x1="180.00000" y1="166.00000" x2="160.16159" y2="130.21056" stroke="#E1BE78" stroke-width="3.744" stroke-linecap="round"/>
+<line class="branch" data-level="3" x1="160.16159" y1="130.21056" x2="137.25819" y2="115.89893" stroke="#C6CC83" stroke-width="2.696" stroke-linecap="round"/>
+<line class="branch" data-level="4" x1="137.25819" y1="115.89893" x2="119.45786" y2="114.96605" stroke="#9ED18D" stroke-width="1.941" stroke-linecap="round"/>
+<line class="branch" data-level="4" x1="137.25819" y1="115.89893" x2="128.61657" y2="100.30905" stroke="#9ED18D" stroke-width="1.941" stroke-linecap="round"/>
+<line class="branch" data-level="3" x1="160.16159" y1="130.21056" x2="160.16159" y2="103.20336" stroke="#C6CC83" stroke-width="2.696" stroke-linecap="round"/>
+<line class="branch" data-level="4" x1="160.16159" y1="103.20336" x2="151.51998" y2="87.61348" stroke="#9ED18D" stroke-width="1.941" stroke-linecap="round"/>
+<line class="branch" data-level="4" x1="160.16159" y1="103.20336" x2="168.80320" y2="87.61348" stroke="#9ED18D" stroke-width="1.941" stroke-linecap="round"/>
+<line class="branch" data-level="2" x1="180.00000" y1="166.00000" x2="199.83841" y2="130.21056" stroke="#E1BE78" stroke-width="3.744" stroke-linecap="round"/>
+<line class="branch" data-level="3" x1="199.83841" y1="130.21056" x2="199.83841" y2="103.20336" stroke="#C6CC83" stroke-width="2.696" stroke-linecap="round"/>
+<line class="branch" data-level="4" x1="199.83841" y1="103.20336" x2="191.19680" y2="87.61348" stroke="#9ED18D" stroke-width="1.941" stroke-linecap="round"/>
+<line class="branch" data-level="4" x1="199.83841" y1="103.20336" x2="208.48002" y2="87.61348" stroke="#9ED18D" stroke-width="1.941" stroke-linecap="round"/>
+<line class="branch" data-level="3" x1="199.83841" y1="130.21056" x2="222.74181" y2="115.89893" stroke="#C6CC83" stroke-width="2.696" stroke-linecap="round"/>
+<line class="branch" data-level="4" x1="222.74181" y1="115.89893" x2="231.38343" y2="100.30905" stroke="#9ED18D" stroke-width="1.941" stroke-linecap="round"/>
+<line class="branch" data-level="4" x1="222.74181" y1="115.89893" x2="240.54214" y2="114.96605" stroke="#9ED18D" stroke-width="1.941" stroke-linecap="round"/>
+</svg>

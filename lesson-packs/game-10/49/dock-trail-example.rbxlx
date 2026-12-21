@@ -1,0 +1,273 @@
+<roblox version="4">
+  <Item class="ReplicatedStorage" referent="0">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="RemoteEvent" referent="1">
+      <Properties>
+        <string name="Name">LessonMessage</string>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="2">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Script" referent="3">
+      <Properties>
+        <string name="Name">LessonServer</string>
+        <token name="RunContext">0</token>
+        <string name="Source"><![CDATA[-- Локальная вымышленная история. Статус каждого участника хранит сервер.
+local Players = game:GetService("Players")
+local messages = game:GetService("ReplicatedStorage"):WaitForChild("LessonMessage")
+local map = workspace:WaitForChild("DockTrail")
+local steps = {}
+
+Players.PlayerRemoving:Connect(function(player) steps[player] = nil end)
+local function connect(zone, respond)
+    map:WaitForChild(zone):WaitForChild("Prompt").Triggered:Connect(function(player)
+        messages:FireClient(player, respond(player))
+    end)
+end
+
+connect("Rada", function(player)
+    if steps[player] == "complete" then return "Рада: сигнал уже передан." end
+    steps[player] = "briefed"
+    return "Рада: зайди в рубку и передай сигнал с пульта."
+end)
+connect("Console", function(player)
+    if not steps[player] then return "Пульт ждёт поручения. Сначала поговори с Радой." end
+    if steps[player] == "complete" then return "Пульт: сигнал уже передан." end
+    steps[player] = "complete"
+    return "Пульт: сигнал передан. Проверь итог на наблюдательной площадке."
+end)
+connect("Lookout", function(player)
+    if steps[player] == "complete" then return "Наблюдатель: сигнал принят. Маршрут выполнен." end
+    if steps[player] == "briefed" then return "Наблюдатель: сигнала ещё нет. Нажми пульт в рубке." end
+    return "Наблюдатель: сначала поговори с Радой."
+end)
+]]></string>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="4">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="5">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="LocalScript" referent="6">
+        <Properties>
+          <string name="Name">LessonClient</string>
+          <string name="Source"><![CDATA[local player = game:GetService("Players").LocalPlayer
+local channel = game:GetService("ReplicatedStorage"):WaitForChild("LessonMessage")
+local screen = Instance.new("ScreenGui")
+screen.Name = "LessonNotice"
+screen.ResetOnSpawn = false
+screen.Parent = player:WaitForChild("PlayerGui")
+local text = Instance.new("TextLabel")
+text.AnchorPoint = Vector2.new(.5, 1)
+text.Position = UDim2.fromScale(.5, .93)
+text.Size = UDim2.fromScale(.84, .13)
+text.BackgroundColor3 = Color3.fromRGB(25,41,63)
+text.TextColor3 = Color3.fromRGB(255,255,255)
+text.TextScaled = true
+text.TextWrapped = true
+text.Visible = false
+text.Parent = screen
+local limit = Instance.new("UISizeConstraint")
+limit.MaxSize = Vector2.new(650,105)
+limit.Parent = text
+channel.OnClientEvent:Connect(function(message)
+    if typeof(message) ~= "string" then return end
+    text.Text = message
+    text.Visible = true
+end)
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="Workspace" referent="7">
+    <Properties>
+      <string name="Name">Workspace</string>
+      <bool name="NeedsPivotMigration">false</bool>
+    </Properties>
+    <Item class="Model" referent="8">
+      <Properties>
+        <string name="Name">DockTrail</string>
+        <bool name="NeedsPivotMigration">false</bool>
+      </Properties>
+      <Item class="Part" referent="9">
+        <Properties>
+          <string name="Name">Floor</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">13557232</Color3uint8>
+          <Vector3 name="size">
+            <X>48</X>
+            <Y>1</Y>
+            <Z>16</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="SpawnLocation" referent="10">
+        <Properties>
+          <string name="Name">Start</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-20</X>
+            <Y>0.625</Y>
+            <Z>4</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">4629879</Color3uint8>
+          <float name="Duration">0</float>
+          <bool name="Enabled">true</bool>
+          <bool name="Neutral">true</bool>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.25</Y>
+            <Z>3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="11">
+        <Properties>
+          <string name="Name">Rada</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-14</X>
+            <Y>2</Y>
+            <Z>-3</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">16037247</Color3uint8>
+          <Vector3 name="size">
+            <X>5</X>
+            <Y>3</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="12">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Поговорить с Радой</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Вход</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="13">
+        <Properties>
+          <string name="Name">Console</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>2</Y>
+            <Z>-3</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">8700401</Color3uint8>
+          <Vector3 name="size">
+            <X>5</X>
+            <Y>3</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="14">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Передать сигнал</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Рубка</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="15">
+        <Properties>
+          <string name="Name">Lookout</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>14</X>
+            <Y>2</Y>
+            <Z>-3</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">5683342</Color3uint8>
+          <Vector3 name="size">
+            <X>5</X>
+            <Y>3</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="16">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Узнать итог</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Видовая площадка</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>
