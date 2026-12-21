@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'"><title>Орбитальный маршрут</title>
+<style>body{margin:0;background:#eaf1fa;color:#172447;font:1rem/1.5 system-ui}main{max-width:680px;margin:auto;padding:1rem}h1{line-height:1.15}section{padding:1rem;background:white;border:1px solid #aebede;border-radius:12px}button{font:inherit;padding:.45rem .7rem;border-radius:.35rem;border:1px solid #56719b;color:#152851;background:#f3f7ff;min-height:42px}button:focus-visible{outline:3px solid #215edf}.controls{display:flex;flex-wrap:wrap;gap:.45rem}#stats{background:#1b3660;color:white;border-radius:.5rem;padding:.7rem;font-weight:650}#log{max-height:14rem;overflow:auto}</style>
+<main><h1>Орбитальный маршрут</h1><p>Учебная модель · Unity 14. Работает автономно, не заменяет проверку в Unity Editor.</p><section><h2>Проверка</h2><p>Сдвинь время на 1,4 с и 0,8 с: сравни комету и маяк. Начисли очки за одну метку дважды, затем выведи оставшиеся за нижнюю границу. Это модель фиксированных игровых полос.</p><p id="stats"></p><svg viewBox="0 0 280 140" style="display:block;width:min(100%,360px);height:auto" role="img" aria-label="Две игровые полосы: комета и маяк"><rect width="280" height="140" rx="8" fill="#122843"/><path d="M80 0V120M200 0V120M12 120H268" stroke="#6886a7" stroke-dasharray="4 4"/><g id="track"></g><text x="15" y="134" fill="white" font-size="9">Нижняя граница</text></svg><div class="controls"><button type="button" id="a">+1,4 с</button><button type="button" id="b">+0,8 с</button><button type="button" id="c">+10 с без спауна</button><button type="button" id="takeComet">Собрать комету</button><button type="button" id="takeBeacon">Собрать маяк</button><button type="button" id="reset">Сначала</button></div><p id="status" role="status">Начни проверку.</p></section><h2>Журнал</h2><ol id="log"></ol></main>
+<script>
+'use strict';const by=id=>document.getElementById(id),format=v=>String(Math.round(v*100)/100).replace('.',',');
+
+let time=0, stops=false, picked=new Set(), score=0, next=[14,22],marks=[],names=['комета','маяк'],trace=0;
+function advance(step){time+=step;if(!stops)for(let k=0;k<2;k++)while(next[k]<=time){marks.push({k,b:next[k]});next[k]+=k?22:14;}const before=marks.length;marks=marks.filter(m=>4-(time-m.b)*(m.k?0.3:0.1)>=-5-1e-8);trace=marks.filter(m=>m.k===1&&time-m.b>=8).length;return before===marks.length?'Время продвинуто.':'Очищено за границей: '+(before-marks.length)+'.'}
+function press(id){if(id==='reset'){time=score=trace=0;stops=false;picked.clear();next=[14,22];marks=[];return 'Маршрут сброшен.'}if(id==='a')return advance(14);if(id==='b')return advance(8);if(id==='c'){stops=true;return advance(100);}const k=id==='takeBeacon'?1:0;if(picked.has(k))return 'Эта метка уже засчитана.';const found=marks.findIndex(m=>m.k===k);if(found<0)return 'Такой метки пока нет.';marks.splice(found,1);picked.add(k);score+=k?25:10;return 'Собрана '+names[k]+'.'}
+function draw(){
+ const map=by('track'), nodes=[];
+ for(const mark of marks){const elapsed=(time-mark.b)/10, y=12+(mark.k?3:1)*elapsed*12;
+  const item=document.createElementNS('http://www.w3.org/2000/svg',mark.k?'circle':'rect');
+  if(mark.k){item.setAttribute('cx',200);item.setAttribute('cy',y);item.setAttribute('r',7);}
+  else {item.setAttribute('x',72);item.setAttribute('y',y-8);item.setAttribute('width',16);item.setAttribute('height',16);item.setAttribute('transform','rotate('+(elapsed*60)+' 80 '+y+')');}
+  item.setAttribute('fill',mark.k?'#ffd36b':'#bef2df');item.dataset.kind=mark.k?'Beacon':'Comet';item.dataset.y=(4-(mark.k?3:1)*elapsed).toFixed(2);nodes.push(item);
+  if(mark.k&&elapsed>=0.8){const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');dot.setAttribute('cx',200);dot.setAttribute('cy',Math.min(126,y+13));dot.setAttribute('r',2.5);dot.setAttribute('fill','#ffd36b');nodes.push(dot);}
+ }map.replaceChildren(...nodes);
+}
+function stat(){draw();return 'Время '+format(time/10)+' с · очки '+score+' · кометы '+marks.filter(x=>x.k===0).length+' · маяки '+marks.filter(x=>x.k===1).length+' · маяки со следом '+trace;}
+
+function activate(id){const result=press(id);by('stats').textContent=stat();by('status').textContent=result;const row=document.createElement('li');row.textContent=result+' '+stat();by('log').prepend(row);if(by('log').children.length>12)by('log').lastElementChild.remove();}
+by('stats').textContent=stat();document.querySelectorAll('button').forEach(button=>button.onclick=()=>activate(button.id));
+</script></html>

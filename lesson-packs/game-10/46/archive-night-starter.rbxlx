@@ -1,0 +1,219 @@
+<roblox version="4">
+  <Item class="Workspace" referent="0">
+    <Properties>
+      <string name="Name">Workspace</string>
+      <bool name="NeedsPivotMigration">false</bool>
+    </Properties>
+    <Item class="Model" referent="1">
+      <Properties>
+        <string name="Name">ArchiveNight</string>
+        <bool name="NeedsPivotMigration">false</bool>
+      </Properties>
+      <Item class="Part" referent="2">
+        <Properties>
+          <string name="Name">Floor</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>0</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">13490410</Color3uint8>
+          <Vector3 name="size">
+            <X>68</X>
+            <Y>1</Y>
+            <Z>18</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="SpawnLocation" referent="3">
+        <Properties>
+          <string name="Name">Start</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-28</X>
+            <Y>0.625</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">4629879</Color3uint8>
+          <float name="Duration">0</float>
+          <bool name="Enabled">true</bool>
+          <bool name="Neutral">true</bool>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.25</Y>
+            <Z>3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="4">
+        <Properties>
+          <string name="Name">Return</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-17</X>
+            <Y>2</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">16037247</Color3uint8>
+          <Vector3 name="size">
+            <X>4</X>
+            <Y>3</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="5">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Вернуть (−3)</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Возврат</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="6">
+        <Properties>
+          <string name="Name">Archive</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-5</X>
+            <Y>2</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">8700401</Color3uint8>
+          <Vector3 name="size">
+            <X>4</X>
+            <Y>3</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="7">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Сортировать (+2)</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Архив</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="8">
+        <Properties>
+          <string name="Name">Exhibition</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>9</X>
+            <Y>2</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">11972080</Color3uint8>
+          <Vector3 name="size">
+            <X>4</X>
+            <Y>3</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="9">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Сортировать (+5)</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Экспозиция</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="10">
+        <Properties>
+          <string name="Name">Finish</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>23</X>
+            <Y>2</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">true</bool>
+          <Color3uint8 name="Color3uint8">5683342</Color3uint8>
+          <Vector3 name="size">
+            <X>4</X>
+            <Y>3</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+        <Item class="ProximityPrompt" referent="11">
+          <Properties>
+            <string name="Name">Prompt</string>
+            <string name="ActionText">Завершить</string>
+            <float name="HoldDuration">0</float>
+            <float name="MaxActivationDistance">5</float>
+            <string name="ObjectText">Выход</string>
+            <bool name="RequiresLineOfSight">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>
