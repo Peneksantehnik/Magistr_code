@@ -931,5 +931,48 @@
         "label": "Скачать план и разрез с примером (.svg)"
       }
     ]
+  },
+  "game-development-drive-15ynYnDBDW5NJUp4BZCO8CDbyzWddjR-2": {
+    "lesson-packs/game-06/29/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-06/29/station-check.csv",
+        "label": "Скачать таблицу проверки станции (.csv)"
+      },
+      {
+        "path": "lesson-packs/game-06/29/station.html",
+        "label": "Скачать демоверсию (.html)",
+        "previewOnly": true
+      }
+    ]
+  },
+  "game-development-drive-1fqDTLMELrvIoPwU-zWLVKlExn-Kc0GMS": {
+    "lesson-packs/game-06/30/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-06/30/playtest-journal.csv",
+        "label": "Скачать журнал плейтеста (.csv)"
+      },
+      {
+        "path": "lesson-packs/game-06/30/museum-gate.html",
+        "label": "Скачать демоверсию (.html)",
+        "previewOnly": true
+      }
+    ]
+  },
+  "game-development-drive-1_CHjK7MRiQyVZanLI4gBU3MMfSRkCJTU": {
+    "lesson-packs/game-07/31/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-07/31/show-run.csv",
+        "label": "Скачать памятку о показе (.csv)"
+      },
+      {
+        "path": "lesson-packs/game-07/31/storyboard.svg",
+        "label": "Скачать резервные кадры (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-07/31/delivery.html",
+        "label": "Скачать демоверсию (.html)",
+        "previewOnly": true
+      }
+    ]
   }
 }

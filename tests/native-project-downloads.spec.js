@@ -36,15 +36,42 @@ for(const [id,entry] of Object.entries(native)){
       expect(readFileSync(local)).toEqual(readFileSync('public-content/'+archive))
       expect(execFileSync('unzip',['-p',local,'solution/'+filename])).toEqual(readFileSync('public-content/'+previewOnly.path))
       const [popup]=await Promise.all([page.waitForEvent('popup'),card.getByRole('link',{name:'Посмотреть результат',exact:true}).click()])
-      const route=filename==='radio-preview.html'
-        ?{heading:'Радиостанция на перемене',link:'К программе эфира ↓',target:'program'}
-        :filename==='defense-preview.html'
-          ?{heading:'Переплёт',link:'Носители',target:'use'}
-        :{heading:'Тихая карта города',link:'Выбрать маршрут ↓',target:'routes'}
-      await expect(popup.getByRole('heading',{level:1})).toHaveText(route.heading)
-      await popup.getByRole('link',{name:route.link,exact:true}).press('Enter')
-      await expect(popup).toHaveURL(new RegExp('#'+route.target+'$'))
-      await expect(popup.locator('#'+route.target)).toBeFocused()
+      const competition={
+        'station.html': {heading:'Световая станция',cases:[
+          [[],/выключена/],[['toggle'],/включена/],[['toggle'],/выключена/],[['toggle','reset'],/выключена/],
+        ]},
+        'museum-gate.html': {heading:'Ворота в музее',cases:[
+          [['inspect'],/0\/2.*закрыты/],[['red','red','inspect'],/1\/2.*закрыты/],[['blue','inspect'],/2\/2.*открыты/],
+          [['reset','blue','red','inspect'],/2\/2.*открыты/],
+        ]},
+        'delivery.html': {heading:'Возврат посылки',cases:[
+          [['submit'],/Посылки.*0/],[['take'],/в руках\. Доставок: 0/],[['submit','submit','take'],/Посылки.*1/],[['reset'],/Посылки.*0/],
+        ]},
+      }[filename]
+      if(competition){
+        await expect(popup.getByRole('heading',{level:1})).toHaveText(competition.heading)
+        for(const [steps,state] of competition.cases){
+          for(const step of steps)await popup.locator('#'+step).press('Enter')
+          await expect(popup.locator('#state')).toHaveText(state)
+        }
+        const starter=card.locator('a[download]').filter({hasText:/Скачать (стартовый комплект|текстовые файлы для старта)/})
+        const [starterDownload]=await Promise.all([page.waitForEvent('download'),starter.click()])
+        const starterLocal=await starterDownload.path()
+        const starterArchive=archive.replace('project-solutions.zip','project-starter.zip')
+        expect(readFileSync(starterLocal)).toEqual(readFileSync('public-content/'+starterArchive))
+        const sheet=files.find(asset=>asset.path.endsWith('.csv'))
+        expect(execFileSync('unzip',['-p',starterLocal,'starter/'+sheet.path.split('/').at(-1)])).toEqual(readFileSync('public-content/'+sheet.path))
+      }else{
+        const route=filename==='radio-preview.html'
+          ?{heading:'Радиостанция на перемене',link:'К программе эфира ↓',target:'program'}
+          :filename==='defense-preview.html'
+            ?{heading:'Переплёт',link:'Носители',target:'use'}
+            :{heading:'Тихая карта города',link:'Выбрать маршрут ↓',target:'routes'}
+        await expect(popup.getByRole('heading',{level:1})).toHaveText(route.heading)
+        await popup.getByRole('link',{name:route.link,exact:true}).press('Enter')
+        await expect(popup).toHaveURL(new RegExp('#'+route.target+'$'))
+        await expect(popup.locator('#'+route.target)).toBeFocused()
+      }
       await popup.close()
     }
     if(slug==='web-development'){

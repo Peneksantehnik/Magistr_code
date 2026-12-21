@@ -692,6 +692,9 @@ from pc_pack import validate_scratch_sample
 from web_practice import StaticHtml
 from web_later import ExampleHtml
 approved_project_extracts={
+    'game-development-drive-15ynYnDBDW5NJUp4BZCO8CDbyzWddjR-2':('game-06/29',{k:'solution/'+k for k in ('station-check.csv', 'station.html')}),
+    'game-development-drive-1fqDTLMELrvIoPwU-zWLVKlExn-Kc0GMS':('game-06/30',{k:'solution/'+k for k in ('playtest-journal.csv', 'museum-gate.html')}),
+    'game-development-drive-1_CHjK7MRiQyVZanLI4gBU3MMfSRkCJTU':('game-07/31',{k:'solution/'+k for k in ('show-run.csv', 'storyboard.svg', 'delivery.html')}),
     'pc-user-drive-1prjXu9LOb9nWOtxqrXroIU4wdvtzItAH':('pc-07/34',{n:'solution/'+n for n in ('window-starter.psd', 'window-starter.xcf', 'window-example.xcf', 'window-open.png', 'window-closed.png', 'window-object.png')}),
     'pc-user-drive-1COcJC-76C1k-q4ljezNE0VA2SjlTpalf':('pc-07/35',{n:'solution/'+n for n in ('lighthouse-frames.psd', 'lighthouse.xcf', 'lighthouse.gif', 'lighthouse-timing.csv')}),
     'web-development-lesson-2':('web-01/2',{'museum-card.html':'index.html'}),
@@ -912,6 +915,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                     ('design-06/28',directory+'radio-preview.html'),
                     ('design-06/30',directory+'quiet-preview.html'),
                     ('design-07/35',directory+'defense-preview.html'),
+                    ('game-06/29',directory+'station.html'),
+                    ('game-06/30',directory+'museum-gate.html'),
+                    ('game-07/31',directory+'delivery.html'),
                 }
             else:
                 assert set(row)=={'path','label'}
@@ -925,6 +931,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                 validate_asset(f.name,data,check_text)
             elif folder in ('design-06/28','design-06/29','design-06/30'):
                 from design_tilda_pack import validate_asset
+                validate_asset(f.name,data,check_text)
+            elif folder in ('game-06/29','game-06/30','game-07/31'):
+                from game_competition_pack import validate_asset
                 validate_asset(f.name,data,check_text)
             elif f.suffix=='.html':
                 check_text(f.name,data)
