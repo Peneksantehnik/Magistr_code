@@ -536,5 +536,41 @@
         "label": "Скачать готовый постер (.png)"
       }
     ]
+  },
+  "design-drive-1r4PcNBPKVF9vosVVoBNQc0PdN0RCQfdQ": {
+    "lesson-packs/design-02/09/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-02/09/honeycomb-card-starter.svg",
+        "label": "Скачать пять пустых кадров (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-02/09/honeycomb-card-examples.svg",
+        "label": "Скачать пять готовых кадров (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-02/09/honeycomb-card-preview.png",
+        "label": "Скачать превью пяти кадров (.png)"
+      }
+    ]
+  },
+  "design-drive-1jJ217Uopr7zhTKuTDZ8tq3Uir98IerwX": {
+    "lesson-packs/design-02/10/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-02/10/forms-sketches.svg",
+        "label": "Скачать эскизы для сравнения (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-02/10/forms-poster-example.svg",
+        "label": "Скачать готовую афишу (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-02/10/forms-poster-example.png",
+        "label": "Скачать готовую афишу (.png)"
+      },
+      {
+        "path": "lesson-packs/design-02/10/forms-decision-log.txt",
+        "label": "Скачать журнал решений (.txt)"
+      }
+    ]
   }
 }

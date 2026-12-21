@@ -200,6 +200,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
             archives.add(expected)
             z=ZipFile(expected)
             assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+            if manifest.stem=='design-02' and n in (9,10) and path=='project-solutions.zip':
+                from design_storyboard_pack import validate_archive
+                validate_archive(n,z,check_text)
+                return z
             if manifest.stem=='design-02' and n==8 and path=='project-solutions.zip':
                 from cassette_pack import validate_archive
                 validate_archive(z,check_text)
