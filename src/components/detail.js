@@ -74,7 +74,8 @@ const copy=(key,label)=>`<button class="btn" data-copy="${key}">${icon('Copy',17
 function standaloneLab(m){
   const bundleName={
     'unity-development-7116':'trigger-lab.zip',
-    'unity-development-8125':'satellite-pulse-lab-offline.zip'
+    'unity-development-8125':'satellite-pulse-lab-offline.zip',
+    'web-development-6112':'contrast-lab-offline.zip'
   }[m.id]
   const offlineZip=bundleName?m.downloadFiles.find(path=>path===m.demo.path.replace(/[^/]+$/,bundleName)):null
   const files=m.downloadFiles.filter(path=>path!==m.demo.path&&path!==offlineZip)

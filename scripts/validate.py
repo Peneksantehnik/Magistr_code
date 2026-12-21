@@ -126,6 +126,15 @@ for a in materials:
                 assert z.namelist()==[source.name] and z.getinfo(source.name).file_size==len(html)
                 assert z.testzip() is None and z.read(source.name)==html
             standalone_paths.add(bundle)
+        if k=='web-development-6112':
+            bundle=local('courses/web-development/materials/web-development-6112/contrast-lab-offline.zip')
+            assert bundle.relative_to(p).as_posix() in a['downloadFiles'] and bundle.stat().st_size<16000
+            assert hashlib.sha256(bundle.read_bytes()).hexdigest()=='0c76f153d3f7e3ce696b7032ced49ac583baeae2300c1a62f6fdd8bcd07a9959'
+            with ZipFile(bundle) as z:
+                assert z.namelist()==[source.name,'instructions.md']
+                assert z.testzip() is None and z.read(source.name)==html
+                assert z.read('instructions.md')==local(a['instructionsPath']).read_bytes()
+            standalone_paths.add(bundle)
         if k=='unity-development-8125':
             bundle=local('courses/unity-development/materials/unity-development-8125/satellite-pulse-lab-offline.zip')
             assert bundle.relative_to(p).as_posix() in a['downloadFiles'] and bundle.stat().st_size<16000
