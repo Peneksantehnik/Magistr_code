@@ -1,0 +1,26 @@
+{
+  "unity-development-drive-19Ziosa0KUJQ1GK1jze2omLLmC4LrvNov": {
+    "condition": "lesson-packs/unity-03/13/project.md",
+    "original": "lesson-packs/unity-03/13/project-solutions.zip",
+    "source": "lesson-packs/unity-03/13/unity-lesson-13-editable-source.zip",
+    "lab": "lesson-packs/unity-03/13/unity-lesson-13-browser-lab.html"
+  },
+  "unity-development-drive-1oRUgzsyBXoTjZO5jcxRnfCkWGHAY61aD": {
+    "condition": "lesson-packs/unity-03/14/project.md",
+    "original": "lesson-packs/unity-03/14/project-solutions.zip",
+    "source": "lesson-packs/unity-03/14/unity-lesson-14-editable-source.zip",
+    "lab": "lesson-packs/unity-03/14/unity-lesson-14-browser-lab.html"
+  },
+  "unity-development-drive-1FsVlJn8uXRPmTMktGGjyaxPmpHjV0KTG": {
+    "condition": "lesson-packs/unity-03/15/project.md",
+    "original": "lesson-packs/unity-03/15/project-solutions.zip",
+    "source": "lesson-packs/unity-03/15/unity-lesson-15-editable-source.zip",
+    "lab": "lesson-packs/unity-03/15/unity-lesson-15-browser-lab.html"
+  },
+  "unity-development-drive-1a7RM04PRYQWDJ-j8Vzx-m_vSpumyk9gF": {
+    "condition": "lesson-packs/unity-04/16/project.md",
+    "original": "lesson-packs/unity-04/16/project-solutions.zip",
+    "source": "lesson-packs/unity-04/16/unity-lesson-16-editable-source.zip",
+    "lab": "lesson-packs/unity-04/16/unity-lesson-16-browser-lab.html"
+  }
+}

@@ -2,6 +2,7 @@ import projectRuns from '../lesson-project-runs.json' with {type:'json'}
 import {consoleView} from '../runner/controller.js'
 import directDownloads from '../lesson-downloads.json' with {type:'json'}
 import nativeProjects from '../native-project-downloads.json' with {type:'json'}
+import unityProjects from '../unity-project-supplements.json' with {type:'json'}
 import {highlight,markdown} from './render.js'
 import {download,esc,icon} from './ui.js'
 
@@ -43,7 +44,13 @@ export function createLessonPack(packs,id,section){
   const office=direct?.project.endsWith('.pptx')?'PowerPoint (.pptx)':direct?.project.endsWith('.docx')?'Word (.docx)':'Excel (.xlsx)'
   const extension=office.slice(office.indexOf('('))
   const nativeFor=item=>localProjects&&Object.hasOwn(localProjects,item.projectPath)?localProjects[item.projectPath]:null
+  const unityProject=Object.hasOwn(unityProjects,id)?unityProjects[id]:null
+  const unityFor=item=>unityProject&&unityProject.original===item.projectPath&&unityProject.condition===item.taskPath?unityProject:null
   const projectFiles=item=>{
+    const unity=unityFor(item)
+    if(unity&&localPath(unity.lab))return file(unity.source,'Скачать исходники C# и тренажёр (.zip)')+
+      `<a class="btn" href="${esc(unity.lab)}" target="_blank" rel="noopener">${icon('ExternalLink',17)}Открыть браузерный тренажёр</a>`+
+      file(item.taskPath,'Скачать условие')+file(item.projectPath,'Скачать исходное описание (.zip)')
     if(direct)return file(direct.project,'Скачать заготовку проекта '+extension)+file(direct.example,'Скачать готовый пример '+extension)+(direct.practice&&!direct.project.endsWith('.pptx')?'':file(item.taskPath,'Скачать условие'))
     if(projectRun?.projectPath===item.projectPath)return file(projectRun.path,'Скачать готовую программу (.py)')+
       file(item.taskPath,'Скачать условие')+file(item.projectPath,'Скачать полный комплект (.zip)')
@@ -88,6 +95,7 @@ export function createLessonPack(packs,id,section){
         ${projectRun.inputs.length?`<details><summary>Посмотреть данные примера</summary><pre aria-label="Что вводит ученик"><code>${esc(projectRun.inputs.join('\n'))}</code></pre></details>`:''}
         <div data-project-run="${esc(id)}">${consoleView({id},true)}</div>`:''}
         ${pythonProgram?`<p class="hint">Скачай программу и открой её командой <code>py -3 ${esc(pythonProgram.path.split('/').at(-1))}</code> из папки загрузок. ${consoleProgram?'Нужен Python 3.10 или новее. Программа работает в терминале, дополнительные файлы не нужны.':'Нужен Python 3 с Tkinter. У программы откроется отдельное окно.'}</p>`:''}
+        ${unityFor(item)?'<p class="hint">В архиве редактируемые исходники C#, инструкция по настройке и офлайн-тренажёр. Готовой сцены Unity нет. Исходники нужно подключить в своей сцене; импорт и запуск в Unity Editor не проверены.</p>':''}
         ${controls?`<div class="actions practice-actions">${controls}</div>`:''}
         ${solution?`<details class="practice-answer" data-lesson-disclosure="answer-${token}">
           <summary><span class="answer-show">Показать решение</span><span class="answer-hide">Скрыть решение</span>${icon('ChevronDown',16)}</summary>

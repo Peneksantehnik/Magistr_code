@@ -229,6 +229,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 from roblox_intro_pack import validate_archive
                 validate_archive(n,z,check_text)
                 return z
+            if (manifest.stem,n) in (('game-09',43),('game-10',46),('game-10',47),('game-10',48)) and path=='project-solutions.zip':
+                from game_production_pack import validate_archive
+                validate_archive(n,z,check_text)
+                return z
             if manifest.stem=='game-05' and n in (21,22,23,24) and path=='project-solutions.zip':
                 from minecraft_plan_pack import validate_archive
                 validate_archive(n,z,check_text)
@@ -259,6 +263,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 return z
             if (manifest.stem,n) in (('pc-05',21),('pc-11',51),('pc-11',52)) and path=='project-solutions.zip':
                 from pc_native_visual_pack import validate_archive
+                validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
+                return z
+            if (manifest.stem,n) in (('pc-03',11),('pc-03',12),('pc-03',13),('pc-03',14)) and path=='project-solutions.zip':
+                from pc_voxel_scratch_pack import validate_archive
                 validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
                 return z
             if manifest.stem=='design-05' and n==24 and path=='project-solutions.zip':

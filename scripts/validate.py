@@ -714,6 +714,14 @@ from pc_pack import validate_scratch_sample
 from web_practice import StaticHtml
 from web_later import ExampleHtml
 approved_project_extracts={
+    'game-development-drive-1Hhn4WV5V0L-TEYCWFpjLmpgzrD7ZAa7_':('game-09/43',{k:'solution/'+k for k in ('route-marker.stl', 'route-marker.scad', 'marker-projections.svg', 'marker-blank.svg')}),
+    'game-development-drive-1Ne7q-iO1nDuazhVnm4PIWc0yCHnXBzod':('game-10/46',{k:'solution/'+k for k in ('archive-night-starter.rbxlx', 'archive-night-example.rbxlx', 'archive-score.server.luau')}),
+    'game-development-drive-1m_0nmo5uaDZawr8a8cMp-LmgAMmjCdqx':('game-10/47',{k:'solution/'+k for k in ('puzzle-night-square.png', 'puzzle-night-portrait.png', 'puzzle-night-square.svg', 'puzzle-night-portrait.svg')}),
+    'game-development-drive-11ed87PIDJiu5RaxkfA_MethlHHwqgHxS':('game-10/48',{k:'solution/'+k for k in ('courier-run-starter.rbxlx', 'courier-run-example.rbxlx', 'courier-boost.server.luau')}),
+    'pc-user-drive-1ghAfDM8XL80Ah13uekLdvp5-3Y8eZuhq':('pc-03/11',{k:"solution/"+k for k in ('station-base.vox', 'station-sign.vox', 'station-views.png')}),
+    'pc-user-drive-1A-ZAmNQsoaTEdVj2VPUScyTBApegEwdz':('pc-03/12',{k:"solution/"+k for k in ('kiosk-v1.vox', 'kiosk-v2.vox', 'kiosk-before-after.png')}),
+    'pc-user-drive-1bpOK-SZr9Stqj-1PiaAfCeETTc3u-bHU':('pc-03/13',{k:"solution/"+k for k in ('postal-starter.sb3', 'postal-station.sb3')}),
+    'pc-user-drive-1NTC_6aVSRfcLFgvC1s8NvX2PKbZiBmFE':('pc-03/14',{k:"solution/"+k for k in ('pixel-signal-starter.sb3', 'pixel-signal.sb3', 'signal-1.png', 'signal-2.png', 'signal-3.png')}),
     'design-drive-1zfbOPCdd4tXLE2ihQKIz92uKmoYnpycS':('design-03/11',{k:'solution/'+k for k in ('paper-navigator-starter.pptx', 'paper-navigator-example.pptx')}),
     'design-drive-1XSNGRf2uAwpw0w4bulWv3XRsS0DznmTj':('design-03/12',{k:'solution/'+k for k in ('sort-animation-starter.pptx', 'sort-animation-example.pptx')}),
     'design-drive-1Yd_RQgEuChCSxT3UB_ElltiE1NCrLOLL':('design-03/13',{k:'solution/'+k for k in ('exhibit-report-starter.pptx', 'exhibit-report-example.pptx')}),
@@ -960,7 +968,7 @@ for lesson,(folder,members) in approved_project_extracts.items():
             f=local(row['path'])
             assert row['label'].endswith(f'({f.suffix})') and f not in direct_paths
             data=f.read_bytes()
-            assert data==z.read(members[f.name]) and len(data)<=(230000 if folder in ('pc-05/21','pc-11/51','pc-11/52') else 370000 if folder in ('design-03/14','design-03/15','design-04/17') else 140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder in ('design-05/22','design-05/23','design-05/24','design-05/25','design-06/26','design-06/27','game-04/16','game-04/17') else 40000)
+            assert data==z.read(members[f.name]) and len(data)<=(230000 if folder in ('pc-03/11','pc-03/12','pc-03/13','pc-03/14') else 230000 if folder in ('pc-05/21','pc-11/51','pc-11/52') else 370000 if folder in ('design-03/14','design-03/15','design-04/17') else 140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder in ('design-05/22','design-05/23','design-05/24','design-05/25','design-06/26','design-06/27','game-04/16','game-04/17','game-10/47') else 40000)
             if folder in ('design-03/11','design-03/12','design-03/13'):
                 from design_powerpoint_pack import validate_asset
                 validate_asset(f.name,data,check_text)
@@ -992,6 +1000,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                     assert not parser.links
             elif folder in ('pc-05/21','pc-11/51','pc-11/52'):
                 from pc_native_visual_pack import validate_asset
+                validate_asset(folder,f.name,data,check_text)
+            elif folder in ('pc-03/11','pc-03/12','pc-03/13','pc-03/14'):
+                from pc_voxel_scratch_pack import validate_asset
                 validate_asset(folder,f.name,data,check_text)
             elif folder in ('pc-07/33','pc-07/34','pc-07/35'):
                 from pc_visual import validate_layered_file
@@ -1051,6 +1062,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                 validate_asset(f.name,data,check_text)
             elif folder in ('game-08/39','game-08/40','game-09/41','game-09/42'):
                 from roblox_intro_pack import validate_asset
+                validate_asset(f.name,data,check_text)
+            elif folder in ('game-09/43','game-10/46','game-10/47','game-10/48'):
+                from game_production_pack import validate_asset
                 validate_asset(f.name,data,check_text)
             elif f.suffix=='.svg':
                 check_text(f.name,data)
@@ -1145,6 +1159,11 @@ for i,(block,folder_number,archive_index,stem,input_count,desired_defs) in run_s
     assert len(run['inputs'])==input_count and all(isinstance(v,str) and 0<len(v)<100 and v.isprintable() for v in run['inputs'])
     assert isinstance(run['expected'],str) and 0<len(run['expected'])<(700 if i in extended_runs else 300)
     direct_paths.add(f)
+from unity_project_supplements import validate_unity_project_supplements
+unity_archives, unity_labs = validate_unity_project_supplements(local, check_text, L)
+pack_archives.update(unity_archives)
+public.update(unity_archives)
+direct_paths.update(unity_labs)
 public.update(direct_paths)
 assert archives|pack_archives==set(p.rglob('*.zip'))
 assert set(p.rglob('demo.py'))=={local(a['demo']['path']) for a in materials if a['id'] in demos}

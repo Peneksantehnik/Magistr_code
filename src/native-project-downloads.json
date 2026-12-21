@@ -1162,5 +1162,145 @@
         "label": "Скачать исходник команды для Terrain (.luau)"
       }
     ]
+  },
+  "pc-user-drive-1ghAfDM8XL80Ah13uekLdvp5-3Y8eZuhq": {
+    "lesson-packs/pc-03/11/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-03/11/station-base.vox",
+        "label": "Скачать заготовку основания (.vox)"
+      },
+      {
+        "path": "lesson-packs/pc-03/11/station-sign.vox",
+        "label": "Скачать готовый указатель (.vox)"
+      },
+      {
+        "path": "lesson-packs/pc-03/11/station-views.png",
+        "label": "Скачать два контрольных ракурса (.png)"
+      }
+    ]
+  },
+  "pc-user-drive-1A-ZAmNQsoaTEdVj2VPUScyTBApegEwdz": {
+    "lesson-packs/pc-03/12/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-03/12/kiosk-v1.vox",
+        "label": "Скачать начальную версию киоска (.vox)"
+      },
+      {
+        "path": "lesson-packs/pc-03/12/kiosk-v2.vox",
+        "label": "Скачать киоск с крышей и сигналами (.vox)"
+      },
+      {
+        "path": "lesson-packs/pc-03/12/kiosk-before-after.png",
+        "label": "Скачать кадры до и после (.png)"
+      }
+    ]
+  },
+  "pc-user-drive-1bpOK-SZr9Stqj-1PiaAfCeETTc3u-bHU": {
+    "lesson-packs/pc-03/13/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-03/13/postal-starter.sb3",
+        "label": "Скачать заготовку почтовой станции (.sb3)"
+      },
+      {
+        "path": "lesson-packs/pc-03/13/postal-station.sb3",
+        "label": "Скачать готовую игру со счётом (.sb3)"
+      }
+    ]
+  },
+  "pc-user-drive-1NTC_6aVSRfcLFgvC1s8NvX2PKbZiBmFE": {
+    "lesson-packs/pc-03/14/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-03/14/pixel-signal-starter.sb3",
+        "label": "Скачать заготовку с тремя костюмами (.sb3)"
+      },
+      {
+        "path": "lesson-packs/pc-03/14/pixel-signal.sb3",
+        "label": "Скачать готовую анимацию (.sb3)"
+      },
+      {
+        "path": "lesson-packs/pc-03/14/signal-1.png",
+        "label": "Скачать кадр 1: кружок 16 × 16 (.png)"
+      },
+      {
+        "path": "lesson-packs/pc-03/14/signal-2.png",
+        "label": "Скачать кадр 2: часть стрелки 16 × 16 (.png)"
+      },
+      {
+        "path": "lesson-packs/pc-03/14/signal-3.png",
+        "label": "Скачать кадр 3: целая стрелка 16 × 16 (.png)"
+      }
+    ]
+  },
+  "game-development-drive-1Hhn4WV5V0L-TEYCWFpjLmpgzrD7ZAa7_": {
+    "lesson-packs/game-09/43/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-09/43/route-marker.stl",
+        "label": "Скачать готовую 3D-модель (.stl)"
+      },
+      {
+        "path": "lesson-packs/game-09/43/route-marker.scad",
+        "label": "Скачать редактируемый исходник OpenSCAD (.scad)"
+      },
+      {
+        "path": "lesson-packs/game-09/43/marker-projections.svg",
+        "label": "Скачать две проекции с размерами (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-09/43/marker-blank.svg",
+        "label": "Скачать заготовку двух проекций (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1Ne7q-iO1nDuazhVnm4PIWc0yCHnXBzod": {
+    "lesson-packs/game-10/46/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-10/46/archive-night-starter.rbxlx",
+        "label": "Скачать заготовку Roblox Studio (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-10/46/archive-night-example.rbxlx",
+        "label": "Скачать готовый пример Roblox Studio (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-10/46/archive-score.server.luau",
+        "label": "Скачать исходник подсчёта очков (.luau)"
+      }
+    ]
+  },
+  "game-development-drive-1m_0nmo5uaDZawr8a8cMp-LmgAMmjCdqx": {
+    "lesson-packs/game-10/47/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-10/47/puzzle-night-square.png",
+        "label": "Скачать квадратный постер (.png)"
+      },
+      {
+        "path": "lesson-packs/game-10/47/puzzle-night-portrait.png",
+        "label": "Скачать вертикальный постер (.png)"
+      },
+      {
+        "path": "lesson-packs/game-10/47/puzzle-night-square.svg",
+        "label": "Скачать редактируемый квадратный макет (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-10/47/puzzle-night-portrait.svg",
+        "label": "Скачать редактируемый вертикальный макет (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-11ed87PIDJiu5RaxkfA_MethlHHwqgHxS": {
+    "lesson-packs/game-10/48/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-10/48/courier-run-starter.rbxlx",
+        "label": "Скачать заготовку Roblox Studio (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-10/48/courier-run-example.rbxlx",
+        "label": "Скачать готовый пример Roblox Studio (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-10/48/courier-boost.server.luau",
+        "label": "Скачать исходник таймера ускорения (.luau)"
+      }
+    ]
   }
 }
