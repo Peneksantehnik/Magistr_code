@@ -588,5 +588,33 @@
         "label": "Скачать сравнение индикатора (.png)"
       }
     ]
+  },
+  "design-drive-1ksFv24wtkl2KM0s_fsnFLn6lhehuEmhM": {
+    "lesson-packs/design-05/25/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-05/25/switch-panel-starter.blend",
+        "label": "Скачать заготовку Blender (.blend)"
+      },
+      {
+        "path": "lesson-packs/design-05/25/switch-panel-example.blend",
+        "label": "Скачать готовую панель (.blend)"
+      }
+    ]
+  },
+  "design-drive-1mZBBmLKYeJhvth2Ux7XPldEQT2npiDEL": {
+    "lesson-packs/design-06/26/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-06/26/switch-render-scene.blend",
+        "label": "Скачать сцену с двумя камерами (.blend)"
+      },
+      {
+        "path": "lesson-packs/design-06/26/panel-gallery.png",
+        "label": "Скачать квадратную витрину (.png)"
+      },
+      {
+        "path": "lesson-packs/design-06/26/panel-close.png",
+        "label": "Скачать крупный план (.png)"
+      }
+    ]
   }
 }
