@@ -616,5 +616,21 @@
         "label": "Скачать крупный план (.png)"
       }
     ]
+  },
+  "design-drive-1vecwh2-em9CxDQ51x8iDmRi3zlUC6j-6": {
+    "lesson-packs/design-06/27/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-06/27/kinetic-starter.blend",
+        "label": "Скачать сцену для задания (.blend)"
+      },
+      {
+        "path": "lesson-packs/design-06/27/kinetic-example.blend",
+        "label": "Скачать рабочий пример (.blend)"
+      },
+      {
+        "path": "lesson-packs/design-06/27/kinetic-preview.png",
+        "label": "Скачать три кадра симуляции (.png)"
+      }
+    ]
   }
 }

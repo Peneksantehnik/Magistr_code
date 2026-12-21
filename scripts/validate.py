@@ -712,6 +712,7 @@ approved_project_extracts={
     'design-drive-1Fh0Uc6H5F-It-bBZRjxWWmoShkJS0kP8':('design-02/08',{n:'solution/'+n for n in ('cassette-poster-starter.svg', 'cassette-poster-sketches.svg', 'cassette-poster-example.svg', 'cassette-poster-example.png')}),
     'design-drive-13cqQgqnPMVnnMksLVLm4V5vT5r3huU6w':('design-04/19',{n:'solution/'+n for n in ('maple-book-starter.svg', 'maple-versions.svg', 'maple-avatar.png')}),
     'design-drive-1ksFv24wtkl2KM0s_fsnFLn6lhehuEmhM':('design-05/25',{n:'solution/'+n for n in ('switch-panel-starter.blend', 'switch-panel-example.blend')}),
+    'design-drive-1vecwh2-em9CxDQ51x8iDmRi3zlUC6j-6':('design-06/27',{n:'solution/'+n for n in ('kinetic-starter.blend', 'kinetic-example.blend', 'kinetic-preview.png')}),
     'design-drive-1mZBBmLKYeJhvth2Ux7XPldEQT2npiDEL':('design-06/26',{n:'solution/'+n for n in ('switch-render-scene.blend', 'panel-gallery.png', 'panel-close.png')}),
     'design-drive-1ZczegGqVjgQzB-kuKKjBNvZZPvhXRKzP':('design-05/24',{n:'solution/'+n for n in ('signal-shader-starter.blend', 'signal-shader-example.blend', 'signal-comparison.png')}),
     'design-drive-153u4h4lkxNajDL3GFZCt8sBUP3fXQ02g':('design-05/21',{n:'solution/'+n for n in ('space-shift-starter.svg', 'space-shift-example.svg', 'preview-64-gray.png')}),
@@ -891,7 +892,7 @@ for lesson,(folder,members) in approved_project_extracts.items():
             f=local(row['path'])
             assert row['label'].endswith(f'({f.suffix})') and f not in direct_paths
             data=f.read_bytes()
-            assert data==z.read(members[f.name]) and len(data)<(140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder in ('design-05/24','design-05/25','design-06/26') else 40000)
+            assert data==z.read(members[f.name]) and len(data)<(140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder in ('design-05/24','design-05/25','design-06/26','design-06/27') else 40000)
             if f.suffix=='.html':
                 check_text(f.name,data)
                 assert not re.search(br'http-equiv|url\s*\(',data,re.I)
@@ -921,6 +922,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                 if f.name=='maple-book-starter.svg':
                     with ZipFile(local(directory+'project-starter.zip')) as starter:
                         assert data==starter.read('starter/книга.svg')
+            elif folder=='design-06/27':
+                from blender_kinetic_pack import validate_asset
+                validate_asset(f.name,data,check_text)
             elif folder in ('design-05/25','design-06/26'):
                 from blender_panel_pack import validate_asset
                 validate_asset(f.name,data,check_text)
