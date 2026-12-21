@@ -1746,5 +1746,53 @@
         "label": "Скачать схему кадра 3 (.svg)"
       }
     ]
+  },
+  "game-development-drive-1UsvvZplhpTValnsJoZWukSQmY-_HxQ6S": {
+    "lesson-packs/game-02/07/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-02/07/wind-map-starter.svg",
+        "label": "Скачать редактируемую заготовку (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-02/07/wind-map-example.svg",
+        "label": "Скачать заполненный пример (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1UXkIVub3fohpZGduA2f4Ro968IS9tU2L": {
+    "lesson-packs/game-02/10/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-02/10/guide-search-starter.svg",
+        "label": "Скачать редактируемую заготовку (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-02/10/guide-search-example.svg",
+        "label": "Скачать заполненный пример (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-18Z5mwPSKrtGn_J7Bfi7YIpz5uwh7Pn9C": {
+    "lesson-packs/game-03/11/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-03/11/mod-safety-starter.svg",
+        "label": "Скачать редактируемую заготовку (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-03/11/mod-safety-example.svg",
+        "label": "Скачать заполненный пример (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1jrIBMFFpmiX16hMQzkyFWdWS-B-D6ivs": {
+    "lesson-packs/game-03/12/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-03/12/relay-signals-starter.svg",
+        "label": "Скачать редактируемую заготовку (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-03/12/relay-signals-example.svg",
+        "label": "Скачать заполненный пример (.svg)"
+      }
+    ]
   }
 }

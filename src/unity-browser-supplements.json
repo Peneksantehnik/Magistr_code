@@ -1,0 +1,32 @@
+{
+  "unity-development-drive-1-Q0SZr8OXSs4lJy2RlBmERjkK_gBsMFh": {
+    "condition": "lesson-packs/unity-06/29/project.md",
+    "original": "lesson-packs/unity-06/29/project-solutions.zip",
+    "source": "lesson-packs/unity-06/29/unity-lesson-29-editable-source.zip",
+    "lab": "lesson-packs/unity-06/29/unity-lesson-29-browser-lab.html",
+    "kind": "browser-csharp",
+    "editable": "lesson-packs/unity-06/29/RaceTimes.cs"
+  },
+  "unity-development-drive-12QRT1mQkvkLbfC9pKGu5kcX0XKsWuF69": {
+    "condition": "lesson-packs/unity-06/30/project.md",
+    "original": "lesson-packs/unity-06/30/project-solutions.zip",
+    "source": "lesson-packs/unity-06/30/unity-lesson-30-editable-source.zip",
+    "lab": "lesson-packs/unity-06/30/unity-lesson-30-browser-lab.html",
+    "kind": "browser-csharp",
+    "editable": "lesson-packs/unity-06/30/Battery.cs"
+  },
+  "unity-development-drive-1u0uZ4HsJ9stJfOKkhEjjrgFOsYX-yRk2": {
+    "condition": "lesson-packs/unity-07/31/project.md",
+    "original": "lesson-packs/unity-07/31/project-solutions.zip",
+    "source": "lesson-packs/unity-07/31/unity-lesson-31-editable-source.zip",
+    "lab": "lesson-packs/unity-07/31/unity-lesson-31-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1RbUa2ksHQHD3Q0TDL2IGfnjF4N8I6W1l": {
+    "condition": "lesson-packs/unity-07/32/project.md",
+    "original": "lesson-packs/unity-07/32/project-solutions.zip",
+    "source": "lesson-packs/unity-07/32/unity-lesson-32-editable-source.zip",
+    "lab": "lesson-packs/unity-07/32/unity-lesson-32-browser-lab.html",
+    "kind": "original-browser"
+  }
+}
