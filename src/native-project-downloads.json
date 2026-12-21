@@ -907,5 +907,29 @@
         "label": "Скачать план с двумя обходами (.svg)"
       }
     ]
+  },
+  "game-development-drive-1YCccGBbihcPM6_TFfYYYt_kJx0G451pW": {
+    "lesson-packs/game-05/21/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-05/21/agent-starter.svg",
+        "label": "Скачать сетку для маршрута (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-05/21/agent-example.svg",
+        "label": "Скачать пример маршрута (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1iMLXo_0VF7HrZVcz59_m6_rRcVfwCXtR": {
+    "lesson-packs/game-05/22/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-05/22/pavilion-starter.svg",
+        "label": "Скачать сетки плана и разреза (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-05/22/pavilion-example.svg",
+        "label": "Скачать план и разрез с примером (.svg)"
+      }
+    ]
   }
 }

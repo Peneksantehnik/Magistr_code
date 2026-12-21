@@ -731,6 +731,8 @@ approved_project_extracts={
     'game-development-drive-1F0pEDNkSR2T-KXxU6RICD8JhJyMaamGI':('game-01/02',{'dispatch-panel.sb3':'solution/dispatch-panel.sb3'}),
     'game-development-drive-1jTUjBRqO9lJq40bUrjU15LTVdKMfmoOi':('game-03/13',{k:'solution/'+k for k in ('diver-archive-starter.sb3', 'diver-archive.sb3')}),
     'game-development-drive-1ADwaAVVrMb16gJtDOqhiCMBkEHPiRR_O':('game-03/14',{k:'solution/'+k for k in ('weather-road-starter.sb3', 'weather-road.sb3')}),
+    'game-development-drive-1YCccGBbihcPM6_TFfYYYt_kJx0G451pW':('game-05/21',{k:'solution/'+k for k in ('agent-starter.svg', 'agent-example.svg')}),
+    'game-development-drive-1iMLXo_0VF7HrZVcz59_m6_rRcVfwCXtR':('game-05/22',{k:'solution/'+k for k in ('pavilion-starter.svg', 'pavilion-example.svg')}),
     'game-development-drive-1sMTl20_gS6R__05bLLmDKtJzAENK4njU':('game-05/23',{k:'solution/'+k for k in ('lesson-23-starter.svg', 'lesson-23-map.svg', 'lesson-23-views.svg')}),
     'game-development-drive-1AJPCLC9ByjWrWq5FjMHR0OH9lbf0-EuG':('game-05/24',{k:'solution/'+k for k in ('lesson-24-starter.svg', 'lesson-24-map.svg')}),
     'game-development-drive-1e8nWVvUkrtc8PzR8XCko3geDu0DL9i38':('game-04/16',{k:'solution/'+k for k in ('token-starter.vox', 'token-notch.vox', 'token-tab.vox', 'token-relief.vox', 'tokens-views.png')}),
@@ -991,7 +993,7 @@ for lesson,(folder,members) in approved_project_extracts.items():
                     else:
                         assert {'mask-shape-140','stripe-one','stripe-two','stripe-three'}<=ids.keys()
                         assert not ({'stripe-mask','planet-subtraction','open-orbit'}&ids.keys())
-            elif folder in ('game-05/23','game-05/24'):
+            elif folder in ('game-05/21','game-05/22','game-05/23','game-05/24'):
                 from minecraft_plan_pack import validate_asset
                 validate_asset(f.name,data,check_text)
             elif f.suffix=='.svg':
