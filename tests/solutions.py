@@ -43,6 +43,16 @@ def verify(m, folder, number):
         assert all('Результат: '+v in output for v in ('11','20'))
     elif number == 136:
         assert output.count('Ошибка меньше 1e-6') == 2
+    elif number == 188:
+        # This preview explains the rule; the solution shows actual/expected pairs.
+        assert output.splitlines() == [
+            'Получено: Мягкая посадка Ожидается: Мягкая посадка',
+            'Получено: None Ожидается: None',
+            'Получено: Слишком быстро Ожидается: Слишком быстро',
+            'Получено: None Ожидается: None',
+            'Получено: Мягкая посадка Ожидается: Мягкая посадка',
+            '5 из 5. Порог посадки.',
+        ], output
     elif number == 215:
         # The catalog preview summarizes two activities, not terminal output.
         delivered = run(folder, [], '4 9\n8 3\n6 6\n0 5\n7 0\n\n')
@@ -89,6 +99,14 @@ for m in catalog:
         continue
     source = base/m['solutionPaths'][0]
     project = source.with_name('project.zip')
+    if m['id'] == 'python-0188':
+        project = source.with_name('lunar-threshold.zip')
+        files = {'lunar-threshold.html', 'task.md', 'instructions.md', 'starter.py', 'solution.py'}
+        with ZipFile(project) as box:
+            assert box.testzip() is None
+            assert len(box.namelist()) == len(files) and set(box.namelist()) == files
+            for name in files:
+                assert box.read(name) == (source.parent/name).read_bytes(), name
     for packed in ([False,True] if project.exists() else [False]):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
