@@ -31671,7 +31671,7 @@
     },
     "demo": {
       "type": "external",
-      "url": "https://utopia.fyi/type/calculator/?c=320%2C16%2C1.2%2C1332%2C18%2C1.2%2C10%2C2%2C",
+      "url": "https://utopia.fyi/type/calculator?c=320,16,1.2,1332,18,1.2,10,2,",
       "status": "prior-practical-route",
       "launchMode": "new-tab"
     },

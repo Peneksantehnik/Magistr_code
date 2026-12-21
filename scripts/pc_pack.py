@@ -253,6 +253,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 from game_paper_pack import validate_archive
                 validate_archive(n,z,check_text)
                 return z
+            if (manifest.stem,n) in (('game-13', 64), ('game-13', 65), ('game-14', 66), ('game-14', 67)) and path=='project-solutions.zip':
+                from game_masterclass_pack import validate_archive
+                validate_archive(n,z,check_text)
+                return z
             if manifest.stem=='game-05' and n in (21,22,23,24) and path=='project-solutions.zip':
                 from minecraft_plan_pack import validate_archive
                 validate_archive(n,z,check_text)

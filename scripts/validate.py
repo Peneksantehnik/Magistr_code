@@ -766,6 +766,10 @@ approved_project_extracts={
     'game-development-drive-1UXkIVub3fohpZGduA2f4Ro968IS9tU2L':('game-02/10', {'guide-search-starter.svg': 'solution/guide-search-starter.svg', 'guide-search-example.svg': 'solution/guide-search-example.svg'}),
     'game-development-drive-18Z5mwPSKrtGn_J7Bfi7YIpz5uwh7Pn9C':('game-03/11', {'mod-safety-starter.svg': 'solution/mod-safety-starter.svg', 'mod-safety-example.svg': 'solution/mod-safety-example.svg'}),
     'game-development-drive-1jrIBMFFpmiX16hMQzkyFWdWS-B-D6ivs':('game-03/12', {'relay-signals-starter.svg': 'solution/relay-signals-starter.svg', 'relay-signals-example.svg': 'solution/relay-signals-example.svg'}),
+    'game-development-drive-107MsrukQ46Ug_whTdSb-rTL8eHfL3FyD':('game-13/64', {'table-score-starter.svg': 'solution/table-score-starter.svg', 'table-score-example.svg': 'solution/table-score-example.svg'}),
+    'game-development-drive-1qnYyqDp5ewV1HiYwQlhVElyYQvIJEpl9':('game-13/65', {'expedition-tokens-starter.svg': 'solution/expedition-tokens-starter.svg', 'expedition-tokens-example.svg': 'solution/expedition-tokens-example.svg'}),
+    'game-development-drive-1SD_vj7M4vYDu3g-SlKOk_l08G3TyB3_a':('game-14/66', {'library-grid-starter.svg': 'solution/library-grid-starter.svg', 'library-grid-example.svg': 'solution/library-grid-example.svg'}),
+    'game-development-drive-1zVvyPnA6sNhgBeU8mMZ9ksn4cVzLjis4':('game-14/67', {'gate-logic-starter.svg': 'solution/gate-logic-starter.svg', 'gate-logic-example.svg': 'solution/gate-logic-example.svg'}),
     'game-development-drive-1OW-xUn7GeGSvw24J-gXPzHZbCsgH1CZ-':('game-12/59', {'archive-plan-starter.svg': 'solution/archive-plan-starter.svg', 'archive-plan-example.svg': 'solution/archive-plan-example.svg'}),
     'game-development-drive-1LDCrV7Kmf3ecMMyjB_S2dLqkBtSvxa5m':('game-12/60', {'archive-gray-example.rbxlx': 'solution/archive-gray-example.rbxlx', 'archive-gray-starter.rbxlx': 'solution/archive-gray-starter.rbxlx'}),
     'game-development-drive-1JP0VH4eXB5CArW1LCx1n9nV2GVnI2xmA':('game-13/61', {'archive-ui-example.rbxlx': 'solution/archive-ui-example.rbxlx', 'archive-ui-starter.rbxlx': 'solution/archive-ui-starter.rbxlx'}),
@@ -1170,6 +1174,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                 validate_asset(f.name,data,check_text)
             elif folder in ('game-02/07', 'game-02/10', 'game-03/11', 'game-03/12'):
                 from game_paper_pack import validate_asset
+                validate_asset(f.name,data,check_text)
+            elif folder in ('game-13/64', 'game-13/65', 'game-14/66', 'game-14/67'):
+                from game_masterclass_pack import validate_asset
                 validate_asset(f.name,data,check_text)
             elif folder in ('game-11/54','game-11/55','game-12/56','game-12/57','game-12/58'):
                 from game_beacon_greenhouse_pack import validate_asset

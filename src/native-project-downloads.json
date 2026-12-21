@@ -1794,5 +1794,53 @@
         "label": "Скачать заполненный пример (.svg)"
       }
     ]
+  },
+  "game-development-drive-107MsrukQ46Ug_whTdSb-rTL8eHfL3FyD": {
+    "lesson-packs/game-13/64/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-13/64/table-score-starter.svg",
+        "label": "Скачать редактируемую заготовку (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-13/64/table-score-example.svg",
+        "label": "Скачать заполненный пример (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1qnYyqDp5ewV1HiYwQlhVElyYQvIJEpl9": {
+    "lesson-packs/game-13/65/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-13/65/expedition-tokens-starter.svg",
+        "label": "Скачать редактируемую заготовку (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-13/65/expedition-tokens-example.svg",
+        "label": "Скачать заполненный пример (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1SD_vj7M4vYDu3g-SlKOk_l08G3TyB3_a": {
+    "lesson-packs/game-14/66/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-14/66/library-grid-starter.svg",
+        "label": "Скачать редактируемую заготовку (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-14/66/library-grid-example.svg",
+        "label": "Скачать заполненный пример (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1zVvyPnA6sNhgBeU8mMZ9ksn4cVzLjis4": {
+    "lesson-packs/game-14/67/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-14/67/gate-logic-starter.svg",
+        "label": "Скачать редактируемую заготовку (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-14/67/gate-logic-example.svg",
+        "label": "Скачать заполненный пример (.svg)"
+      }
+    ]
   }
 }
