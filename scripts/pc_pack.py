@@ -249,6 +249,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 from game_archive_pack import validate_archive
                 validate_archive(n,z,check_text)
                 return z
+            if (manifest.stem,n) in (('game-05', 25), ('game-06', 26), ('game-06', 27), ('game-06', 28)) and path=='project-solutions.zip':
+                from game_tester_pack import validate_archive
+                validate_archive(n,z,check_text)
+                return z
             if (manifest.stem,n) in (('game-02', 7), ('game-02', 10), ('game-03', 11), ('game-03', 12)) and path=='project-solutions.zip':
                 from game_paper_pack import validate_archive
                 validate_archive(n,z,check_text)

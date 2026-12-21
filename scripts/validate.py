@@ -762,6 +762,10 @@ from pc_pack import validate_scratch_sample
 from web_practice import StaticHtml
 from web_later import ExampleHtml
 approved_project_extracts={
+    'game-development-drive-1dpVK6oCds7apbHPE0b0eU6r83BNGea23':('game-05/25', {'gamelab.zip': 'solution/gamelab.zip'}),
+    'game-development-drive-1HLC605U8WrLbT-MiQQcVO2FwoYEZG8eQ':('game-06/26', {'gate-test-draft.docx': 'solution/gate-test-draft.docx', 'gate-test-example.docx': 'solution/gate-test-example.docx'}),
+    'game-development-drive-1AbxDn3reM33l7pUpTDjiiYDyov5ycFZ8':('game-06/27', {'night-station-starter.pptx': 'solution/night-station-starter.pptx', 'night-station-example.pptx': 'solution/night-station-example.pptx', 'night-station-reveal.html': 'solution/night-station-reveal.html'}),
+    'game-development-drive-1w4YoRxfOSm0sbaVWbF6oEkoUQ-3tf5nS':('game-06/28', {'courier-passport-starter.docx': 'solution/courier-passport-starter.docx', 'courier-passport-example.docx': 'solution/courier-passport-example.docx'}),
     'game-development-drive-1UsvvZplhpTValnsJoZWukSQmY-_HxQ6S':('game-02/07', {'wind-map-starter.svg': 'solution/wind-map-starter.svg', 'wind-map-example.svg': 'solution/wind-map-example.svg'}),
     'game-development-drive-1UXkIVub3fohpZGduA2f4Ro968IS9tU2L':('game-02/10', {'guide-search-starter.svg': 'solution/guide-search-starter.svg', 'guide-search-example.svg': 'solution/guide-search-example.svg'}),
     'game-development-drive-18Z5mwPSKrtGn_J7Bfi7YIpz5uwh7Pn9C':('game-03/11', {'mod-safety-starter.svg': 'solution/mod-safety-starter.svg', 'mod-safety-example.svg': 'solution/mod-safety-example.svg'}),
@@ -1068,6 +1072,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif folder in ('design-06/28','design-06/29','design-06/30'):
                 from design_tilda_pack import validate_asset
                 validate_asset(f.name,data,check_text)
+            elif folder in ('game-05/25','game-06/26','game-06/27','game-06/28'):
+                from game_tester_pack import validate_asset
+                validate_asset(f.name,data,check_text)
             elif folder in ('game-06/29','game-06/30','game-07/31'):
                 from game_competition_pack import validate_asset
                 validate_asset(f.name,data,check_text)
@@ -1295,6 +1302,7 @@ pack_archives.update(browser_archives)
 public.update(browser_archives)
 direct_paths.update(browser_assets)
 public.update(direct_paths)
+pack_archives.add(local('lesson-packs/game-05/25/gamelab.zip'))  # Exact validated extract above.
 assert archives|pack_archives==set(p.rglob('*.zip'))
 assert set(p.rglob('demo.py'))=={local(a['demo']['path']) for a in materials if a['id'] in demos}
 for f in p.rglob('*'):

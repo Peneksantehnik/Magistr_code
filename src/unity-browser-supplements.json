@@ -28,5 +28,35 @@
     "source": "lesson-packs/unity-07/32/unity-lesson-32-editable-source.zip",
     "lab": "lesson-packs/unity-07/32/unity-lesson-32-browser-lab.html",
     "kind": "original-browser"
+  },
+  "unity-development-drive-1OItTgJ-KZPiLB8ETfTze7oPQuCFzW-qP": {
+    "condition": "lesson-packs/unity-07/33/project.md",
+    "original": "lesson-packs/unity-07/33/project-solutions.zip",
+    "source": "lesson-packs/unity-07/33/unity-lesson-33-editable-source.zip",
+    "lab": "lesson-packs/unity-07/33/unity-lesson-33-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1PYXrTtoiWL1oTdw5a0OKOqm-bAyTXZTD": {
+    "condition": "lesson-packs/unity-07/34/project.md",
+    "original": "lesson-packs/unity-07/34/project-solutions.zip",
+    "source": "lesson-packs/unity-07/34/unity-lesson-34-editable-source.zip",
+    "lab": "lesson-packs/unity-07/34/unity-lesson-34-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1jIV7pNYwKdaogK3P8xDcVPE2Ei6B9-YU": {
+    "condition": "lesson-packs/unity-07/35/project.md",
+    "original": "lesson-packs/unity-07/35/project-solutions.zip",
+    "source": "lesson-packs/unity-07/35/unity-lesson-35-editable-source.zip",
+    "lab": "lesson-packs/unity-07/35/unity-lesson-35-browser-lab.html",
+    "kind": "browser-csharp",
+    "editable": "lesson-packs/unity-07/35/LaneMath.cs"
+  },
+  "unity-development-drive-1v2tr74JwXVSiHvYWcuPSSyGuoQhyyhyj": {
+    "condition": "lesson-packs/unity-08/36/project.md",
+    "original": "lesson-packs/unity-08/36/project-solutions.zip",
+    "source": "lesson-packs/unity-08/36/unity-lesson-36-editable-source.zip",
+    "lab": "lesson-packs/unity-08/36/unity-lesson-36-browser-lab.html",
+    "kind": "browser-csharp",
+    "editable": "lesson-packs/unity-08/36/SectionMath.cs"
   }
 }
