@@ -72,7 +72,11 @@ function external(m){
 }
 const copy=(key,label)=>`<button class="btn" data-copy="${key}">${icon('Copy',17)}${label}</button>`
 function standaloneLab(m){
-  const offlineZip=m.id==='unity-development-7116'?m.downloadFiles.find(path=>path===m.demo.path.replace(/\.html$/,'.zip')):null
+  const bundleName={
+    'unity-development-7116':'trigger-lab.zip',
+    'unity-development-8125':'satellite-pulse-lab-offline.zip'
+  }[m.id]
+  const offlineZip=bundleName?m.downloadFiles.find(path=>path===m.demo.path.replace(/[^/]+$/,bundleName)):null
   const files=m.downloadFiles.filter(path=>path!==m.demo.path&&path!==offlineZip)
   return `<section class="panel block" id="demo">
       <div class="actions">
@@ -81,7 +85,7 @@ function standaloneLab(m){
         ${offlineZip?download(offlineZip,'Скачать для работы без интернета (.zip)'):''}
       </div>
       ${russianGuide(m)}
-      <p class="hint">Файл .html открывается в браузере без интернета и регистрации.${offlineZip?' Если HTML не скачивается, скачай ZIP, распакуй и открой trigger-lab.html.':''}</p>
+      <p class="hint">Файл .html открывается в браузере без интернета и регистрации.${offlineZip?' Если HTML не скачивается, скачай ZIP, распакуй и открой файл .html.':''}</p>
       <details class="resource-access"><summary>Язык и условия доступа</summary>
         <ul>${(m.restrictions||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
       </details>

@@ -65309,5 +65309,74 @@
       "result": "Таблица трёх проверенных полей до и после применения.",
       "hint": "Оба объекта одного типа. Список изменённых и неизменённых полей указан. Оригинальная сцена и проектные настройки не менялись."
     }
+  },
+  {
+    "id": "unity-development-8125",
+    "courseId": "unity-development",
+    "slug": "satellite-pulse-lab",
+    "title": "Спутник: световой маяк",
+    "type": "trainer",
+    "description": "Проверь, откуда появляется световая метка, когда срабатывает повтор и как спутник ограничен границами.",
+    "expectedResult": "Из (−3; −2) метка выходит в (−3; −1,4) при выборе Muzzle. Первый повтор блокируется, второй проходит. После очистки копий нет.",
+    "lessonIds": [
+      "unity-development-drive-1JW3vwEuJWTIGvb3tSJgwBCoBTQv3kezY"
+    ],
+    "earliestLessonId": "unity-development-drive-1JW3vwEuJWTIGvb3tSJgwBCoBTQv3kezY",
+    "categoryIds": [
+      "unity-r01"
+    ],
+    "duration": {
+      "bucket": "5-15",
+      "minutes": 12,
+      "estimated": true
+    },
+    "difficulty": 2,
+    "audience": [
+      "beginner"
+    ],
+    "tags": [
+      "Доп. материалы",
+      "Игры и интерактивы"
+    ],
+    "prerequisites": [
+      "Базовое представление об объектах и координатах"
+    ],
+    "installRequired": false,
+    "preview": {
+      "type": "text",
+      "text": "Проверь, откуда появляется световая метка, когда срабатывает повтор и как спутник ограничен границами."
+    },
+    "demo": {
+      "type": "standalone",
+      "path": "courses/unity-development/materials/unity-development-8125/satellite-pulse-lab.html",
+      "status": "verified-offline-html"
+    },
+    "license": {
+      "mode": "first-party",
+      "attribution": "Самостоятельный тренажёр «Магистра Кода». Справка Unity приведена для связи с редактором."
+    },
+    "source": {
+      "url": "https://docs.unity3d.com/ScriptReference/Object.Instantiate.html"
+    },
+    "restrictions": [
+      "Русский интерфейс; скачивание и браузерный запуск без регистрации.",
+      "Не сцена Unity. Движение и время дискретны; проект и редактор проверяются отдельно."
+    ],
+    "guide": {
+      "task": "Сравни метку из центра и из точки Muzzle. Перемести спутник после запуска. Проверь повтор через 0,1 и 0,3 с, все границы и очистку меток.",
+      "result": "Из (−3; −2) метка выходит в (−3; −1,4) при выборе Muzzle. Первый повтор блокируется, второй проходит. После очистки копий нет.",
+      "hint": "Ранее созданная метка не должна двигаться вслед за спутником. Это браузерная модель идеи, а не сцена Unity."
+    },
+    "origin": "authored",
+    "taskPath": "courses/unity-development/materials/unity-development-8125/task.md",
+    "instructionsPath": "courses/unity-development/materials/unity-development-8125/instructions.md",
+    "solutionPaths": [
+      "courses/unity-development/materials/unity-development-8125/example.md"
+    ],
+    "downloadFiles": [
+      "courses/unity-development/materials/unity-development-8125/satellite-pulse-lab.html",
+      "courses/unity-development/materials/unity-development-8125/satellite-pulse-lab-offline.zip",
+      "courses/unity-development/materials/unity-development-8125/example.md"
+    ]
   }
 ]

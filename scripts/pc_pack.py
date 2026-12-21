@@ -208,6 +208,11 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 from cassette_pack import validate_archive
                 validate_archive(z,check_text)
                 return z
+            folder=f'{manifest.stem}/{n:02}'
+            if folder in ('design-03/14','design-03/15','design-04/17') and path=='project-solutions.zip':
+                from design_photoshop_pack import validate_archive
+                validate_archive(folder,z,check_text)
+                return z
             if manifest.stem=='design-04' and n==19 and path=='project-solutions.zip':
                 from maple_pack import validate_archive
                 validate_archive(z,check_text)

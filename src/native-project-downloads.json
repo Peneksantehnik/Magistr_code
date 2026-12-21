@@ -974,5 +974,45 @@
         "previewOnly": true
       }
     ]
+  },
+  "design-drive-1lQzM5HoXsP1HbJ_ss9403JrLMrYDmwTO": {
+    "lesson-packs/design-03/14/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-03/14/exhibit-badges-starter.psd",
+        "label": "Скачать заготовку бирок (.psd)"
+      },
+      {
+        "path": "lesson-packs/design-03/14/exhibit-badges.psd",
+        "label": "Скачать бирки со сменными номерами (.psd)"
+      }
+    ]
+  },
+  "design-drive-1i4DlPex-eeN73pxzTcrVC9Z7e8ijNK4z": {
+    "lesson-packs/design-03/15/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-03/15/day-night-starter.psd",
+        "label": "Скачать заготовку с маской (.psd)"
+      },
+      {
+        "path": "lesson-packs/design-03/15/day-night.psd",
+        "label": "Скачать готовый пример с маской (.psd)"
+      }
+    ]
+  },
+  "design-drive-17fG2-NCNHmV7ugnhwIpDYAoeYncHHiQJ": {
+    "lesson-packs/design-04/17/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-04/17/beacon-starter.psd",
+        "label": "Скачать заготовку кадров маяка (.psd)"
+      },
+      {
+        "path": "lesson-packs/design-04/17/beacon-frames.psd",
+        "label": "Скачать шесть слоёв кадров маяка (.psd)"
+      },
+      {
+        "path": "lesson-packs/design-04/17/beacon-loop.gif",
+        "label": "Скачать готовую анимацию маяка (.gif)"
+      }
+    ]
   }
 }

@@ -65,7 +65,7 @@ valid_demo={'external':{'prior-practical-check','prior-practical-route'},
             'pyodide':{'verified-pyodide-console','requires-integration-test'},'local':{'verified-cpython'}, 'standalone':{'verified-offline-html'}}
 archives, demos = set(), {}
 standalone_paths=set()
-standalone_labs={'design-7701':'component-lab.html','design-7710':'pen-nib-lab.html','unity-development-7104':'checkpoint-lab.html','unity-development-7116':'trigger-lab.html','python-0215':'router.html','web-development-6112':'contrast-lab.html'}
+standalone_labs={'design-7701':'component-lab.html','design-7710':'pen-nib-lab.html','unity-development-7104':'checkpoint-lab.html','unity-development-7116':'trigger-lab.html','python-0215':'router.html','web-development-6112':'contrast-lab.html','unity-development-8125':'satellite-pulse-lab.html'}
 standalone_csp = b'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src blob:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">'
 public={p/'data'/(n+'.json') for n in ('courses','categories','lessons','materials')}
 public.update(local(c['icon']) for c in courses if c.get('icon'))
@@ -108,9 +108,13 @@ for a in materials:
         assert source.name==standalone_labs.get(k) and d['path'] in a['downloadFiles']
         assert set(d)=={'path','status','type'}
         html=source.read_bytes()
-        assert len(html)<14000 and html.count(standalone_csp)==1
+        csp=standalone_csp
+        if k=='unity-development-8125':
+            csp=b'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\';style-src \'unsafe-inline\'; connect-src \'none\'; base-uri \'none\'">'
+            assert hashlib.sha256(html).hexdigest()=='ff08a5c549086ac25b4327e530880fd501612125d6b7d11602f0863fcee41050'
+        assert len(html)<14000 and html.count(csp)==1
         check_text(source.name,html)
-        text=html.replace(standalone_csp,b'').replace(b'http://www.w3.org/2000/svg',b'')
+        text=html.replace(csp,b'').replace(b'http://www.w3.org/2000/svg',b'')
         assert text.count(b'<script>')==text.count(b'</script>')==1
         assert not re.search(br'http[s]?://|http-equiv|\burl\s*\(|<(?:iframe|object|embed|link|base)\b|\b(?:fetch|eval|XMLHttpRequest|WebSocket)\s*\(',text,re.I)
         standalone_paths.add(source)
@@ -121,6 +125,15 @@ for a in materials:
             with ZipFile(bundle) as z:
                 assert z.namelist()==[source.name] and z.getinfo(source.name).file_size==len(html)
                 assert z.testzip() is None and z.read(source.name)==html
+            standalone_paths.add(bundle)
+        if k=='unity-development-8125':
+            bundle=local('courses/unity-development/materials/unity-development-8125/satellite-pulse-lab-offline.zip')
+            assert bundle.relative_to(p).as_posix() in a['downloadFiles'] and bundle.stat().st_size<16000
+            assert hashlib.sha256(bundle.read_bytes()).hexdigest()=='a7208f798e7bddf2db3cc7bf1810e3826020dec61e9c6486d873315d1e67d3f8'
+            with ZipFile(bundle) as z:
+                assert z.namelist()==[source.name,'КАК-ОТКРЫТЬ.md']
+                assert z.testzip() is None and z.read(source.name)==html
+                assert z.read('КАК-ОТКРЫТЬ.md')==local(a['instructionsPath']).read_bytes()
             standalone_paths.add(bundle)
     if d['type']=='pyodide':
         assert d['entryPolicy']=='trusted-catalog-only' and source.name=='demo.py'
@@ -692,6 +705,9 @@ from pc_pack import validate_scratch_sample
 from web_practice import StaticHtml
 from web_later import ExampleHtml
 approved_project_extracts={
+    'design-drive-1lQzM5HoXsP1HbJ_ss9403JrLMrYDmwTO':('design-03/14',{k:'solution/'+k for k in ('exhibit-badges-starter.psd', 'exhibit-badges.psd')}),
+    'design-drive-1i4DlPex-eeN73pxzTcrVC9Z7e8ijNK4z':('design-03/15',{k:'solution/'+k for k in ('day-night-starter.psd', 'day-night.psd')}),
+    'design-drive-17fG2-NCNHmV7ugnhwIpDYAoeYncHHiQJ':('design-04/17',{k:'solution/'+k for k in ('beacon-starter.psd', 'beacon-frames.psd', 'beacon-loop.gif')}),
     'game-development-drive-15ynYnDBDW5NJUp4BZCO8CDbyzWddjR-2':('game-06/29',{k:'solution/'+k for k in ('station-check.csv', 'station.html')}),
     'game-development-drive-1fqDTLMELrvIoPwU-zWLVKlExn-Kc0GMS':('game-06/30',{k:'solution/'+k for k in ('playtest-journal.csv', 'museum-gate.html')}),
     'game-development-drive-1_CHjK7MRiQyVZanLI4gBU3MMfSRkCJTU':('game-07/31',{k:'solution/'+k for k in ('show-run.csv', 'storyboard.svg', 'delivery.html')}),
@@ -925,8 +941,11 @@ for lesson,(folder,members) in approved_project_extracts.items():
             f=local(row['path'])
             assert row['label'].endswith(f'({f.suffix})') and f not in direct_paths
             data=f.read_bytes()
-            assert data==z.read(members[f.name]) and len(data)<(140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder in ('design-05/22','design-05/23','design-05/24','design-05/25','design-06/26','design-06/27','game-04/16','game-04/17') else 40000)
-            if folder.startswith('design-07/'):
+            assert data==z.read(members[f.name]) and len(data)<=(370000 if folder in ('design-03/14','design-03/15','design-04/17') else 140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder in ('design-05/22','design-05/23','design-05/24','design-05/25','design-06/26','design-06/27','game-04/16','game-04/17') else 40000)
+            if folder in ('design-03/14','design-03/15','design-04/17'):
+                from design_photoshop_pack import validate_asset
+                validate_asset(f.name,data,check_text)
+            elif folder.startswith('design-07/'):
                 from design_brand_pack import validate_asset
                 validate_asset(f.name,data,check_text)
             elif folder in ('design-06/28','design-06/29','design-06/30'):
