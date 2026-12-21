@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'"><title>Три реакции на треке</title><style>body{margin:1rem auto;padding:0 1rem;max-width:48rem;font-family:system-ui;line-height:1.55;background:#eef5ff;color:#162740}button,input{font:inherit;margin:.3rem;max-width:100%}button{padding:.42rem .65rem}:focus-visible{outline:3px solid #1b52a7}output{display:block;background:white;padding:1rem}</style></head><body><main><h1>Три реакции на треке</h1><p>Маршрут: низкий блок → арка → стойка. Выбери действие до каждого препятствия. После подката проверь восстановление капсулы.</p><p><button id="jump">Прыжок</button> <button id="slide">Подкат</button> <button id="side">Обход</button> <button id="run">Бег</button> <button id="stand">Встать</button> <button id="reset">Сначала</button> </p><output id="out" role="status" aria-live="polite"></output><p>Браузерная учебная модель, не готовая сцена Unity.</p></main><script>const out=document.querySelector('#out');let i=0,score=0,height=2,center=1,ended=false;
+const course=[["jump", "низкий блок"], ["slide", "арка"], ["side", "стойка"]];
+function show(s){out.textContent=s+' · шаг '+i+'/'+course.length+' · монеты '+score+' · капсула '+height+'/'+center;}
+function reset(){i=score=0;height=2;center=1;ended=false;show('Старт');}
+function step(key){if(ended)return;if(!course[i])return;
+let [need,label]=course[i];
+if(need!==key){ended=true;height=2;center=1;show('Забег окончен: '+label);return;}
+i++;if(label==='монета')score++;
+height=key==='slide'?1:2;center=height/2;
+show(i===course.length?'Финиш: '+label:'Пройдено: '+label);}
+function restore(){height=2;center=1;show('Высота и центр восстановлены');}
+for(const k of ['jump','slide','side','run'])document.getElementById(k).onclick=()=>step(k);
+document.getElementById('stand').onclick=restore;document.getElementById('reset').onclick=reset;reset();
+</script></body></html>

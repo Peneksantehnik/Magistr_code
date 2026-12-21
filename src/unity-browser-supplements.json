@@ -58,5 +58,34 @@
     "lab": "lesson-packs/unity-08/36/unity-lesson-36-browser-lab.html",
     "kind": "browser-csharp",
     "editable": "lesson-packs/unity-08/36/SectionMath.cs"
+  },
+  "unity-development-drive-18F6N20sZFUPr6oexmJQ5vQU-8nQjKpbb": {
+    "condition": "lesson-packs/unity-08/37/project.md",
+    "original": "lesson-packs/unity-08/37/project-solutions.zip",
+    "source": "lesson-packs/unity-08/37/unity-lesson-37-editable-source.zip",
+    "lab": "lesson-packs/unity-08/37/unity-lesson-37-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1qVUV8Pl4WvjGNN3qdxDOyfpl7BFS2Li9": {
+    "condition": "lesson-packs/unity-08/38/project.md",
+    "original": "lesson-packs/unity-08/38/project-solutions.zip",
+    "source": "lesson-packs/unity-08/38/unity-lesson-38-editable-source.zip",
+    "lab": "lesson-packs/unity-08/38/unity-lesson-38-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1imTIVbeop-4-5kl01I_Yh_rKvklVzG4v": {
+    "condition": "lesson-packs/unity-08/39/project.md",
+    "original": "lesson-packs/unity-08/39/project-solutions.zip",
+    "source": "lesson-packs/unity-08/39/unity-lesson-39-editable-source.zip",
+    "lab": "lesson-packs/unity-08/39/unity-lesson-39-browser-lab.html",
+    "kind": "browser-csharp",
+    "editable": "lesson-packs/unity-08/39/RootMotionSample.cs"
+  },
+  "unity-development-drive-1Pv5sBBaxW2P8S9pZVgI9HBYaV8uymvHj": {
+    "condition": "lesson-packs/unity-08/40/project.md",
+    "original": "lesson-packs/unity-08/40/project-solutions.zip",
+    "source": "lesson-packs/unity-08/40/unity-lesson-40-editable-source.zip",
+    "lab": "lesson-packs/unity-08/40/unity-lesson-40-browser-lab.html",
+    "kind": "original-browser"
   }
 }

@@ -1890,5 +1890,53 @@
         "label": "Скачать заполненный паспорт (.docx)"
       }
     ]
+  },
+  "game-development-drive-1qfgMtPxpGRfdOoNnjDR1lOaVBTlgJ8GA": {
+    "lesson-packs/game-07/32/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-07/32/postal-grid-starter.svg",
+        "label": "Скачать редактируемую заготовку (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-07/32/postal-grid-example.svg",
+        "label": "Скачать заполненный пример (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1b1SY8ZhAVeKLZ9CvZRxpgeNEMH3GbY9B": {
+    "lesson-packs/game-07/33/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-07/33/token-trace-starter.svg",
+        "label": "Скачать редактируемую заготовку (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-07/33/token-trace-example.svg",
+        "label": "Скачать заполненный пример (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1i5XSHc3x1NGfpkOhN48ovgRTT9XllCoG": {
+    "lesson-packs/game-07/34/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-07/34/beacon-loop-starter.svg",
+        "label": "Скачать редактируемую заготовку (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-07/34/beacon-loop-example.svg",
+        "label": "Скачать заполненный пример (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1TS2KZ5OjoMyJRNjt7-N_wraJZ98_8ysE": {
+    "lesson-packs/game-07/35/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-07/35/entry-logic-starter.svg",
+        "label": "Скачать редактируемую заготовку (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-07/35/entry-logic-example.svg",
+        "label": "Скачать заполненный пример (.svg)"
+      }
+    ]
   }
 }

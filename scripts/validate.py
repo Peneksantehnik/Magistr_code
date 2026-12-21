@@ -762,6 +762,10 @@ from pc_pack import validate_scratch_sample
 from web_practice import StaticHtml
 from web_later import ExampleHtml
 approved_project_extracts={
+    'game-development-drive-1qfgMtPxpGRfdOoNnjDR1lOaVBTlgJ8GA':('game-07/32', {'postal-grid-starter.svg': 'solution/postal-grid-starter.svg', 'postal-grid-example.svg': 'solution/postal-grid-example.svg'}),
+    'game-development-drive-1b1SY8ZhAVeKLZ9CvZRxpgeNEMH3GbY9B':('game-07/33', {'token-trace-starter.svg': 'solution/token-trace-starter.svg', 'token-trace-example.svg': 'solution/token-trace-example.svg'}),
+    'game-development-drive-1i5XSHc3x1NGfpkOhN48ovgRTT9XllCoG':('game-07/34', {'beacon-loop-starter.svg': 'solution/beacon-loop-starter.svg', 'beacon-loop-example.svg': 'solution/beacon-loop-example.svg'}),
+    'game-development-drive-1TS2KZ5OjoMyJRNjt7-N_wraJZ98_8ysE':('game-07/35', {'entry-logic-starter.svg': 'solution/entry-logic-starter.svg', 'entry-logic-example.svg': 'solution/entry-logic-example.svg'}),
     'game-development-drive-1dpVK6oCds7apbHPE0b0eU6r83BNGea23':('game-05/25', {'gamelab.zip': 'solution/gamelab.zip'}),
     'game-development-drive-1HLC605U8WrLbT-MiQQcVO2FwoYEZG8eQ':('game-06/26', {'gate-test-draft.docx': 'solution/gate-test-draft.docx', 'gate-test-example.docx': 'solution/gate-test-example.docx'}),
     'game-development-drive-1AbxDn3reM33l7pUpTDjiiYDyov5ycFZ8':('game-06/27', {'night-station-starter.pptx': 'solution/night-station-starter.pptx', 'night-station-example.pptx': 'solution/night-station-example.pptx', 'night-station-reveal.html': 'solution/night-station-reveal.html'}),
@@ -1184,6 +1188,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                 validate_asset(f.name,data,check_text)
             elif folder in ('game-13/64', 'game-13/65', 'game-14/66', 'game-14/67'):
                 from game_masterclass_pack import validate_asset
+                validate_asset(f.name,data,check_text)
+            elif folder in ('game-07/32', 'game-07/33', 'game-07/34', 'game-07/35'):
+                from game_algorithm_print_pack import validate_asset
                 validate_asset(f.name,data,check_text)
             elif folder in ('game-11/54','game-11/55','game-12/56','game-12/57','game-12/58'):
                 from game_beacon_greenhouse_pack import validate_asset
