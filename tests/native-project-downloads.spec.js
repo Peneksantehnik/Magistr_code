@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test'
 import {readFileSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
 import native from '../src/native-project-downloads.json' with {type:'json'}
 import config from '../src/sheet-config.json' with {type:'json'}
 import fallback from '../src/pc-folder-fallback.json' with {type:'json'}
@@ -15,15 +16,35 @@ for(const [id,entry] of Object.entries(native)){
     await group.locator(':scope > summary').click()
     const card=group.locator('.practice-card').first()
     await card.locator(':scope > summary').click()
-    const files=Object.values(entry)[0]
-    for(const [i,asset] of files.entries()){
+    const [[archive,files]]=Object.entries(entry)
+    const previewOnly=files.find(asset=>asset.previewOnly===true)
+    for(const [i,asset] of files.filter(asset=>asset.previewOnly!==true).entries()){
       const link=card.locator('a[download]').nth(i)
       await expect(link).toHaveText(asset.label)
       const [d]=await Promise.all([page.waitForEvent('download'),link.click()])
       expect(d.suggestedFilename()).toBe(asset.path.split('/').at(-1))
       expect(readFileSync(await d.path())).toEqual(readFileSync('public-content/'+asset.path))
     }
-    await expect(card.getByRole('link',{name:'Скачать полный комплект (.zip)',exact:true})).toBeVisible()
+    const bundle=card.getByRole('link',{name:previewOnly?'Скачать комплект с HTML для работы без интернета (.zip)':'Скачать полный комплект (.zip)',exact:true})
+    await expect(bundle).toBeVisible()
+    if(previewOnly){
+      const filename=previewOnly.path.split('/').at(-1)
+      await expect(card.locator('a[download]').filter({hasText:previewOnly.label})).toHaveCount(0)
+      await expect(bundle).toHaveAttribute('href',archive)
+      const [download]=await Promise.all([page.waitForEvent('download'),bundle.click()])
+      const local=await download.path()
+      expect(readFileSync(local)).toEqual(readFileSync('public-content/'+archive))
+      expect(execFileSync('unzip',['-p',local,'solution/'+filename])).toEqual(readFileSync('public-content/'+previewOnly.path))
+      const [popup]=await Promise.all([page.waitForEvent('popup'),card.getByRole('link',{name:'Посмотреть результат',exact:true}).click()])
+      const route=filename==='radio-preview.html'
+        ?{heading:'Радиостанция на перемене',link:'К программе эфира ↓',target:'program'}
+        :{heading:'Тихая карта города',link:'Выбрать маршрут ↓',target:'routes'}
+      await expect(popup.getByRole('heading',{level:1})).toHaveText(route.heading)
+      await popup.getByRole('link',{name:route.link,exact:true}).press('Enter')
+      await expect(popup).toHaveURL(new RegExp('#'+route.target+'$'))
+      await expect(popup.locator('#'+route.target)).toBeFocused()
+      await popup.close()
+    }
     if(slug==='web-development'){
       const [popup]=await Promise.all([page.waitForEvent('popup'),group.getByRole('link',{name:'Посмотреть результат',exact:true}).click()])
       await expect(popup.getByRole('heading',{level:1})).toHaveText(({'2':'Карманное небо Pocket Sky','4':'Перед вечерним эфиром','12':'Игротека','17':'Чек-лист выездной записи','22':'Бумажный театр','31':'Штаб волонтёров','32':'План стендов','33':'Пульт световых сцен','34':'Инвентарь мастерских','36':'Настолки на обмен','38':'Резервный маяк','40':'Эфиры радиокружка'})[id.split('-').at(-1)])
