@@ -879,5 +879,33 @@
         "label": "Скачать оба ракурса (.png)"
       }
     ]
+  },
+  "game-development-drive-1sMTl20_gS6R__05bLLmDKtJzAENK4njU": {
+    "lesson-packs/game-05/23/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-05/23/lesson-23-starter.svg",
+        "label": "Скачать заготовку плана (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-05/23/lesson-23-map.svg",
+        "label": "Скачать план музея с маршрутами (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-05/23/lesson-23-views.svg",
+        "label": "Скачать два контрольных вида (.svg)"
+      }
+    ]
+  },
+  "game-development-drive-1AJPCLC9ByjWrWq5FjMHR0OH9lbf0-EuG": {
+    "lesson-packs/game-05/24/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-05/24/lesson-24-starter.svg",
+        "label": "Скачать заготовку станции (.svg)"
+      },
+      {
+        "path": "lesson-packs/game-05/24/lesson-24-map.svg",
+        "label": "Скачать план с двумя обходами (.svg)"
+      }
+    ]
   }
 }
