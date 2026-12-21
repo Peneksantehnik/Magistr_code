@@ -1518,5 +1518,57 @@
         "label": "Скачать готовый пример для Git Bash (.sh)"
       }
     ]
+  },
+  "pc-user-drive-197C46ltESJa4dxtvcZ50BwtOOc28nIuM": {
+    "lesson-packs/pc-06/29/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-06/29/storage-plan-starter.svg",
+        "label": "Скачать заготовку плана склада (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-06/29/storage-plan-example.svg",
+        "label": "Скачать пример плана склада (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-06/29/storage-checklist-starter.txt",
+        "label": "Скачать лист проверки склада (.txt)"
+      },
+      {
+        "path": "lesson-packs/pc-06/29/storage-checklist-example.txt",
+        "label": "Скачать проверенный пример маршрута (.txt)"
+      }
+    ]
+  },
+  "pc-user-drive-1lJepovW2P40poTvrdiTY1wFRiqWVpGty": {
+    "lesson-packs/pc-06/30/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-06/30/park-plan-starter.svg",
+        "label": "Скачать заготовку плана парка (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-06/30/park-plan-example.svg",
+        "label": "Скачать пример плана парка (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-06/30/park-budget-starter.txt",
+        "label": "Скачать лист учёта блоков (.txt)"
+      },
+      {
+        "path": "lesson-packs/pc-06/30/park-budget-example.txt",
+        "label": "Скачать проверенный маршрут и бюджет (.txt)"
+      }
+    ]
+  },
+  "pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ": {
+    "lesson-packs/pc-11/55/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-11/55/catalog-starter.xlsx",
+        "label": "Скачать необязательную заготовку каталога (.xlsx)"
+      },
+      {
+        "path": "lesson-packs/pc-11/55/catalog-example.xlsx",
+        "label": "Скачать пример свободного проекта (.xlsx)"
+      }
+    ]
   }
 }

@@ -3,6 +3,7 @@ import {consoleView} from '../runner/controller.js'
 import directDownloads from '../lesson-downloads.json' with {type:'json'}
 import nativeProjects from '../native-project-downloads.json' with {type:'json'}
 import unityProjects from '../unity-project-supplements.json' with {type:'json'}
+import platformerProjects from '../unity-platformer-supplements.json' with {type:'json'}
 import {highlight,markdown} from './render.js'
 import {download,esc,icon} from './ui.js'
 
@@ -44,10 +45,14 @@ export function createLessonPack(packs,id,section){
   const office=direct?.project.endsWith('.pptx')?'PowerPoint (.pptx)':direct?.project.endsWith('.docx')?'Word (.docx)':'Excel (.xlsx)'
   const extension=office.slice(office.indexOf('('))
   const nativeFor=item=>localProjects&&Object.hasOwn(localProjects,item.projectPath)?localProjects[item.projectPath]:null
-  const unityProject=Object.hasOwn(unityProjects,id)?unityProjects[id]:null
+  const unityProject=Object.hasOwn(unityProjects,id)?unityProjects[id]:Object.hasOwn(platformerProjects,id)?platformerProjects[id]:null
   const unityFor=item=>unityProject&&unityProject.original===item.projectPath&&unityProject.condition===item.taskPath?unityProject:null
   const projectFiles=item=>{
     const unity=unityFor(item)
+    if(unity&&localPath(unity.code)&&localPath(unity.lab))return (unity.peacefulAlternative===true?'<p class="hint">Отдельный мирный допматериал: цветные плитки, не реализация боевой системы урока.</p>':'')+
+      file(unity.source,'Скачать исходники C# и тренажёр (.zip)')+file(unity.code,'Скачать отдельный файл с правилами (.cs)')+
+      `<a class="btn" href="${esc(unity.lab)}" target="_blank" rel="noopener">${icon('ExternalLink',17)}Открыть браузерный тренажёр</a>`+
+      file(item.taskPath,'Скачать условие')+file(item.projectPath,'Скачать исходное описание (.zip)')
     if(unity&&localPath(unity.lab))return file(unity.source,unity.consoleNet8===true?'Скачать проект для .NET 8 и тренажёр (.zip)':'Скачать исходники C# и тренажёр (.zip)')+
       `<a class="btn" href="${esc(unity.lab)}" target="_blank" rel="noopener">${icon('ExternalLink',17)}Открыть браузерный тренажёр</a>`+
       file(item.taskPath,'Скачать условие')+file(item.projectPath,'Скачать исходное описание (.zip)')

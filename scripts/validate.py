@@ -751,6 +751,9 @@ approved_project_extracts={
     'design-drive-1XNBOxWbbsbAfPRYOkjh5hcPQPuCE-tSN':('design-04/16',{k:'solution/'+k for k in ('museum-retouch-starter.psd', 'museum-retouch-example.psd', 'retouch-before.png', 'retouch-after.png', 'retouch-interventions.csv')}),
     'design-drive-12aaCeUblywO5BErn8Cr5DQWFligu9B51':('design-04/18',{k:'solution/'+k for k in ('museum-icons-starter.svg', 'museum-icons-example.svg', 'museum-icons-preview.png')}),
     'design-drive-1ynuAui9FjMwzn1wYeKRXtfmImTN_CG1u':('design-04/20',{k:'solution/'+k for k in ('workshop-stickers-starter.svg', 'workshop-stickers-editable.svg', 'workshop-stickers-sheet.png', 'workshop-done.png', 'workshop-pause.png', 'workshop-help.png', 'workshop-detail.png')}),
+    'pc-user-drive-197C46ltESJa4dxtvcZ50BwtOOc28nIuM':('pc-06/29',{'storage-plan-starter.svg': 'solution/storage-plan-starter.svg', 'storage-plan-example.svg': 'solution/storage-plan-example.svg', 'storage-checklist-starter.txt': 'solution/storage-checklist-starter.txt', 'storage-checklist-example.txt': 'solution/storage-checklist-example.txt'}),
+    'pc-user-drive-1lJepovW2P40poTvrdiTY1wFRiqWVpGty':('pc-06/30',{'park-plan-starter.svg': 'solution/park-plan-starter.svg', 'park-plan-example.svg': 'solution/park-plan-example.svg', 'park-budget-starter.txt': 'solution/park-budget-starter.txt', 'park-budget-example.txt': 'solution/park-budget-example.txt'}),
+    'pc-user-drive-17Xu7FYfb691bEN5Rx4-SqhAiRO01RsoQ':('pc-11/55',{'catalog-starter.xlsx': 'solution/catalog-starter.xlsx', 'catalog-example.xlsx': 'solution/catalog-example.xlsx'}),
     'game-development-drive-1Hhn4WV5V0L-TEYCWFpjLmpgzrD7ZAa7_':('game-09/43',{k:'solution/'+k for k in ('route-marker.stl', 'route-marker.scad', 'marker-projections.svg', 'marker-blank.svg')}),
     'game-development-drive-1Ne7q-iO1nDuazhVnm4PIWc0yCHnXBzod':('game-10/46',{k:'solution/'+k for k in ('archive-night-starter.rbxlx', 'archive-night-example.rbxlx', 'archive-score.server.luau')}),
     'game-development-drive-1m_0nmo5uaDZawr8a8cMp-LmgAMmjCdqx':('game-10/47',{k:'solution/'+k for k in ('puzzle-night-square.png', 'puzzle-night-portrait.png', 'puzzle-night-square.svg', 'puzzle-night-portrait.svg')}),
@@ -1051,6 +1054,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif folder in ('pc-03/15','pc-04/16','pc-05/24','pc-06/26'):
                 from pc_offline_activities_pack import validate_asset
                 validate_asset(folder,f.name,data,check_text)
+            elif folder in ('pc-06/29','pc-06/30','pc-11/55'):
+                from pc_native_17_30_pack import validate_asset
+                validate_asset(folder,f.name,data,check_text)
             elif folder in ('pc-07/33','pc-07/34','pc-07/35'):
                 from pc_visual import validate_layered_file
                 validate_layered_file(f.name,data)
@@ -1214,6 +1220,11 @@ unity_archives, unity_labs = validate_unity_project_supplements(local, check_tex
 pack_archives.update(unity_archives)
 public.update(unity_archives)
 direct_paths.update(unity_labs)
+from unity_platformer_supplements import validate_unity_platformer_supplements
+platformer_archives, platformer_assets = validate_unity_platformer_supplements(local, check_text, L)
+pack_archives.update(platformer_archives)
+public.update(platformer_archives)
+direct_paths.update(platformer_assets)
 public.update(direct_paths)
 assert archives|pack_archives==set(p.rglob('*.zip'))
 assert set(p.rglob('demo.py'))=={local(a['demo']['path']) for a in materials if a['id'] in demos}

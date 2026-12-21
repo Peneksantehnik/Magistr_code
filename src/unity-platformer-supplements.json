@@ -1,0 +1,31 @@
+{
+  "unity-development-drive-1kF9-Gs-JEIGLCEVBfyOJ7xRYOm1lBF0e": {
+    "condition": "lesson-packs/unity-05/21/project.md",
+    "original": "lesson-packs/unity-05/21/project-solutions.zip",
+    "source": "lesson-packs/unity-05/21/unity-lesson-21-editable-source.zip",
+    "lab": "lesson-packs/unity-05/21/unity-lesson-21-browser-lab.html",
+    "code": "lesson-packs/unity-05/21/LandingStateRules.cs"
+  },
+  "unity-development-drive-1pHAolpfOFixhwcx2dZ3BaUbuCdRW8y8C": {
+    "condition": "lesson-packs/unity-05/22/project.md",
+    "original": "lesson-packs/unity-05/22/project-solutions.zip",
+    "source": "lesson-packs/unity-05/22/unity-lesson-22-editable-source.zip",
+    "lab": "lesson-packs/unity-05/22/unity-lesson-22-browser-lab.html",
+    "code": "lesson-packs/unity-05/22/RelayRoundRules.cs"
+  },
+  "unity-development-drive-1p6BCg-_fr5sGo1ICnCEhb3N7PYM20w4c": {
+    "condition": "lesson-packs/unity-05/23/project.md",
+    "original": "lesson-packs/unity-05/23/project-solutions.zip",
+    "source": "lesson-packs/unity-05/23/unity-lesson-23-editable-source.zip",
+    "lab": "lesson-packs/unity-05/23/unity-lesson-23-browser-lab.html",
+    "code": "lesson-packs/unity-05/23/PatrolClock.cs"
+  },
+  "unity-development-drive-1XBfBRAxxlA0AiqhF_5BObX2K90nqDBP9": {
+    "condition": "lesson-packs/unity-05/24/project.md",
+    "original": "lesson-packs/unity-05/24/project-solutions.zip",
+    "source": "lesson-packs/unity-05/24/unity-lesson-24-editable-source.zip",
+    "lab": "lesson-packs/unity-05/24/unity-lesson-24-browser-lab.html",
+    "code": "lesson-packs/unity-05/24/ColourBoardRules.cs",
+    "peacefulAlternative": true
+  }
+}

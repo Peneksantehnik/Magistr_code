@@ -281,6 +281,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 from pc_offline_activities_pack import validate_archive
                 validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
                 return z
+            if (manifest.stem,n) in (('pc-06',29),('pc-06',30),('pc-11',55)) and path=='project-solutions.zip':
+                from pc_native_17_30_pack import validate_archive
+                validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
+                return z
             if manifest.stem=='design-05' and n==24 and path=='project-solutions.zip':
                 from blender_signal_pack import validate_archive
                 validate_archive(z,check_text)
