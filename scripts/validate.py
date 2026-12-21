@@ -731,6 +731,8 @@ approved_project_extracts={
     'game-development-drive-1F0pEDNkSR2T-KXxU6RICD8JhJyMaamGI':('game-01/02',{'dispatch-panel.sb3':'solution/dispatch-panel.sb3'}),
     'game-development-drive-1jTUjBRqO9lJq40bUrjU15LTVdKMfmoOi':('game-03/13',{k:'solution/'+k for k in ('diver-archive-starter.sb3', 'diver-archive.sb3')}),
     'game-development-drive-1ADwaAVVrMb16gJtDOqhiCMBkEHPiRR_O':('game-03/14',{k:'solution/'+k for k in ('weather-road-starter.sb3', 'weather-road.sb3')}),
+    'game-development-drive-1e8nWVvUkrtc8PzR8XCko3geDu0DL9i38':('game-04/16',{k:'solution/'+k for k in ('token-starter.vox', 'token-notch.vox', 'token-tab.vox', 'token-relief.vox', 'tokens-views.png')}),
+    'game-development-drive-1VRjGfaw-5V7w_uZ-r1IP_KBg96EXRPdi':('game-04/17',{k:'solution/'+k for k in ('pavilion-starter.vox', 'lunar-pavilion.vox', 'pavilion-views.png')}),
     'game-development-drive-1UmYxhgFCbgPRCsl9gECox69db40CauOX':('game-02/08',{'lunar-jump.sb3':'solution/lunar-jump.sb3'}),
     'game-development-drive-1SqySepIRBFb-2olfGI_HJo_OCFelGN_1':('game-02/09',{'polar-station.sb3':'solution/polar-station.sb3'}),
     'game-development-drive-1wKkSkQMoNtsJV_oPazLsauNOWzT8n_uj':('game-02/06',{'weather-tag-sorter.sb3':'solution/weather-tag-sorter.sb3'}),
@@ -913,7 +915,7 @@ for lesson,(folder,members) in approved_project_extracts.items():
             f=local(row['path'])
             assert row['label'].endswith(f'({f.suffix})') and f not in direct_paths
             data=f.read_bytes()
-            assert data==z.read(members[f.name]) and len(data)<(140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder in ('design-05/22','design-05/23','design-05/24','design-05/25','design-06/26','design-06/27') else 40000)
+            assert data==z.read(members[f.name]) and len(data)<(140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder in ('design-05/22','design-05/23','design-05/24','design-05/25','design-06/26','design-06/27','game-04/16','game-04/17') else 40000)
             if folder.startswith('design-07/'):
                 from design_brand_pack import validate_asset
                 validate_asset(f.name,data,check_text)
@@ -1003,6 +1005,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif f.name=='robot-launch-log.txt':
                 check_text(f.name,data)
                 assert data.decode('utf8').splitlines()==['Миссия 07: Снег','Старт: 09:05','Связь: OK','Финиш: 09:20']
+            elif folder in ('game-04/16','game-04/17'):
+                from game_voxel_pack import validate_asset
+                validate_asset(f.name,data,check_text)
             elif folder in ('game-03/13','game-03/14'):
                 from scratch_routes_pack import validate_asset
                 validate_asset(f.name,data,check_text)

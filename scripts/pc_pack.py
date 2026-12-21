@@ -216,6 +216,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 from design_voxel_pack import validate_archive
                 validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
                 return z
+            if manifest.stem=='game-04' and n in (16,17) and path=='project-solutions.zip':
+                from game_voxel_pack import validate_archive
+                validate_archive(n,z,check_text)
+                return z
             if manifest.stem=='game-03' and n in (13,14) and path=='project-solutions.zip':
                 from scratch_routes_pack import validate_archive
                 validate_archive(n,z,check_text)
