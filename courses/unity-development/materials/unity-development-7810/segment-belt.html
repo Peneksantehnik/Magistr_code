@@ -1,0 +1,90 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Лента декораций · Магистр Кода</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaf1f8;color:#152341;font:1rem/1.5 system-ui}main{max-width:660px;margin:auto;padding:1rem}h1{line-height:1.12;margin:.4rem 0}h2{font-size:1.2rem;margin:.75rem 0 .35rem}
+section{padding:1rem;background:white;border-radius:12px;border:1px solid #acbed9}.belt{display:flex;gap:.45rem;flex-wrap:wrap;list-style:none;padding:.75rem;margin:.6rem 0;background:#172e50;border-radius:.65rem;min-height:84px}
+.cart{background:#d5e6f4;border:2px solid #8199b6;border-radius:.42rem;padding:.3rem .6rem;color:#142747;max-width:100%;overflow-wrap:anywhere}.cart.active{border:3px solid #17493f;background:#aee5c9}.cart small{display:block;color:#2d4d69}
+.empty{color:#f4f8ff;align-self:center}.actions{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}button,input{font:inherit;padding:.45rem .65rem;background:#f5faff;color:#152e50;border:1px solid #57719c;border-radius:.35rem;min-height:42px}
+button:focus-visible,input:focus-visible{outline:3px solid #285de1}input{width:100%;margin:.2rem 0}#next{background:#174d96;color:white}#status{background:#e8f3fa;padding:.55rem;border-left:3px solid #245e8d;min-height:2.5rem;overflow-wrap:anywhere}#log{max-height:12rem;overflow:auto;padding-inline-start:1.8rem}
+#log li{overflow-wrap:anywhere}#progress{padding-inline-start:1.5rem}#progress [data-ok=true]{font-weight:700;color:#126346}.small{font-size:.92em;color:#3e5471}.count{font-variant-numeric:tabular-nums;font-weight:650}
+</style></head>
+<body><main>
+<h1>Лента декораций</h1>
+<p>Ты выдаёшь декорации для игрового уровня. Лента не должна ломаться, когда коробок нет, а после последней должна вернуться к первой.</p>
+<section><h2>Пульт ленты</h2>
+<p class="small">Сначала проверь три набора, потом поменяй названия или порядок. Каждый новый набор запускается с индекса 0.</p>
+<div class="actions"><button id="empty" type="button">Пусто</button><button id="one" type="button">Одна декорация</button><button id="three" type="button">Три декорации</button></div>
+<label for="roster">Названия через запятую (до 8)</label>
+<input id="roster" type="text" maxlength="160" aria-describedby="roster-help" autocomplete="off">
+<p class="small" id="roster-help">Например: Арка, Мост, Фонарь. Очисти поле и нажми «Применить», чтобы получить пустой массив. Пустые имена пропускаются.</p>
+<div class="actions"><button id="apply" type="button">Применить список</button><button id="next" type="button">Выдать следующую</button></div>
+<ol id="belt" class="belt" aria-label="Декорации и их индексы"></ol>
+<p id="count" class="count"></p>
+<p id="status" role="status"></p></section>
+<h2>Чек-лист</h2>
+<ul id="progress">
+<li id="goal0" data-ok="false">Пустой набор: ни одна коробка не выдана.</li>
+<li id="goal1" data-ok="false">Одна коробка: индекс 0 выбран дважды подряд.</li>
+<li id="goal3" data-ok="false">Три коробки: индексы 0 → 1 → 2 → 0.</li>
+</ul>
+<h2>Журнал выдачи</h2>
+<ol id="log" aria-label="Последние события"></ol></main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const presets={empty:[],one:['Фонарь'],three:['Арка','Мост','Фонарь']};
+let belt=[], cursor=0,last=null,issued=[];
+function draw(){
+ const cells=belt.map((name,i)=>{
+  const li=document.createElement('li'), num=document.createElement('small');
+  li.className='cart'+(last===i?' active':'');
+  if(last===i)li.setAttribute('aria-current','true');
+  num.textContent='Индекс '+i;
+  li.append(num, document.createTextNode(name));
+  return li;
+ });
+ if(!cells.length){const li=document.createElement('li');li.className='empty';li.textContent='Лента пуста';cells.push(li);}
+ by('belt').replaceChildren(...cells);
+ by('count').textContent='Длина массива: '+belt.length+' · следующий индекс: '+(belt.length?cursor:'—');
+}
+function log(s){
+ by('status').textContent=s;
+ const li=document.createElement('li');li.textContent=s;by('log').prepend(li);
+ if(by('log').childElementCount>16)by('log').lastElementChild.remove();
+}
+function done(id){
+ const li=by(id);
+ if(li.dataset.ok==='true')return;
+ li.dataset.ok='true';li.prepend(document.createTextNode('Готово: '));
+}
+function setBelt(list){
+ belt=list;cursor=0;last=null;issued=[];
+ by('roster').value=list.join(', ');
+ draw();
+ log('Лента настроена: '+belt.length+'. Следующая выдача начнётся с начала.');
+}
+function take(){
+ if(!belt.length){last=null;draw();done('goal0');log('Нет декораций. Чтения по индексу нет.');return;}
+ last=cursor;
+ const current=belt[last];
+ cursor=last+1===belt.length?0:last+1;
+ issued.push(last);
+ if(issued.length>4)issued.shift();
+ const wrap=cursor===0;
+ if(belt.length===1&&issued.slice(-2).join()=== '0,0')done('goal1');
+ if(belt.length===3&&issued.join()==='0,1,2,0')done('goal3');
+ draw();
+ log('Выдано: «'+current+'» · индекс '+last+'.'+(wrap?' Дальше снова индекс 0.':''));
+}
+for(const [id,list] of Object.entries(presets))by(id).onclick=()=>setBelt([...list]);
+by('apply').onclick=()=>{
+ const items=by('roster').value.split(',').map(s=>s.trim()).filter(Boolean);
+ if(items.length>8||items.some(s=>s.length>18)){log('Используй до 8 имён, каждое не длиннее 18 знаков. Лента не изменилась.');return;}
+ setBelt(items);
+};
+by('roster').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();by('apply').click();}});
+by('next').onclick=take;
+setBelt([...presets.three]);
+</script></body></html>
