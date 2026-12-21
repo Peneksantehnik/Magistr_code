@@ -157,6 +157,8 @@ def validate_supplement(n,pack,stem,pack_file,check_text,archives):
     worksheet=pack_file(project['taskPath'],'.md').read_text('utf-8')
     assert worksheet==project_worksheet(project) and '## Как проверить результат' in worksheet
     files=supplement_files(n,project['projectPath'],pack_file,check_text,archives)
+    if n==20 and 'git-lab.sh' in files:
+        assert files.pop('git-lab.sh')==pack_file(stem+'git-lab.sh','.sh').read_text('utf-8'),n
     if project['solution']!=solution_view({k:v for k,v in files.items() if not k.startswith('vendor/')}):
         assert project['solution']==solution_view({k:v for k,v in files.items() if k!='README.md' and not k.startswith('vendor/')}),n
     assert project['solutionLanguage']=='plaintext' and project['solution'].strip() not in worksheet

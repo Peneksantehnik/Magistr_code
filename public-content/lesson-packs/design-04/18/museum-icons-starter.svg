@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="80" viewBox="0 0 240 80" role="img">
+  <title>Три заготовки для музейной карты</title>
+  <desc>В каждой плитке 80×80 пунктир отмечает поля по 10 пикселей. Фигуры пока раздельные.</desc>
+  <g transform="translate(0 0)" aria-label="Билет">
+    <rect x="10" y="10" width="60" height="60" fill="none" stroke="#8093a7" stroke-dasharray="3 3"/>
+    <rect x="12" y="23" width="56" height="34" rx="4" fill="#18375b"/>
+    <circle cx="52" cy="40" r="5" fill="#ffd75e"/>
+  </g>
+  <g transform="translate(80 0)" aria-label="Маршрут">
+    <rect x="10" y="10" width="60" height="60" fill="none" stroke="#8093a7" stroke-dasharray="3 3"/>
+    <rect x="12" y="34" width="45" height="12" fill="#18375b"/>
+    <path d="M47 25 L68 40 L47 55 Z" fill="#427e8a"/>
+  </g>
+  <g transform="translate(160 0)" aria-label="Информация">
+    <rect x="10" y="10" width="60" height="60" fill="none" stroke="#8093a7" stroke-dasharray="3 3"/>
+    <polyline points="14,22 66,22 66,52 40,52 26,62 26,52 14,52" fill="none" stroke="#18375b" stroke-width="2"/>
+    <circle cx="40" cy="29" r="2.3" fill="#18375b"/>
+    <rect x="38" y="35" width="4" height="12" fill="#18375b"/>
+  </g>
+</svg>

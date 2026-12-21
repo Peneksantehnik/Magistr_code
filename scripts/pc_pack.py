@@ -209,6 +209,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 validate_archive(z,check_text)
                 return z
             folder=f'{manifest.stem}/{n:02}'
+            if folder in ('design-04/16','design-04/18','design-04/20') and path=='project-solutions.zip':
+                from design_native_fill import validate_archive
+                validate_archive(folder,z,check_text)
+                return z
             if folder in ('design-03/11','design-03/12','design-03/13') and path=='project-solutions.zip':
                 from design_powerpoint_pack import validate_archive
                 validate_archive(folder,z,check_text)
@@ -231,6 +235,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 return z
             if (manifest.stem,n) in (('game-09',43),('game-10',46),('game-10',47),('game-10',48)) and path=='project-solutions.zip':
                 from game_production_pack import validate_archive
+                validate_archive(n,z,check_text)
+                return z
+            if (manifest.stem,n) in (('game-10',49),('game-10',50),('game-11',51),('game-11',52),('game-11',53)) and path=='project-solutions.zip':
+                from game_story_pack import validate_archive
                 validate_archive(n,z,check_text)
                 return z
             if manifest.stem=='game-05' and n in (21,22,23,24) and path=='project-solutions.zip':
@@ -267,6 +275,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 return z
             if (manifest.stem,n) in (('pc-03',11),('pc-03',12),('pc-03',13),('pc-03',14)) and path=='project-solutions.zip':
                 from pc_voxel_scratch_pack import validate_archive
+                validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
+                return z
+            if (manifest.stem,n) in (('pc-03',15),('pc-04',16),('pc-05',24),('pc-06',26)) and path=='project-solutions.zip':
+                from pc_offline_activities_pack import validate_archive
                 validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
                 return z
             if manifest.stem=='design-05' and n==24 and path=='project-solutions.zip':

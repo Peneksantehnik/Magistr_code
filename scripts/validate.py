@@ -65,7 +65,7 @@ valid_demo={'external':{'prior-practical-check','prior-practical-route'},
             'pyodide':{'verified-pyodide-console','requires-integration-test'},'local':{'verified-cpython'}, 'standalone':{'verified-offline-html'}}
 archives, demos = set(), {}
 standalone_paths=set()
-standalone_labs={'python-0188':'lunar-threshold.html','design-7701':'component-lab.html','design-7710':'pen-nib-lab.html','unity-development-7104':'checkpoint-lab.html','unity-development-7116':'trigger-lab.html','python-0215':'router.html','web-development-6112':'contrast-lab.html','unity-development-8125':'satellite-pulse-lab.html'}
+standalone_labs={'python-0214':'fractal-gallery.html','python-0188':'lunar-threshold.html','design-7701':'component-lab.html','design-7710':'pen-nib-lab.html','unity-development-7104':'checkpoint-lab.html','unity-development-7116':'trigger-lab.html','python-0215':'router.html','web-development-6112':'contrast-lab.html','unity-development-8125':'satellite-pulse-lab.html'}
 standalone_csp = b'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src blob:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">'
 public={p/'data'/(n+'.json') for n in ('courses','categories','lessons','materials')}
 public.update(local(c['icon']) for c in courses if c.get('icon'))
@@ -118,6 +118,22 @@ for a in materials:
         assert text.count(b'<script>')==text.count(b'</script>')==1
         assert not re.search(br'http[s]?://|http-equiv|\burl\s*\(|<(?:iframe|object|embed|link|base)\b|\b(?:fetch|eval|XMLHttpRequest|WebSocket)\s*\(',text,re.I)
         standalone_paths.add(source)
+        if k=='python-0214':
+            bundle=local('courses/python/materials/python-0214/fractal-gallery.zip')
+            assert bundle.relative_to(p).as_posix() in a['downloadFiles'] and bundle.stat().st_size<16000
+            assert hashlib.sha256(bundle.read_bytes()).hexdigest()=='702ecc6c82257f3dd1076c6d068412042e1aa5b8e9f510f7d16dfec21b917741'
+            with ZipFile(bundle) as z:
+                assert z.namelist()==[source.name,'task.md','instructions.md','starter.py','solution.py','sample-depth4.svg','sample-depth6.svg']
+                assert z.testzip() is None and all(z.read(n)==(root/n).read_bytes() for n in z.namelist())
+            for name,count in (('sample-depth4.svg',15),('sample-depth6.svg',63)):
+                vector=local(a['taskPath']).with_name(name)
+                root_svg=ET.parse(vector).getroot()
+                assert vector in public and vector.stat().st_size<14000
+                assert root_svg.get('viewBox')=='0 0 360 270'
+                assert all(n.tag.split('}')[-1] in {'svg','title','rect','line'} for n in root_svg.iter())
+                assert len([n for n in root_svg if n.get('class')=='branch'])==count
+                assert not any(key.startswith('on') or 'href' in key for node in root_svg.iter() for key in node.attrib)
+            standalone_paths.add(bundle)
         if k=='python-0188':
             bundle=local('courses/python/materials/python-0188/lunar-threshold.zip')
             assert bundle.relative_to(p).as_posix() in a['downloadFiles'] and bundle.stat().st_size<16000
@@ -722,6 +738,19 @@ from pc_pack import validate_scratch_sample
 from web_practice import StaticHtml
 from web_later import ExampleHtml
 approved_project_extracts={
+    'web-development-lesson-20':('web-04/20',{'git-lab.sh':'git-lab.sh'}),
+    'pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK':('pc-03/15',{'state-code-starter.txt': 'solution/state-code-starter.txt', 'state-code-example.txt': 'solution/state-code-example.txt'}),
+    'pc-user-drive-1HtAoehS8gg-XUBU5Q0jK7jrfTmwSA6p7':('pc-04/16',{'museum-cards-starter.txt': 'solution/museum-cards-starter.txt', 'bridge-starter.png': 'solution/bridge-starter.png', 'lighthouse-starter.png': 'solution/lighthouse-starter.png', 'bridge.png': 'solution/ready/bridge.png', 'lighthouse.png': 'solution/ready/lighthouse.png', 'museum-order.txt': 'solution/ready/museum-order.txt'}),
+    'pc-user-drive-1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m':('pc-05/24',{'archive-route-starter.txt': 'solution/archive-route-starter.txt', 'archive-grid.svg': 'solution/archive-grid.svg', 'archive-route-example.txt': 'solution/archive-route-example.txt'}),
+    'pc-user-drive-1C5DcG97SWwGdeRCPHvXslFA3wl3U7hnL':('pc-06/26',{'handoff-plan-starter.txt': 'solution/handoff-plan-starter.txt', 'handoff-example.txt': 'solution/handoff-example.txt'}),
+    'game-development-drive-19mDndCrrEuoqCK9NI20Co61ypl1_Phbh':('game-10/49',{'dock-trail-starter.rbxlx': 'solution/dock-trail-starter.rbxlx', 'dock-trail-example.rbxlx': 'solution/dock-trail-example.rbxlx'}),
+    'game-development-drive-1sq0_OHzq0vFLu3fP1eaEZVZVEPUUpBCg':('game-10/50',{'gallery-guide-starter.rbxlx': 'solution/gallery-guide-starter.rbxlx', 'gallery-guide-example.rbxlx': 'solution/gallery-guide-example.rbxlx'}),
+    'game-development-drive-1e-FCqndM4BUVJzjc7WTZnNzCoCTl6e-b':('game-11/51',{'model-scan-starter.rbxlx': 'solution/model-scan-starter.rbxlx', 'model-scan-example.rbxlx': 'solution/model-scan-example.rbxlx'}),
+    'game-development-drive-1PuccKQ26285SBpG7zbpIiEQHS-d5d3PE':('game-11/52',{'schedule-board-starter.rbxlx': 'solution/schedule-board-starter.rbxlx', 'schedule-board-example.rbxlx': 'solution/schedule-board-example.rbxlx'}),
+    'game-development-drive-1TFBiyyH4l-T-UVx8KXqXkFfQzB5XMs6J':('game-11/53',{'cards-example.mp4': 'solution/cards-example.mp4', 'card-a.png': 'solution/assets/A.png', 'card-b.png': 'solution/assets/B.png', 'card-c.png': 'solution/assets/C.png'}),
+    'design-drive-1XNBOxWbbsbAfPRYOkjh5hcPQPuCE-tSN':('design-04/16',{k:'solution/'+k for k in ('museum-retouch-starter.psd', 'museum-retouch-example.psd', 'retouch-before.png', 'retouch-after.png', 'retouch-interventions.csv')}),
+    'design-drive-12aaCeUblywO5BErn8Cr5DQWFligu9B51':('design-04/18',{k:'solution/'+k for k in ('museum-icons-starter.svg', 'museum-icons-example.svg', 'museum-icons-preview.png')}),
+    'design-drive-1ynuAui9FjMwzn1wYeKRXtfmImTN_CG1u':('design-04/20',{k:'solution/'+k for k in ('workshop-stickers-starter.svg', 'workshop-stickers-editable.svg', 'workshop-stickers-sheet.png', 'workshop-done.png', 'workshop-pause.png', 'workshop-help.png', 'workshop-detail.png')}),
     'game-development-drive-1Hhn4WV5V0L-TEYCWFpjLmpgzrD7ZAa7_':('game-09/43',{k:'solution/'+k for k in ('route-marker.stl', 'route-marker.scad', 'marker-projections.svg', 'marker-blank.svg')}),
     'game-development-drive-1Ne7q-iO1nDuazhVnm4PIWc0yCHnXBzod':('game-10/46',{k:'solution/'+k for k in ('archive-night-starter.rbxlx', 'archive-night-example.rbxlx', 'archive-score.server.luau')}),
     'game-development-drive-1m_0nmo5uaDZawr8a8cMp-LmgAMmjCdqx':('game-10/47',{k:'solution/'+k for k in ('puzzle-night-square.png', 'puzzle-night-portrait.png', 'puzzle-night-square.svg', 'puzzle-night-portrait.svg')}),
@@ -976,8 +1005,11 @@ for lesson,(folder,members) in approved_project_extracts.items():
             f=local(row['path'])
             assert row['label'].endswith(f'({f.suffix})') and f not in direct_paths
             data=f.read_bytes()
-            assert data==z.read(members[f.name]) and len(data)<=(230000 if folder in ('pc-03/11','pc-03/12','pc-03/13','pc-03/14') else 230000 if folder in ('pc-05/21','pc-11/51','pc-11/52') else 370000 if folder in ('design-03/14','design-03/15','design-04/17') else 140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder in ('design-05/22','design-05/23','design-05/24','design-05/25','design-06/26','design-06/27','game-04/16','game-04/17','game-10/47') else 40000)
-            if folder in ('design-03/11','design-03/12','design-03/13'):
+            assert data==z.read(members[f.name]) and len(data)<=(55000 if folder=='design-04/16' else 230000 if folder in ('pc-03/11','pc-03/12','pc-03/13','pc-03/14') else 230000 if folder in ('pc-05/21','pc-11/51','pc-11/52') else 370000 if folder in ('design-03/14','design-03/15','design-04/17') else 140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder in ('design-05/22','design-05/23','design-05/24','design-05/25','design-06/26','design-06/27','game-04/16','game-04/17','game-10/47','game-11/53') else 40000)
+            if folder in ('design-04/16','design-04/18','design-04/20'):
+                from design_native_fill import validate_asset
+                validate_asset(f.name,data,check_text)
+            elif folder in ('design-03/11','design-03/12','design-03/13'):
                 from design_powerpoint_pack import validate_asset
                 validate_asset(f.name,data,check_text)
             elif folder in ('design-03/14','design-03/15','design-04/17'):
@@ -992,6 +1024,10 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif folder in ('game-06/29','game-06/30','game-07/31'):
                 from game_competition_pack import validate_asset
                 validate_asset(f.name,data,check_text)
+            elif folder=='web-04/20':
+                assert f.name=='git-lab.sh' and row['label']=='Скачать готовый пример для Git Bash (.sh)'
+                check_text(f.name,data)
+                assert data.startswith(b'#!/usr/bin/env bash\n') and b'\r' not in data
             elif f.suffix=='.html':
                 check_text(f.name,data)
                 assert not re.search(br'http-equiv|url\s*\(',data,re.I)
@@ -1011,6 +1047,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                 validate_asset(folder,f.name,data,check_text)
             elif folder in ('pc-03/11','pc-03/12','pc-03/13','pc-03/14'):
                 from pc_voxel_scratch_pack import validate_asset
+                validate_asset(folder,f.name,data,check_text)
+            elif folder in ('pc-03/15','pc-04/16','pc-05/24','pc-06/26'):
+                from pc_offline_activities_pack import validate_asset
                 validate_asset(folder,f.name,data,check_text)
             elif folder in ('pc-07/33','pc-07/34','pc-07/35'):
                 from pc_visual import validate_layered_file
@@ -1073,6 +1112,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                 validate_asset(f.name,data,check_text)
             elif folder in ('game-09/43','game-10/46','game-10/47','game-10/48'):
                 from game_production_pack import validate_asset
+                validate_asset(f.name,data,check_text)
+            elif folder in ('game-10/49','game-10/50','game-11/51','game-11/52','game-11/53'):
+                from game_story_pack import validate_asset
                 validate_asset(f.name,data,check_text)
             elif f.suffix=='.svg':
                 check_text(f.name,data)

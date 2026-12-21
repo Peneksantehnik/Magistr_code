@@ -27,7 +27,7 @@ for(const [id,entry] of Object.entries(native)){
     }
     const bundle=card.getByRole('link',{name:previewOnly?'Скачать комплект с HTML для работы без интернета (.zip)':'Скачать полный комплект (.zip)',exact:true})
     await expect(bundle).toBeVisible()
-    const fullPack=/lesson-packs\/(?:game-0[89]\/(?:39|40|41|42|43)|game-10\/(?:46|47|48))\/project-solutions\.zip$/.test(archive)
+    const fullPack=/lesson-packs\/(?:game-0[89]\/(?:39|40|41|42|43)|game-10\/(?:46|47|48|49|50)|game-11\/(?:51|52|53))\/project-solutions\.zip$/.test(archive)
     if(fullPack){
       const path=archive.replace('project-solutions.zip','project.md')
       const [condition]=await Promise.all([page.waitForEvent('download'),card.getByRole('link',{name:'Скачать условие',exact:true}).click()])
@@ -37,7 +37,9 @@ for(const [id,entry] of Object.entries(native)){
       expect(readFileSync(local)).toEqual(readFileSync('public-content/'+archive))
       for(const asset of files){
         const name=asset.path.split('/').at(-1)
-        expect(execFileSync('unzip',['-p',local,'solution/'+name])).toEqual(readFileSync('public-content/'+asset.path))
+        const cardSource=archive.includes('/game-11/53/')&&/^card-[abc]\.png$/.test(name)
+        const member=cardSource?'solution/assets/'+name[5].toUpperCase()+'.png':'solution/'+name
+        expect(execFileSync('unzip',['-p',local,member])).toEqual(readFileSync('public-content/'+asset.path))
       }
     }
     if(previewOnly){

@@ -74,6 +74,7 @@ function external(m){
 const copy=(key,label)=>`<button class="btn" data-copy="${key}">${icon('Copy',17)}${label}</button>`
 function standaloneLab(m){
   const bundleName={
+    'python-0214':'fractal-gallery.zip',
     'python-0188':'lunar-threshold.zip',
     'unity-development-7116':'trigger-lab.zip',
     'unity-development-8125':'satellite-pulse-lab-offline.zip',

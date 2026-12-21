@@ -48,7 +48,7 @@ export function createLessonPack(packs,id,section){
   const unityFor=item=>unityProject&&unityProject.original===item.projectPath&&unityProject.condition===item.taskPath?unityProject:null
   const projectFiles=item=>{
     const unity=unityFor(item)
-    if(unity&&localPath(unity.lab))return file(unity.source,'Скачать исходники C# и тренажёр (.zip)')+
+    if(unity&&localPath(unity.lab))return file(unity.source,unity.consoleNet8===true?'Скачать проект для .NET 8 и тренажёр (.zip)':'Скачать исходники C# и тренажёр (.zip)')+
       `<a class="btn" href="${esc(unity.lab)}" target="_blank" rel="noopener">${icon('ExternalLink',17)}Открыть браузерный тренажёр</a>`+
       file(item.taskPath,'Скачать условие')+file(item.projectPath,'Скачать исходное описание (.zip)')
     if(direct)return file(direct.project,'Скачать заготовку проекта '+extension)+file(direct.example,'Скачать готовый пример '+extension)+(direct.practice&&!direct.project.endsWith('.pptx')?'':file(item.taskPath,'Скачать условие'))
@@ -83,6 +83,7 @@ export function createLessonPack(packs,id,section){
     const body=hasPreview?item.body.replace(/^!\[[^\]\n]*\]\((?:Изображения\/[^)\n]+|GIF\/[^)\n]+|Результат\.(?:png|gif))\) *$/gmu,''):item.body
     const lang=['bash','xml','plaintext'].includes(item.solutionLanguage)?item.solutionLanguage:'python'
     const token=`${section}-${key}`
+    const unity=unityFor(item)
     const pythonProgram=nativeFor(item)?.find(asset=>asset.path.endsWith('.py'))
     const consoleProgram=pythonProgram && /^lesson-packs\/block-0[56]\//.test(pythonProgram.path)
     return `<details class="practice-card" name="lesson-pack-${esc(section)}" data-lesson-disclosure="card-${token}">
@@ -95,7 +96,7 @@ export function createLessonPack(packs,id,section){
         ${projectRun.inputs.length?`<details><summary>Посмотреть данные примера</summary><pre aria-label="Что вводит ученик"><code>${esc(projectRun.inputs.join('\n'))}</code></pre></details>`:''}
         <div data-project-run="${esc(id)}">${consoleView({id},true)}</div>`:''}
         ${pythonProgram?`<p class="hint">Скачай программу и открой её командой <code>py -3 ${esc(pythonProgram.path.split('/').at(-1))}</code> из папки загрузок. ${consoleProgram?'Нужен Python 3.10 или новее. Программа работает в терминале, дополнительные файлы не нужны.':'Нужен Python 3 с Tkinter. У программы откроется отдельное окно.'}</p>`:''}
-        ${unityFor(item)?'<p class="hint">В архиве редактируемые исходники C#, инструкция по настройке и офлайн-тренажёр. Готовой сцены Unity нет. Исходники нужно подключить в своей сцене; импорт и запуск в Unity Editor не проверены.</p>':''}
+        ${unity?.consoleNet8===true?'<p class="hint">Консольный проект C#: нужен .NET 8 SDK, Unity не нужна. Распакуй архив и из папки <code>solution</code> выполни <code>dotnet run --project SeatPlan.csproj -- 2 3</code>. Браузерный тренажёр работает отдельно, без установки.</p>':unity?'<p class="hint">В архиве редактируемые исходники C#, инструкция по настройке и офлайн-тренажёр. Готовой сцены Unity нет. Исходники нужно подключить в своей сцене; импорт и запуск в Unity Editor не проверены.</p>':''}
         ${controls?`<div class="actions practice-actions">${controls}</div>`:''}
         ${solution?`<details class="practice-answer" data-lesson-disclosure="answer-${token}">
           <summary><span class="answer-show">Показать решение</span><span class="answer-hide">Скрыть решение</span>${icon('ChevronDown',16)}</summary>

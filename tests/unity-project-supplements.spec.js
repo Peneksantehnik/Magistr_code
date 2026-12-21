@@ -34,6 +34,29 @@ const scenarios = {
     [['touch','c','pulse'],/лампы 1 .* усиление нет .* жизни 2/],
     [['end','double','pulse'],/лампы 0 .* усиление нет/],
   ]},
+  17:{heading:'Лист рассадки', target:'#result', tests:[
+    [[],/^R1-S1\s+R1-S2\s+R1-S3\s+R2-S1\s+R2-S2\s+R2-S3\s+Итого: 6$/],
+    [['min'],/^R1-S1\s+Итого: 1$/],[['max'],/R4-S5\s+Итого: 20$/],
+  ]},
+  18:{heading:'Прыжковый стенд «Мостик»', tests:[
+    [['right','right','right'],/^X 0 .* на земле/],
+    [['right','right','jump','right','jump'],/^X 3 .* в воздухе/],
+    [['right'],/^X 4 .* туда пройдено/],
+    [['right','right','right','right'],/^X 7 .* туда пройдено/],
+    [['left','left','left','jump','left','left'],/^X 2 .* лицом влево .* туда и обратно/],
+  ]},
+  19:{heading:'Карта «Две террасы»', tests:[
+    [[],/^X 0 .* земля 28 .* декор 4 .* яма открыта/],
+    [['layer','step','step','step','step','step'],/^X 4 .* земля 28 .* декор 0 .* яма открыта/],
+    [['overlay'],/^X 4 .* яма перекрыта/],
+    [['overlay','jump'],/^X 6 .* яма открыта/],
+    [['step','step','step','step'],/^X 10/],
+  ]},
+  20:{heading:'Уголок живой станции', tests:[
+    [['move','move','move','move','move'],/^Герой 5 .* камера 5 .* обзор 4 .* Idle 2 .* фонарь 2 .* герой в кадре/],
+    [['zoom','lantern','time'],/^Герой 5 .* камера 5 .* обзор 6 .* Idle 1 .* фонарь 2/],
+    [['restart','camera','move','move','move','move','move'],/^Герой 5 .* камера 0 .* герой вне кадра/],
+  ]},
 }
 
 for (const [id, files] of Object.entries(supplements)) {
@@ -47,8 +70,14 @@ for (const [id, files] of Object.entries(supplements)) {
     await group.locator(':scope > summary').click()
     const card=group.locator('.practice-card').filter({has:page.getByText(s.heading,{exact:true})})
     await card.locator(':scope > summary').click()
-    await expect(card.getByText(/Готовой сцены Unity нет/)).toBeVisible()
-    await expect(card.getByText(/импорт и запуск в Unity Editor не проверены/)).toBeVisible()
+    if(number===17){
+      await expect(card.getByText(/Консольный проект C#: нужен .NET 8 SDK, Unity не нужна/)).toBeVisible()
+      await expect(card.getByText('dotnet run --project SeatPlan.csproj -- 2 3',{exact:true})).toBeVisible()
+      await expect(card.getByText(/Готовой сцены Unity нет/)).toHaveCount(0)
+    }else{
+      await expect(card.getByText(/Готовой сцены Unity нет/)).toBeVisible()
+      await expect(card.getByText(/импорт и запуск в Unity Editor не проверены/)).toBeVisible()
+    }
     const download=async(label,name)=>{
       const link=card.getByRole('link',{name:label,exact:true})
       await expect(link).toHaveAttribute('href',name)
@@ -58,7 +87,7 @@ for (const [id, files] of Object.entries(supplements)) {
       expect(readFileSync(local)).toEqual(readFileSync('public-content/'+name))
       return local
     }
-    const source=await download('Скачать исходники C# и тренажёр (.zip)',files.source)
+    const source=await download(number===17?'Скачать проект для .NET 8 и тренажёр (.zip)':'Скачать исходники C# и тренажёр (.zip)',files.source)
     await download('Скачать условие',files.condition)
     const original=await download('Скачать исходное описание (.zip)',files.original)
     execFileSync('unzip',['-t',source])
@@ -70,7 +99,7 @@ for (const [id, files] of Object.entries(supplements)) {
     await expect(view).toHaveAttribute('href',files.lab)
     const [popup]=await Promise.all([page.waitForEvent('popup'),view.click()])
     await expect(popup.getByRole('heading',{level:1})).toHaveText(s.heading)
-    await expect(popup.getByText(/не заменяет проверку в Unity Editor/)).toBeVisible()
+    await expect(popup.getByText(/не заменяет (?:C# и )?проверку в Unity Editor/i)).toBeVisible()
     await popup.close()
 
     const temp=mkdtempSync(join(tmpdir(),'unity-project-lab-'))
@@ -90,7 +119,7 @@ for (const [id, files] of Object.entries(supplements)) {
               if(step==='Escape')await isolated.keyboard.press('Escape')
               else await isolated.locator('#'+step).press('Enter')
             }
-            await expect(isolated.locator('#stats')).toHaveText(state)
+            await expect(isolated.locator(s.target??'#stats')).toHaveText(state)
           }
           expect(errors).toEqual([])
           expect(await isolated.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)

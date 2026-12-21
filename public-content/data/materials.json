@@ -8859,8 +8859,8 @@
     "id": "python-0214",
     "courseId": "python",
     "slug": "turtle-fractal",
-    "title": "Фрактальное дерево: глубина и число ветвей",
-    "description": "В главе о дереве измените глубину и коэффициент укорочения. Посчитайте число ветвей по уровням, сравните форму.",
+    "title": "Живое дерево: рекурсия как рисунок",
+    "description": "Сравни две глубины, затем измени только коэффициент укорочения. Дополни два рекурсивных вызова в Python и открой свой SVG.",
     "categoryIds": [
       "creative"
     ],
@@ -8877,9 +8877,8 @@
       "estimated": true
     },
     "prerequisites": [
-      "рекурсия",
-      "Turtle",
-      "масштаб"
+      "длина и угол",
+      "для самостоятельного кода — функции и рекурсия"
     ],
     "tags": [
       "рисунок",
@@ -8889,29 +8888,46 @@
       "strong"
     ],
     "source": {
-      "url": "https://github.com/asweigart/fractalartmaker",
-      "relation": "original"
+      "url": "https://inventwithpython.com/recursion/chapter9.html#calibre_link-348",
+      "relation": "reference"
     },
     "license": {
-      "mode": "link-only",
-      "attribution": "Оригинальный источник по ссылке; исходник и ресурсы не распространяются"
+      "mode": "first-party",
+      "path": "licenses/authoring.md"
     },
     "demo": {
-      "type": "external",
-      "url": "https://github.com/asweigart/fractalartmaker",
-      "status": "prior-practical-route",
-      "launchMode": "open-guide"
+      "type": "standalone",
+      "path": "courses/python/materials/python-0214/fractal-gallery.html",
+      "status": "verified-offline-html"
     },
-    "installRequired": true,
+    "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "В главе о дереве измените глубину и коэффициент укорочения. Посчитайте число ветвей по уровням, сравните форму."
+      "text": "На трёх уровнях 7 ветвей, на пяти — 31. Масштаб меняет длину и силуэт, а не число ветвей."
     },
     "restrictions": [
-      "Компонент рекурсии проверялся. Графический Turtle/Tk локально, а не в Pyodide.",
-      "Доступ из РФ не перепроверен."
+      "Русский. Браузер без входа и пакетов. Для своего SVG — Python 3, без Turtle/Tk."
     ],
-    "expectedResult": "В главе о дереве измените глубину и коэффициент укорочения. Посчитайте число ветвей по уровням, сравните форму."
+    "expectedResult": "На трёх уровнях 7 ветвей, на пяти — 31. Масштаб меняет длину и силуэт, а не число ветвей.",
+    "origin": "authored",
+    "guide": {
+      "task": "Сравни две глубины, затем измени только коэффициент укорочения. Дополни два рекурсивных вызова в Python и открой свой SVG.",
+      "result": "На трёх уровнях 7 ветвей, на пяти — 31. Масштаб меняет длину и силуэт, а не число ветвей.",
+      "hint": "Ствол — уровень 1. Если обе дочерние ветви начинаются в конце родительской, рисунок не распадается; проверь базовый случай."
+    },
+    "taskPath": "courses/python/materials/python-0214/task.md",
+    "instructionsPath": "courses/python/materials/python-0214/instructions.md",
+    "solutionPaths": [
+      "courses/python/materials/python-0214/solution.py"
+    ],
+    "downloadFiles": [
+      "courses/python/materials/python-0214/fractal-gallery.html",
+      "courses/python/materials/python-0214/fractal-gallery.zip",
+      "courses/python/materials/python-0214/starter.py",
+      "courses/python/materials/python-0214/solution.py",
+      "courses/python/materials/python-0214/sample-depth4.svg",
+      "courses/python/materials/python-0214/sample-depth6.svg"
+    ]
   },
   {
     "id": "pc-user-0101",

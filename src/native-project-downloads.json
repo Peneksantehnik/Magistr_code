@@ -1302,5 +1302,221 @@
         "label": "Скачать исходник таймера ускорения (.luau)"
       }
     ]
+  },
+  "design-drive-1XNBOxWbbsbAfPRYOkjh5hcPQPuCE-tSN": {
+    "lesson-packs/design-04/16/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-04/16/museum-retouch-starter.psd",
+        "label": "Скачать исходник с отдельными слоями (.psd)"
+      },
+      {
+        "path": "lesson-packs/design-04/16/museum-retouch-example.psd",
+        "label": "Скачать пример ретуши со слоями (.psd)"
+      },
+      {
+        "path": "lesson-packs/design-04/16/retouch-before.png",
+        "label": "Скачать изображение до обработки (.png)"
+      },
+      {
+        "path": "lesson-packs/design-04/16/retouch-after.png",
+        "label": "Скачать изображение после обработки (.png)"
+      },
+      {
+        "path": "lesson-packs/design-04/16/retouch-interventions.csv",
+        "label": "Скачать таблицу правок (.csv)"
+      }
+    ]
+  },
+  "design-drive-12aaCeUblywO5BErn8Cr5DQWFligu9B51": {
+    "lesson-packs/design-04/18/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-04/18/museum-icons-starter.svg",
+        "label": "Скачать заготовку из отдельных фигур (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-04/18/museum-icons-example.svg",
+        "label": "Скачать три редактируемых знака (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-04/18/museum-icons-preview.png",
+        "label": "Скачать вид трёх знаков (.png)"
+      }
+    ]
+  },
+  "design-drive-1ynuAui9FjMwzn1wYeKRXtfmImTN_CG1u": {
+    "lesson-packs/design-04/20/project-solutions.zip": [
+      {
+        "path": "lesson-packs/design-04/20/workshop-stickers-starter.svg",
+        "label": "Скачать заготовку четырёх реакций (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-04/20/workshop-stickers-editable.svg",
+        "label": "Скачать редактируемый набор стикеров (.svg)"
+      },
+      {
+        "path": "lesson-packs/design-04/20/workshop-stickers-sheet.png",
+        "label": "Скачать лист просмотра 512 × 128 (.png)"
+      },
+      {
+        "path": "lesson-packs/design-04/20/workshop-done.png",
+        "label": "Скачать стикер «Готово» (.png)"
+      },
+      {
+        "path": "lesson-packs/design-04/20/workshop-pause.png",
+        "label": "Скачать стикер «Пауза» (.png)"
+      },
+      {
+        "path": "lesson-packs/design-04/20/workshop-help.png",
+        "label": "Скачать стикер «Помощь» (.png)"
+      },
+      {
+        "path": "lesson-packs/design-04/20/workshop-detail.png",
+        "label": "Скачать стикер «Нужны детали» (.png)"
+      }
+    ]
+  },
+  "game-development-drive-19mDndCrrEuoqCK9NI20Co61ypl1_Phbh": {
+    "lesson-packs/game-10/49/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-10/49/dock-trail-starter.rbxlx",
+        "label": "Скачать заготовку Roblox Studio (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-10/49/dock-trail-example.rbxlx",
+        "label": "Скачать готовый пример Roblox Studio (.rbxlx)"
+      }
+    ]
+  },
+  "game-development-drive-1sq0_OHzq0vFLu3fP1eaEZVZVEPUUpBCg": {
+    "lesson-packs/game-10/50/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-10/50/gallery-guide-starter.rbxlx",
+        "label": "Скачать заготовку Roblox Studio (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-10/50/gallery-guide-example.rbxlx",
+        "label": "Скачать готовый пример Roblox Studio (.rbxlx)"
+      }
+    ]
+  },
+  "game-development-drive-1e-FCqndM4BUVJzjc7WTZnNzCoCTl6e-b": {
+    "lesson-packs/game-11/51/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-11/51/model-scan-starter.rbxlx",
+        "label": "Скачать заготовку Roblox Studio (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-11/51/model-scan-example.rbxlx",
+        "label": "Скачать готовый пример Roblox Studio (.rbxlx)"
+      }
+    ]
+  },
+  "game-development-drive-1PuccKQ26285SBpG7zbpIiEQHS-d5d3PE": {
+    "lesson-packs/game-11/52/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-11/52/schedule-board-starter.rbxlx",
+        "label": "Скачать заготовку Roblox Studio (.rbxlx)"
+      },
+      {
+        "path": "lesson-packs/game-11/52/schedule-board-example.rbxlx",
+        "label": "Скачать готовый пример Roblox Studio (.rbxlx)"
+      }
+    ]
+  },
+  "game-development-drive-1TFBiyyH4l-T-UVx8KXqXkFfQzB5XMs6J": {
+    "lesson-packs/game-11/53/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-11/53/cards-example.mp4",
+        "label": "Скачать готовый ролик (.mp4)"
+      },
+      {
+        "path": "lesson-packs/game-11/53/card-a.png",
+        "label": "Скачать карточку A (.png)"
+      },
+      {
+        "path": "lesson-packs/game-11/53/card-b.png",
+        "label": "Скачать карточку B (.png)"
+      },
+      {
+        "path": "lesson-packs/game-11/53/card-c.png",
+        "label": "Скачать карточку C (.png)"
+      }
+    ]
+  },
+  "pc-user-drive-1MmKt0m_RT7G1fCvkHGC0uVMOwVkv80ZK": {
+    "lesson-packs/pc-03/15/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-03/15/state-code-starter.txt",
+        "label": "Скачать лист кодирования (.txt)"
+      },
+      {
+        "path": "lesson-packs/pc-03/15/state-code-example.txt",
+        "label": "Скачать проверенный пример кода (.txt)"
+      }
+    ]
+  },
+  "pc-user-drive-1HtAoehS8gg-XUBU5Q0jK7jrfTmwSA6p7": {
+    "lesson-packs/pc-04/16/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-04/16/museum-cards-starter.txt",
+        "label": "Скачать заготовку музейных подписей (.txt)"
+      },
+      {
+        "path": "lesson-packs/pc-04/16/bridge-starter.png",
+        "label": "Скачать заготовку моста 8 × 8 (.png)"
+      },
+      {
+        "path": "lesson-packs/pc-04/16/lighthouse-starter.png",
+        "label": "Скачать заготовку маяка 8 × 8 (.png)"
+      },
+      {
+        "path": "lesson-packs/pc-04/16/bridge.png",
+        "label": "Скачать готовый значок моста (.png)"
+      },
+      {
+        "path": "lesson-packs/pc-04/16/lighthouse.png",
+        "label": "Скачать готовый значок маяка (.png)"
+      },
+      {
+        "path": "lesson-packs/pc-04/16/museum-order.txt",
+        "label": "Скачать легенду и порядок показа (.txt)"
+      }
+    ]
+  },
+  "pc-user-drive-1VBxZL4tO1UOJ4aItB-y4p7EOyyQ2ID1m": {
+    "lesson-packs/pc-05/24/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-05/24/archive-route-starter.txt",
+        "label": "Скачать лист записи двух маршрутов (.txt)"
+      },
+      {
+        "path": "lesson-packs/pc-05/24/archive-grid.svg",
+        "label": "Скачать редактируемое поле 5 × 5 (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-05/24/archive-route-example.txt",
+        "label": "Скачать примеры двух проверок (.txt)"
+      }
+    ]
+  },
+  "pc-user-drive-1C5DcG97SWwGdeRCPHvXslFA3wl3U7hnL": {
+    "lesson-packs/pc-06/26/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-06/26/handoff-plan-starter.txt",
+        "label": "Скачать заготовку плана показа (.txt)"
+      },
+      {
+        "path": "lesson-packs/pc-06/26/handoff-example.txt",
+        "label": "Скачать пример проверок и выступления (.txt)"
+      }
+    ]
+  },
+  "web-development-lesson-20": {
+    "lesson-packs/web-04/20/project-solutions.zip": [
+      {
+        "path": "lesson-packs/web-04/20/git-lab.sh",
+        "label": "Скачать готовый пример для Git Bash (.sh)"
+      }
+    ]
   }
 }

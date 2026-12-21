@@ -1,0 +1,91 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Живое дерево — лаборатория рекурсии</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f3eb;color:#172921;font:16px/1.48 system-ui,sans-serif}
+main{width:min(100%,1040px);padding:16px;margin:auto}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.04;margin:.12em 0 .45em}
+h2{font-size:1.18rem;margin:0 0 .35em}.intro{max-width:68ch}.panel,.tree{border:1px solid #bec9c1;background:#fff;border-radius:13px;padding:13px;margin:12px 0}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:750}.fields,.actions,.stats{display:flex;flex-wrap:wrap;gap:8px 15px}
+.fields label{display:flex;align-items:center;gap:7px;min-width:0}.fields input{width:7ch;max-width:100%;padding:5px;border:1px solid #6c8379;border-radius:5px;font:inherit;color:#172921}
+.fields input:focus-visible,button:focus-visible{outline:3px solid #984b0a;outline-offset:3px}
+button{border:1px solid #305e54;color:#21433b;background:#fff;border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+.primary{color:#fff;background:#245b4e}.actions{margin-top:10px}.trees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+svg{width:100%;height:auto;display:block;border-radius:10px}.params{font-size:.92em;color:#3b5048;margin:.35em 0}.stats{margin:.5em 0;align-items:baseline}
+.stats strong{font-size:1.45rem;color:#124c3a}.compact{margin:.2em 0}.level-count{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#report{margin:.25em 0;color:#163f34}.legend{margin-top:9px;font-size:.95em}.kicker{color:#415e53;font-weight:650;letter-spacing:.08em;font-size:.8rem;margin-bottom:4px}
+@media(max-width:650px){.trees{grid-template-columns:1fr;gap:0}.fields label{width:100%}}
+</style></head>
+<body><main>
+<p class="kicker">ТВОРЧЕСКОЕ ПРОГРАММИРОВАНИЕ</p><h1>Живое дерево</h1>
+<p class="intro">У каждой ветви до последнего уровня растут две дочерние ветви. Меняй один параметр, сравнивай силуэты и проверяй счёт. Ствол входит в первый уровень.</p>
+<section class="panel"><fieldset>
+<legend>Настройки правого дерева</legend>
+<div class="fields">
+<label>Глубина <input id="depth" type="number" min="1" max="8" step="1" value="4"></label>
+<label>Масштаб <input id="ratio" type="number" min="0.45" max="0.75" step="0.01" value="0.66"></label>
+<label>Угол <input id="turn" type="number" min="15" max="49" step="1" value="29"></label>
+</div><div class="actions">
+<button class="primary" id="compare">Сравнить</button><button id="same">Совпадающий вариант</button>
+</div></fieldset><p role="status" id="report"></p></section>
+<div class="trees">
+<section class="tree">
+<h2>Эталон: четыре уровня</h2><p class="params" id="left-params"></p>
+<svg id="left" viewBox="0 0 360 270" aria-hidden="true"></svg>
+<p class="stats"><strong id="left-total"></strong><span>ветвей, включая ствол</span></p>
+<p class="compact">По уровням: <span class="level-count" id="left-levels"></span>.</p>
+<p class="compact">Дочерняя ветвь на уровне 2: <span id="left-length"></span></p>
+</section>
+<section class="tree">
+<h2>Твой вариант</h2><p class="params" id="right-params"></p>
+<svg id="right" viewBox="0 0 360 270" aria-hidden="true"></svg>
+<p class="stats"><strong id="right-total"></strong><span>ветвей, включая ствол</span></p>
+<p class="compact">По уровням: <span class="level-count" id="right-levels"></span>.</p>
+<p class="compact">Дочерняя ветвь на уровне 2: <span id="right-length"></span></p>
+</section>
+</div><p class="legend">Проверь себя: на глубине 3 получится 7 ветвей, на глубине 5 — 31. Масштаб изменяет длину, а угол — направление; число ветвей при той же глубине остаётся прежним.</p>
+</main><script>
+'use strict';
+const by=(id)=>document.getElementById(id);
+const reference={depth:4,ratio:0.66,turn:29};
+const palette=['#E7B166','#E1BE78','#C6CC83','#9ED18D','#73D4A3','#62CDC1','#66C3D7','#81BBEA'];
+const ns='http://www.w3.org/2000/svg';
+function num(n){return n.toLocaleString('ru-RU',{maximumFractionDigits:2});}
+function elem(tag,attrs){
+ const out=document.createElementNS(ns,tag);
+ for(const [key,value] of Object.entries(attrs))out.setAttribute(key,String(value));
+ return out;
+}
+function draw(name,{depth,ratio,turn}){
+ const svg=by(name);
+ const canvas=[elem('rect',{width:360,height:270,rx:14,fill:'#16293B'}),
+  elem('line',{x1:24,y1:228,x2:336,y2:228,stroke:'#688095','stroke-dasharray':'4 5'})];
+ const levels=Array(depth).fill(0);
+ function grow(level,x,y,ang,len){
+  const radians=ang*Math.PI/180,nx=x+len*Math.sin(radians),ny=y-len*Math.cos(radians);
+  canvas.push(elem('line',{class:'branch','data-level':level,x1:x,y1:y,x2:nx,y2:ny,
+   stroke:palette[level-1],'stroke-width':Math.max(1,5.2*0.72**(level-1)),'stroke-linecap':'round'}));
+  levels[level-1]++;
+  if(level===depth)return;
+  grow(level+1,nx,ny,ang-turn,len*ratio);
+  grow(level+1,nx,ny,ang+turn,len*ratio);
+ }
+ grow(1,180,228,0,62);
+ svg.replaceChildren(...canvas);
+ by(name+'-params').textContent='Глубина '+depth+' · масштаб '+num(ratio)+' · угол '+turn+'°';
+ by(name+'-total').textContent=String(levels.reduce((a,b)=>a+b,0));
+ by(name+'-levels').textContent=levels.join(', ');
+ by(name+'-length').textContent=depth>1?num(62*ratio)+' усл. ед.':'нет второго уровня';
+}
+function compare(){
+ const values=['depth','ratio','turn'].map(by);
+ const invalid=values.find(e=>e.value.trim()===''||!e.checkValidity());
+ if(invalid){by('report').textContent='Проверь диапазоны: глубина 1–8, масштаб 0,45–0,75, угол 15–49°.';invalid.focus();return;}
+ const [depth,ratio,turn]=values.map(e=>Number(e.value));draw('right',{depth,ratio,turn});
+ const d=Number(by('right-total').textContent)-Number(by('left-total').textContent);
+ by('report').textContent=d===0?'У обоих деревьев одинаковое число ветвей.':('Изменение числа ветвей справа: '+(d>0?'+':'')+d+'.');
+}
+by('compare').addEventListener('click',compare);
+by('same').addEventListener('click',()=>{for(const [k,v] of Object.entries(reference))by(k).value=String(v);compare();});
+draw('left',reference);compare();
+</script></body></html>

@@ -35,7 +35,40 @@ def run(folder, args, data):
     assert result.returncode == 0, result.stderr[-500:]
     return result.stdout
 
+def verify_fractal(folder):
+    from collections import Counter
+    from math import hypot, isclose
+    from xml.etree import ElementTree as ET
+
+    def draw(depth, ratio, name):
+        output = run(folder, ['--depth', str(depth), '--ratio', str(ratio),
+                              '--output', name], '')
+        counts = [2**level for level in range(depth)]
+        assert f'Всего ветвей: {sum(counts)}. По уровням: ' + ', '.join(map(str, counts)) in output
+        svg = ET.parse(folder/name).getroot()
+        assert svg.tag == '{http://www.w3.org/2000/svg}svg' and svg.get('viewBox') == '0 0 360 270'
+        branches = [line for line in svg if line.get('class') == 'branch']
+        assert Counter(int(line.get('data-level')) for line in branches) == dict(enumerate(counts, 1))
+        trunk = branches[0]
+        x, y = (float(trunk.get(key)) for key in ('x2','y2'))
+        children = [line for line in branches if line.get('data-level') == '2']
+        assert len(children) == 2
+        for line in children:
+            assert (float(line.get('x1')), float(line.get('y1'))) == (x, y)
+            length = hypot(float(line.get('x2'))-x, float(line.get('y2'))-y)
+            assert isclose(length, 62*ratio, abs_tol=0.00002)
+        assert float(children[0].get('x2')) < x < float(children[1].get('x2'))
+
+    draw(3, 0.5, 'depth-3.svg')
+    draw(5, 0.5, 'depth-5.svg')
+    draw(5, 0.7, 'longer-depth-5.svg')
+
+
 def verify(m, folder, number):
+    if number == 214:
+        # The catalog preview describes SVG comparisons, not literal stdout.
+        verify_fractal(folder)
+        return
     args = ['--smoke'] if number in smoke else ['--apply'] if number == 139 else []
     output = run(folder, args, inputs.get(number,''))
     preview = m['preview']
@@ -107,6 +140,9 @@ for m in catalog:
             assert len(box.namelist()) == len(files) and set(box.namelist()) == files
             for name in files:
                 assert box.read(name) == (source.parent/name).read_bytes(), name
+    elif m['id'] == 'python-0214':
+        project = source.with_name('fractal-gallery.zip')
+        assert project.is_file(), project
     for packed in ([False,True] if project.exists() else [False]):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
