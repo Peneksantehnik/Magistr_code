@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" font-family="sans-serif">
+<title>Капля для оранжереи: пример</title>
+<desc>Шесть опорных точек слева. Три опорные точки справа.</desc>
+<rect width="760" height="380" fill="#eaf7ee"/>
+<text x="30" y="46" fill="#16392f" font-size="29" font-weight="bold">Капля для оранжереи</text>
+<g fill="#ffffff"><rect x="30" y="73" width="340" height="260" rx="18"/><rect x="390" y="73" width="340" height="260" rx="18"/></g>
+<path id="drop-reference" fill="#18645a" d="M200 114 C187 133 167 158 151 181 C139 200 132 214 132 225 C132 263 162 293 200 293 C238 293 268 263 268 225 C268 214 261 200 249 181 C233 158 213 133 200 114 Z"/>
+<path id="drop-simple" transform="translate(360,0)" fill="#18645a" d="M200 114 C176 149 132 189 132 225 C132 316 268 316 268 225 C268 189 224 149 200 114 Z"/>
+<g fill="#16392f" font-size="17" text-anchor="middle"><text x="200" y="319">Образец · 6 узлов</text><text x="560" y="319">Пример · 3 узла</text></g>
+<text x="30" y="358" fill="#385c52" font-size="15">Проверь в 32 пикселя: кончик острый, бока плавные.</text>
+</svg>
