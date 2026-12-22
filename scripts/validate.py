@@ -1547,6 +1547,19 @@ assert hashlib.sha256(grid_data).hexdigest()=='35dc149f62ee9974a3dae115cadfbf78b
 assert len(grid_data)<6500 and grid_data.count(b'<script>')==1
 assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',grid_data,re.I)
 direct_paths.add(grid_html)
+event_card=next(a for a in materials if a['id']=='web-development-6205')
+event_root='courses/web-development/materials/web-development-6205/'
+event_names=['workshop-light-starter.html', 'workshop-light-example.html']
+event_h=['b4703c7dd08fe79cf50e5c7a5c88ba8d5d8698d12af5f217950c7ea9dc8ca44c', '08fce5b8fccf7bdb2a5e3467997302ff4a29c0d744a2b1971d6bf214e3b09b86']
+assert event_card['downloadFiles']==[event_root+n for n in event_names]
+assert event_card['demo']['url']=='https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Test_your_skills/Events'
+for event_name,event_sha in zip(event_names,event_h,strict=True):
+    event_html=local(event_root+event_name)
+    event_data=event_html.read_bytes()
+    assert hashlib.sha256(event_data).hexdigest()==event_sha
+    assert len(event_data)<6500 and event_data.count(b'<script>')==1
+    assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',event_data,re.I)
+    direct_paths.add(event_html)
 tile_card=next(a for a in materials if a['id']=='unity-development-7114')
 tile_path='courses/unity-development/materials/unity-development-7114/two-tile-routes.html'
 tile_html=local(tile_path)
