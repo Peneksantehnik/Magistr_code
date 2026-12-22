@@ -9,7 +9,7 @@ test('Unity 7110 opens the public lab and offers the exact offline archive',asyn
   const root='courses/unity-development/materials/unity-development-7110/'
   await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fallback.csv}))
   await page.goto(route)
-  await expect(page.getByRole('heading',{name:'Маска маяка: цвет и прозрачность по отдельности'})).toBeVisible()
+  await expect(page.getByRole('heading',{name:'Маска маяка: цвет и прозрачность по отдельности',exact:true,level:1})).toBeVisible()
   const file=page.getByRole('link',{name:'Скачать для работы без интернета (.zip)',exact:true})
   const [d]=await Promise.all([page.waitForEvent('download'),file.click()])
   const filename=await d.path()
