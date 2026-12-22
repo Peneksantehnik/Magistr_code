@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пятая карточка · практикум CSS Grid</title>
+<style>
+*{box-sizing:border-box}
+body{font:1rem/1.5 system-ui,sans-serif;color:#182b42;background:#f2f6fa;margin:0}
+main{max-width:49rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}
+h1,h2{line-height:1.2}
+fieldset{border:1px solid #58718a;border-radius:.65rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.75rem;min-inline-size:0}
+.control{display:grid;gap:.2rem}
+select,button{font:inherit;color:inherit;background:white;border:1px solid #58718a;border-radius:.4rem;padding:.35rem .6rem;max-width:100%}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #014b9d;outline-offset:2px}
+button:disabled{cursor:default;color:#44546a;background:#e4ebf1}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+#cards{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:var(--gap,10px);padding:0;list-style:none}
+#cards li{min-inline-size:0;overflow-wrap:anywhere;text-align:center;padding:.65rem .15rem;background:#e1edf8;border:1px solid #58718a;border-radius:.4rem}
+#cards li:last-child[data-new]{border:3px solid #104d85}
+pre{white-space:pre-wrap;background:white;padding:.75rem;border:1px solid #58718a;border-radius:.4rem}
+</style>
+<main>
+<h1>Куда встанет пятая карточка?</h1>
+<p>Собери сетку для витрины: три равные колонки и промежуток 20 px. Предскажи место новой карточки, потом добавь её и сравни.</p>
+<form id="lab">
+<fieldset>
+<legend>Настройки сетки</legend>
+<div class="control"><label for="cols">Колонки</label><select id="cols"><option>2</option><option>3</option><option>4</option></select></div>
+<div class="control"><label for="gap">Промежуток</label><select id="gap"><option value="10">10 px</option><option value="20">20 px</option><option value="24">24 px</option></select></div>
+<div class="control"><label for="row">Прогноз: ряд</label><select id="row"><option value="">Выбери ряд</option><option>1</option><option>2</option><option>3</option></select></div>
+<div class="control"><label for="col">Прогноз: колонка</label><select id="col"><option value="">Выбери колонку</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+</fieldset>
+<div class="actions"><button id="add" type="button">Добавить пятую карточку</button><button id="reset" type="reset">Начать заново</button></div>
+</form>
+<h2>Витрина</h2>
+<ol id="cards"><li>Афиша</li><li>Билеты</li><li>Программа</li><li>Сцена</li></ol>
+<p id="feedback" role="status">Сначала выбери параметры сетки и запиши прогноз.</p>
+<details><summary>Посмотреть CSS этой сетки</summary><pre id="code"></pre></details>
+<noscript>Для интерактивной части включи JavaScript. Можно открыть файл в редакторе и менять CSS вручную.</noscript>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const form=byId('lab'), cards=byId('cards'), feedback=byId('feedback'), code=byId('code');
+const cols=byId('cols'), gap=byId('gap'), row=byId('row'), col=byId('col'), add=byId('add');
+function paint(){
+ const n=Number(cols.value), g=Number(gap.value);
+ cards.style.setProperty('--cols',n); cards.style.setProperty('--gap',g+'px');
+ code.textContent='#cards {\n  display: grid;\n  grid-template-columns: repeat('+n+', minmax(0, 1fr));\n  gap: '+g+'px;\n}';
+}
+function lock(value){for(const input of [cols,gap,row,col,add])input.disabled=value}
+for(const input of [cols,gap])input.addEventListener('change',paint);
+add.addEventListener('click',()=>{
+ if(!row.value||!col.value){feedback.textContent='Сначала выбери ряд и колонку для прогноза.';(!row.value?row:col).focus();return}
+ if(cards.children.length!==4)return;
+ const n=Number(cols.value), y=Math.floor(4/n)+1, x=4%n+1;
+ const item=document.createElement('li');item.textContent='Гости';item.dataset.new='';cards.append(item);
+ const yes=Number(row.value)===y&&Number(col.value)===x;
+ const goal=n===3&&gap.value==='20';
+ feedback.textContent='Пятая карточка: ряд '+y+', колонка '+x+'. '+(yes?'Прогноз совпал.':'Прогноз не совпал.')+' '+(goal?'Сетка из трёх колонок с промежутком 20 px готова.':'Теперь попробуй три колонки и промежуток 20 px.');
+ lock(true);byId('reset').focus();
+});
+form.addEventListener('submit',e=>e.preventDefault());
+form.addEventListener('reset',()=>{
+ cards.querySelector('[data-new]')?.remove();lock(false);
+ feedback.textContent='Сначала выбери параметры сетки и запиши прогноз.';
+ queueMicrotask(paint);
+});
+paint();
+</script>
+</html>
