@@ -6,6 +6,7 @@ import unityProjects from '../unity-project-supplements.json' with {type:'json'}
 import platformerProjects from '../unity-platformer-supplements.json' with {type:'json'}
 import rehearsalProjects from '../unity-rehearsal-supplements.json' with {type:'json'}
 import browserProjects from '../unity-browser-supplements.json' with {type:'json'}
+import consoleProjects from '../unity-console-supplements.json' with {type:'json'}
 import {highlight,markdown} from './render.js'
 import {download,esc,icon} from './ui.js'
 
@@ -48,10 +49,13 @@ export function createLessonPack(packs,id,section){
   const office=direct?.project.endsWith('.pptx')?'PowerPoint (.pptx)':direct?.project.endsWith('.docx')?'Word (.docx)':'Excel (.xlsx)'
   const extension=office.slice(office.indexOf('('))
   const nativeFor=item=>localProjects&&Object.hasOwn(localProjects,item.projectPath)?localProjects[item.projectPath]:null
-  const unityProject=Object.hasOwn(unityProjects,id)?unityProjects[id]:Object.hasOwn(platformerProjects,id)?platformerProjects[id]:Object.hasOwn(rehearsalProjects,id)?rehearsalProjects[id]:Object.hasOwn(browserProjects,id)?browserProjects[id]:null
+  const unityProject=Object.hasOwn(unityProjects,id)?unityProjects[id]:Object.hasOwn(platformerProjects,id)?platformerProjects[id]:Object.hasOwn(rehearsalProjects,id)?rehearsalProjects[id]:Object.hasOwn(browserProjects,id)?browserProjects[id]:Object.hasOwn(consoleProjects,id)?consoleProjects[id]:null
   const unityFor=item=>unityProject&&unityProject.original===item.projectPath&&unityProject.condition===item.taskPath?unityProject:null
   const projectFiles=item=>{
     const unity=unityFor(item)
+    if(unity?.kind==='console-oop'&&localPath(unity.lab)&&localPath(unity.editable))return '<a class="btn" href="'+esc(unity.lab)+'" target="_blank" rel="noopener">'+icon('ExternalLink',17)+'Открыть браузерный тренажёр</a>'+
+      file(unity.source,'Скачать готовый проект .NET 8 и тренажёр (.zip)')+file(unity.editable,'Скачать отдельный исходник C# (.cs)')+
+      file(item.taskPath,'Скачать условие')+file(item.projectPath,'Скачать прежний пример C# (.zip)')
     if(unity&&(localPath(unity.editable)||unity.kind==='original-browser')&&localPath(unity.lab))return (unity.kind==='timers'?'<p class="hint">Мирный стенд таймеров для музейных открыток, не реализация боевой механики урока.</p>':'')+
       file(unity.source,unity.kind==='rehearsal'?'Скачать комплект для репетиции (.zip)':unity.kind==='original-browser'?'Скачать офлайн-тренажёр (.zip)':'Скачать исходники C# и тренажёр (.zip)')+
       file(unity.editable,unity.kind==='rehearsal'?'Скачать редактируемый план показа (.md)':'Скачать отдельный файл с правилами (.cs)')+
@@ -64,7 +68,7 @@ export function createLessonPack(packs,id,section){
     if(unity&&localPath(unity.lab))return file(unity.source,unity.consoleNet8===true?'Скачать проект для .NET 8 и тренажёр (.zip)':'Скачать исходники C# и тренажёр (.zip)')+
       `<a class="btn" href="${esc(unity.lab)}" target="_blank" rel="noopener">${icon('ExternalLink',17)}Открыть браузерный тренажёр</a>`+
       file(item.taskPath,'Скачать условие')+file(item.projectPath,'Скачать исходное описание (.zip)')
-    if(direct)return file(direct.project,'Скачать заготовку проекта '+extension)+file(direct.example,'Скачать готовый пример '+extension)+(direct.practice&&!direct.project.endsWith('.pptx')?'':file(item.taskPath,'Скачать условие'))
+    if(direct)return file(direct.project,'Скачать заготовку проекта '+extension)+file(direct.example,'Скачать готовый пример '+extension)+(direct.practice&&!direct.project.endsWith('.pptx')?'':file(item.taskPath,'Скачать условие'))+(/^lesson-packs\/pc-06\/(27|28)\/excel-\d+-solved\.xlsx$/.test(direct.example)?file(item.projectPath,'Скачать пример и инструкцию (.zip)'):'')
     if(projectRun?.projectPath===item.projectPath)return file(projectRun.path,'Скачать готовую программу (.py)')+
       file(item.taskPath,'Скачать условие')+file(item.projectPath,'Скачать полный комплект (.zip)')
     const native=nativeFor(item)
@@ -114,7 +118,7 @@ export function createLessonPack(packs,id,section){
         ${projectRun.inputs.length?`<details><summary>Посмотреть данные примера</summary><pre aria-label="Что вводит ученик"><code>${esc(projectRun.inputs.join('\n'))}</code></pre></details>`:''}
         <div data-project-run="${esc(id)}">${consoleView({id},true)}</div>`:''}
         ${pythonProgram?`<p class="hint">Скачай программу и открой её командой <code>py -3 ${esc(pythonProgram.path.split('/').at(-1))}</code> из папки загрузок. ${consoleProgram?'Нужен Python 3.10 или новее. Программа работает в терминале, дополнительные файлы не нужны.':'Нужен Python 3 с Tkinter. У программы откроется отдельное окно.'}</p>`:''}
-        ${unity?.consoleNet8===true?'<p class="hint">Консольный проект C#: нужен .NET 8 SDK, Unity не нужна. Распакуй архив и из папки <code>solution</code> выполни <code>dotnet run --project SeatPlan.csproj -- 2 3</code>. Браузерный тренажёр работает отдельно, без установки.</p>':unity?.kind==='rehearsal'?'<p class="hint">Репетиция показа работает в браузере без Unity. Кадры в архиве сделаны в браузере, а не в Unity Editor. Готовой сцены Unity нет.</p>':unity?.kind==='original-browser'?'<p class="hint">В архиве браузерный тренажёр и инструкция. Готовой сцены Unity и исходников C# нет.</p>':unity?.kind==='browser-csharp'?'<p class="hint">В архиве офлайн-тренажёр и редактируемый пример C#. Готовой сцены Unity нет; импорт и запуск в Unity Editor не проверены.</p>':unity?'<p class="hint">В архиве редактируемые исходники C#, инструкция по настройке и офлайн-тренажёр. Готовой сцены Unity нет. Исходники нужно подключить в своей сцене; импорт и запуск в Unity Editor не проверены.</p>':''}
+        ${unity?.kind==='console-oop'?'<p class="hint">Консольный проект C#: нужен .NET 8 SDK, Unity не нужна. Распакуй комплект и из папки <code>solution</code> выполни <code>dotnet run --project Practice.csproj</code>. Браузерный тренажёр работает отдельно без установки и не выполняет C#.</p>':unity?.consoleNet8===true?'<p class="hint">Консольный проект C#: нужен .NET 8 SDK, Unity не нужна. Распакуй архив и из папки <code>solution</code> выполни <code>dotnet run --project SeatPlan.csproj -- 2 3</code>. Браузерный тренажёр работает отдельно, без установки.</p>':unity?.kind==='rehearsal'?'<p class="hint">Репетиция показа работает в браузере без Unity. Кадры в архиве сделаны в браузере, а не в Unity Editor. Готовой сцены Unity нет.</p>':unity?.kind==='original-browser'?'<p class="hint">В архиве браузерный тренажёр и инструкция. Готовой сцены Unity и исходников C# нет.</p>':unity?.kind==='browser-csharp'?'<p class="hint">В архиве офлайн-тренажёр и редактируемый пример C#. Готовой сцены Unity нет; импорт и запуск в Unity Editor не проверены.</p>':unity?'<p class="hint">В архиве редактируемые исходники C#, инструкция по настройке и офлайн-тренажёр. Готовой сцены Unity нет. Исходники нужно подключить в своей сцене; импорт и запуск в Unity Editor не проверены.</p>':''}
         ${controls?`<div class="actions practice-actions">${controls}</div>`:''}
         ${solution?`<details class="practice-answer" data-lesson-disclosure="answer-${token}">
           <summary><span class="answer-show">Показать решение</span><span class="answer-hide">Скрыть решение</span>${icon('ChevronDown',16)}</summary>

@@ -329,6 +329,13 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 from pc_offline_activities_pack import validate_archive
                 validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
                 return z
+            if manifest.stem=='pc-06' and n in (27,28) and path=='project-solutions.zip':
+                sample=f'excel-{n}-solved.xlsx'
+                assert set(z.namelist())=={'README.md',sample}
+                check_text('README.md',z.read('README.md'))
+                original=manifest.parent/'pc-06'/str(n)/sample
+                assert z.read(sample)==original.read_bytes()
+                return z
             if (manifest.stem,n) in (('pc-06',29),('pc-06',30),('pc-11',55)) and path=='project-solutions.zip':
                 from pc_native_17_30_pack import validate_archive
                 validate_archive(f'{manifest.stem}/{n:02}',z,check_text)

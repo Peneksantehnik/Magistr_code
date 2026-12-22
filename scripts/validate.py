@@ -65,7 +65,7 @@ valid_demo={'external':{'prior-practical-check','prior-practical-route'},
             'pyodide':{'verified-pyodide-console','requires-integration-test'},'local':{'verified-cpython'}, 'standalone':{'verified-offline-html'}}
 archives, demos = set(), {}
 standalone_paths=set()
-standalone_labs={'unity-development-7110':'shader-mask-lab.html','python-0214':'fractal-gallery.html','python-0188':'lunar-threshold.html','design-7701':'component-lab.html','design-7710':'pen-nib-lab.html','unity-development-7104':'checkpoint-lab.html','unity-development-7116':'trigger-lab.html','python-0215':'router.html','web-development-6112':'contrast-lab.html','web-development-6806':'faq-keyboard.html','unity-development-8125':'satellite-pulse-lab.html','unity-development-7810':'segment-belt.html'}
+standalone_labs={'unity-development-7110':'shader-mask-lab.html','python-0214':'fractal-gallery.html','python-0188':'lunar-threshold.html','design-7701':'component-lab.html','design-7710':'pen-nib-lab.html','unity-development-7104':'checkpoint-lab.html','unity-development-7116':'trigger-lab.html','python-0215':'router.html','web-development-6112':'contrast-lab.html','web-development-6806':'faq-keyboard.html','unity-development-8125':'satellite-pulse-lab.html','unity-development-7810':'segment-belt.html','game-development-9017':'plaza.html','game-development-7705':'obby.html','game-development-7706':'boost.html','game-development-7707':'segments.html'}
 standalone_csp = b'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src blob:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">'
 public={p/'data'/(n+'.json') for n in ('courses','categories','lessons','materials')}
 public.update(local(c['icon']) for c in courses if c.get('icon'))
@@ -118,6 +118,13 @@ for a in materials:
         assert text.count(b'<script>')==text.count(b'</script>')==1
         assert not re.search(br'http[s]?://|http-equiv|\burl\s*\(|<(?:iframe|object|embed|link|base)\b|\b(?:fetch|eval|XMLHttpRequest|WebSocket)\s*\(',text,re.I)
         standalone_paths.add(source)
+        if k in ('game-development-9017','game-development-7705','game-development-7706','game-development-7707'):
+            bundle=source.with_name(source.stem+'-offline.zip')
+            assert bundle.relative_to(p).as_posix() in a['downloadFiles'] and bundle.stat().st_size<16000
+            with ZipFile(bundle) as z:
+                assert z.namelist()==[source.name,'task.md','instructions.md'] and z.testzip() is None
+                assert all(z.read(n)==(root/n).read_bytes() for n in z.namelist())
+            standalone_paths.add(bundle)
         if k=='unity-development-7110':
             bundle=local(d['path']).with_name('shader-mask-offline.zip')
             assert bundle.relative_to(p).as_posix() in a['downloadFiles'] and bundle.stat().st_size<16000
@@ -1380,6 +1387,25 @@ browser_archives, browser_assets = validate_unity_browser_supplements(local, che
 pack_archives.update(browser_archives)
 public.update(browser_archives)
 direct_paths.update(browser_assets)
+from unity_console_supplements import validate_unity_console_supplements
+console_archives, console_assets = validate_unity_console_supplements(local, check_text, L)
+pack_archives.update(console_archives)
+public.update(console_archives)
+direct_paths.update(console_assets)
+# The exact library-authored Design GLB sample has embedded geometry only.
+import struct
+design_glb=local('courses/design/materials/design-8002/signal-shader-preview.glb')
+raw=design_glb.read_bytes()
+assert len(raw)<200000 and struct.unpack_from('<4sII',raw)==(b'glTF',2,len(raw))
+chunk_size,chunk_type=struct.unpack_from('<II',raw,12)
+assert chunk_type==0x4e4f534a
+gltf=json.loads(raw[20:20+chunk_size])
+assert len(gltf['meshes'])==len(gltf['materials'])==3
+assert len(gltf['buffers'])==1 and not gltf['buffers'][0].get('uri') and not gltf.get('images')
+assert gltf['materials'][0]['pbrMetallicRoughness']['roughnessFactor']>.69
+assert gltf['materials'][1]['pbrMetallicRoughness']['roughnessFactor']==.25
+assert next(a for a in materials if a['id']=='design-8002')['downloadFiles']==[design_glb.relative_to(p).as_posix()]
+direct_paths.add(design_glb)
 public.update(direct_paths)
 pack_archives.add(local('lesson-packs/game-05/25/gamelab.zip'))  # Exact validated extract above.
 assert archives|pack_archives==set(p.rglob('*.zip'))

@@ -1,0 +1,34 @@
+{
+  "unity-development-drive-1XfkbDhGuTf-Np2MuXTaemmRVPanR-g0m": {
+    "condition": "lesson-packs/unity-11/52/project.md",
+    "original": "lesson-packs/unity-11/52/project-solutions.zip",
+    "source": "lesson-packs/unity-11/52/unity-lesson-52-console.zip",
+    "lab": "lesson-packs/unity-11/52/unity-lesson-52-oop-lab.html",
+    "editable": "lesson-packs/unity-11/52/Pass.cs",
+    "kind": "console-oop"
+  },
+  "unity-development-drive-1EFE_Nhoe0QqvmB9l2GvRnuqgZ2nPt4m9": {
+    "condition": "lesson-packs/unity-11/53/project.md",
+    "original": "lesson-packs/unity-11/53/project-solutions.zip",
+    "source": "lesson-packs/unity-11/53/unity-lesson-53-console.zip",
+    "lab": "lesson-packs/unity-11/53/unity-lesson-53-oop-lab.html",
+    "editable": "lesson-packs/unity-11/53/Exhibit.cs",
+    "kind": "console-oop"
+  },
+  "unity-development-drive-1JRb1SpFhDyGmmYmjTM5KN8Q9rMNzbQzi": {
+    "condition": "lesson-packs/unity-11/54/project.md",
+    "original": "lesson-packs/unity-11/54/project-solutions.zip",
+    "source": "lesson-packs/unity-11/54/unity-lesson-54-console.zip",
+    "lab": "lesson-packs/unity-11/54/unity-lesson-54-oop-lab.html",
+    "editable": "lesson-packs/unity-11/54/Display.cs",
+    "kind": "console-oop"
+  },
+  "unity-development-drive-15vnSb7LDYEWjqJK7HCgqKS47IT0ez_vW": {
+    "condition": "lesson-packs/unity-11/55/project.md",
+    "original": "lesson-packs/unity-11/55/project-solutions.zip",
+    "source": "lesson-packs/unity-11/55/unity-lesson-55-console.zip",
+    "lab": "lesson-packs/unity-11/55/unity-lesson-55-oop-lab.html",
+    "editable": "lesson-packs/unity-11/55/EnergyCell.cs",
+    "kind": "console-oop"
+  }
+}

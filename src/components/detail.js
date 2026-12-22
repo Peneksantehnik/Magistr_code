@@ -52,6 +52,7 @@ function external(m){
   if(m.guide)return `<section class="panel block resource-detail">
     <div class="resource-primary"><span class="library-kicker">Инструкция на русском</span>${onPage?'<span class="hint">Выполни по инструкции ниже</span>':action}</div>
     ${russianGuide(m)}
+    ${m.id==='design-8002'&&m.downloadFiles?.length?`<div class="actions">${m.downloadFiles.map(path=>download(path,'Скачать учебную 3D-модель (.glb)')).join('')}</div>`:''}
     ${editorLab(m.id)}
     ${mergeLab(m.id)}
     ${tableLab(m.id)}
@@ -85,7 +86,11 @@ function standaloneLab(m){
     'unity-development-8125':'satellite-pulse-lab-offline.zip',
     'unity-development-7810':'segment-belt-offline.zip',
     'web-development-6112':'contrast-lab-offline.zip',
-    'web-development-6806':'faq-keyboard-offline.zip'
+    'web-development-6806':'faq-keyboard-offline.zip',
+    'game-development-9017':'plaza-offline.zip',
+    'game-development-7705':'obby-offline.zip',
+    'game-development-7706':'boost-offline.zip',
+    'game-development-7707':'segments-offline.zip'
   }[m.id]
   const offlineZip=bundleName?m.downloadFiles.find(path=>path===m.demo.path.replace(/[^/]+$/,bundleName)):null
   const files=m.downloadFiles.filter(path=>path!==m.demo.path&&path!==offlineZip)

@@ -31073,13 +31073,12 @@
     "slug": "design-glb-orbit",
     "title": "Материал после экспорта в GLB",
     "type": "resource",
-    "description": "Практика по теме «Материал после экспорта в GLB». Итог: Пара кадров и одна конкретная найденная разница или подтверждённое совпадение.",
+    "description": "Сравни матовый корпус, металлическое кольцо и индикатор учебной модели после экспорта в GLB.",
     "expectedResult": "Пара кадров и одна конкретная найденная разница или подтверждённое совпадение.",
     "lessonIds": [
       "design-drive-1ZczegGqVjgQzB-kuKKjBNvZZPvhXRKzP",
       "design-drive-1ksFv24wtkl2KM0s_fsnFLn6lhehuEmhM",
-      "design-drive-1mZBBmLKYeJhvth2Ux7XPldEQT2npiDEL",
-      "design-drive-1PAeRFwx80gdHli5qZ_cmwoTLk7ovPFsr"
+      "design-drive-1mZBBmLKYeJhvth2Ux7XPldEQT2npiDEL"
     ],
     "earliestLessonId": "design-drive-1ZczegGqVjgQzB-kuKKjBNvZZPvhXRKzP",
     "categoryIds": [
@@ -31114,21 +31113,24 @@
     },
     "license": {
       "mode": "link-only",
-      "attribution": "Ссылаться на документацию; в работу брать только собственные исходники. Материалы автора не перепаковывались."
+      "attribution": "Babylon.js Sandbox — внешняя ссылка; готовый GLB создан из собственной учебной модели библиотеки, сторонние ассеты не перепаковывались."
     },
     "source": {
       "url": "https://sandbox.babylonjs.com/"
     },
     "restrictions": [
-      "Английский. Браузер с WebGL; проверять на своей учебной 3D-модели. Доступ со школьной сети не проверялся.",
-      "Официальная страница открылась (200); Сверено по материалу автора. Предложенное задание — школьная адаптация; полный пользовательский сценарий не проходился.",
-      "Доступ из школьной сети не проверялся."
+      "Английский интерфейс Babylon.js Sandbox; браузер с WebGL. Гостевой просмотр отдельного пробного GLB без аккаунта проверен. Доступ со школьной сети не проверялся.",
+      "Учебный образец экспортирован и повторно открыт в Blender 4.3.2: три материала, тот же силуэт и ракурс. Индикатор упрощён до выключенного состояния; проверка этой модели именно в Babylon ещё не проводилась.",
+      "Для офлайн-проверки импортируй GLB в Blender. Процедурные узоры и сложные узлы могут не перенестись автоматически."
     ],
     "guide": {
-      "task": "Экспортируй одну модель GLB и открой в песочнице; поверни, найди материал и сравни с тем же ракурсом в Blender.",
-      "result": "Пара кадров и одна конкретная найденная разница или подтверждённое совпадение.",
-      "hint": "Одна и та же модель. не загружаются клиентские файлы. отличие описано точно."
-    }
+      "task": "Скачай готовый GLB настольного сигнализатора и открой в Babylon.js Sandbox или импортируй в Blender. Поверни модель, сравни три материала с исходным проектом урока «Шейдеры». Затем попробуй экспорт своей модели.",
+      "result": "Два кадра сравнимого ракурса и одно конкретное совпадение или различие. Матовый корпус, гладкое кольцо и полоса индикатора различимы.",
+      "hint": "В образце отключён индикатор и оставлены три стандартных PBR-материала. Процедурный узор или пользовательский граф могут потребовать запекания; освещение другого просмотрщика не обязано совпасть."
+    },
+    "downloadFiles": [
+      "courses/design/materials/design-8002/signal-shader-preview.glb"
+    ]
   },
   {
     "id": "design-8003",
@@ -32827,8 +32829,8 @@
     "slug": "game-playlab-collision",
     "title": "Play Lab: очко только после контакта",
     "type": "trainer",
-    "description": "Серия задач с персонажами переводит действия игрока в события.",
-    "expectedResult": "Таблица из трёх ситуаций: промах, контакт, повтор после исчезновения.",
+    "description": "На уровне 8 начисление и звук запускаются событием контакта двух персонажей.",
+    "expectedResult": "Выполненный уровень 8 со Score: 1 и отдельное объяснение защиты от повторного начисления в своей игре.",
     "lessonIds": [
       "game-development-drive-1rNFNBVYCLjo69xnIUz7useR4OrnuDQfL",
       "game-development-drive-1wKkSkQMoNtsJV_oPazLsauNOWzT8n_uj",
@@ -32858,11 +32860,11 @@
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Таблица из трёх ситуаций: промах, контакт, повтор после исчезновения."
+      "text": "Выполненный уровень 8 со Score: 1 и отдельное объяснение защиты от повторного начисления в своей игре."
     },
     "demo": {
       "type": "external",
-      "url": "https://studio.code.org/courses/playlab/units/1/lessons/1/levels/1",
+      "url": "https://studio.code.org/courses/playlab/units/1/lessons/1/levels/8",
       "status": "prior-practical-route",
       "launchMode": "new-tab"
     },
@@ -32871,17 +32873,17 @@
       "attribution": "Прямая ссылка на ресурс автора; исходные материалы не перепубликуются. Работа ученика — на своих материалах."
     },
     "source": {
-      "url": "https://studio.code.org/courses/playlab/units/1/lessons/1/levels/1"
+      "url": "https://studio.code.org/courses/playlab/units/1/lessons/1/levels/8"
     },
     "restrictions": [
-      "Многоязычный. Браузер; не нужен публичный аккаунт для сдачи школьного листа, делиться игрой необязательно.",
-      "В Chromium открыта первая страница Play Lab; видны переключение языка и варианты входа. Программа конкретного уровня с взаимодействием в браузере не выполнялась.",
-      "Доступ из школьной сети не проверялся."
+      "Многоязычный браузерный урок. Для выполнения уровня 8 не требуется аккаунт; сохранение в профиль и публикация не нужны.",
+      "22.12.2026: в гостевом браузере добавлены score point и play win point sound под when actor 1 touches actor 2; Run, клавиша вниз, Score: 1 и завершение Puzzle 8. Повторный контакт и исчезновение предмета в этом уровне не подтверждены.",
+      "Из школьной сети не проверено."
     ],
     "guide": {
-      "task": "Выбери уровень с взаимодействием двух актёров. Проверь два прогона: пересечения нет и пересечение есть. Составь таблицу ожиданий для предмета, который исчезает после одного начисления.",
-      "result": "Таблица из трёх ситуаций: промах, контакт, повтор после исчезновения.",
-      "hint": "Промах даёт 0. Контакт даёт одно начисление. Повтор после сбора не начисляет ничего."
+      "task": "Открой уровень 8. Перетащи score point и play win point sound под when actor 1 touches actor 2, а не в repeat forever. Нажми Run, подведи единорога стрелками к волшебнику. Сравни запуск до контакта и результат первого касания. Для собственной игры придумай условие, которое запрещает повторное начисление за один исчезающий предмет.",
+      "result": "Score: 1 и завершение Puzzle 8. Отдельно запиши, как в собственной игре проверишь промах, первый контакт и повторное событие после сбора.",
+      "hint": "На этом уровне предмет не исчезает по добавленным блокам. Однократный сбор — отдельное условие для твоего проекта, а не готовая функция Play Lab."
     }
   },
   {
@@ -36422,10 +36424,10 @@
     "id": "game-development-7705",
     "courseId": "game-development",
     "slug": "game-roblox-obby-detour",
-    "title": "Прочитать и изменить готовый Obby",
-    "type": "resource",
-    "description": "Открой копию Classic Obby.",
-    "expectedResult": "Локальный файл карты и два теста маршрута",
+    "title": "Развилка Obby: проверь контрольную точку",
+    "type": "trainer",
+    "description": "Измени второй разрыв длинной ветки. Сначала сохрани контрольную точку, выбери длинный путь и проверь падение на разрыве 3. После возврата уменьшай его до 2. Пройди оба пути, применяя шаг для 1 клетки и прыжок для 2. Сравни число платформ. Скачай SVG отчёт.",
+    "expectedResult": "Два пройденных пути, один подтверждённый возврат к контрольной точке и сохранённый SVG.",
     "lessonIds": [
       "game-development-drive-17NZdsJYokk2B8fXbjCLl3cJYglhJOGY5",
       "game-development-drive-1miqB9yyMT8UMSfiduwb2godRrI15my5W",
@@ -36455,40 +36457,48 @@
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Локальный файл карты и два теста маршрута"
+      "text": "Два пройденных пути, один подтверждённый возврат к контрольной точке и сохранённый SVG."
     },
     "demo": {
-      "type": "external",
-      "url": "https://create.roblox.com/docs/tutorials/curriculums/building/get-started",
-      "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "type": "standalone",
+      "status": "verified-offline-html",
+      "path": "courses/game-development/materials/game-development-7705/obby.html"
     },
     "license": {
-      "mode": "link-only",
-      "attribution": "Официальный редактируемый шаблон Roblox; условия платформы, не универсальная открытая лицензия."
+      "mode": "first-party",
+      "attribution": "Тренажёр создан для библиотеки. Документация Roblox сохранена как источник идеи; чужие ассеты не копировались."
     },
     "source": {
       "url": "https://create.roblox.com/docs/tutorials/curriculums/building/get-started"
     },
     "restrictions": [
-      "Английский. Roblox Studio и разрешённый школой аккаунт; проверка в локальном режиме Play, публичный выпуск не нужен.",
-      "Документация Roblox подтверждает uncopylocked-шаблон и перечисленные элементы. Нативный Studio не запускался.",
-      "Доступ из школьной сети не проверялся."
+      "Русский. Браузерная модель без аккаунта, сети и Roblox Studio. Это отдельный тренажёр проектирования, не импортируемая сцена.",
+      "Для переноса в Roblox Studio нужен доступ школы; обязательная часть выполняется полностью без него."
     ],
     "guide": {
-      "task": "Открой копию Classic Obby. Добавь развилку между двумя существующими контрольными точками и табличку перед коротким маршрутом.",
-      "result": "Локальный файл карты и два теста маршрута",
-      "hint": "Обе ветки проходимы. Контрольная точка работает после ошибки."
-    }
+      "task": "Измени второй разрыв длинной ветки. Сначала сохрани контрольную точку, выбери длинный путь и проверь падение на разрыве 3. После возврата уменьшай его до 2. Пройди оба пути, применяя шаг для 1 клетки и прыжок для 2. Сравни число платформ. Скачай SVG отчёт.",
+      "result": "Два пройденных пути, один подтверждённый возврат к контрольной точке и сохранённый SVG.",
+      "hint": "Не засчитывай ошибочные попытки как прохождение. При изменении плана запускай проверку заново."
+    },
+    "origin": "authored",
+    "taskPath": "courses/game-development/materials/game-development-7705/task.md",
+    "instructionsPath": "courses/game-development/materials/game-development-7705/instructions.md",
+    "solutionPaths": [
+      "courses/game-development/materials/game-development-7705/obby.html"
+    ],
+    "downloadFiles": [
+      "courses/game-development/materials/game-development-7705/obby.html",
+      "courses/game-development/materials/game-development-7705/obby-offline.zip"
+    ]
   },
   {
     "id": "game-development-7706",
     "courseId": "game-development",
     "slug": "game-roblox-platformer-alternate",
-    "title": "Два пути в шаблоне Platformer",
-    "type": "resource",
-    "description": "В копии башни сравни маршрут обычными прыжками и маршрут с усилением.",
-    "expectedResult": "Локальный шаблон и журнал двух прохождений",
+    "title": "Два пути: усиление не обязательно",
+    "type": "trainer",
+    "description": "Пройди обычную тропу четырьмя обычными прыжками. Затем выбери короткую, возьми один жетон. На платформе высотой 3 сначала попробуй обычный прыжок, затем усиленный. После второго прыжка жетон должен исчезнуть. Проверь недостижимую высоту 4 и верни 3; повтори обе тропы. Скачай SVG отчёт.",
+    "expectedResult": "Две завершённые тропы, обычная без усиления, короткая с единственным жетоном; видимый отказ для недостижимой высоты.",
     "lessonIds": [
       "game-development-drive-1iUaeItJpyXcnkHqOcx6YhuJRDXFIMTMY",
       "game-development-drive-1_RQ_lPgKeijgZrMF8RjWVDxBtLRNX9in",
@@ -36518,40 +36528,48 @@
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Локальный шаблон и журнал двух прохождений"
+      "text": "Две завершённые тропы, обычная без усиления, короткая с единственным жетоном; видимый отказ для недостижимой высоты."
     },
     "demo": {
-      "type": "external",
-      "url": "https://create.roblox.com/docs/resources/templates#platformer",
-      "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "type": "standalone",
+      "status": "verified-offline-html",
+      "path": "courses/game-development/materials/game-development-7706/boost.html"
     },
     "license": {
-      "mode": "link-only",
-      "attribution": "Официальный редактируемый шаблон Roblox; условия платформы, не универсальная открытая лицензия."
+      "mode": "first-party",
+      "attribution": "Тренажёр создан для библиотеки. Документация Roblox сохранена как источник идеи; чужие ассеты не копировались."
     },
     "source": {
       "url": "https://create.roblox.com/docs/resources/templates#platformer"
     },
     "restrictions": [
-      "Английский. Roblox Studio и разрешённый школой аккаунт; проверка в локальном режиме Play, публичный выпуск не нужен.",
-      "Документация Roblox подтверждает uncopylocked-шаблон и перечисленные элементы. Нативный Studio не запускался.",
-      "Доступ из школьной сети не проверялся."
+      "Русский. Браузерная модель без аккаунта, сети и Roblox Studio. Это отдельный тренажёр проектирования, не импортируемая сцена.",
+      "Для переноса в Roblox Studio нужен доступ школы; обязательная часть выполняется полностью без него."
     ],
     "guide": {
-      "task": "В копии башни сравни маршрут обычными прыжками и маршрут с усилением. Поставь на каждом пути одну распознаваемую метку без общего увеличения высоты.",
-      "result": "Локальный шаблон и журнал двух прохождений",
-      "hint": "Можно достичь общей цели по обоим путям. Усиление не обязательно."
-    }
+      "task": "Пройди обычную тропу четырьмя обычными прыжками. Затем выбери короткую, возьми один жетон. На платформе высотой 3 сначала попробуй обычный прыжок, затем усиленный. После второго прыжка жетон должен исчезнуть. Проверь недостижимую высоту 4 и верни 3; повтори обе тропы. Скачай SVG отчёт.",
+      "result": "Две завершённые тропы, обычная без усиления, короткая с единственным жетоном; видимый отказ для недостижимой высоты.",
+      "hint": "Не засчитывай ошибочные попытки как прохождение. При изменении плана запускай проверку заново."
+    },
+    "origin": "authored",
+    "taskPath": "courses/game-development/materials/game-development-7706/task.md",
+    "instructionsPath": "courses/game-development/materials/game-development-7706/instructions.md",
+    "solutionPaths": [
+      "courses/game-development/materials/game-development-7706/boost.html"
+    ],
+    "downloadFiles": [
+      "courses/game-development/materials/game-development-7706/boost.html",
+      "courses/game-development/materials/game-development-7706/boost-offline.zip"
+    ]
   },
   {
     "id": "game-development-7707",
     "courseId": "game-development",
     "slug": "game-roblox-line-runner",
-    "title": "Новый сегмент бесконечной трассы",
-    "type": "resource",
-    "description": "Клонируй сегмент и сделай один новый рисунок препятствий.",
-    "expectedResult": "Локальный проект и снимок стыка",
+    "title": "Три сегмента трассы без разрыва",
+    "type": "trainer",
+    "description": "Сначала проверь исходный средний сегмент: есть скачок через две полосы. Измени три строки так, чтобы между соседними проходами была не более чем одна полоса. Включи предупреждение. Прогони все девять строк: одна кнопка на такт, препятствие не пропускает. Скачай SVG с выбранной схемой.",
+    "expectedResult": "Оба стыка проходимы, девять строк реально пройдены, включён знак до поворота, сохранён SVG отчёт.",
     "lessonIds": [
       "game-development-drive-1_A8ot-as0zgy04W_ifvITNKn40qFzxQh",
       "game-development-drive-1Ne7q-iO1nDuazhVnm4PIWc0yCHnXBzod",
@@ -36581,31 +36599,39 @@
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Локальный проект и снимок стыка"
+      "text": "Оба стыка проходимы, девять строк реально пройдены, включён знак до поворота, сохранён SVG отчёт."
     },
     "demo": {
-      "type": "external",
-      "url": "https://create.roblox.com/docs/resources/templates#line-runner",
-      "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "type": "standalone",
+      "status": "verified-offline-html",
+      "path": "courses/game-development/materials/game-development-7707/segments.html"
     },
     "license": {
-      "mode": "link-only",
-      "attribution": "Официальный редактируемый шаблон Roblox; условия платформы, не универсальная открытая лицензия."
+      "mode": "first-party",
+      "attribution": "Тренажёр создан для библиотеки. Документация Roblox сохранена как источник идеи; чужие ассеты не копировались."
     },
     "source": {
       "url": "https://create.roblox.com/docs/resources/templates#line-runner"
     },
     "restrictions": [
-      "Английский. Roblox Studio и разрешённый школой аккаунт; проверка в локальном режиме Play, публичный выпуск не нужен.",
-      "Документация Roblox подтверждает uncopylocked-шаблон и перечисленные элементы. Нативный Studio не запускался.",
-      "Доступ из школьной сети не проверялся."
+      "Русский. Браузерная модель без аккаунта, сети и Roblox Studio. Это отдельный тренажёр проектирования, не импортируемая сцена.",
+      "Для переноса в Roblox Studio нужен доступ школы; обязательная часть выполняется полностью без него."
     ],
     "guide": {
-      "task": "Клонируй сегмент и сделай один новый рисунок препятствий. Проверь стык с двумя исходными сегментами и заметность сигнала до препятствия.",
-      "result": "Локальный проект и снимок стыка",
-      "hint": "Между модулями нет щели. Скорость не менялась между тестами."
-    }
+      "task": "Сначала проверь исходный средний сегмент: есть скачок через две полосы. Измени три строки так, чтобы между соседними проходами была не более чем одна полоса. Включи предупреждение. Прогони все девять строк: одна кнопка на такт, препятствие не пропускает. Скачай SVG с выбранной схемой.",
+      "result": "Оба стыка проходимы, девять строк реально пройдены, включён знак до поворота, сохранён SVG отчёт.",
+      "hint": "Не засчитывай ошибочные попытки как прохождение. При изменении плана запускай проверку заново."
+    },
+    "origin": "authored",
+    "taskPath": "courses/game-development/materials/game-development-7707/task.md",
+    "instructionsPath": "courses/game-development/materials/game-development-7707/instructions.md",
+    "solutionPaths": [
+      "courses/game-development/materials/game-development-7707/segments.html"
+    ],
+    "downloadFiles": [
+      "courses/game-development/materials/game-development-7707/segments.html",
+      "courses/game-development/materials/game-development-7707/segments-offline.zip"
+    ]
   },
   {
     "id": "game-development-7708",
@@ -46266,10 +46292,10 @@
     "id": "game-development-9017",
     "courseId": "game-development",
     "slug": "game-more-new-rb-modern-city",
-    "title": "Доступная площадь из готовых фасадов",
-    "type": "resource",
-    "description": "Локальная карта и два кадра подхода.",
-    "expectedResult": "Локальная карта и два кадра подхода",
+    "title": "Доступная площадь с двумя входами",
+    "type": "trainer",
+    "description": "Готовый изменяемый план уровня: два входа, разные ориентиры и ручная проверка движения.",
+    "expectedResult": "Пройденные маршруты от A и B, разные ориентиры и редактируемая SVG-карта.",
     "lessonIds": [
       "game-development-drive-1iUaeItJpyXcnkHqOcx6YhuJRDXFIMTMY",
       "game-development-drive-1vI288_B3h7mRRJjKRxYGrRibaZSeU0Vt",
@@ -46299,31 +46325,39 @@
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Локальная карта и два кадра подхода"
+      "text": "Пройденные маршруты от A и B, разные ориентиры и редактируемая SVG-карта."
     },
     "demo": {
-      "type": "external",
-      "url": "https://create.roblox.com/docs/resources/templates#modern-city",
-      "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "type": "standalone",
+      "status": "verified-offline-html",
+      "path": "courses/game-development/materials/game-development-9017/plaza.html"
     },
     "license": {
-      "mode": "link-only",
-      "attribution": "Официальный шаблон доступен для копирования в Studio по условиям Roblox; открытая лицензия вне платформы не заявлена."
+      "mode": "first-party",
+      "attribution": "План, графика и тренажёр созданы для библиотеки. Документация Roblox сохранена как источник идеи; чужие фасады, код и ассеты не копировались."
     },
     "source": {
       "url": "https://github.com/Roblox/creator-docs/blob/main/content/en-us/resources/templates.md"
     },
     "restrictions": [
-      "Английский. Нужны Roblox Studio и разрешённый школой аккаунт для открытия копии. Проверять в локальном режиме; если доступа нет, выполнить разметку маршрута на схеме.",
-      "Разметка Roblox Creator Docs прямо описывает нужные модули и запуск редактирования Studio; нативная проверка не выполнялась.",
-      "Доступ из школьной сети не проверялся."
+      "Русский. Браузерная модель работает без аккаунта, сети и Roblox Studio. Это отдельный тренажёр планирования, не импортируемая сцена.",
+      "Для переноса в Roblox Studio нужен доступ школы; обязательная часть выполняется полностью без него."
     ],
     "guide": {
-      "task": "Из модульных стен, окон и дверей сделай два входа на одну площадку. Проверь путь игрового персонажа и сравни глухую стену с читаемым ориентиром.",
-      "result": "Локальная карта и два кадра подхода",
-      "hint": "Оба входа проходимы. У входов разные ориентиры."
-    }
+      "task": "Измени положение и состояние двух проходов; выбери разные ориентиры. Пройди от каждого старта A и B до площади ★, сравни число шагов с кратчайшим путём. Скачай SVG готового плана.",
+      "result": "Два успешно пройденных маршрута и разные ориентиры; сохранённый SVG с обеими отметками.",
+      "hint": "Попытка пройти через стену не засчитывается. Любое изменение плана сбрасывает оба прогона; поэтому проверяй финальный вариант заново."
+    },
+    "origin": "authored",
+    "taskPath": "courses/game-development/materials/game-development-9017/task.md",
+    "instructionsPath": "courses/game-development/materials/game-development-9017/instructions.md",
+    "solutionPaths": [
+      "courses/game-development/materials/game-development-9017/plaza.html"
+    ],
+    "downloadFiles": [
+      "courses/game-development/materials/game-development-9017/plaza.html",
+      "courses/game-development/materials/game-development-9017/plaza-offline.zip"
+    ]
   },
   {
     "id": "game-development-9101",
