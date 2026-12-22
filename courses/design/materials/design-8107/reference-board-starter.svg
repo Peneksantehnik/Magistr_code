@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" role="img" aria-labelledby="title desc"><title id="title">Доска референсов — Заготовка для твоих примеров</title><desc id="desc">Три пары наблюдений и отдельное поле для оригинального эскиза.</desc>
+<rect x="0" y="0" width="1440" height="920" rx="0" fill="#faf7f1"/>
+<rect x="0" y="0" width="1440" height="180" rx="0" fill="#17283d"/>
+<text x="48" y="49" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#bcdacc" font-weight="700">МЕТОД ТВОРЧЕСКОЙ ПЕРЕРАБОТКИ</text>
+<text x="46" y="105" font-family="DejaVu Sans,sans-serif" font-size="47" fill="#ffffff" font-weight="700">Доска референсов</text>
+<text x="48" y="143" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#e6efeb" font-weight="400">Подбери 6 примеров, сравни их и нарисуй свой вариант.</text>
+<text x="47" y="218" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#236d68" font-weight="700">01 / ФОРМЫ</text>
+<g id="ref-1" aria-label="01 / ФОРМЫ, пример 1">
+<rect x="46" y="231" width="655" height="118" rx="12" fill="#ffffff" stroke="#c9d4cf" stroke-width="2"/>
+<rect x="58" y="241" width="136" height="97" rx="7" fill="#f1f1ec"/>
+<rect x="71" y="254" width="110" height="70" rx="4" fill="none" stroke="#718496" stroke-dasharray="4 4"/>
+<text x="79" y="295" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Изображение</text>
+<text x="211" y="259" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#17283d" font-weight="700">Референс 1: …</text>
+<text x="211" y="285" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Приём, который возьму: …</text>
+<text x="211" y="309" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Как я его изменю: …</text>
+<text x="211" y="331" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Источник: ссылка или имя автора</text>
+</g>
+<g id="ref-2" aria-label="01 / ФОРМЫ, пример 2">
+<rect x="725" y="231" width="655" height="118" rx="12" fill="#ffffff" stroke="#c9d4cf" stroke-width="2"/>
+<rect x="737" y="241" width="136" height="97" rx="7" fill="#f1f1ec"/>
+<rect x="750" y="254" width="110" height="70" rx="4" fill="none" stroke="#718496" stroke-dasharray="4 4"/>
+<text x="758" y="295" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Изображение</text>
+<text x="890" y="259" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#17283d" font-weight="700">Референс 2: …</text>
+<text x="890" y="285" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Приём, который возьму: …</text>
+<text x="890" y="309" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Как я его изменю: …</text>
+<text x="890" y="331" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Источник: ссылка или имя автора</text>
+</g>
+<text x="47" y="379" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#236d68" font-weight="700">02 / СЕТКА</text>
+<g id="ref-3" aria-label="02 / СЕТКА, пример 1">
+<rect x="46" y="392" width="655" height="118" rx="12" fill="#ffffff" stroke="#c9d4cf" stroke-width="2"/>
+<rect x="58" y="402" width="136" height="97" rx="7" fill="#f1f1ec"/>
+<rect x="71" y="415" width="110" height="70" rx="4" fill="none" stroke="#718496" stroke-dasharray="4 4"/>
+<text x="79" y="456" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Изображение</text>
+<text x="211" y="420" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#17283d" font-weight="700">Референс 3: …</text>
+<text x="211" y="446" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Приём, который возьму: …</text>
+<text x="211" y="470" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Как я его изменю: …</text>
+<text x="211" y="492" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Источник: ссылка или имя автора</text>
+</g>
+<g id="ref-4" aria-label="02 / СЕТКА, пример 2">
+<rect x="725" y="392" width="655" height="118" rx="12" fill="#ffffff" stroke="#c9d4cf" stroke-width="2"/>
+<rect x="737" y="402" width="136" height="97" rx="7" fill="#f1f1ec"/>
+<rect x="750" y="415" width="110" height="70" rx="4" fill="none" stroke="#718496" stroke-dasharray="4 4"/>
+<text x="758" y="456" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Изображение</text>
+<text x="890" y="420" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#17283d" font-weight="700">Референс 4: …</text>
+<text x="890" y="446" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Приём, который возьму: …</text>
+<text x="890" y="470" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Как я его изменю: …</text>
+<text x="890" y="492" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Источник: ссылка или имя автора</text>
+</g>
+<text x="47" y="540" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#236d68" font-weight="700">03 / ЦВЕТ</text>
+<g id="ref-5" aria-label="03 / ЦВЕТ, пример 1">
+<rect x="46" y="553" width="655" height="118" rx="12" fill="#ffffff" stroke="#c9d4cf" stroke-width="2"/>
+<rect x="58" y="563" width="136" height="97" rx="7" fill="#f1f1ec"/>
+<rect x="71" y="576" width="110" height="70" rx="4" fill="none" stroke="#718496" stroke-dasharray="4 4"/>
+<text x="79" y="617" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Изображение</text>
+<text x="211" y="581" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#17283d" font-weight="700">Референс 5: …</text>
+<text x="211" y="607" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Приём, который возьму: …</text>
+<text x="211" y="631" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Как я его изменю: …</text>
+<text x="211" y="653" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Источник: ссылка или имя автора</text>
+</g>
+<g id="ref-6" aria-label="03 / ЦВЕТ, пример 2">
+<rect x="725" y="553" width="655" height="118" rx="12" fill="#ffffff" stroke="#c9d4cf" stroke-width="2"/>
+<rect x="737" y="563" width="136" height="97" rx="7" fill="#f1f1ec"/>
+<rect x="750" y="576" width="110" height="70" rx="4" fill="none" stroke="#718496" stroke-dasharray="4 4"/>
+<text x="758" y="617" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Изображение</text>
+<text x="890" y="581" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#17283d" font-weight="700">Референс 6: …</text>
+<text x="890" y="607" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Приём, который возьму: …</text>
+<text x="890" y="631" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Как я его изменю: …</text>
+<text x="890" y="653" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Источник: ссылка или имя автора</text>
+</g>
+<rect x="46" y="697" width="1334" height="164" rx="12" fill="#dbe8df"/>
+<text x="66" y="730" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#236d68" font-weight="700">04 / МОЙ ЭСКИЗ</text>
+<rect x="70" y="745" width="224" height="88" rx="6" fill="#ffffff" stroke="#718496" stroke-dasharray="5 5"/>
+<text x="112" y="798" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#40536a" font-weight="400">Нарисуй здесь</text>
+<text x="315" y="765" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#17283d" font-weight="400">1. Приём из первой пары: …</text>
+<text x="315" y="801" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#17283d" font-weight="400">2. Приём из другой пары: …</text>
+<text x="315" y="833" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#40536a" font-weight="400">Что делает результат твоим, а не копией? …</text>
+<text x="48" y="897" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#40536a" font-weight="400">Шесть примеров · три пары · два разных приёма в одном эскизе</text>
+</svg>
