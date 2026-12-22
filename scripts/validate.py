@@ -1425,6 +1425,27 @@ assert gltf['materials'][0]['pbrMetallicRoughness']['roughnessFactor']>.69
 assert gltf['materials'][1]['pbrMetallicRoughness']['roughnessFactor']==.25
 assert next(a for a in materials if a['id']=='design-8002')['downloadFiles']==[design_glb.relative_to(p).as_posix()]
 direct_paths.add(design_glb)
+# A Design reference-board kit has vector assets, not a Python solution.
+board_card=next(a for a in materials if a['id']=='design-8107')
+board_root='courses/design/materials/design-8107/'
+board_svg=[local(board_root+name) for name in ('reference-board-starter.svg','reference-board-example.svg')]
+board_bundle=local(board_root+'reference-board-offline.zip')
+assert board_card['downloadFiles']==[f.relative_to(p).as_posix() for f in (*board_svg,board_bundle)]
+assert len(board_card['lessonIds'])==4
+for f in board_svg:
+    doc=ET.parse(f).getroot()
+    assert doc.attrib['viewBox']=='0 0 1440 920'
+    assert {node.get('id') for node in doc.iter() if (node.get('id') or '').startswith('ref-')}=={f'ref-{i}' for i in range(1,7)}
+    assert all(node.tag.split('}')[-1] in ('svg','title','desc','rect','text','path','circle','g') and all(not key.lower().startswith(('on','href','{')) for key in node.attrib) for node in doc.iter()),f
+with ZipFile(board_bundle) as board_zip:
+    assert board_zip.testzip() is None
+    assert board_zip.namelist()==['НАЧНИТЕ.txt',*[f.name for f in board_svg],'reference-board-example.png']
+    assert all(board_zip.read(f.name)==f.read_bytes() for f in board_svg)
+    readme=board_zip.read('НАЧНИТЕ.txt')
+    check_text('НАЧНИТЕ.txt',readme)
+    assert 'шесть' in readme.decode('utf8')
+    assert struct.unpack_from('>8sI4sII',board_zip.read('reference-board-example.png'))==(b'\x89PNG\r\n\x1a\n',13,b'IHDR',1080,690)
+pack_archives.add(board_bundle)
 public.update(direct_paths)
 pack_archives.add(local('lesson-packs/game-05/25/gamelab.zip'))  # Exact validated extract above.
 assert archives|pack_archives==set(p.rglob('*.zip'))

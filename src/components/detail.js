@@ -40,7 +40,7 @@ function external(m){
   // Until Drive's published feed catches up, the exact old official source link still identifies this vetted demo.
   const browserPyxel=m.id==='python-0189'&&m.source.url===pyxelOriginal&&(m.demo.url===pyxelDemo||m.demo.url===pyxelOriginal)
   const demoUrl=browserPyxel?pyxelDemo:m.demo.url
-  const label=browserPyxel?'Запустить игру':m.demo.launchMode==='open-source'?'Посмотреть исходную сцену':
+  const label=browserPyxel?'Запустить игру':m.id==='pc-user-1106'?'Попробовать в браузере':m.demo.launchMode==='open-source'?'Посмотреть исходную сцену':
     m.demo.launchMode==='open-guide'||m.type==='external-guide'?'Открыть руководство':
       m.type==='simulation'?'Открыть симулятор':'Открыть упражнение'
   const host=new URL(demoUrl).hostname
@@ -53,6 +53,7 @@ function external(m){
     <div class="resource-primary"><span class="library-kicker">Инструкция на русском</span>${onPage?'<span class="hint">Выполни по инструкции ниже</span>':action}</div>
     ${russianGuide(m)}
     ${m.id==='design-8002'&&m.downloadFiles?.length?`<div class="actions">${m.downloadFiles.map(path=>download(path,'Скачать учебную 3D-модель (.glb)')).join('')}</div>`:''}
+    ${m.id==='design-8107'&&m.downloadFiles?.length?`<div class="actions">${m.downloadFiles.map(path=>download(path,path.endsWith('starter.svg')?'Скачать редактируемую заготовку (.svg)':path.endsWith('example.svg')?'Скачать готовый пример (.svg)':'Скачать полный комплект (.zip)')).join('')}</div>`:''}
     ${editorLab(m.id)}
     ${mergeLab(m.id)}
     ${tableLab(m.id)}

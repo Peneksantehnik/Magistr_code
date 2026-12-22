@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" role="img" aria-labelledby="title desc"><title id="title">Доска референсов — Рабочий пример</title><desc id="desc">Три пары наблюдений и отдельное поле для оригинального эскиза.</desc>
+<rect x="0" y="0" width="1440" height="920" rx="0" fill="#faf7f1"/>
+<rect x="0" y="0" width="1440" height="180" rx="0" fill="#17283d"/>
+<text x="48" y="49" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#bcdacc" font-weight="700">МЕТОД ТВОРЧЕСКОЙ ПЕРЕРАБОТКИ</text>
+<text x="46" y="105" font-family="DejaVu Sans,sans-serif" font-size="47" fill="#ffffff" font-weight="700">Доска референсов</text>
+<text x="48" y="143" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#e6efeb" font-weight="400">Рабочий пример · навигация для ночного музея</text>
+<text x="47" y="218" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#236d68" font-weight="700">01 / ФОРМЫ</text>
+<g id="ref-1" aria-label="01 / ФОРМЫ, пример 1">
+<rect x="46" y="231" width="655" height="118" rx="12" fill="#ffffff" stroke="#c9d4cf" stroke-width="2"/>
+<rect x="58" y="241" width="136" height="97" rx="7" fill="#f1f1ec"/>
+<path d="M93 316l33 -55 33 55z" fill="#17283d"/><path d="M120 314l18 -30 16 30z" fill="#faf7f1"/>
+<text x="211" y="259" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#17283d" font-weight="700">Форма · треугольный указатель</text>
+<text x="211" y="285" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Приём: Острый контур виден издалека.</text>
+<text x="211" y="309" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Изменю: Вместо выреза добавлю точку.</text>
+<text x="211" y="331" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Источник: собственный учебный эскиз</text>
+</g>
+<g id="ref-2" aria-label="01 / ФОРМЫ, пример 2">
+<rect x="725" y="231" width="655" height="118" rx="12" fill="#ffffff" stroke="#c9d4cf" stroke-width="2"/>
+<rect x="737" y="241" width="136" height="97" rx="7" fill="#f1f1ec"/>
+<rect x="756" y="260" width="100" height="58" rx="13" fill="#dbe6dc"/><path d="M772 302h69" stroke="#236d68" stroke-width="8" stroke-linecap="round"/>
+<text x="890" y="259" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#17283d" font-weight="700">Форма · низкая табличка</text>
+<text x="890" y="285" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Приём: Скругление смягчает силуэт.</text>
+<text x="890" y="309" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Изменю: Сделаю углы менее круглыми.</text>
+<text x="890" y="331" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Источник: собственный учебный эскиз</text>
+</g>
+<text x="47" y="379" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#236d68" font-weight="700">02 / СЕТКА</text>
+<g id="ref-3" aria-label="02 / СЕТКА, пример 1">
+<rect x="46" y="392" width="655" height="118" rx="12" fill="#ffffff" stroke="#c9d4cf" stroke-width="2"/>
+<rect x="58" y="402" width="136" height="97" rx="7" fill="#f1f1ec"/>
+<rect x="82" y="421" width="52" height="61" rx="3" fill="#236d68"/><rect x="142" y="421" width="27" height="25" rx="3" fill="#dbe6dc"/><rect x="142" y="451" width="27" height="31" rx="3" fill="#d99041"/>
+<text x="211" y="420" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#17283d" font-weight="700">Сетка · крупный блок слева</text>
+<text x="211" y="446" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Приём: Большое поле ведёт к схеме.</text>
+<text x="211" y="470" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Изменю: Список сокращу до двух строк.</text>
+<text x="211" y="492" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Источник: собственный учебный эскиз</text>
+</g>
+<g id="ref-4" aria-label="02 / СЕТКА, пример 2">
+<rect x="725" y="392" width="655" height="118" rx="12" fill="#ffffff" stroke="#c9d4cf" stroke-width="2"/>
+<rect x="737" y="402" width="136" height="97" rx="7" fill="#f1f1ec"/>
+<rect x="760" y="421" width="90" height="17" rx="3" fill="#17283d"/><rect x="760" y="446" width="42" height="36" rx="3" fill="#d99041"/><rect x="809" y="446" width="41" height="36" rx="3" fill="#dbe6dc"/>
+<text x="890" y="420" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#17283d" font-weight="700">Сетка · широкая строка сверху</text>
+<text x="890" y="446" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Приём: Заголовок объединяет секции.</text>
+<text x="890" y="470" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Изменю: Ниже оставлю одну колонку.</text>
+<text x="890" y="492" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Источник: собственный учебный эскиз</text>
+</g>
+<text x="47" y="540" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#236d68" font-weight="700">03 / ЦВЕТ</text>
+<g id="ref-5" aria-label="03 / ЦВЕТ, пример 1">
+<rect x="46" y="553" width="655" height="118" rx="12" fill="#ffffff" stroke="#c9d4cf" stroke-width="2"/>
+<rect x="58" y="563" width="136" height="97" rx="7" fill="#f1f1ec"/>
+<circle cx="91" cy="611" r="14" fill="#17283d"/><circle cx="125" cy="611" r="14" fill="#d99041"/><circle cx="161" cy="611" r="14" fill="#e4ede6"/>
+<text x="211" y="581" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#17283d" font-weight="700">Цвет · тёмное поле и янтарь</text>
+<text x="211" y="607" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Приём: Тёплый акцент заметен в сумерках.</text>
+<text x="211" y="631" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Изменю: Дам ему только один маркер.</text>
+<text x="211" y="653" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Источник: собственный учебный эскиз</text>
+</g>
+<g id="ref-6" aria-label="03 / ЦВЕТ, пример 2">
+<rect x="725" y="553" width="655" height="118" rx="12" fill="#ffffff" stroke="#c9d4cf" stroke-width="2"/>
+<rect x="737" y="563" width="136" height="97" rx="7" fill="#f1f1ec"/>
+<circle cx="770" cy="611" r="14" fill="#236d68"/><circle cx="804" cy="611" r="14" fill="#91bba0"/><circle cx="840" cy="611" r="14" fill="#f2eada"/>
+<text x="890" y="581" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#17283d" font-weight="700">Цвет · зелёная шкала</text>
+<text x="890" y="607" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Приём: Три тона помогают группировать.</text>
+<text x="890" y="631" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#17283d" font-weight="400">Изменю: Заменю средний цвет фактурой.</text>
+<text x="890" y="653" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#40536a" font-weight="400">Источник: собственный учебный эскиз</text>
+</g>
+<rect x="46" y="697" width="1334" height="164" rx="12" fill="#dbe8df"/>
+<text x="66" y="730" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#236d68" font-weight="700">04 / МОЙ ЭСКИЗ</text>
+<rect x="70" y="745" width="220" height="95" rx="6" fill="#17283d"/>
+<path d="M90 801l38 -33 36 33z" fill="#d99041"/>
+<circle cx="128" cy="790" r="14" fill="#faf7f1"/>
+<text x="173" y="784" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#fff" font-weight="700">МУЗЕЙ</text>
+<text x="173" y="815" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#e6efeb" font-weight="400">зал 2</text>
+<text x="315" y="765" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#17283d" font-weight="400">Из пары «Формы»: использую силуэт стрелки, добавляю контрастную точку.</text>
+<text x="315" y="801" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#17283d" font-weight="400">Из пары «Цвет»: тёмное поле; янтарным отмечено только направление.</text>
+<text x="315" y="833" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#40536a" font-weight="400">Не копирую табличку: собственная сетка, круг и горизонтальная композиция.</text>
+<text x="48" y="897" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#40536a" font-weight="400">Шесть примеров · три пары · два разных приёма в одном эскизе</text>
+</svg>
