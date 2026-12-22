@@ -18,12 +18,28 @@ test('file exercises work without signup, file access or outside scripts',async(
   await expect(status).toContainText('Найдено: Кабинет → Проекты → Медиастудия → Афиша.png')
   await expect(page.locator('.resource-primary a')).toHaveCount(0)
   await page.goto('./#/material/pc-user/willow-file-type-purpose')
+  const progress=page.locator('[data-file-progress]')
+  await expect(progress).toHaveText('Решено: 0 из 3.')
   await visit('logo.png')
   await expect(status).toContainText('Не тот тип')
-  for(const [request,file] of [['Таблица','attendance.csv'],['Эмблема','logo.png'],['Черновик','draft.txt']]){
+  await expect(progress).toHaveText('Решено: 0 из 3.')
+  for(const [request,file,n,why] of [
+    ['Таблица','attendance.csv',1,'CSV хранит табличные данные'],
+    ['Эмблема','logo.png',2,'из одного имени нельзя узнать'],
+    ['Черновик','draft.txt',3,'TXT хранит простой текст']
+  ]){
     await visit(request)
+    await expect(page.getByRole('button',{name:request,exact:true})).toHaveAttribute('aria-pressed','true')
     await visit(file)
-    await expect(status).toContainText('Подходит.')
+    await expect(status).toContainText(why)
+    await expect(progress).toHaveText('Решено: '+n+' из 3.')
+    if(n===3) await expect(status).toContainText('Все три задачи решены')
+    await visit(file)
+    await expect(progress).toHaveText('Решено: '+n+' из 3.')
   }
+  await visit('Таблица')
+  await expect(status).toHaveText('Эта задача уже решена. Можно повторить.')
+  await visit('draft.txt')
+  await expect(progress).toHaveText('Решено: 3 из 3.')
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
 })
