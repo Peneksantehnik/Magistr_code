@@ -143,5 +143,77 @@
     "source": "lesson-packs/unity-10/48/unity-lesson-48-editable-source.zip",
     "lab": "lesson-packs/unity-10/48/unity-lesson-48-browser-lab.html",
     "kind": "original-browser"
+  },
+  "unity-development-drive-1uLwDvx6Puo0kDDeWTStXO1Sb-c9T4eKK": {
+    "condition": "lesson-packs/unity-01/01/project.md",
+    "original": "lesson-packs/unity-01/01/project-solutions.zip",
+    "source": "lesson-packs/unity-01/01/unity-lesson-1-editable-source.zip",
+    "lab": "lesson-packs/unity-01/01/unity-lesson-1-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1MXI8tkKNnZ3UpjGrcdpJ8TpPj9tiPxUY": {
+    "condition": "lesson-packs/unity-01/02/project.md",
+    "original": "lesson-packs/unity-01/02/project-solutions.zip",
+    "source": "lesson-packs/unity-01/02/unity-lesson-2-editable-source.zip",
+    "lab": "lesson-packs/unity-01/02/unity-lesson-2-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1eT9fAXFOmK50qt0ZnrJA4f5kVYC0S5xL": {
+    "condition": "lesson-packs/unity-01/03/project.md",
+    "original": "lesson-packs/unity-01/03/project-solutions.zip",
+    "source": "lesson-packs/unity-01/03/unity-lesson-3-editable-source.zip",
+    "lab": "lesson-packs/unity-01/03/unity-lesson-3-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1hJ-gmEuq2kErNUfcT0XZAMqsx9c7hxMb": {
+    "condition": "lesson-packs/unity-01/04/project.md",
+    "original": "lesson-packs/unity-01/04/project-solutions.zip",
+    "source": "lesson-packs/unity-01/04/unity-lesson-4-editable-source.zip",
+    "lab": "lesson-packs/unity-01/04/unity-lesson-4-browser-lab.html",
+    "kind": "browser-csharp",
+    "editable": "lesson-packs/unity-01/04/Program.cs"
+  },
+  "unity-development-drive-15MX6wFQoaohcqIuDID4rZLt-dPUN5U55": {
+    "condition": "lesson-packs/unity-01/05/project.md",
+    "original": "lesson-packs/unity-01/05/project-solutions.zip",
+    "source": "lesson-packs/unity-01/05/unity-lesson-5-editable-source.zip",
+    "lab": "lesson-packs/unity-01/05/unity-lesson-5-browser-lab.html",
+    "kind": "browser-csharp",
+    "editable": "lesson-packs/unity-01/05/ExhibitMarker.cs"
+  },
+  "unity-development-drive-1msAtSQacQ3DKHC1ws98cDxrjLYNcG180": {
+    "condition": "lesson-packs/unity-10/49/project.md",
+    "original": "lesson-packs/unity-10/49/project-solutions.zip",
+    "source": "lesson-packs/unity-10/49/unity-lesson-49-editable-source.zip",
+    "lab": "lesson-packs/unity-10/49/unity-lesson-49-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-15NmhPC64qwynmPCc1mVFV9V2rYL8L4B2": {
+    "condition": "lesson-packs/unity-10/50/project.md",
+    "original": "lesson-packs/unity-10/50/project-solutions.zip",
+    "source": "lesson-packs/unity-10/50/unity-lesson-50-editable-source.zip",
+    "lab": "lesson-packs/unity-10/50/unity-lesson-50-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1P04zb35gxA12O8DtSb-4hZp3YIpeeHMO": {
+    "condition": "lesson-packs/unity-11/51/project.md",
+    "original": "lesson-packs/unity-11/51/project-solutions.zip",
+    "source": "lesson-packs/unity-11/51/unity-lesson-51-editable-source.zip",
+    "lab": "lesson-packs/unity-11/51/unity-lesson-51-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1hdBLxxao7VDmJA_OTqxQenerlK2uD_G-": {
+    "condition": "lesson-packs/unity-12/56/project.md",
+    "original": "lesson-packs/unity-12/56/project-solutions.zip",
+    "source": "lesson-packs/unity-12/56/unity-lesson-56-editable-source.zip",
+    "lab": "lesson-packs/unity-12/56/unity-lesson-56-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1Rppp0dZB_sqG7uQvjTlAnasEFAJmZEJD": {
+    "condition": "lesson-packs/unity-12/57/project.md",
+    "original": "lesson-packs/unity-12/57/project-solutions.zip",
+    "source": "lesson-packs/unity-12/57/unity-lesson-57-editable-source.zip",
+    "lab": "lesson-packs/unity-12/57/unity-lesson-57-browser-lab.html",
+    "kind": "original-browser"
   }
 }

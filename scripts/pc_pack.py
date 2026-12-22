@@ -249,6 +249,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 from game_archive_pack import validate_archive
                 validate_archive(n,z,check_text)
                 return z
+            if (manifest.stem,n) in (('pc-09',43),('pc-09',44),('pc-12',57)) and path=='project-solutions.zip':
+                from pc_exhibit_pack import validate_archive
+                validate_archive(n,z,check_text)
+                return z
             if manifest.stem=='game-04' and n in (18,19,20) and path=='project-solutions.zip':
                 from game_grid_chat_pack import validate_archive
                 validate_archive(n,z,check_text)

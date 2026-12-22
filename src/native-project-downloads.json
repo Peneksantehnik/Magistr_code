@@ -2001,5 +2001,63 @@
         "previewOnly": true
       }
     ]
+  },
+  "pc-user-drive-1gPkSt7GsDpKm9NX2AZ9kFjU7l8lBs3IA": {
+    "lesson-packs/pc-09/43/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-09/43/exhibit-card-starter.svg",
+        "label": "Скачать редактируемый шаблон (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-09/43/lunar-card.svg",
+        "label": "Скачать карточку: Лунный камень (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-09/43/mirror-card.svg",
+        "label": "Скачать карточку: Зеркало (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-09/43/satellite-card.svg",
+        "label": "Скачать карточку: Стеклянный спутник (.svg)"
+      }
+    ]
+  },
+  "pc-user-drive-1kvcsdiZ7es3O5D84SgazsR54zHlDe1_r": {
+    "lesson-packs/pc-09/44/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-09/44/museum-poster.html",
+        "label": "Скачать пример двух маршрутов (.html)",
+        "previewOnly": true
+      },
+      {
+        "path": "lesson-packs/pc-09/44/museum-poster-starter.html",
+        "label": "Скачать HTML-заготовку афиши (.html)"
+      }
+    ]
+  },
+  "pc-user-drive-1pexUQdk1IYmcAYm1LxbRHz2oatcDawuW": {
+    "lesson-packs/pc-12/57/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-12/57/museum-guide.html",
+        "label": "Скачать готовый локальный путеводитель (.html)",
+        "previewOnly": true
+      }
+    ]
+  },
+  "web-development-lesson-13": {
+    "lesson-packs/web-03/13/project-solutions.zip": [
+      {
+        "label": "Скачать рабочий лист (.html)",
+        "path": "lesson-packs/web-03/13/afisha-workbook.html"
+      }
+    ]
+  },
+  "web-development-lesson-37": {
+    "lesson-packs/web-08/37/project-solutions.zip": [
+      {
+        "label": "Скачать рабочий лист (.html)",
+        "path": "lesson-packs/web-08/37/defense-workbook.html"
+      }
+    ]
   }
 }

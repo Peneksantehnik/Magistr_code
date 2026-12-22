@@ -27,7 +27,7 @@ for(const [id,entry] of Object.entries(native)){
     }
     const bundle=card.getByRole('link',{name:previewOnly?'Скачать комплект с HTML для работы без интернета (.zip)':'Скачать полный комплект (.zip)',exact:true})
     await expect(bundle).toBeVisible()
-    const fullPack=/lesson-packs\/(?:game-08\/(?:36|37|38)|game-07\/(?:32|33|34|35)|game-02\/(?:07|10)|game-03\/(?:11|12)|game-05\/25|game-06\/(?:26|27|28)|game-0[89]\/(?:39|40|41|42|43)|game-10\/(?:46|47|48|49|50)|game-11\/(?:51|52|53|54|55)|game-12\/(?:56|57|58|59|60)|game-13\/(?:61|62|63|64|65)|game-14\/(?:66|67))\/project-solutions\.zip$/.test(archive)
+    const fullPack=/lesson-packs\/(?:pc-09\/(?:43|44)|pc-12\/57|game-08\/(?:36|37|38)|game-07\/(?:32|33|34|35)|game-02\/(?:07|10)|game-03\/(?:11|12)|game-05\/25|game-06\/(?:26|27|28)|game-0[89]\/(?:39|40|41|42|43)|game-10\/(?:46|47|48|49|50)|game-11\/(?:51|52|53|54|55)|game-12\/(?:56|57|58|59|60)|game-13\/(?:61|62|63|64|65)|game-14\/(?:66|67))\/project-solutions\.zip$/.test(archive)
     if(fullPack){
       const path=archive.replace('project-solutions.zip','project.md')
       const [condition]=await Promise.all([page.waitForEvent('download'),card.getByRole('link',{name:'Скачать условие',exact:true}).click()])
@@ -68,7 +68,20 @@ for(const [id,entry] of Object.entries(native)){
         'game-19-grid-lab.html':['Пульт сортировки образцов',['nachalo','pesok','kamen','kamen','itog'],/Песок: 1 · Камень: 2 · Всего: 3/],
         'game-20-grid-lab.html':['Арена учебной доставки',['start','→','→','dostavka'],/Доставки: 1/],
       }[filename]
-      if(manualGrid){
+      if(filename==='museum-poster.html'){
+        for(const [name,details] of [['Об экскурсии','15 мая · 16:00 · Зал 2.'],['О мастерской','17 мая · 14:30 · Кабинет 3.']]){
+          await popup.getByRole('link',{name,exact:true}).press('Enter')
+          await expect(popup.getByText(details,{exact:true})).toBeVisible()
+          await popup.getByRole('link',{name:'К списку',exact:true}).press('Enter')
+          await expect(popup.getByRole('link',{name,exact:true})).toBeVisible()
+        }
+      }else if(filename==='museum-guide.html'){
+        for(const [time,result] of [['09:55','10:00 · Пиксель · А · Большой зал'],['10:20','10:20 · Модель · Б · Мастерская'],['11:01','Показы сегодня закончились.']]){
+          await popup.getByLabel('Время гостя').fill(time)
+          await popup.getByRole('button',{name:'Найти показ'}).press('Enter')
+          await expect(popup.getByRole('status')).toHaveText(result)
+        }
+      }else if(manualGrid){
         const [heading, buttons, result]=manualGrid
         await expect(popup.getByRole('heading',{level:1})).toHaveText(heading)
         for(const name of buttons)await popup.getByRole('button',{name,exact:true}).press('Enter')
@@ -111,7 +124,22 @@ for(const [id,entry] of Object.entries(native)){
       expect(execFileSync('unzip',['-p',local,'git-lab.sh'])).toEqual(readFileSync('public-content/'+script.path))
     }else if(slug==='web-development'){
       const [popup]=await Promise.all([page.waitForEvent('popup'),group.getByRole('link',{name:'Посмотреть результат',exact:true}).click()])
-      await expect(popup.getByRole('heading',{level:1})).toHaveText(({'2':'Карманное небо Pocket Sky','4':'Перед вечерним эфиром','12':'Игротека','17':'Чек-лист выездной записи','22':'Бумажный театр','31':'Штаб волонтёров','32':'План стендов','33':'Пульт световых сцен','34':'Инвентарь мастерских','36':'Настолки на обмен','38':'Резервный маяк','40':'Эфиры радиокружка'})[id.split('-').at(-1)])
+      await expect(popup.getByRole('heading',{level:1})).toHaveText(({'2':'Карманное небо Pocket Sky','4':'Перед вечерним эфиром','12':'Игротека','13':'Рабочий лист редактора афиши','37':'Репетиция защиты: до, действие, после','17':'Чек-лист выездной записи','22':'Бумажный театр','31':'Штаб волонтёров','32':'План стендов','33':'Пульт световых сцен','34':'Инвентарь мастерских','36':'Настолки на обмен','38':'Резервный маяк','40':'Эфиры радиокружка'})[id.split('-').at(-1)])
+      if(id.endsWith('-13')||id.endsWith('-37')){
+        const isPoster=id.endsWith('-13')
+        const outputs=isPoster?['afisha-work.txt']:['scenario.txt','backup.txt','acceptance.tsv']
+        await popup.getByRole('button').first().press('Enter')
+        await expect(popup.getByRole('status')).toContainText('аполни')
+        const fields=popup.locator('textarea')
+        for(let i=0;i<await fields.count();i++) await fields.nth(i).fill('Строка '+(i+1))
+        for(let i=0;i<outputs.length;i++){
+          const [out]=await Promise.all([popup.waitForEvent('download'),popup.getByRole('button').nth(i).press('Enter')])
+          expect(out.suggestedFilename()).toBe(outputs[i])
+          const value=readFileSync(await out.path(),'utf8')
+          expect(value).toContain('Строка '+(isPoster?1:i===0?1:i===1?5:6))
+          if(i===2) expect(value.trimEnd().split('\n')).toHaveLength(4)
+        }
+      }
       if(id.endsWith('-12')){
         await popup.getByRole('link',{name:'Как взять «Орбиту»',exact:true}).click()
         await expect(popup.getByText('На двоих, 20 минут. Игра доступна на стойке Б.')).toBeVisible()

@@ -762,6 +762,9 @@ from pc_pack import validate_scratch_sample
 from web_practice import StaticHtml
 from web_later import ExampleHtml
 approved_project_extracts={
+    'pc-user-drive-1gPkSt7GsDpKm9NX2AZ9kFjU7l8lBs3IA':('pc-09/43', {'exhibit-card-starter.svg': 'solution/exhibit-card-starter.svg', 'lunar-card.svg': 'solution/lunar-card.svg', 'mirror-card.svg': 'solution/mirror-card.svg', 'satellite-card.svg': 'solution/satellite-card.svg'}),
+    'pc-user-drive-1kvcsdiZ7es3O5D84SgazsR54zHlDe1_r':('pc-09/44', {'museum-poster-starter.html': 'solution/museum-poster-starter.html', 'museum-poster.html': 'solution/museum-poster.html'}),
+    'pc-user-drive-1pexUQdk1IYmcAYm1LxbRHz2oatcDawuW':('pc-12/57', {'museum-guide.html': 'solution/museum-guide.html'}),
     'game-development-drive-19h4yaRazftSRhhUGKV9iTHKZClmgQ6mG':('game-04/18', {'game-18-grid-lab.html': 'solution/game-18-grid-lab.html'}),
     'game-development-drive-1xpxg3y_JIsEMQX7c_WyeaXKbU3IpyAB8':('game-04/19', {'game-19-grid-lab.html': 'solution/game-19-grid-lab.html'}),
     'game-development-drive-1YYmb_Qh8m2uwDrLbBEEQx7znaYEp2zLo':('game-04/20', {'game-20-grid-lab.html': 'solution/game-20-grid-lab.html'}),
@@ -984,6 +987,23 @@ for n,name in {31:'volunteer-board',32:'exhibition-planner',33:'light-scenes',34
     assert not re.search(br'http[s]?://|http-equiv|url\s*\(|<(?:iframe|object|embed|link|base)\b|\b(?:src|href|action|formaction|on[a-z]+)\s*=|\b(?:fetch|eval|XMLHttpRequest|WebSocket)\s*\(',data,re.I)
     direct_paths.add(f)
 
+# Reviewed writable offline workbooks complement the original text-only ZIPs.
+for n,group,name in ((13,'web-03','afisha-workbook'),(37,'web-08','defense-workbook')):
+    lesson=f'web-development-lesson-{n}'
+    folder=f'lesson-packs/{group}/{n}/'
+    archive=folder+'project-solutions.zip'
+    pack=json.loads(local(f'lesson-packs/{group}.json').read_text('utf8'))['lessons'][lesson]
+    assert archive in {a.get('projectPath') for a in pack['projects']}
+    path=folder+name+'.html'
+    assert extracts.pop(lesson)=={archive:[{'label':'Скачать рабочий лист (.html)','path':path}]}
+    f=local(path)
+    data=f.read_bytes()
+    check_text(f.name,data)
+    assert f not in direct_paths and len(data)<10000 and data.count(b'<script>')==data.count(b'</script>')==1
+    assert b'createObjectURL(new Blob' in data and br"link.setAttribute('href',file)" in data
+    assert not re.search(br'http[s]?://|http-equiv|\burl\s*\(|<(?:iframe|object|embed|link|base)\b|\b(?:src|href|action|formaction|on[a-z]+)\s*=|\b(?:fetch|eval|XMLHttpRequest|WebSocket)\s*\(',data,re.I),path
+    direct_paths.add(f)
+
 # Ready-to-open Web project downloads and exact source parity.
 for n,name in {36:'boardgame-exchange',38:'beacon-panel',40:'radio-club'}.items():
     lesson=f'web-development-lesson-{n}'
@@ -1056,6 +1076,8 @@ for lesson,(folder,members) in approved_project_extracts.items():
                     ('design-06/28',directory+'radio-preview.html'),
                     ('design-06/30',directory+'quiet-preview.html'),
                     ('design-07/35',directory+'defense-preview.html'),
+                    ('pc-09/44',directory+'museum-poster.html'),
+                    ('pc-12/57',directory+'museum-guide.html'),
                     ('game-04/18',directory+'game-18-grid-lab.html'),
                     ('game-04/19',directory+'game-19-grid-lab.html'),
                     ('game-04/20',directory+'game-20-grid-lab.html'),
@@ -1085,6 +1107,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif folder in ('design-06/28','design-06/29','design-06/30'):
                 from design_tilda_pack import validate_asset
                 validate_asset(f.name,data,check_text)
+            elif folder in ('pc-09/43','pc-09/44','pc-12/57'):
+                from pc_exhibit_pack import validate_asset
+                validate_asset(int(folder[-2:]), f.name, data, check_text)
             elif folder in ('game-04/18','game-04/19','game-04/20'):
                 from game_grid_chat_pack import validate_asset
                 validate_asset(int(folder[-2:]), f.name, data, check_text)
