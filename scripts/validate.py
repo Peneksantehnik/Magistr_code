@@ -1007,7 +1007,18 @@ for n,group,name in ((13,'web-03','afisha-workbook'),(37,'web-08','defense-workb
     pack=json.loads(local(f'lesson-packs/{group}.json').read_text('utf8'))['lessons'][lesson]
     assert archive in {a.get('projectPath') for a in pack['projects']}
     path=folder+name+'.html'
-    assert extracts.pop(lesson)=={archive:[{'label':'Скачать рабочий лист (.html)','path':path}]}
+    offline=folder+name+'-offline.zip'
+    assert extracts.pop(lesson)=={archive:[
+        {'label':'Скачать рабочий лист (.html)','path':path},
+        {'label':'Скачать рабочий лист для работы без интернета (.zip)','path':offline},
+    ]}
+    with ZipFile(local(offline)) as bundle:
+        assert bundle.testzip() is None
+        assert bundle.namelist()==[name+'.html','КАК-ОТКРЫТЬ.txt']
+        assert bundle.read(name+'.html')==local(path).read_bytes()
+        check_text('КАК-ОТКРЫТЬ.txt',bundle.read('КАК-ОТКРЫТЬ.txt'))
+    pack_archives.add(local(offline))
+    public.add(local(offline))
     f=local(path)
     data=f.read_bytes()
     check_text(f.name,data)

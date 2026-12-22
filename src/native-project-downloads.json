@@ -2049,6 +2049,10 @@
       {
         "label": "Скачать рабочий лист (.html)",
         "path": "lesson-packs/web-03/13/afisha-workbook.html"
+      },
+      {
+        "label": "Скачать рабочий лист для работы без интернета (.zip)",
+        "path": "lesson-packs/web-03/13/afisha-workbook-offline.zip"
       }
     ]
   },
@@ -2057,6 +2061,10 @@
       {
         "label": "Скачать рабочий лист (.html)",
         "path": "lesson-packs/web-08/37/defense-workbook.html"
+      },
+      {
+        "label": "Скачать рабочий лист для работы без интернета (.zip)",
+        "path": "lesson-packs/web-08/37/defense-workbook-offline.zip"
       }
     ]
   },
