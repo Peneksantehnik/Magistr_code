@@ -1547,6 +1547,16 @@ assert hashlib.sha256(grid_data).hexdigest()=='35dc149f62ee9974a3dae115cadfbf78b
 assert len(grid_data)<6500 and grid_data.count(b'<script>')==1
 assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',grid_data,re.I)
 direct_paths.add(grid_html)
+tile_card=next(a for a in materials if a['id']=='unity-development-7114')
+tile_path='courses/unity-development/materials/unity-development-7114/two-tile-routes.html'
+tile_html=local(tile_path)
+assert tile_card['downloadFiles']==[tile_path]
+assert tile_card['demo']['url']=='https://www.redblobgames.com/grids/hexagons/'
+tile_data=tile_html.read_bytes()
+assert hashlib.sha256(tile_data).hexdigest()=='9c45658452498671007555317100d7d439469a8703dad4ef093a62ac6a7e7fe0'
+assert len(tile_data)<8000 and tile_data.count(b'<script>')==1
+assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',tile_data,re.I)
+direct_paths.add(tile_html)
 contrast_card=next(a for a in materials if a['id']=='design-7202')
 contrast_root='courses/design/materials/design-7202/'
 contrast_assets=['planetarium-contrast-starter.svg','planetarium-contrast-example.svg','planetarium-contrast.zip']

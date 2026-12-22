@@ -56,6 +56,7 @@ function external(m){
     ${m.id==='design-8002'&&m.downloadFiles?.length?`<div class="actions">${m.downloadFiles.map(path=>download(path,'Скачать учебную 3D-модель (.glb)')).join('')}</div>`:''}
     ${(m.id==='design-7105'||m.id==='design-8107'||m.id==='design-7106'||m.id==='design-7108'||m.id==='design-7202')&&m.downloadFiles?.length?`<div class="actions">${m.downloadFiles.map(path=>download(path,path.endsWith('starter.svg')?'Скачать редактируемую заготовку (.svg)':path.endsWith('example.svg')?'Скачать готовый пример (.svg)':'Скачать полный комплект (.zip)')).join('')}</div>`:''}
     ${m.id==='web-development-6206'&&m.downloadFiles?.length===1?`<div class="actions">${download(m.downloadFiles[0],'Скачать тренажёр «Пятая карточка» (.html)')}</div>`:''}
+    ${m.id==='unity-development-7114'&&m.downloadFiles?.length===1?`<div class="actions">${download(m.downloadFiles[0],'Скачать «Две карты, одна отметка» (.html)')}</div>`:''}
     ${m.id==='web-development-6202'&&m.downloadFiles?.length===2?`<div class="actions"><a class="btn" href="${esc(m.downloadFiles[0])}" target="_blank" rel="noopener noreferrer">Открыть «Очередь музея»${icon('ExternalLink')}</a>${download(m.downloadFiles[1],'Скачать офлайн-тренажёр (.zip)')}</div>`:''}
     ${editorLab(m.id)}
     ${mergeLab(m.id)}
