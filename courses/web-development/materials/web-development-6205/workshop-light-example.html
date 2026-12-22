@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Свет в мастерской — пример</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eef5;color:#21324b;font:16px/1.6 system-ui,sans-serif}main{max-width:630px;margin:clamp(12px,6vw,65px) auto;padding:clamp(16px,5vw,35px);border:1px solid #bfcedc;border-radius:20px;background:white}h1{line-height:1.1;margin:.2em 0 .6em}.scene{display:grid;justify-items:center;background:#253a59;color:white;border-radius:15px;padding:20px 8px}.light{height:74px;width:74px;border-radius:50%;background:#6e819b;border:4px solid #bbc8d8;margin-bottom:6px}.scene[data-lit="yes"] .light{background:#ffd467;border-color:#ffe8a3;box-shadow:0 0 32px 8px #ffd4677a}button{min-height:44px;padding:9px 17px;border:2px solid #163053;border-radius:9px;background:#eff6ff;color:#172b45;font:inherit;font-weight:bold}button:focus-visible{outline:3px solid #ffd467;outline-offset:3px}small{display:block;margin-top:10px}
+</style>
+<main>
+<h1>Свет в мастерской</h1>
+<p>Проверь пример: нажми кнопку мышью, затем ещё раз клавишей Enter. Статус изменится без перезагрузки.</p>
+<section class="scene" id="scene" aria-label="Лампа в мастерской" data-lit="no">
+<div class="light" aria-hidden="true"></div>
+<p id="status" role="status">Свет выключен</p>
+<button id="lamp" type="button" aria-pressed="false">Лампа</button>
+</section>
+<small>Кнопка сохраняет название. Состояние видно в подписи и передаётся через aria-pressed.</small>
+</main>
+<script>
+"use strict";
+const lamp = document.querySelector("#lamp");
+const scene = document.querySelector("#scene");
+const statusText = document.querySelector("#status");
+let lit = false;
+function setLamp(next) {
+    lit = next;
+    scene.dataset.lit = lit ? "yes" : "no";
+    lamp.setAttribute("aria-pressed", String(lit));
+    statusText.textContent = lit ? "Свет включён" : "Свет выключен";
+}
+lamp.addEventListener("click", () => setLamp(!lit));
+</script></html>
