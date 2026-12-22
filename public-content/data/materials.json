@@ -51866,10 +51866,10 @@
     "id": "unity-development-7119",
     "courseId": "unity-development",
     "slug": "unity-gem-hunter-match-missed",
-    "title": "Gem Hunter Match: понять, почему обмен не сработал",
-    "type": "resource",
-    "description": "Официальный Unity-срез match-3 связывает анимацию с успешным подтверждением игрового хода.",
-    "expectedResult": "Две сетки и две обратные связи для игрока.",
+    "title": "Три фишки: принять ход или вернуть?",
+    "type": "trainer",
+    "description": "Предскажи результат обмена фишек. Сравни, как интерфейс отличает принятую тройку от отменённого хода.",
+    "expectedResult": "Две свои сетки 3×3 с разными сигналами, понятными без цвета.",
     "lessonIds": [
       "unity-development-drive-1eT9fAXFOmK50qt0ZnrJA4f5kVYC0S5xL",
       "unity-development-drive-1g2AsrHnz_0VoqH6200awWLx2feVioPzY",
@@ -51900,32 +51900,39 @@
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Две сетки и две обратные связи для игрока."
+      "text": "Предскажи ход и сравни два сигнала: принятие тройки и отмена обмена."
     },
     "demo": {
-      "type": "external",
-      "url": "https://unity.com/blog/engine-platform/2d-puzzle-match-3-sample-gem-hunter-match",
-      "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "type": "standalone",
+      "path": "courses/unity-development/materials/unity-development-7119/tile-swap.html",
+      "status": "verified-offline-html"
     },
     "license": {
-      "mode": "link-only",
-      "attribution": "Прямая ссылка на ресурс автора. Исходные материалы не перепубликуются; ученик сдаёт собственные схемы и файлы."
+      "mode": "first-party",
+      "attribution": "Оригинальный практикум библиотеки. Gem Hunter Match оставлен как ссылка на отдельный официальный пример. Чужие исходники и графика не копировались."
     },
     "source": {
       "url": "https://unity.com/blog/engine-platform/2d-puzzle-match-3-sample-gem-hunter-match"
     },
     "restrictions": [
-      "Английский источник, задание на русском. Официальный исходный сэмпл Unity 2022 LTS, URP и 2D Renderer. Для тренировки достаточно публичного визуального примера и своей сетки; аккаунт, сервисы Unity и импорт не нужны.",
-      "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
-      "Сценарий и технические ограничения сверены с первоисточником. Нативный запуск Unity здесь не выполнен.",
-      "Доступ из школьной сети не проверялся."
+      "Русский интерфейс; браузер без аккаунта и установки. Из ZIP работает без интернета.",
+      "Тренажёр показывает только один обмен, не моделирует падение фишек и не требует Unity. Оригинальный сэмпл Gem Hunter Match для Unity 2022 LTS оставлен как необязательная справка. Запуск в редакторе не проверялся."
     ],
     "guide": {
-      "task": "На авторском примере выдели один заметный признак успеха. Сделай две свои диаграммы 3×3 — допустимый ход и недопустимый; для них придумай разные визуальные ответы, но не только цвет.",
-      "result": "Две сетки и две обратные связи для игрока.",
-      "hint": "Только допустимый ход добавляет очки. Отличие читается по движению или знаку. Недопустимый ход не оставляет ложную победную анимацию."
-    }
+      "task": "Сделай прогноз для пары А и проверь ход. Повтори для пары Б. Запиши, что случилось с полем и счётом, и по какому сигналу ты это увидел. Нарисуй две свои схемы 3×3.",
+      "result": "Своя сетка для принятого хода и для отмены. Для каждой есть знак или подпись, различимые без цвета.",
+      "hint": "Ищи тройку по строке или столбцу, не по диагонали. При отмене фишки остаются на своих местах, очки не начисляются."
+    },
+    "origin": "authored",
+    "taskPath": "courses/unity-development/materials/unity-development-7119/task.md",
+    "instructionsPath": "courses/unity-development/materials/unity-development-7119/instructions.md",
+    "solutionPaths": [
+      "courses/unity-development/materials/unity-development-7119/tile-swap.html"
+    ],
+    "downloadFiles": [
+      "courses/unity-development/materials/unity-development-7119/tile-swap.html",
+      "courses/unity-development/materials/unity-development-7119/tile-swap-offline.zip"
+    ]
   },
   {
     "id": "unity-development-7120",

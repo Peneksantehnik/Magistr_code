@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Три фишки: принять ход или вернуть?</title>
+<style>
+:root{color-scheme:light;--text:#122f47;--blue:#174e83;--bg:#edf5fc;--line:#8aa2ba}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(100% - 2rem,46rem);margin:2rem auto 3rem}h1{font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.13}
+section{padding:1rem;margin:1rem 0;background:#fff;border:1px solid #b5c8da;border-radius:.9rem}
+h2{font-size:1.25rem;margin:0 0 .45rem}button,select{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:.5rem;padding:.45rem .7rem;min-height:44px}
+button{cursor:pointer}button:not(:disabled):hover{background:#e6f0f9}button:disabled{opacity:.58;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #1a69b0;outline-offset:3px}
+.controls{display:flex;flex-wrap:wrap;gap:.55rem;margin:.5rem 0}
+.controls [aria-pressed=true],#run:not(:disabled){color:white;background:var(--blue)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;max-width:16rem;margin:1rem 0}
+.cell{font-size:1.65rem;min-height:3.3rem;padding:.2rem;line-height:1.1}
+.cell[aria-pressed=true]{border:3px solid var(--blue);background:#dceeff}
+.cell.good{border:3px double #17542e;background:#e2f6e8}
+.cell.back{border:3px dashed #7b4007;background:#fff1d2}
+.legend{font-size:.92rem;margin:0}#status{min-height:3rem;padding:.6rem;border-left:4px solid var(--line);background:#f3f7fa;margin-bottom:0}
+#status[data-kind=good]{border-color:#17542e}#status[data-kind=back]{border-color:#7b4007}
+#score{font-weight:bold}small{color:#2e4c65}ol{padding-left:1.6rem}
+</style>
+</head>
+<body><main>
+<p><small>Практикум по игровому интерфейсу · Unity</small></p>
+<h1>Три фишки: принять ход или вернуть?</h1>
+<p>Предскажи результат обмена, затем проверь. Ход принимается, только если в строке или столбце появились три одинаковые фишки подряд. Диагонали не считаются.</p>
+<section aria-labelledby="play">
+<h2 id="play">Проверь два хода на одном поле</h2>
+<p id="steps">Выбери две соседние фишки, укажи прогноз и нажми «Проверить ход». Если поля ещё не знаешь, используй кнопки примеров: они только выбирают пару.</p>
+<div class="controls" aria-label="Готовые пары"><button id="sample-a">Пара А: 1.2 и 2.2</button><button id="sample-b">Пара Б: 2.1 и 3.1</button></div>
+<p class="legend">● Круг · ▲ Треугольник · ■ Квадрат</p>
+<div class="board" id="board" role="group" aria-label="Игровое поле: три ряда по три фишки"></div>
+<div class="controls">
+<label for="predict">Мой прогноз<br><select id="predict"><option value="">Выбери прогноз</option><option value="yes">Появится тройка</option><option value="no">Тройки не будет</option></select></label>
+</div>
+<div class="controls"><button id="run" disabled>Проверить ход</button><button id="reset">Начать снова</button></div>
+<p>Очки за принятый ход: <strong id="score">0</strong></p>
+<p id="status" role="status">Поле готово к первому обмену.</p>
+</section>
+<section>
+<h2>Придумай свой сигнал для игрока</h2>
+<ol><li>Нарисуй две сетки 3×3 со стрелками: одна даёт тройку, другая нет.</li><li>Подпиши, как игра сообщает об успехе и об отмене. Пусть ответ различается даже без цвета: например, галочка и обратная стрелка.</li><li>Попроси другого ученика по сигналу сказать, изменились ли поле и счёт.</li></ol>
+<p><small>Это модель одного хода, а не готовая игра или сцена Unity. Падение и появление новых фишек не моделируются.</small></p>
+</section>
+</main><script>
+'use strict';
+const start=['o','t','o','s','o','t','t','s','t'];
+const symbols={o:'●',t:'▲',s:'■'},names={o:'круг',t:'треугольник',s:'квадрат'};
+const $=id=>document.getElementById(id);
+let board=[...start],sel=[],last=[],statusKind='',score=0,done=false;
+const field=$('board'), pred=$('predict');
+const cells=board.map((_,i)=>{const b=document.createElement('button');b.type='button';b.className='cell';b.addEventListener('click',()=>choose(i));field.append(b);return b;});
+function adjacent(a,b){return Math.abs(a%3-b%3)+Math.abs(Math.floor(a/3)-Math.floor(b/3))===1;}
+function matched(arr){const lines=[];for(let i=0;i<3;i++){for(const group of [[i*3,i*3+1,i*3+2],[i,i+3,i+6]])if(group.every(j=>arr[j]===arr[group[0]]))lines.push(...group);}return [...new Set(lines)];}
+function msg(str,kind=''){$('status').textContent=str;$('status').dataset.kind=kind;}
+function paint(){
+ cells.forEach((b,i)=>{b.textContent=symbols[board[i]];b.setAttribute('aria-label',(Math.floor(i/3)+1)+'.'+(i%3+1)+' · '+names[board[i]]);b.setAttribute('aria-pressed',String(sel.includes(i)));b.classList.toggle('good',statusKind==='good'&&last.includes(i));b.classList.toggle('back',statusKind==='back'&&last.includes(i));b.setAttribute('aria-disabled',String(done));});
+ $('score').textContent=String(score);$('run').disabled=done||sel.length!==2||!pred.value;
+}
+function choose(i){
+ if(done)return;
+ last=[];statusKind='';
+ if(sel.includes(i)){sel=sel.filter(j=>i!==j);msg(sel.length?'Выбери соседнюю фишку.':'Выбор снят.');}
+ else if(sel.length===1&&adjacent(sel[0],i)){sel.push(i);msg('Пара выбрана. Укажи прогноз и проверь ход.');}
+ else{let nonAdjacent=sel.length===1;sel=[i];msg(nonAdjacent?'Фишки не соседние. Начат новый выбор.':'Выбери соседнюю фишку.');}
+ paint();
+}
+function reset(){board=[...start];sel=[];last=[];score=0;statusKind='';done=false;pred.value='';msg('Поле готово к первому обмену.');paint();}
+function sample(pair){reset();sel=pair;msg('Пара выбрана. Укажи прогноз и проверь ход.');paint();}
+$('sample-a').addEventListener('click',()=>sample([1,4]));
+$('sample-b').addEventListener('click',()=>sample([3,6]));
+$('reset').addEventListener('click',reset);
+pred.addEventListener('change',paint);
+$('run').addEventListener('click',()=>{
+ if(done||sel.length!==2||!pred.value)return;
+ const [a,b]=sel;const trial=[...board];[trial[a],trial[b]]=[trial[b],trial[a]];
+ const seq=matched(trial), valid=seq.length>0, correct=(pred.value==='yes')===valid;
+ sel=[];done=true;
+ if(valid){board=trial;last=seq;score=seq.length*10;statusKind='good';msg('✓ Ход принят. Тройка выделена рамкой. +'+score+' очков. '+(correct?'Прогноз верный.':'Прогноз не совпал.'),'good');}
+ else{last=[a,b];statusKind='back';msg('↶ Ход отменён. Тройки нет, фишки остались на исходных местах. +0 очков. '+(correct?'Прогноз верный.':'Прогноз не совпал.'),'back');}
+ paint();$('reset').focus();
+});paint();
+</script></body></html>
