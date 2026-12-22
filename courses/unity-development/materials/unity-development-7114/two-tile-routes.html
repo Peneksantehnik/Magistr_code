@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Две карты, одна отметка</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f7;color:#172f45;font:16px/1.55 system-ui,sans-serif;margin:0}main{max-width:900px;margin:auto;padding:clamp(14px,4vw,36px)}h1{line-height:1.12;margin:.25em 0}.intro{max-width:68ch}article{min-width:0;background:#fff;border:1px solid #c5d7e5;border-radius:16px;padding:14px}.panes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}h2{font-size:1.15rem;margin:.15em 0}svg{width:100%;display:block;aspect-ratio:320/265;height:auto}.legend{font-size:.92rem}.key{display:inline-block;width:1em;height:1em;vertical-align:-.15em;border:2px solid #366079;border-radius:.2em}.start{background:#d7e9fa}.goal{background:#f9ce67}.moves{display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;font-weight:650;min-height:40px;padding:4px 9px;border:1px solid #345e7b;background:#eff7ff;color:#163a55;border-radius:9px;cursor:pointer}button:focus-visible{outline:3px solid #a8490b;outline-offset:2px}button:disabled{opacity:.45;cursor:default}output{display:block;min-height:3.2em;margin:9px 0}.hint{font-size:.9rem;color:#365467}
+</style>
+<main><h1>Две карты, одна отметка</h1>
+<p class="intro">Старт на (0, 0), финиш на (2, −2). Сначала предскажи, сколько ходов нужно на каждой карте. Затем проведи фишку до финиша. На квадратной карте диагональных ходов нет. У шестиугольника шесть соседей.</p>
+<p class="legend"><span class="key start"></span> С — старт &nbsp; <span class="key goal"></span> Ф — финиш &nbsp; ● — фишка</p>
+<div class="panes" id="panes"></div><p class="hint">Отметки (q, r) одинаковые, но соседство разное. Это браузерная модель, а не сцена Unity. Перенеси правило в свой Tilemap, если работаешь в редакторе.</p></main>
+<script>
+'use strict';
+const end=[2,-2], svgns='http://www.w3.org/2000/svg';
+const square=[['Вправо',1,0],['Влево',-1,0],['Вниз',0,1],['Вверх',0,-1]];
+const hex=[...square,['Вправо-вверх',1,-1],['Влево-вниз',-1,1]];
+const fmt=(q,r)=>`(${q}, ${r})`.replaceAll('-', '−');
+const add=(n,p,a={})=>{let e=document.createElement(n);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));p.append(e);return e};
+const draw=(n,p,a={})=>{let e=document.createElementNS(svgns,n);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));p.append(e);return e};
+const inMap=(q,r)=>Math.abs(q)<=2&&Math.abs(r)<=2;
+for(const [id,title,dirs] of [['square','Квадратная карта',square],['hex','Шестиугольная карта',hex]]){
+ const isHex=id==='hex', stage=add('article',document.querySelector('#panes'),{'aria-labelledby':id+'-title','data-board':id});
+ add('h2',stage,{id:id+'-title'}).textContent=title;
+ const svg=draw('svg',stage,{viewBox:'0 0 320 265',role:'img','aria-label':title+': старт в центре, цель отмечена Ф'});
+ const hud=add('output',stage,{'aria-live':'polite'}); const controls=add('div',stage,{class:'moves','aria-label':'Шаги'});
+ let q=0,r=0,steps=0;const tiles=[];
+ for(let row=-2;row<=2;row++)for(let col=-2;col<=2;col++){
+  const x=isHex?160+39*(col+row/2):160+45*col, y=isHex?132+34*row:132+45*row;
+  const g=draw('g',svg), start=!col&&!row, finish=col===end[0]&&row===end[1];
+  const fill=finish?'#f9ce67':start?'#d7e9fa':'#f3f8fb';
+  if(isHex){
+   const ps=Array.from({length:6},(_,i)=>{let angle=(60*i-30)*Math.PI/180;return `${x+21.8*Math.cos(angle)},${y+21.8*Math.sin(angle)}`;}).join(' ');
+   draw('polygon',g,{points:ps,fill,stroke:'#6585a0','stroke-width':'1.1'});
+  }else draw('rect',g,{x:x-20,y:y-20,width:40,height:40,rx:5,fill,stroke:'#6585a0','stroke-width':'1.1'});
+  let label=draw('text',g,{x,y:y+4,'text-anchor':'middle','font-size':12,fill:'#172f45','font-weight':'700'});
+  label.textContent=finish?'Ф':start?'С':'';
+  tiles.push({q:col,r:row,x,y});
+ }
+ const pawn=draw('circle',svg,{r:7,fill:'#163f71',stroke:'#fff','stroke-width':'2'});
+ const buttons=dirs.map(([label,dq,dr])=>{const el=add('button',controls,{type:'button'}); el.textContent=label;
+  el.addEventListener('click',()=>{if(inMap(q+dq,r+dr)&&!(q===end[0]&&r===end[1])){q+=dq;r+=dr;steps++;show();}});return {el,dq,dr};});
+ const reset=add('button',controls,{type:'button'}); reset.textContent='Сначала';reset.addEventListener('click',()=>{q=r=steps=0;show()});
+ function show(){
+  const tile=tiles.find(t=>t.q===q&&t.r===r);pawn.setAttribute('cx',tile.x);pawn.setAttribute('cy',tile.y-10);
+  const done=q===end[0]&&r===end[1];
+  buttons.forEach(({el,dq,dr})=>{el.disabled=done||!inMap(q+dq,r+dr)});
+  hud.textContent=done?`Финиш! Ходов: ${steps}. Кратчайший путь: ${isHex?2:4}.`:`Фишка ${fmt(q,r)}. Ходов: ${steps}.`;
+ }
+ show();
+}
+</script></html>
