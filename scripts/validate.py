@@ -1087,6 +1087,25 @@ for name,label,archive,member in paint_specs:
         assert data==z.read(member+name)
     direct_paths.add(f)
 
+workshop_lesson='pc-user-drive-1HgdefnWD_adj1mla5HDLdK_9320nyg2v'
+workshop_dir='lesson-packs/pc-12/56/'
+workshop_solution=workshop_dir+'project-solutions.zip'
+workshop_starter=workshop_dir+'project-starter.zip'
+workshop_pack=json.loads(local('lesson-packs/pc-12.json').read_text('utf8'))['lessons'][workshop_lesson]['projects'][0]
+assert workshop_lesson in L and (workshop_pack['starterPath'],workshop_pack['projectPath'])==(workshop_starter,workshop_solution)
+workshop_rows=extracts.pop(workshop_lesson)
+workshop_specs=(
+    ('workshop-starter.xlsx','Скачать заготовку мастерской (.xlsx)',workshop_starter,'starter/'),
+    ('workshop-example.xlsx','Скачать рабочий пример мастерской (.xlsx)',workshop_solution,'solution/'),
+)
+assert workshop_rows=={workshop_solution:[{'path':workshop_dir+n,'label':label} for n,label,_,_ in workshop_specs]}
+for name,label,archive,member in workshop_specs:
+    f=local(workshop_dir+name)
+    assert f not in direct_paths and f.stat().st_size<12000
+    with ZipFile(local(archive)) as z:
+        assert z.read(member+name)==f.read_bytes()
+    direct_paths.add(f)
+
 assert set(extracts)==set(approved_project_extracts)
 for lesson,(folder,members) in approved_project_extracts.items():
     group=folder.split('/')[0]

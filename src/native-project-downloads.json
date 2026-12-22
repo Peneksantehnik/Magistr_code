@@ -2143,5 +2143,17 @@
         "label": "Скачать редактируемый профиль (.svg)"
       }
     ]
+  },
+  "pc-user-drive-1HgdefnWD_adj1mla5HDLdK_9320nyg2v": {
+    "lesson-packs/pc-12/56/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-12/56/workshop-starter.xlsx",
+        "label": "Скачать заготовку мастерской (.xlsx)"
+      },
+      {
+        "path": "lesson-packs/pc-12/56/workshop-example.xlsx",
+        "label": "Скачать рабочий пример мастерской (.xlsx)"
+      }
+    ]
   }
 }

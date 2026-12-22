@@ -336,6 +336,20 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 original=manifest.parent/'pc-06'/str(n)/sample
                 assert z.read(sample)==original.read_bytes()
                 return z
+            if manifest.stem=='pc-12' and n==56 and path in ('project-starter.zip','project-solutions.zip'):
+                starter=path=='project-starter.zip'
+                sample=f"workshop-{'starter' if starter else 'example'}.xlsx"
+                member=('starter/' if starter else 'solution/')+sample
+                companion='starter/workshop.csv' if starter else 'solution/Проверочные-сценарии.txt'
+                assert set(z.namelist())=={'README.md',companion,member}
+                for name in ('README.md',companion):check_text(name,z.read(name))
+                data=z.read(member)
+                assert data==(manifest.parent/'pc-12'/'56'/sample).read_bytes()
+                with ZipFile(io.BytesIO(data)) as book:
+                    assert book.testzip() is None
+                    assert {'[Content_Types].xml','xl/workbook.xml','xl/worksheets/sheet1.xml'} <= set(book.namelist())
+                    assert 'macroEnabled' not in book.read('[Content_Types].xml').decode()
+                return z
             if (manifest.stem,n) in (('pc-06',29),('pc-06',30),('pc-11',55)) and path=='project-solutions.zip':
                 from pc_native_17_30_pack import validate_archive
                 validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
