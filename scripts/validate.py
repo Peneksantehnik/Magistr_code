@@ -773,6 +773,7 @@ approved_project_extracts={
     'pc-user-drive-1kqqB8WGh6rngv7k6UKK9YVVEzPv7QqZ7':('pc-08/36', {'workshop-badge.svg': 'solution/workshop-badge.svg', 'workshop-sketch.svg': 'solution/workshop-sketch.svg', 'workshop-badge.png': 'solution/workshop-badge.png', 'workshop-badge-48.png': 'solution/workshop-badge-48.png'}),
     'pc-user-drive-1Bi0wFOMbfTfcXi6K9sMsYOm7x06m_qhO':('pc-02/08', {'museum-card.txt': 'solution/museum-card.txt', 'museum-edit-log.txt': 'solution/museum-edit-log.txt'}),
     'pc-user-drive-15ycADIAr6EZxKrsmT3xQmYvr7wzlEEMz':('pc-09/41', {'mediatheque-paper-starter.svg': 'solution/mediatheque-paper-starter.svg', 'mediatheque-paper-example.svg': 'solution/mediatheque-paper-example.svg'}),
+    'pc-user-drive-1S1pqzoLhdbo63Jv-AEmlXIYtZ6A3mRo3':('pc-10/49', {'floating-islands-plan.svg': 'solution/floating-islands-plan.svg', 'floating-islands-profile.svg': 'solution/floating-islands-profile.svg'}),
     'pc-user-drive-1gPkSt7GsDpKm9NX2AZ9kFjU7l8lBs3IA':('pc-09/43', {'exhibit-card-starter.svg': 'solution/exhibit-card-starter.svg', 'lunar-card.svg': 'solution/lunar-card.svg', 'mirror-card.svg': 'solution/mirror-card.svg', 'satellite-card.svg': 'solution/satellite-card.svg'}),
     'pc-user-drive-1kvcsdiZ7es3O5D84SgazsR54zHlDe1_r':('pc-09/44', {'museum-poster-starter.html': 'solution/museum-poster-starter.html', 'museum-poster.html': 'solution/museum-poster.html'}),
     'pc-user-drive-1pexUQdk1IYmcAYm1LxbRHz2oatcDawuW':('pc-12/57', {'museum-guide.html': 'solution/museum-guide.html'}),
@@ -1124,6 +1125,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif folder in ('pc-02/08','pc-09/41'):
                 from pc_museum_paper_pack import validate_asset
                 validate_asset(int(folder[-2:]), f.name, data, check_text)
+            elif folder=='pc-10/49':
+                from pc_island_plan import validate_asset
+                validate_asset(f.name, data, check_text)
             elif folder in ('pc-09/43','pc-09/44','pc-12/57'):
                 from pc_exhibit_pack import validate_asset
                 validate_asset(int(folder[-2:]), f.name, data, check_text)

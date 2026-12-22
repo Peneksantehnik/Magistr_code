@@ -38,7 +38,7 @@ for(const [id,entry] of Object.entries(native)){
     }
     const bundle=card.getByRole('link',{name:['web-development-lesson-13','web-development-lesson-37'].includes(id)?'Скачать описание проекта':previewOnly?'Скачать комплект с HTML для работы без интернета (.zip)':'Скачать полный комплект (.zip)',exact:true})
     await expect(bundle).toBeVisible()
-    const fullPack=/lesson-packs\/(?:pc-02\/(?:06|08)|pc-08\/36|pc-09\/(?:41|43|44)|pc-12\/57|game-08\/(?:36|37|38)|game-07\/(?:32|33|34|35)|game-02\/(?:07|10)|game-03\/(?:11|12)|game-05\/25|game-06\/(?:26|27|28)|game-0[89]\/(?:39|40|41|42|43)|game-10\/(?:46|47|48|49|50)|game-11\/(?:51|52|53|54|55)|game-12\/(?:56|57|58|59|60)|game-13\/(?:61|62|63|64|65)|game-14\/(?:66|67))\/project-solutions\.zip$/.test(archive)
+    const fullPack=/lesson-packs\/(?:pc-10\/49|pc-02\/(?:06|08)|pc-08\/36|pc-09\/(?:41|43|44)|pc-12\/57|game-08\/(?:36|37|38)|game-07\/(?:32|33|34|35)|game-02\/(?:07|10)|game-03\/(?:11|12)|game-05\/25|game-06\/(?:26|27|28)|game-0[89]\/(?:39|40|41|42|43)|game-10\/(?:46|47|48|49|50)|game-11\/(?:51|52|53|54|55)|game-12\/(?:56|57|58|59|60)|game-13\/(?:61|62|63|64|65)|game-14\/(?:66|67))\/project-solutions\.zip$/.test(archive)
     if(fullPack){
       const path=archive.replace('project-solutions.zip','project.md')
       const [condition]=await Promise.all([page.waitForEvent('download'),card.getByRole('link',{name:'Скачать условие',exact:true}).click()])

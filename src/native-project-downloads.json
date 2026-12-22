@@ -2123,5 +2123,17 @@
         "label": "Скачать пример экранов и переходов (.svg)"
       }
     ]
+  },
+  "pc-user-drive-1S1pqzoLhdbo63Jv-AEmlXIYtZ6A3mRo3": {
+    "lesson-packs/pc-10/49/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-10/49/floating-islands-plan.svg",
+        "label": "Скачать редактируемый вид сверху (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-10/49/floating-islands-profile.svg",
+        "label": "Скачать редактируемый профиль (.svg)"
+      }
+    ]
   }
 }

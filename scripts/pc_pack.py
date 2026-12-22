@@ -257,6 +257,10 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 from pc_museum_paper_pack import validate_archive
                 validate_archive(n,z,check_text)
                 return z
+            if manifest.stem=='pc-10' and n==49 and path=='project-solutions.zip':
+                from pc_island_plan import validate_archive
+                validate_archive(z,check_text)
+                return z
             if (manifest.stem,n) in (('pc-09',43),('pc-09',44),('pc-12',57)) and path=='project-solutions.zip':
                 from pc_exhibit_pack import validate_archive
                 validate_archive(n,z,check_text)
