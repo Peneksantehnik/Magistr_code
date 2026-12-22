@@ -64,7 +64,32 @@ def verify_fractal(folder):
     draw(5, 0.7, 'longer-depth-5.svg')
 
 
+def verify_wav_tones(folder):
+    marker = b'pre-existing WAV name'
+    (folder/'tone-440hz.wav').write_bytes(marker)
+    for args,name,frequency in [
+        ([], 'tone-440hz-2.wav', 440),
+        (['660'], 'tone-660hz.wav', 660),
+        (['440'], 'tone-440hz-3.wav', 440),
+    ]:
+        output = run(folder, args, '')
+        assert f'{frequency} Гц / 8000 Гц / 4000 кадров / 0.50 с' in output
+        assert f'Файл: {name}' in output
+        with wave.open(str(folder/name),'rb') as wav:
+            assert (wav.getnchannels(),wav.getsampwidth(),wav.getframerate(),wav.getnframes()) == (1,2,8000,4000)
+    assert (folder/'tone-440hz.wav').read_bytes() == marker
+    assert (folder/'tone-440hz-2.wav').read_bytes() == (folder/'tone-440hz-3.wav').read_bytes()
+    assert (folder/'tone-440hz-2.wav').read_bytes() != (folder/'tone-660hz.wav').read_bytes()
+    before = set(folder.iterdir())
+    invalid = subprocess.run([sys.executable, '-IB', 'solution.py', 'oops'], cwd=folder,
+        capture_output=True, text=True, timeout=10)
+    assert invalid.returncode == 2 and 'Traceback' not in invalid.stderr and set(folder.iterdir()) == before
+
+
 def verify(m, folder, number):
+    if number == 154:
+        verify_wav_tones(folder)
+        return
     if number == 214:
         # The catalog preview describes SVG comparisons, not literal stdout.
         verify_fractal(folder)
