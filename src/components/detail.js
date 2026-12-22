@@ -80,6 +80,7 @@ function standaloneLab(m){
   const bundleName={
     'python-0214':'fractal-gallery.zip',
     'python-0188':'lunar-threshold.zip',
+    'unity-development-7110':'shader-mask-offline.zip',
     'unity-development-7116':'trigger-lab.zip',
     'unity-development-8125':'satellite-pulse-lab-offline.zip',
     'unity-development-7810':'segment-belt-offline.zip',

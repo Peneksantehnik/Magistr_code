@@ -52,7 +52,7 @@ for(const name of readdirSync('public-content/lesson-packs').filter(n=>/^(?:bloc
 const pcTextPreviews={}
 for(const entries of Object.values(JSON.parse(read('src/native-project-downloads.json')))){
   for(const [archive,assets] of Object.entries(entries)){
-    if(!/^lesson-packs\/(?:pc-03\/15|pc-04\/16|pc-05\/24|pc-06\/(?:26|29|30))\/project-solutions\.zip$/.test(archive))continue
+    if(!/^lesson-packs\/(?:pc-02\/08|pc-03\/15|pc-04\/16|pc-05\/24|pc-06\/(?:26|29|30))\/project-solutions\.zip$/.test(archive))continue
     for(const {path} of assets){
       if(!/^lesson-packs\/pc-\d\d\/\d\d\/[a-z0-9-]+\.txt$/.test(path)||path.replace(/[^/]+$/,'project-solutions.zip')!==archive)continue
       const content=read('public-content/'+path)

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 1188 840" role="img" aria-labelledby="title desc">
+<title id="title">Навигатор по полкам медиатеки</title>
+<desc id="desc">Шесть редактируемых карточек на одном листе A4. Бумажный прототип.</desc>
+<rect width="1188" height="840" fill="#ffffff"/>
+<text x="34" y="52" font-family="DejaVu Sans" font-size="31" font-weight="bold" fill="#101820">Медиатека: бумажный прототип</text>
+<text x="34" y="84" font-family="DejaVu Sans" font-size="18" fill="#101820">Вырежи карточки. Один участник нажимает на бумаге, второй меняет экран.</text>
+<g id="screen-1">
+<rect x="34" y="110" width="360" height="246" rx="8" fill="#ffffff" stroke="#101820" stroke-width="2"/>
+<rect x="35" y="111" width="358" height="49" rx="7" fill="#dbe9f5"/>
+<text x="48" y="143" font-family="DejaVu Sans" font-size="22" fill="#101820" font-weight="bold">1 · Весь список</text>
+<text x="48" y="195" font-family="DejaVu Sans" font-size="18" fill="#101820">Подпись / состояние: __________</text>
+<text x="48" y="229" font-family="DejaVu Sans" font-size="18" fill="#101820">Текст / данные: _________________</text>
+<text x="48" y="263" font-family="DejaVu Sans" font-size="18" fill="#101820">Переход: ______________________</text>
+<text x="48" y="297" font-family="DejaVu Sans" font-size="18" fill="#101820">Проверка: ____________________</text>
+</g>
+<g id="screen-2">
+<rect x="410" y="110" width="360" height="246" rx="8" fill="#ffffff" stroke="#101820" stroke-width="2"/>
+<rect x="411" y="111" width="358" height="49" rx="7" fill="#dbe9f5"/>
+<text x="424" y="143" font-family="DejaVu Sans" font-size="22" fill="#101820" font-weight="bold">2 · На двоих</text>
+<text x="424" y="195" font-family="DejaVu Sans" font-size="18" fill="#101820">Подпись / состояние: __________</text>
+<text x="424" y="229" font-family="DejaVu Sans" font-size="18" fill="#101820">Текст / данные: _________________</text>
+<text x="424" y="263" font-family="DejaVu Sans" font-size="18" fill="#101820">Переход: ______________________</text>
+<text x="424" y="297" font-family="DejaVu Sans" font-size="18" fill="#101820">Проверка: ____________________</text>
+</g>
+<g id="screen-3">
+<rect x="786" y="110" width="360" height="246" rx="8" fill="#ffffff" stroke="#101820" stroke-width="2"/>
+<rect x="787" y="111" width="358" height="49" rx="7" fill="#dbe9f5"/>
+<text x="800" y="143" font-family="DejaVu Sans" font-size="22" fill="#101820" font-weight="bold">3 · Парк</text>
+<text x="800" y="195" font-family="DejaVu Sans" font-size="18" fill="#101820">Подпись / состояние: __________</text>
+<text x="800" y="229" font-family="DejaVu Sans" font-size="18" fill="#101820">Текст / данные: _________________</text>
+<text x="800" y="263" font-family="DejaVu Sans" font-size="18" fill="#101820">Переход: ______________________</text>
+<text x="800" y="297" font-family="DejaVu Sans" font-size="18" fill="#101820">Проверка: ____________________</text>
+</g>
+<g id="screen-4">
+<rect x="34" y="378" width="360" height="246" rx="8" fill="#ffffff" stroke="#101820" stroke-width="2"/>
+<rect x="35" y="379" width="358" height="49" rx="7" fill="#dbe9f5"/>
+<text x="48" y="411" font-family="DejaVu Sans" font-size="22" fill="#101820" font-weight="bold">4 · Аллея</text>
+<text x="48" y="463" font-family="DejaVu Sans" font-size="18" fill="#101820">Подпись / состояние: __________</text>
+<text x="48" y="497" font-family="DejaVu Sans" font-size="18" fill="#101820">Текст / данные: _________________</text>
+<text x="48" y="531" font-family="DejaVu Sans" font-size="18" fill="#101820">Переход: ______________________</text>
+<text x="48" y="565" font-family="DejaVu Sans" font-size="18" fill="#101820">Проверка: ____________________</text>
+</g>
+<g id="screen-5">
+<rect x="410" y="378" width="360" height="246" rx="8" fill="#ffffff" stroke="#101820" stroke-width="2"/>
+<rect x="411" y="379" width="358" height="49" rx="7" fill="#dbe9f5"/>
+<text x="424" y="411" font-family="DejaVu Sans" font-size="22" fill="#101820" font-weight="bold">5 · Космопорт</text>
+<text x="424" y="463" font-family="DejaVu Sans" font-size="18" fill="#101820">Подпись / состояние: __________</text>
+<text x="424" y="497" font-family="DejaVu Sans" font-size="18" fill="#101820">Текст / данные: _________________</text>
+<text x="424" y="531" font-family="DejaVu Sans" font-size="18" fill="#101820">Переход: ______________________</text>
+<text x="424" y="565" font-family="DejaVu Sans" font-size="18" fill="#101820">Проверка: ____________________</text>
+</g>
+<g id="screen-6">
+<rect x="786" y="378" width="360" height="246" rx="8" fill="#ffffff" stroke="#101820" stroke-width="2"/>
+<rect x="787" y="379" width="358" height="49" rx="7" fill="#dbe9f5"/>
+<text x="800" y="411" font-family="DejaVu Sans" font-size="22" fill="#101820" font-weight="bold">6 · Схема переходов</text>
+<text x="800" y="463" font-family="DejaVu Sans" font-size="18" fill="#101820">Подпись / состояние: __________</text>
+<text x="800" y="497" font-family="DejaVu Sans" font-size="18" fill="#101820">Текст / данные: _________________</text>
+<text x="800" y="531" font-family="DejaVu Sans" font-size="18" fill="#101820">Переход: ______________________</text>
+<text x="800" y="565" font-family="DejaVu Sans" font-size="18" fill="#101820">Проверка: ____________________</text>
+</g>
+<text x="34" y="678" font-family="DejaVu Sans" font-size="23" fill="#101820" font-weight="bold">Журнал трёх проверок</text>
+<text x="34" y="720" font-family="DejaVu Sans" font-size="18" fill="#101820">1 · Найдена ли полка Аллеи? ______________________________</text>
+<text x="34" y="752" font-family="DejaVu Sans" font-size="18" fill="#101820">2 · Сохранился ли фильтр после возврата? ______________________________</text>
+<text x="34" y="784" font-family="DejaVu Sans" font-size="18" fill="#101820">3 · Почему Космопорт нельзя взять? ______________________________</text>
+</svg>

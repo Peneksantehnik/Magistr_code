@@ -51231,10 +51231,10 @@
     "id": "unity-development-7110",
     "courseId": "unity-development",
     "slug": "unity-gdq-shader-pipeline-observe",
-    "title": "Демо 2D-шейдеров GDQuest: цвет и эффект различимы отдельно",
-    "type": "resource",
-    "description": "Шейдеры показывают, как изменение параметра меняет пиксели без изменения спрайта.",
-    "expectedResult": "Два кадра сравнения и эскиз графа для одной маски.",
+    "title": "Маска маяка: цвет и прозрачность по отдельности",
+    "type": "trainer",
+    "description": "Сравни две одинаковые иконки маяка: изменение цвета или прозрачности окна не требует менять силуэт.",
+    "expectedResult": "Два кадра сравнения с одним изменённым параметром и эскиз узлов для маски.",
     "lessonIds": [
       "unity-development-drive-1eT9fAXFOmK50qt0ZnrJA4f5kVYC0S5xL",
       "unity-development-drive-19VVAQ5EVxZI3dy2tipW7AAwmk-_ZcmpR",
@@ -51264,32 +51264,39 @@
     "installRequired": false,
     "preview": {
       "type": "text",
-      "text": "Два кадра сравнения и эскиз графа для одной маски."
+      "text": "Два кадра сравнения с одним изменённым параметром и эскиз узлов для маски."
     },
     "demo": {
-      "type": "external",
-      "url": "https://www.gdquest.com/library/demo_godot_shaders/",
-      "status": "prior-practical-route",
-      "launchMode": "new-tab"
+      "type": "standalone",
+      "status": "verified-offline-html",
+      "path": "courses/unity-development/materials/unity-development-7110/shader-mask-lab.html"
     },
     "license": {
-      "mode": "link-only",
-      "attribution": "Прямая ссылка на ресурс автора. Исходные материалы не перепубликуются; ученик сдаёт собственные схемы и файлы."
+      "mode": "first-party",
+      "attribution": "Иконка и модель созданы для библиотеки. GDQuest указан только как самостоятельный справочный источник; исходники и ассеты не копировались."
     },
     "source": {
-      "url": "https://www.gdquest.com/library/demo_godot_shaders/"
+      "url": "https://github.com/gdquest-demos/godot-shaders"
     },
     "restrictions": [
-      "Английский. Демо авторов на Godot служит визуальным образцом. Пакеты Godot не импортируются в Unity; при отсутствии WebGL возьми иллюстрации статьи.",
-      "Проверяйте версию проекта и наличие пакета в вашей копии; школьная установка не проверялась.",
-      "Учебный сценарий сверен с публичным ресурсом автора. Нативный запуск и доступ из школьной сети не заявляются.",
-      "Доступ из школьной сети не проверялся."
+      "Русский. Браузерная модель работает без аккаунта, сети и Unity Editor; это не импортируемый граф и не материал Unity.",
+      "GDQuest указан как отдельный репозиторий исходников Godot, не браузерное демо. Его код и ассеты не использованы."
     ],
     "guide": {
-      "task": "Выбери один эффект на плоскости и выпиши, что меняется: прозрачность, цвет или граница. Затем опиши одну собственную версию такого эффекта для Shader Graph, не копируя код и исходники.",
-      "result": "Два кадра сравнения и эскиз графа для одной маски.",
-      "hint": "Одинаковый силуэт. Не больше одного изменённого визуального параметра. Источник и свой граф отмечены отдельно."
-    }
+      "task": "Сделай кадр эталона и кадр, где изменён только оттенок или прозрачность окна. Нарисуй, куда подключить этот параметр в своём Shader Graph.",
+      "result": "Два кадра сравнения с одним изменённым параметром и эскиз узлов для маски.",
+      "hint": "Верни эталон перед вторым сравнением. Силуэт маяка остаётся одинаковым; число изменённых параметров должно быть 1."
+    },
+    "origin": "authored",
+    "taskPath": "courses/unity-development/materials/unity-development-7110/task.md",
+    "instructionsPath": "courses/unity-development/materials/unity-development-7110/instructions.md",
+    "solutionPaths": [
+      "courses/unity-development/materials/unity-development-7110/shader-mask-lab.html"
+    ],
+    "downloadFiles": [
+      "courses/unity-development/materials/unity-development-7110/shader-mask-lab.html",
+      "courses/unity-development/materials/unity-development-7110/shader-mask-offline.zip"
+    ]
   },
   {
     "id": "unity-development-7111",

@@ -249,6 +249,14 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 from game_archive_pack import validate_archive
                 validate_archive(n,z,check_text)
                 return z
+            if (manifest.stem,n) in (('pc-02',6),('pc-08',36)) and path=='project-solutions.zip':
+                from pc_navigation_badge_pack import validate_archive
+                validate_archive(n,z,check_text)
+                return z
+            if (manifest.stem,n) in (('pc-02',8),('pc-09',41)) and path=='project-solutions.zip':
+                from pc_museum_paper_pack import validate_archive
+                validate_archive(n,z,check_text)
+                return z
             if (manifest.stem,n) in (('pc-09',43),('pc-09',44),('pc-12',57)) and path=='project-solutions.zip':
                 from pc_exhibit_pack import validate_archive
                 validate_archive(n,z,check_text)

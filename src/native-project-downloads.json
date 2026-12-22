@@ -2059,5 +2059,69 @@
         "path": "lesson-packs/web-08/37/defense-workbook.html"
       }
     ]
+  },
+  "pc-user-drive-16wEwo-uJH7oMFI3sAMqKFlUc0kY3QE5R": {
+    "lesson-packs/pc-02/06/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-02/06/table-left-starter.png",
+        "label": "Скачать заготовку «Стол 1» (.png)"
+      },
+      {
+        "path": "lesson-packs/pc-02/06/table-right-starter.png",
+        "label": "Скачать заготовку «Стол 2» (.png)"
+      },
+      {
+        "path": "lesson-packs/pc-02/06/table-left-example.png",
+        "label": "Скачать пример со стрелкой влево (.png)"
+      },
+      {
+        "path": "lesson-packs/pc-02/06/table-right-example.png",
+        "label": "Скачать пример со стрелкой вправо (.png)"
+      }
+    ]
+  },
+  "pc-user-drive-1kqqB8WGh6rngv7k6UKK9YVVEzPv7QqZ7": {
+    "lesson-packs/pc-08/36/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-08/36/workshop-badge.svg",
+        "label": "Скачать редактируемый значок (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-08/36/workshop-sketch.svg",
+        "label": "Скачать черновик с размерами (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-08/36/workshop-badge.png",
+        "label": "Скачать цветной экспорт 240 × 240 (.png)"
+      },
+      {
+        "path": "lesson-packs/pc-08/36/workshop-badge-48.png",
+        "label": "Скачать монохромный экспорт 48 × 48 (.png)"
+      }
+    ]
+  },
+  "pc-user-drive-1Bi0wFOMbfTfcXi6K9sMsYOm7x06m_qhO": {
+    "lesson-packs/pc-02/08/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-02/08/museum-card.txt",
+        "label": "Скачать карточку музея (.txt)"
+      },
+      {
+        "path": "lesson-packs/pc-02/08/museum-edit-log.txt",
+        "label": "Скачать отдельный журнал правок (.txt)"
+      }
+    ]
+  },
+  "pc-user-drive-15ycADIAr6EZxKrsmT3xQmYvr7wzlEEMz": {
+    "lesson-packs/pc-09/41/project-solutions.zip": [
+      {
+        "path": "lesson-packs/pc-09/41/mediatheque-paper-starter.svg",
+        "label": "Скачать заготовку экранов (.svg)"
+      },
+      {
+        "path": "lesson-packs/pc-09/41/mediatheque-paper-example.svg",
+        "label": "Скачать пример экранов и переходов (.svg)"
+      }
+    ]
   }
 }

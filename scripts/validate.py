@@ -65,7 +65,7 @@ valid_demo={'external':{'prior-practical-check','prior-practical-route'},
             'pyodide':{'verified-pyodide-console','requires-integration-test'},'local':{'verified-cpython'}, 'standalone':{'verified-offline-html'}}
 archives, demos = set(), {}
 standalone_paths=set()
-standalone_labs={'python-0214':'fractal-gallery.html','python-0188':'lunar-threshold.html','design-7701':'component-lab.html','design-7710':'pen-nib-lab.html','unity-development-7104':'checkpoint-lab.html','unity-development-7116':'trigger-lab.html','python-0215':'router.html','web-development-6112':'contrast-lab.html','web-development-6806':'faq-keyboard.html','unity-development-8125':'satellite-pulse-lab.html','unity-development-7810':'segment-belt.html'}
+standalone_labs={'unity-development-7110':'shader-mask-lab.html','python-0214':'fractal-gallery.html','python-0188':'lunar-threshold.html','design-7701':'component-lab.html','design-7710':'pen-nib-lab.html','unity-development-7104':'checkpoint-lab.html','unity-development-7116':'trigger-lab.html','python-0215':'router.html','web-development-6112':'contrast-lab.html','web-development-6806':'faq-keyboard.html','unity-development-8125':'satellite-pulse-lab.html','unity-development-7810':'segment-belt.html'}
 standalone_csp = b'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src blob:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">'
 public={p/'data'/(n+'.json') for n in ('courses','categories','lessons','materials')}
 public.update(local(c['icon']) for c in courses if c.get('icon'))
@@ -118,6 +118,13 @@ for a in materials:
         assert text.count(b'<script>')==text.count(b'</script>')==1
         assert not re.search(br'http[s]?://|http-equiv|\burl\s*\(|<(?:iframe|object|embed|link|base)\b|\b(?:fetch|eval|XMLHttpRequest|WebSocket)\s*\(',text,re.I)
         standalone_paths.add(source)
+        if k=='unity-development-7110':
+            bundle=local(d['path']).with_name('shader-mask-offline.zip')
+            assert bundle.relative_to(p).as_posix() in a['downloadFiles'] and bundle.stat().st_size<16000
+            with ZipFile(bundle) as z:
+                assert z.namelist()==[source.name,'instructions.md'] and z.testzip() is None
+                assert z.read(source.name)==html and z.read('instructions.md')==(root/'instructions.md').read_bytes()
+            standalone_paths.add(bundle)
         if k=='python-0214':
             bundle=local('courses/python/materials/python-0214/fractal-gallery.zip')
             assert bundle.relative_to(p).as_posix() in a['downloadFiles'] and bundle.stat().st_size<16000
@@ -762,6 +769,10 @@ from pc_pack import validate_scratch_sample
 from web_practice import StaticHtml
 from web_later import ExampleHtml
 approved_project_extracts={
+    'pc-user-drive-16wEwo-uJH7oMFI3sAMqKFlUc0kY3QE5R':('pc-02/06', {'table-left-starter.png': 'solution/table-left-starter.png', 'table-right-starter.png': 'solution/table-right-starter.png', 'table-left-example.png': 'solution/table-left-example.png', 'table-right-example.png': 'solution/table-right-example.png'}),
+    'pc-user-drive-1kqqB8WGh6rngv7k6UKK9YVVEzPv7QqZ7':('pc-08/36', {'workshop-badge.svg': 'solution/workshop-badge.svg', 'workshop-sketch.svg': 'solution/workshop-sketch.svg', 'workshop-badge.png': 'solution/workshop-badge.png', 'workshop-badge-48.png': 'solution/workshop-badge-48.png'}),
+    'pc-user-drive-1Bi0wFOMbfTfcXi6K9sMsYOm7x06m_qhO':('pc-02/08', {'museum-card.txt': 'solution/museum-card.txt', 'museum-edit-log.txt': 'solution/museum-edit-log.txt'}),
+    'pc-user-drive-15ycADIAr6EZxKrsmT3xQmYvr7wzlEEMz':('pc-09/41', {'mediatheque-paper-starter.svg': 'solution/mediatheque-paper-starter.svg', 'mediatheque-paper-example.svg': 'solution/mediatheque-paper-example.svg'}),
     'pc-user-drive-1gPkSt7GsDpKm9NX2AZ9kFjU7l8lBs3IA':('pc-09/43', {'exhibit-card-starter.svg': 'solution/exhibit-card-starter.svg', 'lunar-card.svg': 'solution/lunar-card.svg', 'mirror-card.svg': 'solution/mirror-card.svg', 'satellite-card.svg': 'solution/satellite-card.svg'}),
     'pc-user-drive-1kvcsdiZ7es3O5D84SgazsR54zHlDe1_r':('pc-09/44', {'museum-poster-starter.html': 'solution/museum-poster-starter.html', 'museum-poster.html': 'solution/museum-poster.html'}),
     'pc-user-drive-1pexUQdk1IYmcAYm1LxbRHz2oatcDawuW':('pc-12/57', {'museum-guide.html': 'solution/museum-guide.html'}),
@@ -1107,6 +1118,12 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif folder in ('design-06/28','design-06/29','design-06/30'):
                 from design_tilda_pack import validate_asset
                 validate_asset(f.name,data,check_text)
+            elif folder in ('pc-02/06','pc-08/36'):
+                from pc_navigation_badge_pack import validate_asset
+                validate_asset(int(folder[-2:]), f.name, data, check_text)
+            elif folder in ('pc-02/08','pc-09/41'):
+                from pc_museum_paper_pack import validate_asset
+                validate_asset(int(folder[-2:]), f.name, data, check_text)
             elif folder in ('pc-09/43','pc-09/44','pc-12/57'):
                 from pc_exhibit_pack import validate_asset
                 validate_asset(int(folder[-2:]), f.name, data, check_text)
