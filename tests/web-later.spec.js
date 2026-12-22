@@ -52,7 +52,7 @@ for(const [id,{tasks,extra,projects}] of Object.entries(fixtures)){
     }
     for(const [section,rows,labels] of [
       ['extra',extra?.exercises,['Скачать все задания','Скачать решения']],
-      ['projects',projects,native[id]?[...Object.values(native[id]).flat().map(asset=>asset.label),'Скачать условие','Скачать полный комплект (.zip)']:['Скачать задание','Скачать проект']]
+      ['projects',projects,native[id]?[...Object.values(native[id]).flat().map(asset=>asset.label),'Скачать условие',['13','37'].includes(n)?'Скачать описание проекта':'Скачать полный комплект (.zip)']:['Скачать задание','Скачать проект']]
     ]){
       if(!rows)continue
       const group=page.locator('[data-lesson-disclosure="group-'+section+'"]')
