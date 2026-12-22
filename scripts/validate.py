@@ -1536,6 +1536,25 @@ assert hashlib.sha256(cafe_data).hexdigest()=='bb1ebb42a55266dbdeb167b9350e2518d
 assert len(cafe_data)<2000 and cafe_data.count(b'scope="col"')==2
 assert not re.search(br'<(?:script|iframe|object|embed|link|base)\b|\b(?:src|href)\s*=',cafe_data,re.I)
 direct_paths.add(cafe_table)
+contrast_card=next(a for a in materials if a['id']=='design-7202')
+contrast_root='courses/design/materials/design-7202/'
+contrast_assets=['planetarium-contrast-starter.svg','planetarium-contrast-example.svg','planetarium-contrast.zip']
+assert contrast_card['downloadFiles']==[contrast_root+n for n in contrast_assets]
+assert contrast_card['demo']['url']=='https://webaim.org/resources/contrastchecker/'
+contrast_files=[local(contrast_root+n) for n in contrast_assets]
+for f,color in zip(contrast_files[:2],('#54799E','#4D7093'),strict=True):
+    data=f.read_bytes()
+    assert len(data)<3000 and not re.search(br'<(?:script|image|foreignObject)\b|url\(|\bhref\s*=',data,re.I)
+    doc=ET.fromstring(data)
+    assert doc.attrib['viewBox']=='0 0 640 360'
+    assert [n.attrib.get('fill') for n in doc.iter() if n.attrib.get('id')=='lesson-note']==[color]
+    assert sum(n.attrib.get('fill')=='#EBF4FC' for n in doc.iter())==1
+    direct_paths.add(f)
+with ZipFile(contrast_files[2]) as z:
+    assert z.namelist()==contrast_assets[:2]+['README.txt'] and z.testzip() is None
+    for f in contrast_files[:2]: assert z.read(f.name)==f.read_bytes()
+    check_text('README.txt',z.read('README.txt'))
+pack_archives.add(contrast_files[2])
 public.update(direct_paths)
 pack_archives.add(local('lesson-packs/game-05/25/gamelab.zip'))  # Exact validated extract above.
 assert archives|pack_archives==set(p.rglob('*.zip'))
