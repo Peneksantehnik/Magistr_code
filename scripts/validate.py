@@ -1486,6 +1486,23 @@ with ZipFile(moon_bundle) as moon:
     check_text('README.txt',moon.read('README.txt'))
     assert struct.unpack_from('>8sI4sII',moon.read('porthole-example.png'))==(b'\x89PNG\r\n\x1a\n',13,b'IHDR',384,384)
 pack_archives.add(moon_bundle)
+compare_card=next(a for a in materials if a['id']=='design-7108')
+compare_root='courses/design/materials/design-7108/'
+compare_svg=local(compare_root+'club-cards-starter.svg')
+compare_zip=local(compare_root+'club-cards-practice.zip')
+assert compare_card['downloadFiles']==[f.relative_to(p).as_posix() for f in (compare_svg,compare_zip)]
+assert compare_card['demo']['url']=='https://cantunsee.space/' and len(compare_card['lessonIds'])==3
+compare_doc=ET.parse(compare_svg).getroot()
+assert compare_doc.attrib['viewBox']=='0 0 746 452'
+assert all(node.tag.split('}')[-1] in ('svg','title','style','rect','text','path','g') and all(not key.lower().startswith(('on','href','{')) for key in node.attrib) for node in compare_doc.iter())
+assert {node.get('id') for node in compare_doc if (node.get('id') or '').startswith('card-')}=={'card-А','card-Б'}
+assert 'url(' not in compare_svg.read_text('utf8')
+with ZipFile(compare_zip) as bundle:
+    assert bundle.namelist()==['README.txt',compare_svg.name,'cards-preview.png','answer.txt'] and bundle.testzip() is None
+    assert bundle.read(compare_svg.name)==compare_svg.read_bytes()
+    for doc_name in ('README.txt','answer.txt'): check_text(doc_name,bundle.read(doc_name))
+    assert struct.unpack_from('>8sI4sII',bundle.read('cards-preview.png'))==(b'\x89PNG\r\n\x1a\n',13,b'IHDR',746,452)
+pack_archives.add(compare_zip)
 public.update(direct_paths)
 pack_archives.add(local('lesson-packs/game-05/25/gamelab.zip'))  # Exact validated extract above.
 assert archives|pack_archives==set(p.rglob('*.zip'))
