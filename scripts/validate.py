@@ -798,6 +798,7 @@ approved_project_extracts={
     'pc-user-drive-1kqqB8WGh6rngv7k6UKK9YVVEzPv7QqZ7':('pc-08/36', {'workshop-badge.svg': 'solution/workshop-badge.svg', 'workshop-sketch.svg': 'solution/workshop-sketch.svg', 'workshop-badge.png': 'solution/workshop-badge.png', 'workshop-badge-48.png': 'solution/workshop-badge-48.png'}),
     'pc-user-drive-1Bi0wFOMbfTfcXi6K9sMsYOm7x06m_qhO':('pc-02/08', {'museum-card.txt': 'solution/museum-card.txt', 'museum-edit-log.txt': 'solution/museum-edit-log.txt'}),
     'pc-user-drive-15ycADIAr6EZxKrsmT3xQmYvr7wzlEEMz':('pc-09/41', {'mediatheque-paper-starter.svg': 'solution/mediatheque-paper-starter.svg', 'mediatheque-paper-example.svg': 'solution/mediatheque-paper-example.svg'}),
+    'pc-user-drive-1607dJW29fH85h7xd0YJMwZdSdrBOoreX':('pc-10/50', {'museum-floor-starter.pdf': 'solution/museum-floor-starter.pdf', 'museum-floor-example.pdf': 'solution/museum-floor-example.pdf'}),
     'pc-user-drive-1S1pqzoLhdbo63Jv-AEmlXIYtZ6A3mRo3':('pc-10/49', {'floating-islands-plan.svg': 'solution/floating-islands-plan.svg', 'floating-islands-profile.svg': 'solution/floating-islands-profile.svg'}),
     'pc-user-drive-1gPkSt7GsDpKm9NX2AZ9kFjU7l8lBs3IA':('pc-09/43', {'exhibit-card-starter.svg': 'solution/exhibit-card-starter.svg', 'lunar-card.svg': 'solution/lunar-card.svg', 'mirror-card.svg': 'solution/mirror-card.svg', 'satellite-card.svg': 'solution/satellite-card.svg'}),
     'pc-user-drive-1kvcsdiZ7es3O5D84SgazsR54zHlDe1_r':('pc-09/44', {'museum-poster-starter.html': 'solution/museum-poster-starter.html', 'museum-poster.html': 'solution/museum-poster.html'}),
@@ -1158,7 +1159,7 @@ for lesson,(folder,members) in approved_project_extracts.items():
             f=local(row['path'])
             assert row['label'].endswith(f'({f.suffix})') and f not in direct_paths
             data=f.read_bytes()
-            assert data==z.read(members[f.name]) and len(data)<=(55000 if folder=='design-04/16' else 230000 if folder in ('pc-03/11','pc-03/12','pc-03/13','pc-03/14') else 230000 if folder in ('pc-05/21','pc-11/51','pc-11/52') else 370000 if folder in ('design-03/14','design-03/15','design-04/17') else 140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder in ('design-05/22','design-05/23','design-05/24','design-05/25','design-06/26','design-06/27','game-04/16','game-04/17','game-10/47','game-11/53') else 40000)
+            assert data==z.read(members[f.name]) and len(data)<=(55000 if folder in ('design-04/16','pc-10/50') else 230000 if folder in ('pc-03/11','pc-03/12','pc-03/13','pc-03/14') else 230000 if folder in ('pc-05/21','pc-11/51','pc-11/52') else 370000 if folder in ('design-03/14','design-03/15','design-04/17') else 140000 if folder in ('pc-07/33','pc-07/34','pc-07/35') else 230000 if folder in ('design-05/22','design-05/23','design-05/24','design-05/25','design-06/26','design-06/27','game-04/16','game-04/17','game-10/47','game-11/53') else 40000)
             if folder in ('design-04/16','design-04/18','design-04/20'):
                 from design_native_fill import validate_asset
                 validate_asset(f.name,data,check_text)
@@ -1180,6 +1181,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif folder in ('pc-02/08','pc-09/41'):
                 from pc_museum_paper_pack import validate_asset
                 validate_asset(int(folder[-2:]), f.name, data, check_text)
+            elif folder=='pc-10/50':
+                from pc_museum_floor import validate_asset
+                validate_asset(f.name, data)
             elif folder=='pc-10/49':
                 from pc_island_plan import validate_asset
                 validate_asset(f.name, data, check_text)
