@@ -44,3 +44,32 @@ test('Python Farmer guide matches both CSV lesson placements and the verified gu
     await expect(page.getByText('Выключи Auto',{exact:false})).toBeVisible()
   }
 })
+
+test('micro:bit step counter guide stays on both published lessons and explains simulator reset',async({page})=>{
+  const card=managedItems.find(m=>m.id==='python-0011')
+  expect(card.lessonIds).toEqual(['python-lesson-13','python-lesson-16'])
+  await page.route(config.csv,r=>r.fulfill({body:fixtureCSV(),contentType:'text/csv; charset=utf-8',headers:{'access-control-allow-origin':'*'}}))
+  for(const lesson of card.lessonIds){
+    await page.goto('./#/course/python/lesson/'+lesson+'?section=resources')
+    const row=page.locator('.resource-row').filter({hasText:guides[card.id].title})
+    await row.getByRole('link',{name:'Открыть карточку'}).click()
+    await expect(page.getByRole('heading',{level:1})).toHaveText(guides[card.id].title)
+    await expect(page.getByRole('link',{name:'Открыть руководство'})).toHaveAttribute('href',guides[card.id].originalSource)
+    await expect(page.getByText('В списке Select gesture оставь shake',{exact:false})).toBeVisible()
+    await expect(page.getByText('после второго 2. Нажми Reset',{exact:false}).first()).toBeVisible()
+  }
+})
+
+test('Pyxel Jump guide distinguishes automatic bounce, restart and original source',async({page})=>{
+  const card=managedItems.find(m=>m.id==='python-0189')
+  expect(card.lessonIds).toEqual(['python-lesson-39'])
+  await page.route(config.csv,r=>r.fulfill({body:fixtureCSV(),contentType:'text/csv; charset=utf-8',headers:{'access-control-allow-origin':'*'}}))
+  await page.goto('./#/course/python/lesson/'+card.lessonIds[0]+'?section=resources')
+  const row=page.locator('.resource-row').filter({hasText:guides[card.id].title})
+  await row.getByRole('link',{name:'Открыть карточку'}).click()
+  await expect(page.getByRole('heading',{level:1})).toHaveText(guides[card.id].title)
+  await expect(page.getByRole('link',{name:'Запустить игру'})).toHaveAttribute('href',card.demo.url)
+  await expect(page.getByRole('link',{name:/Оригинальный ресурс/})).toHaveAttribute('href',guides[card.id].originalSource)
+  await expect(page.getByText('он отскакивает сам',{exact:false})).toBeVisible()
+  await expect(page.getByText('старые очки сбросятся',{exact:false}).first()).toBeVisible()
+})
