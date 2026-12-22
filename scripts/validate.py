@@ -794,6 +794,12 @@ from pc_pack import validate_scratch_sample
 from web_practice import StaticHtml
 from web_later import ExampleHtml
 approved_project_extracts={
+    'pc-user-drive-1-fzGH2p6-2SSbo_2hWmuQ4XntD733Vkn':('pc-01/01', {'scoreboard-example.txt': 'solution/Паспорт-табло.txt'}),
+    'pc-user-drive-1RUbgXfHUNcmKGrb0OuB6dZgtBN-kU4Mt':('pc-01/02', {'propusk.txt': 'solution/propusk.txt'}),
+    'pc-user-drive-1fR81eJ92DIAgOQMHj2TgtV0l8HUqhzMU':('pc-01/03', {'station-passport-example.txt': 'solution/Паспорт.txt'}),
+    'pc-user-drive-15UkQrLQ0CEbuV0ZsvVwYx3h6NHDCOJC5':('pc-01/04', {'software-choice-example.txt': 'solution/Акт-выбора.txt'}),
+    'pc-user-drive-1Ys81gh0PxYUn09d4UhilVVdxjs-lqbi-':('pc-02/07', {'excursion-reference-example.txt': 'solution/Справка.txt'}),
+    'pc-user-drive-1qAg4faFQOtYUE3E9ZSnoP43CFWS6s7Lv':('pc-02/10', {'computer-safety-example.txt': 'solution/Памятка.txt'}),
     'pc-user-drive-16wEwo-uJH7oMFI3sAMqKFlUc0kY3QE5R':('pc-02/06', {'table-left-starter.png': 'solution/table-left-starter.png', 'table-right-starter.png': 'solution/table-right-starter.png', 'table-left-example.png': 'solution/table-left-example.png', 'table-right-example.png': 'solution/table-right-example.png'}),
     'pc-user-drive-1kqqB8WGh6rngv7k6UKK9YVVEzPv7QqZ7':('pc-08/36', {'workshop-badge.svg': 'solution/workshop-badge.svg', 'workshop-sketch.svg': 'solution/workshop-sketch.svg', 'workshop-badge.png': 'solution/workshop-badge.png', 'workshop-badge-48.png': 'solution/workshop-badge-48.png'}),
     'pc-user-drive-1Bi0wFOMbfTfcXi6K9sMsYOm7x06m_qhO':('pc-02/08', {'museum-card.txt': 'solution/museum-card.txt', 'museum-edit-log.txt': 'solution/museum-edit-log.txt'}),
@@ -1178,6 +1184,11 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif folder in ('pc-02/06','pc-08/36'):
                 from pc_navigation_badge_pack import validate_asset
                 validate_asset(int(folder[-2:]), f.name, data, check_text)
+            elif folder in ('pc-01/01','pc-01/02','pc-01/03','pc-01/04','pc-02/07','pc-02/10'):
+                assert f.suffix=='.txt' and 20<len(data)<8192
+                check_text(f.name,data)
+                if f.name=='propusk.txt':
+                    assert data.decode('utf-8').splitlines()==['Команда Маяк','Урок 02','Код: map','Место: стол 3']
             elif folder in ('pc-02/08','pc-09/41'):
                 from pc_museum_paper_pack import validate_asset
                 validate_asset(int(folder[-2:]), f.name, data, check_text)
