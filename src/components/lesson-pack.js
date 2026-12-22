@@ -71,7 +71,7 @@ export function createLessonPack(packs,id,section){
     if(!native)return file(item.taskPath,'Скачать задание')+file(item.projectPath,projectLabel(item.projectPath))+file(item.starterPath,projectLabel(item.starterPath,true))
     const preview=native.find(asset=>localPath(asset.path)&&asset.path.endsWith('.html'))
     const see=preview?`<a class="btn" href="${esc(preview.path)}" target="_blank" rel="noopener">${icon('ExternalLink',17)}Посмотреть результат</a>`:''
-    const bundleLabel=preview?.previewOnly===true?'Скачать комплект с HTML для работы без интернета (.zip)':'Скачать полный комплект (.zip)'
+    const bundleLabel=documentArchives[item.projectPath]==='brief'?projectLabel(item.projectPath):preview?.previewOnly===true?'Скачать комплект с HTML для работы без интернета (.zip)':'Скачать полный комплект (.zip)'
     const texts=native.filter(asset=>asset.previewOnly!==true&&Object.hasOwn(pcTextPreviews,asset.path)&&asset.path.replace(/[^/]+$/,'project-solutions.zip')===item.projectPath)
     if(texts.length)return file(item.projectPath,bundleLabel)+
       native.filter(asset=>asset.previewOnly!==true).map(asset=>file(asset.path,asset.label)).join('')+
