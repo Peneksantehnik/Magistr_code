@@ -18,6 +18,7 @@ test('Six early PC projects expose direct original TXT without losing archives',
     await group.locator(':scope > summary').click()
     const card=group.locator('[data-lesson-disclosure^=card-projects-]').first()
     await card.locator(':scope > summary').click()
+    await expect(card.locator('a[download]').first()).toHaveAttribute('href',path)
     await expect(card.locator('a[href="'+archive+'"]')).toBeVisible()
     const preview=card.locator('.pc-text-preview')
     await preview.locator('summary').click()
