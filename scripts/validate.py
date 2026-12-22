@@ -1536,6 +1536,17 @@ assert hashlib.sha256(cafe_data).hexdigest()=='bb1ebb42a55266dbdeb167b9350e2518d
 assert len(cafe_data)<2000 and cafe_data.count(b'scope="col"')==2
 assert not re.search(br'<(?:script|iframe|object|embed|link|base)\b|\b(?:src|href)\s*=',cafe_data,re.I)
 direct_paths.add(cafe_table)
+grid_fifth=next(a for a in materials if a['id']=='web-development-6206')
+grid_path='courses/web-development/materials/web-development-6206/fifth-card.html'
+grid_html=local(grid_path)
+assert grid_fifth['downloadFiles']==[grid_path]
+assert grid_fifth['demo']['url']=='https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Test_your_skills/Grid'
+assert grid_fifth['lessonIds']==['web-development-lesson-16','web-development-lesson-21']
+grid_data=grid_html.read_bytes()
+assert hashlib.sha256(grid_data).hexdigest()=='35dc149f62ee9974a3dae115cadfbf78b66b6b63e1dba587d8bb2842cc64e15d'
+assert len(grid_data)<6500 and grid_data.count(b'<script>')==1
+assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',grid_data,re.I)
+direct_paths.add(grid_html)
 contrast_card=next(a for a in materials if a['id']=='design-7202')
 contrast_root='courses/design/materials/design-7202/'
 contrast_assets=['planetarium-contrast-starter.svg','planetarium-contrast-example.svg','planetarium-contrast.zip']
