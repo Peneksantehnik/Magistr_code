@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title description">
+  <title id="title">Билет планетария — заготовка</title>
+  <desc id="description">Учебный макет. Цвет строки о начале сеанса можно изменить отдельно.</desc>
+  <rect x="0" y="0" width="640" height="360" fill="#F6F8FD"/>
+  <rect x="56" y="42" width="528" height="276" rx="24" fill="#EBF4FC" stroke="#597B9C"/>
+  <circle cx="492" cy="122" r="44" fill="#D1E6F8"/>
+  <ellipse cx="492" cy="122" rx="59" ry="17" fill="none" stroke="#264467" stroke-width="3" transform="rotate(-25 492 122)"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#17283E">
+    <text x="88" y="104" font-size="15" font-weight="700" letter-spacing="2">НОЧЬ В ПЛАНЕТАРИИ</text>
+    <text x="88" y="157" font-size="34" font-weight="700">Сатурн в деталях</text>
+    <text id="lesson-note" x="88" y="207" font-size="16" fill="#54799E">Сеанс в 18:30 · двери в 18:15</text>
+    <line x1="88" y1="233" x2="552" y2="233" stroke="#597B9C"/>
+    <text x="88" y="269" font-size="16">Зал 2</text>
+    <text x="552" y="269" text-anchor="end" font-size="16">Билет № 014</text>
+  </g>
+</svg>
