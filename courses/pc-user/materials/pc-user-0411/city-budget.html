@@ -1,0 +1,67 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Город за шесть монет</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3e7;color:#1b352d;font:1rem/1.5 system-ui,sans-serif}
+main{width:min(49rem,100% - 1.5rem);margin:1rem auto 3rem}header,section{background:#fff;border:1px solid #aebdae;border-radius:1rem;margin:1rem 0;padding:clamp(.65rem,3vw,1.35rem)}header{background:#143c31;color:#fff}
+h1,h2,p{margin:0 0 .6rem}h1{font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.13}h2{font-size:1.2rem}
+ul{padding-left:1.3rem}fieldset{border:0;padding:0;margin:0}legend{font-weight:bold}button{font:inherit;background:#f7fbf6;color:#153a2e;border:1px solid #7d9e85;border-radius:.6rem;min-height:44px;padding:.4rem .7rem;cursor:pointer}button:focus-visible{outline:3px solid #1c62a4;outline-offset:3px}button:hover:not(:disabled){background:#e8f4eb}button:disabled{opacity:.59;cursor:default}
+button[aria-pressed=true],#next:not(:disabled){background:#236447;color:#fff}.row{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}.town{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.7rem 0;max-width:29rem}
+.plot{min-height:3.5rem;text-align:left;overflow-wrap:anywhere}.busy{background:#e7f2eb;border-style:solid}.empty{border-style:dashed}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.35rem;margin:.8rem 0}.stats p{margin:0;padding:.4rem .5rem;background:#eef6ee;border-radius:.5rem}.stats strong{font-size:1.1rem;display:block}
+#status{border-left:4px solid #437a58;background:#e8f3ec;padding:.55rem;margin-top:.7rem;min-height:3.35em}#status[data-kind=bad]{background:#fff2de;border-color:#a44c11}.ledger{font-size:.92rem;margin:.25rem 0}.ledger:empty::after{content:"После первого начисления здесь появится запись."}
+small{font-size:.92em}details{margin-top:.7rem}summary{cursor:pointer;font-weight:bold}
+</style></head>
+<body><main>
+<header><p><small>Игровой практикум · Уверенный пользователь ПК</small></p><h1>Город за шесть монет</h1><p>Построй мастерскую и собери не меньше 9 монет за 4 хода. На старте у тебя 6 монет и четыре пустых участка.</p></header>
+<section aria-labelledby="market"><h2 id="market">1. Спланируй застройку</h2>
+<p>Выбери здание, а затем участок. Строить можно несколько раз между ходами. Доход начисляется только кнопкой «Следующий ход».</p>
+<fieldset><legend>Что строим</legend><div class="row" id="shop"></div></fieldset>
+<div class="town" id="town" role="group" aria-label="Четыре участка города"></div>
+<div class="stats"><p>Монет сейчас<strong id="cash">6</strong></p><p>Доход за ход<strong id="income">0</strong></p><p>Ходов прошло<strong id="turn">0 / 4</strong></p></div>
+<div class="row"><button id="next">Следующий ход</button><button id="reset">Начать снова</button></div>
+<p id="status" role="status">Выбери здание и пустой участок.</p>
+</section>
+<section aria-labelledby="history"><h2 id="history">2. Проверь расчёт</h2>
+<ol class="ledger" id="ledger" aria-label="Начисления дохода"></ol>
+<p>Попробуй два разных плана. Если один сработал, поменяй только первое здание и повтори. Запиши по ходам, почему баланс отличается.</p>
+<details><summary>Подсказка, если не получается</summary><p>Купи дом и сад: останется 1 монета, доход будет 3. Через два хода у тебя 7 монет. Купи мастерскую и проверь, что изменилось.</p></details>
+<p><small>Это самостоятельная модель правил. Ничего устанавливать не нужно. Чтобы сделать собственную игру, добавь на бумаге новое здание и объясни, как оно изменит расчёт.</small></p>
+</section>
+</main><script>
+'use strict';
+const data=[{name:'Дом',cost:3,income:2},{name:'Сад',cost:2,income:1},{name:'Мастерская',cost:5,income:4}];
+const $=id=>document.getElementById(id);
+let field=[null,null,null,null],selected=null,cash=6,turn=0,ended=false,entries=[];
+const shop=data.map((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=a.name+' · −'+a.cost+' / +'+a.income;b.addEventListener('click',()=>choose(i));$('shop').append(b);return b;});
+const plots=field.map((_,i)=>{const b=document.createElement('button');b.type='button';b.className='plot empty';b.addEventListener('click',()=>build(i));$('town').append(b);return b;});
+function income(){return field.reduce((n,i)=>n+(i===null?0:data[i].income),0);}
+function message(text,kind=''){$('status').textContent=text;$('status').dataset.kind=kind;}
+function paint(){
+ $('cash').textContent=String(cash); $('income').textContent=String(income()); $('turn').textContent=turn+' / 4';
+ shop.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===selected));b.disabled=ended;});
+ plots.forEach((b,i)=>{const ix=field[i];b.textContent='Участок '+(i+1)+' · '+(ix===null?'пусто':data[ix].name);b.classList.toggle('busy',ix!==null);b.classList.toggle('empty',ix===null);b.disabled=ended;});
+ $('next').disabled=ended;
+}
+function choose(i){if(ended)return;selected=i;message('Выбрано: '+data[i].name+'. Нажми на пустой участок.');paint();}
+function build(i){
+ if(ended)return;
+ if(selected===null){message('Сначала выбери здание.','bad');return;}
+ if(field[i]!==null){message('Участок занят. Баланс не изменился.','bad');return;}
+ const a=data[selected];
+ if(cash<a.cost){message('Не хватает монет: нужно '+a.cost+', сейчас '+cash+'.','bad');return;}
+ cash-=a.cost;field[i]=selected;message('Построено: '+a.name+'. На счёте '+cash+'.');paint();
+}
+$('next').addEventListener('click',()=>{
+ if(ended)return;
+ const prior=cash,plus=income();cash+=plus;turn++;
+ entries.push('Ход '+turn+': '+prior+' + '+plus+' = '+cash+'.');
+ const li=document.createElement('li');li.textContent=entries[entries.length-1];$('ledger').append(li);
+ if(turn===4){ended=true;const workshop=field.includes(2);message(workshop&&cash>=9?'Цель выполнена: мастерская построена, монет '+cash+'.':'Четыре хода прошли. '+(!workshop?'Мастерская не построена. ':'')+(cash<9?'Не хватило '+(9-cash)+' до цели.':'Монет: '+cash+'.'),workshop&&cash>=9?'':'bad');}
+ else message('Ход '+turn+' завершён. Начислено '+plus+', на счёте '+cash+'.');
+ paint();if(ended)$('reset').focus();
+});
+$('reset').addEventListener('click',()=>{field=[null,null,null,null];selected=null;cash=6;turn=0;ended=false;entries=[];$('ledger').replaceChildren();message('Выбери здание и пустой участок.');paint();shop[0].focus();});
+paint();
+</script></body></html>
