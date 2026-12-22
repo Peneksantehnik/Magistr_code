@@ -215,5 +215,41 @@
     "source": "lesson-packs/unity-12/57/unity-lesson-57-editable-source.zip",
     "lab": "lesson-packs/unity-12/57/unity-lesson-57-browser-lab.html",
     "kind": "original-browser"
+  },
+  "unity-development-drive-1jySV4x-d8c4KtSUacVakWmIlHkRiJ9Sd": {
+    "condition": "lesson-packs/unity-02/06/project.md",
+    "original": "lesson-packs/unity-02/06/project-solutions.zip",
+    "source": "lesson-packs/unity-02/06/unity-lesson-6-editable-source.zip",
+    "lab": "lesson-packs/unity-02/06/unity-lesson-6-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1Q4th7H4aWVKByGhdVCiXEx7RZsR0FJFo": {
+    "condition": "lesson-packs/unity-02/07/project.md",
+    "original": "lesson-packs/unity-02/07/project-solutions.zip",
+    "source": "lesson-packs/unity-02/07/unity-lesson-7-editable-source.zip",
+    "lab": "lesson-packs/unity-02/07/unity-lesson-7-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1fZG3lwuBSAB751JfvSX7cgvoSKyXZQxT": {
+    "condition": "lesson-packs/unity-02/08/project.md",
+    "original": "lesson-packs/unity-02/08/project-solutions.zip",
+    "source": "lesson-packs/unity-02/08/unity-lesson-8-editable-source.zip",
+    "lab": "lesson-packs/unity-02/08/unity-lesson-8-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1iTkanLLwQCHb66Ntk-sTeJ8sq2NdQR6Z": {
+    "condition": "lesson-packs/unity-02/09/project.md",
+    "original": "lesson-packs/unity-02/09/project-solutions.zip",
+    "source": "lesson-packs/unity-02/09/unity-lesson-9-editable-source.zip",
+    "lab": "lesson-packs/unity-02/09/unity-lesson-9-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1AYHliD4Idf7yr7TQveIzlGykpL0FLCxP": {
+    "condition": "lesson-packs/unity-02/10/project.md",
+    "original": "lesson-packs/unity-02/10/project-solutions.zip",
+    "source": "lesson-packs/unity-02/10/unity-lesson-10-editable-source.zip",
+    "lab": "lesson-packs/unity-02/10/unity-lesson-10-browser-lab.html",
+    "kind": "browser-csharp",
+    "editable": "lesson-packs/unity-02/10/Program.cs"
   }
 }
