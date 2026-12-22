@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test'
 import materials from '../public-content/data/materials.json' with {type:'json'}
-const verified={'web-development-6114':'5/5','web-development-6115':'5/5','web-development-6116':'6/6','web-development-6117':'19 записанных','game-development-7211':'4 повтора дают замкнутый квадрат','game-development-7107':'до второго соперника','game-development-7106':'в движке Scratch на скачанном файле'}
+const verified={'web-development-6114':'5/5','web-development-6115':'5/5','web-development-6116':'6/6','web-development-6117':'19 записанных','game-development-7211':'4 повтора дают замкнутый квадрат','game-development-7107':'до второго соперника','game-development-7106':'в движке Scratch на скачанном файле','game-development-7110':'знак − вызывает первое уменьшение'}
 for(const [id,evidence] of Object.entries(verified)){
  const m=materials.find(x=>x.id===id)
  test('published proof matches independently checked guest route '+id,async({page})=>{
