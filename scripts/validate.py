@@ -762,6 +762,9 @@ from pc_pack import validate_scratch_sample
 from web_practice import StaticHtml
 from web_later import ExampleHtml
 approved_project_extracts={
+    'game-development-drive-19h4yaRazftSRhhUGKV9iTHKZClmgQ6mG':('game-04/18', {'game-18-grid-lab.html': 'solution/game-18-grid-lab.html'}),
+    'game-development-drive-1xpxg3y_JIsEMQX7c_WyeaXKbU3IpyAB8':('game-04/19', {'game-19-grid-lab.html': 'solution/game-19-grid-lab.html'}),
+    'game-development-drive-1YYmb_Qh8m2uwDrLbBEEQx7znaYEp2zLo':('game-04/20', {'game-20-grid-lab.html': 'solution/game-20-grid-lab.html'}),
     'game-development-drive-1crgapI6dg4StIpAWhaQe1qdlENydd05l':('game-08/36', {'run-summary-starter.svg': 'solution/run-summary-starter.svg', 'run-summary-example.svg': 'solution/run-summary-example.svg'}),
     'game-development-drive-1j4TgC_NYI_uucdxjf_6XWofpCktpR61s':('game-08/37', {'shape-classifier-starter.svg': 'solution/shape-classifier-starter.svg', 'shape-classifier-example.svg': 'solution/shape-classifier-example.svg'}),
     'game-development-drive-1pX5Y6uWuMvEwFWtDD3iM38IpcY_OMbBV':('game-08/38', {'lamp-return-starter.svg': 'solution/lamp-return-starter.svg', 'lamp-return-example.svg': 'solution/lamp-return-example.svg'}),
@@ -1053,6 +1056,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
                     ('design-06/28',directory+'radio-preview.html'),
                     ('design-06/30',directory+'quiet-preview.html'),
                     ('design-07/35',directory+'defense-preview.html'),
+                    ('game-04/18',directory+'game-18-grid-lab.html'),
+                    ('game-04/19',directory+'game-19-grid-lab.html'),
+                    ('game-04/20',directory+'game-20-grid-lab.html'),
                     ('game-06/29',directory+'station.html'),
                     ('game-06/30',directory+'museum-gate.html'),
                     ('game-07/31',directory+'delivery.html'),
@@ -1079,6 +1085,9 @@ for lesson,(folder,members) in approved_project_extracts.items():
             elif folder in ('design-06/28','design-06/29','design-06/30'):
                 from design_tilda_pack import validate_asset
                 validate_asset(f.name,data,check_text)
+            elif folder in ('game-04/18','game-04/19','game-04/20'):
+                from game_grid_chat_pack import validate_asset
+                validate_asset(int(folder[-2:]), f.name, data, check_text)
             elif folder in ('game-05/25','game-06/26','game-06/27','game-06/28'):
                 from game_tester_pack import validate_asset
                 validate_asset(f.name,data,check_text)

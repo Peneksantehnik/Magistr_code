@@ -115,5 +115,33 @@
     "source": "lesson-packs/unity-09/44/unity-lesson-44-editable-source.zip",
     "lab": "lesson-packs/unity-09/44/unity-lesson-44-browser-lab.html",
     "kind": "original-browser"
+  },
+  "unity-development-drive-1m8UTC_gbpJLUpqYwW5DmP6B4AEZdZDZ8": {
+    "condition": "lesson-packs/unity-09/45/project.md",
+    "original": "lesson-packs/unity-09/45/project-solutions.zip",
+    "source": "lesson-packs/unity-09/45/unity-lesson-45-editable-source.zip",
+    "lab": "lesson-packs/unity-09/45/unity-lesson-45-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-14dO9SFGGQ-KNuqI72PnIigGjHk5lcLbw": {
+    "condition": "lesson-packs/unity-10/46/project.md",
+    "original": "lesson-packs/unity-10/46/project-solutions.zip",
+    "source": "lesson-packs/unity-10/46/unity-lesson-46-editable-source.zip",
+    "lab": "lesson-packs/unity-10/46/unity-lesson-46-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1ARX1QQpkJ_AtFvhdXjvNHjN0ZKiCf0iv": {
+    "condition": "lesson-packs/unity-10/47/project.md",
+    "original": "lesson-packs/unity-10/47/project-solutions.zip",
+    "source": "lesson-packs/unity-10/47/unity-lesson-47-editable-source.zip",
+    "lab": "lesson-packs/unity-10/47/unity-lesson-47-browser-lab.html",
+    "kind": "original-browser"
+  },
+  "unity-development-drive-1JtD040y8cDa6MfYURW3Isf8oTOTQlQX2": {
+    "condition": "lesson-packs/unity-10/48/project.md",
+    "original": "lesson-packs/unity-10/48/project-solutions.zip",
+    "source": "lesson-packs/unity-10/48/unity-lesson-48-editable-source.zip",
+    "lab": "lesson-packs/unity-10/48/unity-lesson-48-browser-lab.html",
+    "kind": "original-browser"
   }
 }

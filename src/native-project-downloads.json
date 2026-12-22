@@ -1974,5 +1974,32 @@
         "label": "Скачать заполненный пример (.svg)"
       }
     ]
+  },
+  "game-development-drive-19h4yaRazftSRhhUGKV9iTHKZClmgQ6mG": {
+    "lesson-packs/game-04/18/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-04/18/game-18-grid-lab.html",
+        "label": "Скачать редактируемую офлайн-модель (.html)",
+        "previewOnly": true
+      }
+    ]
+  },
+  "game-development-drive-1xpxg3y_JIsEMQX7c_WyeaXKbU3IpyAB8": {
+    "lesson-packs/game-04/19/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-04/19/game-19-grid-lab.html",
+        "label": "Скачать редактируемую офлайн-модель (.html)",
+        "previewOnly": true
+      }
+    ]
+  },
+  "game-development-drive-1YYmb_Qh8m2uwDrLbBEEQx7znaYEp2zLo": {
+    "lesson-packs/game-04/20/project-solutions.zip": [
+      {
+        "path": "lesson-packs/game-04/20/game-20-grid-lab.html",
+        "label": "Скачать редактируемую офлайн-модель (.html)",
+        "previewOnly": true
+      }
+    ]
   }
 }

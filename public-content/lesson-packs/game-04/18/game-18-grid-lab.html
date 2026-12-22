@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Маяки направления</title><style>
+ body{font:16px/1.5 system-ui,sans-serif;background:#f4f8fc;color:#143053;margin:0;padding:16px}main{max-width:45rem;margin:auto}button{background:#fff;border:1px solid #285688;padding:8px 11px;margin:3px;color:inherit;font:inherit;border-radius:6px;min-height:44px}button:focus-visible{outline:3px solid #b14200}#grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;max-width:25rem}.cell{display:grid;place-items:center;min-height:26px;border:1px solid #a2b9d1;border-radius:3px;text-align:center}#status{min-height:2em}small{font-size:.77em}
+ </style><main><h1>Маяки направления</h1><p>Проверь, как восточный и западный маяки перемещаются вслед за точкой старта. Клетки слева направо — запад → восток.</p><p><strong>Попробуй:</strong> Проверь punkt до постройки. Затем поставь оба маяка и сдвинь старт на одну клетку. Запиши координаты до и после.</p>
+ <div><button type="button" data-command="punkt">punkt</button><button type="button" data-command="vostok">vostok</button><button type="button" data-command="zapad">zapad</button><button type="button" data-command="Старт ←">Старт ←</button><button type="button" data-command="Старт →">Старт →</button><button type="button" data-command="Сброс">Сброс</button></div>
+ <p id="status" role="status"></p><div id="grid" aria-label="Поле модели"></div>
+ <p><small>Редактируемая офлайн-модель. Это не мир Minecraft, не MakeCode и не проверка работы в игре.</small></p></main>
+ <script>
+ const grid=document.getElementById('grid'),statusEl=document.getElementById('status');
+ const say=s=>statusEl.textContent=s;
+ function draw(n,fn){grid.replaceChildren();for(let i=0;i<n;i++){const [v,l]=fn(i),c=document.createElement('span');c.className='cell';c.textContent=v;c.title=l;c.setAttribute('aria-label',l+': '+v);if(n<10){const text=document.createElement('small');text.textContent=l;c.append(text);}grid.append(c);}}
+ document.querySelectorAll('button[data-command]').forEach(b=>b.onclick=()=>run(b.dataset.command));
+
+let x=4, marks={};
+function run(c){
+ if(c==='Сброс'){x=4;marks={};say('Старт возвращён.');}
+ if(c==='Старт ←'||c==='Старт →'){x=Math.max(2,Math.min(6,x+(c.endsWith('→')?1:-1)));say('Точка старта: '+(x-4));}
+ if(c==='punkt')say('Готово');
+ if(c==='vostok'){marks[x+2]='В';say('Восток: '+(x+2-4));}
+ if(c==='zapad'){marks[x-2]='З';say('Запад: '+(x-2-4));}
+ draw(9,(i)=>[i===x?'С':marks[i]||'·',i-4]);
+}
+run('Сброс');
+
+ </script></html>

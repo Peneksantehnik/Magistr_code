@@ -63,7 +63,19 @@ for(const [id,entry] of Object.entries(native)){
           [['submit'],/Посылки.*0/],[['take'],/в руках\. Доставок: 0/],[['submit','submit','take'],/Посылки.*1/],[['reset'],/Посылки.*0/],
         ]},
       }[filename]
-      if(competition){
+      const manualGrid={
+        'game-18-grid-lab.html':['Маяки направления',['punkt','vostok','zapad'],/Запад: -2/],
+        'game-19-grid-lab.html':['Пульт сортировки образцов',['nachalo','pesok','kamen','kamen','itog'],/Песок: 1 · Камень: 2 · Всего: 3/],
+        'game-20-grid-lab.html':['Арена учебной доставки',['start','→','→','dostavka'],/Доставки: 1/],
+      }[filename]
+      if(manualGrid){
+        const [heading, buttons, result]=manualGrid
+        await expect(popup.getByRole('heading',{level:1})).toHaveText(heading)
+        for(const name of buttons)await popup.getByRole('button',{name,exact:true}).press('Enter')
+        await expect(popup.getByRole('status')).toHaveText(result)
+        const [condition]=await Promise.all([page.waitForEvent('download'),card.getByRole('link',{name:'Скачать условие',exact:true}).click()])
+        expect(readFileSync(await condition.path())).toEqual(readFileSync('public-content/'+archive.replace('project-solutions.zip','project.md')))
+      }else if(competition){
         await expect(popup.getByRole('heading',{level:1})).toHaveText(competition.heading)
         for(const [steps,state] of competition.cases){
           for(const step of steps)await popup.locator('#'+step).press('Enter')

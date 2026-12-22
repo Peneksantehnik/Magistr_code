@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Пульт сортировки образцов</title><style>
+ body{font:16px/1.5 system-ui,sans-serif;background:#f4f8fc;color:#143053;margin:0;padding:16px}main{max-width:45rem;margin:auto}button{background:#fff;border:1px solid #285688;padding:8px 11px;margin:3px;color:inherit;font:inherit;border-radius:6px;min-height:44px}button:focus-visible{outline:3px solid #b14200}#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;max-width:25rem}.cell{display:grid;place-items:center;min-height:26px;border:1px solid #a2b9d1;border-radius:3px;text-align:center}#status{min-height:2em}small{font-size:.77em}
+ </style><main><h1>Пульт сортировки образцов</h1><p>Пошаговая модель чата. Сначала начни раунд, затем добавляй песок и камни.</p><p><strong>Попробуй:</strong> После nachalo введи pesok, kamen, kamen. Проверь итог, потом перезапусти и снова проверь числа.</p>
+ <div><button type="button" data-command="nachalo">nachalo</button><button type="button" data-command="pesok">pesok</button><button type="button" data-command="kamen">kamen</button><button type="button" data-command="itog">itog</button></div>
+ <p id="status" role="status"></p><div id="grid" aria-label="Поле модели"></div>
+ <p><small>Редактируемая офлайн-модель. Это не мир Minecraft, не MakeCode и не проверка работы в игре.</small></p></main>
+ <script>
+ const grid=document.getElementById('grid'),statusEl=document.getElementById('status');
+ const say=s=>statusEl.textContent=s;
+ function draw(n,fn){grid.replaceChildren();for(let i=0;i<n;i++){const [v,l]=fn(i),c=document.createElement('span');c.className='cell';c.textContent=v;c.title=l;c.setAttribute('aria-label',l+': '+v);if(n<10){const text=document.createElement('small');text.textContent=l;c.append(text);}grid.append(c);}}
+ document.querySelectorAll('button[data-command]').forEach(b=>b.onclick=()=>run(b.dataset.command));
+
+let sand=0,stone=0,started=false;
+function run(c){
+ if(c==='nachalo'){sand=stone=0;started=true;say('Счётчики очищены.');}
+ if((c==='pesok'||c==='kamen')&&!started){say('Сначала nachalo.');return;}
+ if(c==='pesok'){sand++;say('Добавлен песок.');}
+ if(c==='kamen'){stone++;say('Добавлен камень.');}
+ if(c==='itog')say('Песок: '+sand+' · Камень: '+stone+' · Всего: '+(sand+stone));
+ draw(3,i=>[[sand,stone,sand+stone][i],['Песок','Камень','Всего'][i]]);
+}
+run('itog');
+
+ </script></html>
