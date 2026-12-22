@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+<title>Луна в иллюминаторе — редактируемая заготовка</title>
+<desc>Три независимых круга и отдельная рамка. Сначала вычти вырез из диска. Затем оставь часть серпа внутри окна.</desc>
+<circle id="moon-disc" cx="93" cy="94" r="52" fill="#F2C577"><title>1. Диск луны</title></circle>
+<circle id="moon-cut" cx="115" cy="79" r="45" fill="#AB8AEE" opacity=".53"><title>2. Вырез в диске</title></circle>
+<circle id="window-clip" cx="96" cy="96" r="43" fill="#5AD3BF" opacity=".44"><title>3. Проём иллюминатора</title></circle>
+<circle id="porthole-rim" cx="96" cy="96" r="69" fill="none" stroke="#264959" stroke-width="8"><title>4. Рамка, не участвует в операциях</title></circle>
+<circle cx="96" cy="27" r="3" fill="#B8D3D7"/><circle cx="165" cy="96" r="3" fill="#B8D3D7"/><circle cx="96" cy="165" r="3" fill="#B8D3D7"/><circle cx="27" cy="96" r="3" fill="#B8D3D7"/>
+</svg>

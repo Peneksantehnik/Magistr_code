@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+<title>Луна в иллюминаторе — пример</title>
+<desc>Векторный серп получен вычитанием двух кругов и пересечением с третьим. Фон прозрачен. Серп и рамка редактируются отдельно.</desc>
+<path id="crescent" fill="#F2C577" d="M 74.970703 58.615234 A 43 43 0 0 0 53 96 A 43 43 0 0 0 96 139 A 43 43 0 0 0 130.91016 120.9375 A 45 45 0 0 1 115 124 A 45 45 0 0 1 70 79 A 45 45 0 0 1 74.970703 58.615234 z "/>
+<circle id="porthole-rim" cx="96" cy="96" r="69" fill="none" stroke="#264959" stroke-width="8"/>
+<circle cx="96" cy="27" r="3" fill="#B8D3D7"/><circle cx="165" cy="96" r="3" fill="#B8D3D7"/><circle cx="96" cy="165" r="3" fill="#B8D3D7"/><circle cx="27" cy="96" r="3" fill="#B8D3D7"/>
+</svg>

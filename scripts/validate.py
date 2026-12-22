@@ -1464,6 +1464,24 @@ with ZipFile(board_bundle) as board_zip:
     assert 'шесть' in readme.decode('utf8')
     assert struct.unpack_from('>8sI4sII',board_zip.read('reference-board-example.png'))==(b'\x89PNG\r\n\x1a\n',13,b'IHDR',1080,690)
 pack_archives.add(board_bundle)
+moon_card=next(a for a in materials if a['id']=='design-7106')
+moon_root='courses/design/materials/design-7106/'
+moon_svg=[local(moon_root+name) for name in ('porthole-starter.svg','porthole-example.svg')]
+moon_bundle=local(moon_root+'porthole-kit.zip')
+assert moon_card['downloadFiles']==[f.relative_to(p).as_posix() for f in (*moon_svg,moon_bundle)]
+assert moon_card['demo']['url']=='https://boolean.method.ac/' and len(moon_card['lessonIds'])==3
+for f in moon_svg:
+    doc=ET.parse(f).getroot()
+    assert doc.attrib['viewBox']=='0 0 192 192'
+    assert all(n.tag.split('}')[-1] in ('svg','title','desc','path','circle') and all(not key.lower().startswith(('on','href','{')) for key in n.attrib) for n in doc.iter()),f
+    ids={n.get('id') for n in doc.iter() if n.get('id')}
+    assert ids==({'crescent','porthole-rim'} if f.name.endswith('example.svg') else {'moon-disc','moon-cut','window-clip','porthole-rim'})
+with ZipFile(moon_bundle) as moon:
+    assert moon.namelist()==[*[f.name for f in moon_svg],'porthole-example.png','README.txt'] and moon.testzip() is None
+    assert all(moon.read(f.name)==f.read_bytes() for f in moon_svg)
+    check_text('README.txt',moon.read('README.txt'))
+    assert struct.unpack_from('>8sI4sII',moon.read('porthole-example.png'))==(b'\x89PNG\r\n\x1a\n',13,b'IHDR',384,384)
+pack_archives.add(moon_bundle)
 public.update(direct_paths)
 pack_archives.add(local('lesson-packs/game-05/25/gamelab.zip'))  # Exact validated extract above.
 assert archives|pack_archives==set(p.rglob('*.zip'))
