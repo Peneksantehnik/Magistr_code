@@ -73,3 +73,16 @@ test('Pyxel Jump guide distinguishes automatic bounce, restart and original sour
   await expect(page.getByText('он отскакивает сам',{exact:false})).toBeVisible()
   await expect(page.getByText('старые очки сбросятся',{exact:false}).first()).toBeVisible()
 })
+
+test('Turtle guide separates the guest run and local download from cloud saving',async({page})=>{
+  const card=managedItems.find(m=>m.id==='python-0013')
+  expect(new Set(card.lessonIds)).toEqual(new Set(['python-lesson-5','python-lesson-14']))
+  await page.route(config.csv,r=>r.fulfill({body:fixtureCSV(),contentType:'text/csv; charset=utf-8',headers:{'access-control-allow-origin':'*'}}))
+  await page.goto('./#/material/python/'+card.slug)
+  await expect(page.getByRole('heading',{level:1})).toHaveText(guides[card.id].title)
+  await expect(page.getByRole('link',{name:'Открыть руководство'})).toHaveAttribute('href',guides[card.id].originalSource)
+  await expect(page.getByText('Turtle Snow Flakes starter project',{exact:false})).toBeVisible()
+  await expect(page.getByText('в ZIP будет main.py',{exact:false}).first()).toBeVisible()
+  await page.locator('.resource-hint summary').click()
+  await expect(page.getByText('полотно пустое',{exact:false})).toBeVisible()
+})
