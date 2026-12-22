@@ -1503,6 +1503,22 @@ with ZipFile(compare_zip) as bundle:
     for doc_name in ('README.txt','answer.txt'): check_text(doc_name,bundle.read(doc_name))
     assert struct.unpack_from('>8sI4sII',bundle.read('cards-preview.png'))==(b'\x89PNG\r\n\x1a\n',13,b'IHDR',746,452)
 pack_archives.add(compare_zip)
+web_queue=next(a for a in materials if a['id']=='web-development-6202')
+assert web_queue['demo']['url']=='https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Test_your_skills/Arrays'
+assert web_queue['lessonIds']==['web-development-lesson-27','web-development-lesson-30']
+queue_root='courses/web-development/materials/web-development-6202/'
+queue_html=local(queue_root+'museum-queue.html')
+queue_zip=local(queue_root+'museum-queue-offline.zip')
+assert web_queue['downloadFiles']==[queue_root+'museum-queue.html',queue_root+'museum-queue-offline.zip']
+queue_data=queue_html.read_bytes()
+assert hashlib.sha256(queue_data).hexdigest()=='83f89f12f47fc98d24a60ed2a9a9cc6b67e4a5d5898014db1972d42ca0ae7d29'
+assert len(queue_data)<12000 and not re.search(br'<(?:iframe|object|embed|link|base)\b|src\s*=|innerHTML|new Function|\beval\s*\(',queue_data,re.I)
+with ZipFile(queue_zip) as bundle:
+    assert bundle.namelist()==[queue_html.name,'README.txt'] and bundle.testzip() is None
+    assert bundle.read(queue_html.name)==queue_data
+    check_text('README.txt',bundle.read('README.txt'))
+direct_paths.add(queue_html)
+pack_archives.add(queue_zip)
 public.update(direct_paths)
 pack_archives.add(local('lesson-packs/game-05/25/gamelab.zip'))  # Exact validated extract above.
 assert archives|pack_archives==set(p.rglob('*.zip'))
