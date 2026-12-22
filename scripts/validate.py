@@ -65,7 +65,7 @@ valid_demo={'external':{'prior-practical-check','prior-practical-route'},
             'pyodide':{'verified-pyodide-console','requires-integration-test'},'local':{'verified-cpython'}, 'standalone':{'verified-offline-html'}}
 archives, demos = set(), {}
 standalone_paths=set()
-standalone_labs={'unity-development-7110':'shader-mask-lab.html','python-0214':'fractal-gallery.html','python-0188':'lunar-threshold.html','design-7701':'component-lab.html','design-7710':'pen-nib-lab.html','unity-development-7104':'checkpoint-lab.html','unity-development-7116':'trigger-lab.html','python-0215':'router.html','web-development-6112':'contrast-lab.html','web-development-6806':'faq-keyboard.html','unity-development-8125':'satellite-pulse-lab.html','unity-development-7810':'segment-belt.html','game-development-9017':'plaza.html','game-development-7705':'obby.html','game-development-7706':'boost.html','game-development-7707':'segments.html'}
+standalone_labs={'unity-development-7110':'shader-mask-lab.html','python-0214':'fractal-gallery.html','python-0188':'lunar-threshold.html','design-7701':'component-lab.html','design-7710':'pen-nib-lab.html','unity-development-7104':'checkpoint-lab.html','unity-development-7116':'trigger-lab.html','unity-development-7117':'clue-marble.html','python-0215':'router.html','web-development-6112':'contrast-lab.html','web-development-6806':'faq-keyboard.html','unity-development-8125':'satellite-pulse-lab.html','unity-development-7810':'segment-belt.html','game-development-9017':'plaza.html','game-development-7705':'obby.html','game-development-7706':'boost.html','game-development-7707':'segments.html'}
 standalone_csp = b'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src blob:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">'
 public={p/'data'/(n+'.json') for n in ('courses','categories','lessons','materials')}
 public.update(local(c['icon']) for c in courses if c.get('icon'))
@@ -188,6 +188,15 @@ for a in materials:
                 assert z.namelist()==[source.name,'КАК-ОТКРЫТЬ.md']
                 assert z.testzip() is None and z.read(source.name)==html
                 assert z.read('КАК-ОТКРЫТЬ.md')==local(a['instructionsPath']).read_bytes()
+            standalone_paths.add(bundle)
+        if k=='unity-development-7117':
+            bundle=local('courses/unity-development/materials/unity-development-7117/clue-marble-offline.zip')
+            assert bundle.relative_to(p).as_posix() in a['downloadFiles'] and bundle.stat().st_size<12000
+            assert len(a['lessonIds'])==5 and a['source']['url']=='https://learn.unity.com/course/creator-kit-puzzle'
+            assert a['origin']=='authored' and a['title']=='Шарик и одна подсказка'
+            with ZipFile(bundle) as z:
+                assert z.namelist()==[source.name,'task.md','instructions.md']
+                assert z.testzip() is None and all(z.read(n)==(root/n).read_bytes() for n in z.namelist())
             standalone_paths.add(bundle)
         if k=='unity-development-7810':
             bundle=local('courses/unity-development/materials/unity-development-7810/segment-belt-offline.zip')

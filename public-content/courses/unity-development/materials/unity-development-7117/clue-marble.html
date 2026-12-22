@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Шарик и одна подсказка</title>
+<style>
+:root{color-scheme:light;--ink:#172a2c;--muted:#415755;--deep:#214e49;--lime:#dffc9e;--soft:#ecf0e2;--line:#b8c5b7}
+*{box-sizing:border-box}body{margin:0;background:#f8f7ef;color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{width:min(980px,100%);margin:auto;padding:20px clamp(14px,4vw,36px) 40px}
+.hero{background:#183f3b;color:#f8fcf0;border-radius:20px;padding:24px clamp(18px,4vw,34px);max-width:100%}
+.hero p{margin:8px 0 0}.eyebrow{font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;color:#bce4b5;font-weight:700}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.04;margin:7px 0 12px}
+h2{font-size:1.22rem;margin:0 0 10px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,select{font:inherit;padding:9px 13px;border:1px solid #82958b;border-radius:9px;min-height:44px;background:white;color:var(--ink)}
+button{cursor:pointer}button[aria-pressed=true],button.chosen{background:#e5f6c9;border-color:var(--deep);font-weight:700}
+button:disabled,select:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,select:focus-visible{outline:3px solid #19755e;outline-offset:3px}
+button.em{background:var(--deep);color:white;border-color:var(--deep)}.scene{display:block;width:100%;height:auto;color:#204b41;background:var(--soft);border-radius:12px}
+.tracks path{fill:none;stroke:#738776;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.letter{font:bold 20px system-ui;fill:#253936}.trackhint{font:bold 17px system-ui;fill:#1e4638}
+.directions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}.directions button{flex:1 1 100px}.status{background:#eef6e2;padding:10px 12px;border-radius:8px;margin:12px 0 8px;min-height:44px}
+table{width:100%;border-collapse:collapse;line-height:1.35;font-size:.96rem}th,td{text-align:left;padding:9px 5px;border-bottom:1px solid #e3e7e0}th:first-child{width:32%}.result-line{display:block;white-space:nowrap}@media(max-width:520px){table{table-layout:fixed;font-size:.86rem}th,td{padding:8px 4px}th:first-child{width:28%}thead th:nth-child(2){width:40%}}.sub{color:var(--muted);margin:7px 0 0;font-size:.92rem}
+[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+</style></head>
+<body><main>
+<section class="hero"><p class="eyebrow">Практикум по дизайну уровня · Unity</p><h1>Шарик и одна подсказка</h1>
+<p>Доведи шарик до выхода. Сначала сделай прогноз, затем запусти шарик. Дорожки в двух вариантах одинаковые: меняется только знак.</p></section>
+<section class="panel" aria-labelledby="round">
+<h2 id="round">1. Сделай первый выбор</h2>
+<div class="controls" role="group" aria-label="Вариант уровня">
+<button id="mode-a" type="button" aria-pressed="true">А · без знака</button>
+<button id="mode-b" type="button" aria-pressed="false">Б · со знаком</button>
+</div>
+<svg class="scene" viewBox="0 0 560 205" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Три дорожки от стартовой площадки</title>
+<desc id="map-desc">Шарик стартует в одной точке; понять, какая дорожка ведёт к выходу, помогает пробный запуск. В варианте Б перед стартом видна одна стрелка.</desc>
+<rect x="0" y="0" width="560" height="205" rx="14" fill="#ecf0e2"/>
+<rect x="472" y="135" width="68" height="41" rx="8" fill="#d0e0cb"/>
+<text x="481" y="161" class="trackhint">ВЫХОД</text>
+<g class="tracks">
+ <path id="track-a" d="M56 88 L145 52 L252 56 L360 80"/>
+ <path id="track-b" d="M56 88 L151 109 L262 123 L386 154 L461 154"/>
+ <path id="track-c" d="M56 88 L151 141 L241 167 L327 184"/>
+</g>
+<g id="fog" aria-hidden="true"><rect x="231" y="0" width="329" height="205" fill="#dce8de"/><path d="M239 14v177" stroke="#90a59c" stroke-dasharray="6 6" stroke-width="2"/><text x="284" y="110" class="trackhint">Дальше за поворотом</text></g>
+<g aria-hidden="true"><text class="letter" x="155" y="43">1</text><text class="letter" x="160" y="101">2</text><text class="letter" x="149" y="172">3</text></g>
+<g id="hint" hidden aria-hidden="true"><circle cx="201" cy="104" r="13" fill="#dffc9e" stroke="#264e40" stroke-width="2"/><path d="M196 104h9l-3-3m3 3-3 3" fill="none" stroke="#204b3c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<line id="bumper" hidden x1="329" y1="167" x2="329" y2="196" stroke="#71806b" stroke-width="4"/><text x="29" y="125" class="trackhint">СТАРТ</text>
+<circle id="marble" cx="56" cy="88" r="10" fill="#e1a953" stroke="#593722" stroke-width="2"/>
+</svg>
+<p id="sign-text" class="sr" hidden>Только в варианте Б знак со стрелкой расположен на дорожке 2.</p>
+<div class="directions" role="group" aria-label="Выбери дорожку">
+<button type="button" data-track="1" aria-pressed="false">Дорожка 1</button>
+<button type="button" data-track="2" aria-pressed="false">Дорожка 2</button>
+<button type="button" data-track="3" aria-pressed="false">Дорожка 3</button>
+</div>
+<label for="reason">Почему ты её выбрал?</label>
+<div class="controls"><select id="reason">
+<option value="">Выбери причину</option><option>Похожа на путь к выходу</option><option>Заметил знак</option><option>Попробовал наугад</option>
+</select><button class="em" id="run" type="button" disabled>Запустить шарик</button></div>
+<p class="status" id="status" role="status">Выбери дорожку и причину. Первый запуск в каждом варианте попадёт в журнал.</p>
+</section>
+<section class="panel" aria-labelledby="journal"><h2 id="journal">2. Сравни результаты</h2>
+<table aria-label="Журнал сравнения"><thead><tr><th>Вариант</th><th>Первый выбор</th><th>Результат</th></tr></thead>
+<tbody><tr><th scope="row">А · без знака</th><td id="first-a">—</td><td><span class="result-line">Попыток: <span id="tries-a">0</span></span><span class="result-line">Финиш: <span id="finish-a">—</span></span></td></tr><tr><th scope="row">Б · со знаком</th><td id="first-b">—</td><td><span class="result-line">Попыток: <span id="tries-b">0</span></span><span class="result-line">Финиш: <span id="finish-b">—</span></span></td></tr></tbody></table>
+<p class="sub">Первый выбор сохраняется при повторных попытках. Для честного сравнения дай одному человеку сначала А, другому сначала Б. Если один человек уже узнал путь, его второй выбор не доказывает пользу подсказки.</p>
+<div class="controls"><button id="restart" type="button">Очистить журнал и начать снова</button></div></section>
+<section class="panel"><h2>3. Придумай свой вариант</h2><p>Нарисуй две схемы одинакового уровня: сохрани цель и форму дорожек, поменяй только одну подсказку. Отметь, что игрок видит до запуска. Сохрани схемы и объясни разницу на первом выборе, а не только на числе попыток.</p><p class="sub">Это схема пути, а не физическая симуляция Unity. Не понадобятся аккаунт, установка, сеть или чужая сцена.</p></section>
+</main><script>
+'use strict';
+const q=id=>document.getElementById(id);
+const buttons=[...document.querySelectorAll('[data-track]')],modes=[q('mode-a'),q('mode-b')];
+const empty=()=>({first:null,tries:0,finish:false});
+let journal={a:empty(),b:empty()}, mode='a', route=null, busy=false, frame=0;
+const routes={
+ 1:{id:'track-a',message:'Шарик не поднялся по склону. Попробуй другой путь.',win:false,part:.36},
+ 2:{id:'track-b',message:'Шарик дошёл до выхода. Сравни, что помогло выбрать путь.',win:true,part:1},
+ 3:{id:'track-c',message:'Шарик остановился в тупике. Выход не открыт.',win:false,part:1}
+};
+const x=(pt)=>{q('marble').setAttribute('cx',pt.x);q('marble').setAttribute('cy',pt.y);};
+const resetBall=()=>x({x:56,y:88});
+function fog(hide){q('fog').toggleAttribute('hidden',hide);q('bumper').toggleAttribute('hidden',!hide);}
+function render(){
+ for(const id of ['a','b']){
+  const play=journal[id];
+  q('mode-'+id).setAttribute('aria-pressed',String(id===mode));
+  q('first-'+id).textContent=play.first?'№ '+play.first.route+' · '+play.first.reason:'—';
+  q('tries-'+id).textContent=String(play.tries);
+  q('finish-'+id).textContent=play.finish?'Да':'—';
+ }
+ q('hint').toggleAttribute('hidden',mode==='a');q('sign-text').hidden=mode==='a';
+ q('reason').disabled=busy||journal[mode].finish;
+ q('reason').options[2].disabled=mode==='a';
+ for(const b of buttons){b.disabled=busy||journal[mode].finish;b.setAttribute('aria-pressed',String(route===Number(b.dataset.track)))}
+ for(const b of modes)b.disabled=busy;
+ q('run').disabled=busy||journal[mode].finish||!route||!q('reason').value;
+}
+function chooseMode(id){
+ if(busy||id===mode)return;
+ mode=id;route=null;q('reason').value='';
+ if(journal[id].finish){x({x:461,y:154});fog(true);}else{resetBall();fog(false);}
+ q('status').textContent=journal[id].finish?'Этот вариант уже пройден. Можно сравнить журналы или начать заново.':'Новый вариант. Выбери дорожку и причину, затем запусти шарик.';
+ render();
+}
+for(const id of ['a','b'])q('mode-'+id).addEventListener('click',()=>chooseMode(id));
+for(const b of buttons)b.addEventListener('click',()=>{route=Number(b.dataset.track);resetBall();fog(false);render()});
+q('reason').addEventListener('change',render);
+q('run').addEventListener('click',()=>{
+ if(q('run').disabled)return;
+ const play=journal[mode],step=routes[route];
+ if(!play.first)play.first={route,reason:q('reason').value};
+ play.tries++;busy=true;fog(true);q('status').textContent='Шарик движется…';render();
+ const path=q(step.id),total=path.getTotalLength()*step.part;
+ const done=()=>{x(path.getPointAtLength(total));busy=false;play.finish=step.win;q('status').textContent=step.message;render()};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){done();return;}
+ const began=performance.now();
+ const tick=now=>{const progress=Math.min(1,(now-began)/650);x(path.getPointAtLength(total*progress));if(progress<1)frame=requestAnimationFrame(tick);else done();};
+ frame=requestAnimationFrame(tick);
+});
+q('restart').addEventListener('click',()=>{
+ cancelAnimationFrame(frame);busy=false;journal={a:empty(),b:empty()};mode='a';route=null;q('reason').value='';resetBall();fog(false);
+ q('status').textContent='Журнал очищен. Начни с любого варианта.';
+ render();q('mode-a').focus();
+});
+render();
+</script></body></html>

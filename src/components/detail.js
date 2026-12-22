@@ -84,6 +84,7 @@ function standaloneLab(m){
     'python-0188':'lunar-threshold.zip',
     'unity-development-7110':'shader-mask-offline.zip',
     'unity-development-7116':'trigger-lab.zip',
+    'unity-development-7117':'clue-marble-offline.zip',
     'unity-development-8125':'satellite-pulse-lab-offline.zip',
     'unity-development-7810':'segment-belt-offline.zip',
     'web-development-6112':'contrast-lab-offline.zip',
