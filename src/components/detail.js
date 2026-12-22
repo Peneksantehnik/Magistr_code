@@ -52,6 +52,7 @@ function external(m){
   if(m.guide)return `<section class="panel block resource-detail">
     <div class="resource-primary"><span class="library-kicker">Инструкция на русском</span>${onPage?'<span class="hint">Выполни по инструкции ниже</span>':action}</div>
     ${russianGuide(m)}
+    ${m.id==='game-development-8405'&&m.downloadFiles?.length===2?`<div class="actions">${download(m.downloadFiles[0],'Скачать рабочий лист (.svg)')}${download(m.downloadFiles[1],'Скачать ключ к первому полю (.svg)')}</div>`:''}
     ${m.id==='design-8002'&&m.downloadFiles?.length?`<div class="actions">${m.downloadFiles.map(path=>download(path,'Скачать учебную 3D-модель (.glb)')).join('')}</div>`:''}
     ${(m.id==='design-8107'||m.id==='design-7106'||m.id==='design-7108'||m.id==='design-7202')&&m.downloadFiles?.length?`<div class="actions">${m.downloadFiles.map(path=>download(path,path.endsWith('starter.svg')?'Скачать редактируемую заготовку (.svg)':path.endsWith('example.svg')?'Скачать готовый пример (.svg)':'Скачать полный комплект (.zip)')).join('')}</div>`:''}
     ${m.id==='web-development-6202'&&m.downloadFiles?.length===2?`<div class="actions"><a class="btn" href="${esc(m.downloadFiles[0])}" target="_blank" rel="noopener noreferrer">Открыть «Очередь музея»${icon('ExternalLink')}</a>${download(m.downloadFiles[1],'Скачать офлайн-тренажёр (.zip)')}</div>`:''}

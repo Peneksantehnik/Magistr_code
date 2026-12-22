@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 794 1123" role="img" aria-labelledby="title">
+<title id="title">Японский кроссворд: сигнальный флажок</title>
+<desc>Редактируемый лист. Одно поле с подсказками и пустая сетка для своей головоломки.</desc>
+<rect width="794" height="1123" fill="#fff"/>
+<text x="52" y="70" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="35" font-weight="700" text-anchor="start">Сигнальный флажок</text>
+<text x="52" y="106" fill="#1f5c86" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">Японский кроссворд · решение и ключ</text>
+<path d="M52 129 L742 129" stroke="#1f5c86" stroke-width="2" fill="none"/>
+<text x="52" y="168" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700" text-anchor="start">1. Докажи первую клетку</text>
+<text x="52" y="208" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">Число показывает длину группы.</text>
+<text x="52" y="236" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">Между группами хотя бы</text>
+<text x="52" y="264" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">одна пустая клетка.</text>
+<text x="506" y="220" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">2</text>
+<text x="554" y="220" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">2</text>
+<text x="554" y="197" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">1</text>
+<text x="602" y="220" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">1</text>
+<text x="602" y="197" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">2</text>
+<text x="650" y="220" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">1</text>
+<text x="462" y="261" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">2</text>
+<text x="454" y="309" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">1  1</text>
+<text x="462" y="357" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">2</text>
+<text x="462" y="405" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle">3</text>
+<rect x="482" y="230" width="192" height="192" fill="white" stroke="#142234" stroke-width="2"/>
+<rect x="531" y="231" width="46" height="46" fill="#142234" stroke="none" stroke-width="1"/>
+<rect x="579" y="231" width="46" height="46" fill="#142234" stroke="none" stroke-width="1"/>
+<rect x="483" y="279" width="46" height="46" fill="#142234" stroke="none" stroke-width="1"/>
+<rect x="579" y="279" width="46" height="46" fill="#142234" stroke="none" stroke-width="1"/>
+<rect x="483" y="327" width="46" height="46" fill="#142234" stroke="none" stroke-width="1"/>
+<rect x="531" y="327" width="46" height="46" fill="#142234" stroke="none" stroke-width="1"/>
+<rect x="531" y="375" width="46" height="46" fill="#142234" stroke="none" stroke-width="1"/>
+<rect x="579" y="375" width="46" height="46" fill="#142234" stroke="none" stroke-width="1"/>
+<rect x="627" y="375" width="46" height="46" fill="#142234" stroke="none" stroke-width="1"/>
+<path d="M530 230 L530 422" stroke="#142234" stroke-width="1" fill="none"/>
+<path d="M482 278 L674 278" stroke="#142234" stroke-width="1" fill="none"/>
+<path d="M578 230 L578 422" stroke="#142234" stroke-width="1" fill="none"/>
+<path d="M482 326 L674 326" stroke="#142234" stroke-width="1" fill="none"/>
+<path d="M626 230 L626 422" stroke="#142234" stroke-width="1" fill="none"/>
+<path d="M482 374 L674 374" stroke="#142234" stroke-width="1" fill="none"/>
+<text x="52" y="313" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">Ряд 4: варианты № 1–3 и № 2–4.</text>
+<text x="52" y="342" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">Клетки 2 и 3 входят в оба.</text>
+<text x="52" y="371" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">Клетку 1 по одному ряду</text>
+<text x="52" y="399" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">пока определить нельзя.</text>
+<text x="52" y="459" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="start">В столбце 2 «1, 2»: только ■ □ ■ ■. Из этого можно продолжить.</text>
+<path d="M52 525 L742 525" stroke="#1f5c86" stroke-width="2" fill="none"/>
+<text x="52" y="570" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700" text-anchor="start">2. Придумай своё поле 4×4</text>
+<text x="52" y="616" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">На черновике нарисуй картинку.</text>
+<text x="52" y="647" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">На чистом поле запиши только</text>
+<text x="52" y="678" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">подсказки: слева — строки,</text>
+<text x="52" y="709" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">сверху — столбцы.</text>
+<text x="52" y="753" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">Для пустой линии поставь 0.</text>
+<path d="M492 620 L520 620" stroke="#1f5c86" stroke-width="1" fill="none"/>
+<path d="M436 659 L471 659" stroke="#1f5c86" stroke-width="1" fill="none"/>
+<path d="M540 620 L568 620" stroke="#1f5c86" stroke-width="1" fill="none"/>
+<path d="M436 707 L471 707" stroke="#1f5c86" stroke-width="1" fill="none"/>
+<path d="M588 620 L616 620" stroke="#1f5c86" stroke-width="1" fill="none"/>
+<path d="M436 755 L471 755" stroke="#1f5c86" stroke-width="1" fill="none"/>
+<path d="M636 620 L664 620" stroke="#1f5c86" stroke-width="1" fill="none"/>
+<path d="M436 803 L471 803" stroke="#1f5c86" stroke-width="1" fill="none"/>
+<rect x="482" y="633" width="192" height="192" fill="white" stroke="#142234" stroke-width="2"/>
+<path d="M530 633 L530 825" stroke="#142234" stroke-width="1" fill="none"/>
+<path d="M482 681 L674 681" stroke="#142234" stroke-width="1" fill="none"/>
+<path d="M578 633 L578 825" stroke="#142234" stroke-width="1" fill="none"/>
+<path d="M482 729 L674 729" stroke="#142234" stroke-width="1" fill="none"/>
+<path d="M626 633 L626 825" stroke="#142234" stroke-width="1" fill="none"/>
+<path d="M482 777 L674 777" stroke="#142234" stroke-width="1" fill="none"/>
+<rect x="52" y="868" width="690" height="114" fill="#edf4f8" stroke="none" stroke-width="1"/>
+<text x="69" y="902" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start">Проверка перед обменом</text>
+<text x="69" y="935" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="start">Попроси другого человека восстановить рисунок только по числам.</text>
+<text x="69" y="962" fill="#142234" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="start">Если есть несколько решений, измени рисунок и пересчитай подсказки.</text>
+<text x="52" y="1065" fill="#1f5c86" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" text-anchor="start">Магистр Кода · Разработка игр</text>
+</svg>
