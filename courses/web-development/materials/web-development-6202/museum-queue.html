@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Очередь музея</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5fb;color:#14254a;font:16px/1.48 system-ui,sans-serif}
+main{width:min(720px,100%);margin:auto;padding:clamp(16px,5vw,36px)}h1{font-size:clamp(26px,6vw,42px);line-height:1.04;margin:6px 0 15px}
+h2{font-size:1.3rem;margin:0 0 10px}.panel{background:white;border:1px solid #bac8df;border-radius:20px;padding:20px;margin-top:16px}.actions{display:flex;flex-wrap:wrap;gap:8px}button{max-width:100%;font:inherit;font-weight:650;background:#e6eeff;color:#153a7e;border:1px solid #8a9cc4;padding:10px 12px;border-radius:9px;cursor:pointer}button:disabled{opacity:.55;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #204bac;outline-offset:3px}
+#array{display:flex;flex-wrap:wrap;gap:9px;padding:0;list-style:none}#array li{background:#edf1f8;padding:6px 10px;border-radius:6px}#output{padding-inline-start:24px}#note{min-height:1.5em;margin-bottom:0}code{background:#edf1f8;padding:0 4px}summary{cursor:pointer;font-weight:bold}
+</style></head>
+<body><main><p>JavaScript · массивы и циклы</p><h1>Очередь музея</h1>
+<p>Поменяй названия первых двух групп. Затем вставь «Экскурсия» в начало и распечатай очередь списком. Группа «Робот» должна остаться последней.</p>
+<section class="panel"><h2>Массив групп</h2><ol id="array" aria-label="Индексы и названия групп"></ol><div class="actions">
+<button type="button" id="rename">Переименовать индексы 0 и 1</button>
+<button type="button" id="front">Вставить экскурсию первой</button>
+<button type="button" id="render">Показать списком</button>
+<button type="button" id="reset">Начать заново</button>
+<button type="button" id="empty">Проверить пустой массив</button>
+</div><p id="note" role="status"></p></section>
+<section class="panel"><h2>Результат цикла</h2><ol id="output" aria-label="Очередь посетителей"></ol><p id="output-info">Нажми «Показать списком».</p>
+<details><summary>Чем важен порядок?</summary><p>После вставки в начало старые индексы смещаются. Если переименовать позиции <code>0</code> и <code>1</code> потом, «Экскурсия» пропадёт из очереди.</p></details>
+</section></main>
+<script>
+'use strict';
+const q=id=>document.getElementById(id);
+const initial=['Чайка','Маяк','Робот'];
+let queue,renamed,inserted;
+function listNodes(names,withIndices){
+ return names.map((name,i)=>{
+  const row=document.createElement('li');
+  row.textContent=withIndices?i+' · '+name:name;
+  return row;
+ });
+}
+function showState(){
+ q('array').replaceChildren(...listNodes(queue,true));
+ q('rename').disabled=renamed||queue.length<2;
+ q('front').disabled=inserted||queue.length===0;
+ q('output').replaceChildren();
+ q('output-info').textContent='Нажми «Показать списком».';
+}
+function reset(){
+ queue=initial.slice();renamed=false;inserted=false;
+ showState();q('note').textContent='Исходная очередь восстановлена.';
+}
+q('rename').addEventListener('click',()=>{
+ queue[0]='Атлас';queue[1]='Комета';renamed=true;
+ showState();q('note').textContent='Позиции 0 и 1 переименованы.';
+});
+q('front').addEventListener('click',()=>{
+ queue.unshift('Экскурсия');inserted=true;
+ showState();q('note').textContent='Экскурсия добавлена первой. Старые индексы сдвинулись.';
+});
+q('render').addEventListener('click',()=>{
+ const rows=[];
+ for(const name of queue){
+  const item=document.createElement('li');
+  item.textContent=name;rows.push(item);
+ }
+ q('output').replaceChildren(...rows);
+ q('output-info').textContent=rows.length===0?'Пустой массив: создано 0 строк.':'Строк в списке: '+rows.length+'.';
+ const correct=queue.join('|')==='Экскурсия|Атлас|Комета|Робот';
+ q('note').textContent=correct?'Готово: экскурсия первая, робот последний.':rows.length===0?'Проверка пустого массива выполнена.':inserted&&renamed?'Экскурсия потерялась: проверь порядок действий. Начни заново.':'Пока это промежуточный результат.';
+});
+q('reset').addEventListener('click',reset);
+q('empty').addEventListener('click',()=>{
+ queue=[];showState();q('render').click();
+});
+reset();
+</script></body></html>
