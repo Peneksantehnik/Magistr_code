@@ -5,10 +5,12 @@ const field=(key)=>`<div class="table-lab-field"><label for="table-lab-${key}">$
   <select id="table-lab-${key}" name="${key}">
     <option value="">Выбери тег</option>${examples[key].map(tag=>`<option value="${tag}">&lt;${tag}&gt;</option>`).join('')}
   </select></div>`
+const caption='Меню школьного кафе'
+const headings=['Напиток','Цена']
 function code(row='?',cell='?',head='?'){
-  const wrap=(tag,value)=>'<'+tag+'>'+value+'</'+tag+'>'
-  return ['<table>', '  <thead>', '    <'+row+'>',
-    '      '+wrap(head,'Напиток')+wrap(head,'Цена'), '    </'+row+'>','  </thead>','  <tbody>',
+  const wrap=(tag,value,attrs='')=>'<'+tag+attrs+'>'+value+'</'+tag+'>'
+  return ['<table>', '  <caption>'+caption+'</caption>', '  <thead>', '    <'+row+'>',
+    '      '+headings.map(title=>wrap(head,title,head==='th'?' scope="col"':'')).join(''), '    </'+row+'>','  </thead>','  <tbody>',
     ...records.flatMap(([label,price])=>['    <'+row+'>','      '+wrap(cell,label)+wrap(cell,price),'    </'+row+'>']),
     '  </tbody>','</table>'].join('\n')
 }
@@ -23,11 +25,11 @@ export function tableLab(id){
     </form>
     <pre tabindex="0" aria-label="HTML таблицы"><code data-table-code></code></pre>
     <p role="status" data-table-status>Выбери тег для каждого из трёх мест.</p>
-    <table class="table-lab-preview" hidden data-table-result>
-      <caption>Меню школьного кафе</caption>
-      <thead><tr><th scope="col">Напиток</th><th scope="col">Цена</th></tr></thead>
-      <tbody>${records.map(([x,y])=>`<tr><td>${x}</td><td>${y}</td></tr>`).join('')}</tbody>
-    </table>
+    <div hidden data-table-result>
+      ${code('tr','td','th').replace('<table>','<table class="table-lab-preview">')}
+      <p>Открой HTML в браузере или редакторе. Добавь свой напиток: одну строку и две ячейки.</p>
+      <a class="btn" href="courses/web-development/materials/web-development-6212/cafe-table.html" download>Скачать готовую таблицу (.html)</a>
+    </div>
   </section>`
 }
 export function bindTableLab(container){

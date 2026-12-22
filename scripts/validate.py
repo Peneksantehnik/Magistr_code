@@ -1530,6 +1530,12 @@ with ZipFile(queue_zip) as bundle:
     check_text('README.txt',bundle.read('README.txt'))
 direct_paths.add(queue_html)
 pack_archives.add(queue_zip)
+cafe_table=local('courses/web-development/materials/web-development-6212/cafe-table.html')
+cafe_data=cafe_table.read_bytes()
+assert hashlib.sha256(cafe_data).hexdigest()=='bb1ebb42a55266dbdeb167b9350e2518d10c47cd5663e615cd01eb8e27a01e95'
+assert len(cafe_data)<2000 and cafe_data.count(b'scope="col"')==2
+assert not re.search(br'<(?:script|iframe|object|embed|link|base)\b|\b(?:src|href)\s*=',cafe_data,re.I)
+direct_paths.add(cafe_table)
 public.update(direct_paths)
 pack_archives.add(local('lesson-packs/game-05/25/gamelab.zip'))  # Exact validated extract above.
 assert archives|pack_archives==set(p.rglob('*.zip'))

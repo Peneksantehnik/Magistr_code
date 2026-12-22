@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test'
+import {readFileSync} from 'node:fs'
 import config from '../src/sheet-config.json' with {type:'json'}
 import fallback from '../src/pc-folder-fallback.json' with {type:'json'}
 
@@ -28,7 +29,14 @@ for(const width of [390,1280])test('Guest HTML table can be learned and checked 
   await expect(table.getByRole('columnheader')).toHaveText(['Напиток','Цена'])
   await expect(table.getByRole('cell')).toHaveText(['Лимонад','120 ₽','Какао','150 ₽'])
   await expect(lab.locator('code')).toContainText('<td>Какао</td><td>150 ₽</td>')
+  const html=lab.getByRole('link',{name:'Скачать готовую таблицу (.html)'})
+  const [download]=await Promise.all([page.waitForEvent('download'),html.click()])
+  const content=readFileSync(await download.path(),'utf8')
+  expect(content).toBe(readFileSync('public-content/courses/web-development/materials/web-development-6212/cafe-table.html','utf8'))
+  expect(content).toContain(await lab.locator('code').textContent())
+  await expect(table.locator('th[scope="col"]')).toHaveCount(2)
   await lab.getByRole('button',{name:'Начать заново'}).click()
+  await expect(html).toBeHidden()
   await expect(table).toBeHidden()
   await expect(lab.getByLabel('Строка',{exact:true})).toHaveValue('')
   await expect(state).toHaveText('Выбери тег для каждого из трёх мест.')
