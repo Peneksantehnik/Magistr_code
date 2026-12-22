@@ -1,0 +1,34 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Арена учебной доставки</title><style>
+ body{font:16px/1.5 system-ui,sans-serif;background:#f4f8fc;color:#143053;margin:0;padding:16px}main{max-width:45rem;margin:auto}button{background:#fff;border:1px solid #285688;padding:8px 11px;margin:3px;color:inherit;font:inherit;border-radius:6px;min-height:44px}button:focus-visible{outline:3px solid #b14200}#grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;max-width:25rem}.cell{display:grid;place-items:center;min-height:26px;border:1px solid #a2b9d1;border-radius:3px;text-align:center}#status{min-height:2em}small{font-size:.77em}
+ </style><main><h1>Арена учебной доставки</h1><p>Поле 9×9. Дойди от С до A и B, на каждом пункте вызови dostavka. Заверши раунд на Ф.</p><p><strong>Попробуй:</strong> Сходи из старта в оба пункта, проверь счёт 2. Заверши раунд и убедись, что новая доставка не засчиталась.</p>
+ <div><button type="button" data-command="start">start</button><button type="button" data-command="dostavka">dostavka</button><button type="button" data-command="finish">finish</button><button type="button" data-command="←">←</button><button type="button" data-command="→">→</button><button type="button" data-command="↑">↑</button><button type="button" data-command="↓">↓</button></div>
+ <p id="status" role="status"></p><div id="grid" aria-label="Поле модели"></div>
+ <p><small>Редактируемая офлайн-модель. Это не мир Minecraft, не MakeCode и не проверка работы в игре.</small></p></main>
+ <script>
+ const grid=document.getElementById('grid'),statusEl=document.getElementById('status');
+ const say=s=>statusEl.textContent=s;
+ function draw(n,fn){grid.replaceChildren();for(let i=0;i<n;i++){const [v,l]=fn(i),c=document.createElement('span');c.className='cell';c.textContent=v;c.title=l;c.setAttribute('aria-label',l+': '+v);if(n<10){const text=document.createElement('small');text.textContent=l;c.append(text);}grid.append(c);}}
+ document.querySelectorAll('button[data-command]').forEach(b=>b.onclick=()=>run(b.dataset.command));
+
+let x=1,y=4,active=false, visited=new Set(), corners=new Set(['0:0','8:0','0:8','8:8']);
+function run(c){
+ let pos=x+':'+y, note='';
+ if(c==='start'){x=1;y=4;active=true;visited.clear();note='Раунд начат.';}
+ if(c==='dostavka'){
+   if(!active) note='Раунд закрыт. Доставка не засчитана.';
+   else if(!['3:4','5:4'].includes(pos)) note='Встань на A или B.';
+   else if(visited.has(pos)) note='Этот пункт уже отмечен.';
+   else {visited.add(pos);note='Доставка принята.';}
+ }
+ if(c==='finish'){
+  if(!active||pos!=='7:4') note='Финиш доступен на клетке Ф в активном раунде.';
+  else {active=false;note='Раунд завершён.';}
+ }
+ let v={'←':[-1,0],'→':[1,0],'↑':[0,-1],'↓':[0,1]}[c];
+ if(v){let a=x+v[0],b=y+v[1];if(a<0||a>8||b<0||b>8)note='Граница: ход отменён.';else{x=a;y=b;note='Ход выполнен.';}}
+ say((note||'Нажми start, чтобы начать.')+' Доставки: '+visited.size+' · Координаты: '+x+', '+y);
+ draw(81,i=>{let a=i%9,b=Math.floor(i/9),k=a+':'+b;return [a===x&&b===y?'●':k==='1:4'?'С':k==='3:4'?'A':k==='5:4'?'B':k==='7:4'?'Ф':corners.has(k)?'◆':'·','Клетка '+a+', '+b];});
+}
+run('Сброс');
+
+ </script></html>
