@@ -37,7 +37,7 @@ async function play(page,withFirstFailure){
 test('Game plaza replaces an account-gated template with downloadable standalone planning material',async({page})=>{
  await page.route(config.csv,r=>r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'text/csv; charset=utf-8',body:fallback.csv}))
  await page.goto('./#/material/game-development/game-more-new-rb-modern-city')
- await expect(page.getByRole('heading',{name:'Доступная площадь с двумя входами'})).toBeVisible()
+ await expect(page.getByRole('heading',{name:'Доступная площадь с двумя входами',level:1,exact:true})).toBeVisible()
  const download=async(label,path)=>{let l=page.getByRole('link',{name:label,exact:true});await expect(l).toHaveAttribute('href',dir+path);const [d]=await Promise.all([page.waitForEvent('download'),l.click()]);let f=await d.path();expect(readFileSync(f)).toEqual(readFileSync('public-content/'+dir+path));return f}
  await download('Скачать практикум (.html)','plaza.html')
  const zip=await download('Скачать для работы без интернета (.zip)','plaza-offline.zip')
