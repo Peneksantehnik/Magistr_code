@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Список мастерской</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9f1f6;color:#142d43;font:1rem system-ui,sans-serif}
+main{max-width:650px;margin:auto;padding:clamp(12px,4vw,32px)}h1{margin-top:0}p{line-height:1.5}
+fieldset{border:1px solid #728da3;border-radius:8px;background:white;padding:10px 14px}
+legend{font-weight:700}label{display:flex;align-items:center;gap:9px;min-height:44px;border-bottom:1px solid #dde7ee;cursor:pointer}
+label:last-child{border:0}input{width:1.2rem;height:1.2rem;accent-color:#245b8a}button{font:inherit;min-height:44px;padding:8px 12px;border:0;border-radius:5px;background:#214c73;color:white;margin-top:9px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #9d3700;outline-offset:3px}#result{padding:7px;background:white;border-radius:5px}
+</style><main>
+<h1>Список мастерской</h1>
+<p>Заготовка: пока каждый клик меняет только одну отметку. Открой этот файл в редакторе кода и дополни функцию selectRange.</p>
+<p>Проверка: отметь пункт 2, затем с Shift отметь 4. Должны быть выбраны 2, 3 и 4. После сброса попробуй 4 → 2. Отдельный клик меняет один пункт. На клавиатуре используй Tab, Пробел и Shift+Пробел.</p>
+<fieldset><legend>Что приготовить к выставке</legend>
+<label><input type="checkbox"> 1. Собрать витрину</label>
+<label><input type="checkbox"> 2. Подписать макеты</label>
+<label><input type="checkbox"> 3. Распечатать схему зала</label>
+<label><input type="checkbox"> 4. Проверить освещение</label>
+<label><input type="checkbox"> 5. Поставить стол для гостей</label>
+</fieldset><button type="button" id="reset">Снять все отметки</button>
+<p id="result" role="status">Отмечено: 0</p>
+</main>
+<script>
+const rows = [...document.querySelectorAll('input[type=checkbox]')];
+const label = document.querySelector('#result');
+let last = null;
+
+function showCount() {
+  const marked = rows.map((row,i) => row.checked ? i + 1 : null).filter(Boolean);
+  label.textContent = marked.length ? 'Отмечено: ' + marked.length + ' (' + marked.join(', ') + ')' : 'Отмечено: 0';
+}
+
+function selectRange(index, checked) {
+  // TODO: найти меньший и больший индексы и изменить все отметки между ними.
+}
+
+function choose(index, withShift) {
+  if (withShift && last !== null) selectRange(index, rows[index].checked);
+  last = index;
+  showCount();
+}
+
+rows.forEach((row,index) => {
+  row.addEventListener('click', event => choose(index, event.shiftKey));
+  row.parentElement.addEventListener('click', event => {
+    // A click on the label text is distinct from a click on the checkbox.
+    if (event.target === row) return;
+    event.preventDefault();
+    row.focus();
+    row.checked = !row.checked;
+    choose(index, event.shiftKey);
+  });
+  row.addEventListener('keydown', event => {
+    if (event.key !== ' ' || !event.shiftKey) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    row.checked = !row.checked;
+    choose(index, true);
+  });
+});
+document.querySelector('#reset').addEventListener('click', () => {
+  rows.forEach(row => { row.checked = false; });
+  last = null;
+  showCount();
+});
+</script>
