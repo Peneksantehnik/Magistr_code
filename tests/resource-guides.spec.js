@@ -96,3 +96,19 @@ test('Typography game Russian guide distinguishes the two actual controls',async
  await page.getByText('Язык и условия доступа',{exact:true}).click()
  await expect(page.getByText(/Первые два раунда отработали в гостевом браузере/)).toBeVisible()
 })
+
+test('Easing Golf tells learners what to observe and finish in guest practice',async({page})=>{
+ await page.goto('./#/material/web-development/easing-golf')
+ await expect(page.getByRole('link',{name:'Открыть упражнение',exact:true})).toHaveAttribute('href','https://fun.alevasquez.dev/easing-golf')
+ await expect(page.getByText(/Нажми Putt.*Handle 1.*Finish practice/)).toBeVisible()
+ await page.getByText('Язык и условия доступа',{exact:true}).click()
+ await expect(page.getByText(/Гостем без входа пройдены тренировка и первый зачётный уровень/)).toBeVisible()
+})
+
+test('Compute It explains the verified guest keyboard and trace route',async({page})=>{
+ await page.goto('./#/material/game-development/game-compute-trace')
+ await expect(page.getByRole('link',{name:'Открыть упражнение',exact:true})).toHaveAttribute('href','https://compute-it.toxicode.fr/')
+ await expect(page.getByText(/выбери 0.*уровне 3: разверни repeat/)).toBeVisible()
+ await page.getByText('Язык и условия доступа',{exact:true}).click()
+ await expect(page.getByText(/Гостем без входа пройдены уровни 0–3/)).toBeVisible()
+})
