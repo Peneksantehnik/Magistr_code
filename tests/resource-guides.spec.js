@@ -112,3 +112,35 @@ test('Compute It explains the verified guest keyboard and trace route',async({pa
  await page.getByText('Язык и условия доступа',{exact:true}).click()
  await expect(page.getByText(/Гостем без входа пройдены уровни 0–3/)).toBeVisible()
 })
+
+test('Loop Factory guide keeps both lesson placements and distinguishes the fixed grader from boundary experiments',async({page})=>{
+  const card=managedItems.find(m=>m.id==='python-0164')
+  expect(new Set(card.lessonIds)).toEqual(new Set(['python-lesson-12','python-lesson-13']))
+  await page.route(config.csv,r=>r.fulfill({body:fixtureCSV(),contentType:'text/csv; charset=utf-8',headers:{'access-control-allow-origin':'*'}}))
+  for(const lesson of card.lessonIds){
+    await page.goto('./#/course/python/lesson/'+lesson+'?section=resources')
+    await page.locator('.resource-row').filter({hasText:guides[card.id].title}).getByRole('link',{name:'Открыть карточку'}).click()
+    await expect(page.getByRole('link',{name:'Открыть упражнение',exact:true})).toHaveAttribute('href',guides[card.id].originalSource)
+    await expect(page.getByText(/При старте с 1 выводятся 1 и «Liftoff/)).toBeVisible()
+    await page.locator('.resource-hint summary').click()
+    await expect(page.getByText(/при 1 и 0 она показывает 1 of 2 checks pass/)).toBeVisible()
+  }
+})
+
+for(const [course,slug] of [['pc-user','kerntype-title-spacing'],['web-development','kern-type'],['design','design-kern-type']]) test('KernType keyboard and comparison guidance remains on '+course,async({page})=>{
+ await page.goto('./#/material/'+course+'/'+slug)
+ await expect(page.getByRole('link',{name:'Открыть упражнение',exact:true})).toHaveAttribute('href','https://type.method.ac/')
+ await expect(page.getByText(/Tab.*стрелк.*Your spacing.*Solution/)).toBeVisible()
+})
+
+test('EarSketch guide keeps the verified guest WAV steps separate from cloud saving',async({page})=>{
+  const card=managedItems.find(m=>m.id==='python-0191')
+  expect(card.lessonIds).toEqual(['python-lesson-14'])
+  await page.route(config.csv,r=>r.fulfill({body:fixtureCSV(),contentType:'text/csv; charset=utf-8',headers:{'access-control-allow-origin':'*'}}))
+  await page.goto('./#/material/python/'+card.slug)
+  await expect(page.getByRole('link',{name:'Открыть руководство',exact:true})).toHaveAttribute('href',guides[card.id].originalSource)
+  await expect(page.getByText(/SCRIPTS.*Download.*WAV/)).toBeVisible()
+  await expect(page.getByText(/10,2 секунды при 98 BPM и 8,1 секунды при 124 BPM/)).toBeVisible()
+  await page.locator('.resource-hint summary').click()
+  await expect(page.getByText(/облачное сохранение и публикация не проверялись/)).toBeVisible()
+})
