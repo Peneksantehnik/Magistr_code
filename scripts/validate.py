@@ -1556,6 +1556,19 @@ assert single_star_card['source']['url']==single_star_card['demo']['url']=='http
 assert len(single_star_raw)<6500 and hashlib.sha256(single_star_raw).hexdigest()=='664d6b43f0efb23f605248ad8ff872d918cc79f18d6e57a7a2a22ed80113e471'
 assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',single_star_raw,re.I)
 direct_paths.add(single_star_sample)
+workshop_card=next(a for a in materials if a['id']=='web-development-6807')
+workshop_root='courses/web-development/materials/web-development-6807/'
+workshop_names=['workshop-checklist-starter.html','workshop-checklist-example.html']
+workshop_hashes=['0db8bd04374665df0adfe51f545c2d852d0d17c565d980e514a6a3a21204661f','bbcf590d4d011bfe3d1f5dbd81718b82a8971e02e5e05378ff61269c3bd4e460']
+assert workshop_card['downloadFiles']==[workshop_root+n for n in workshop_names]
+assert workshop_card['source']['url']=='https://github.com/wesbos/JavaScript30'
+assert workshop_card['demo']['url']=='https://github.com/wesbos/JavaScript30/tree/master/10%20-%20Hold%20Shift%20and%20Check%20Checkboxes'
+for workshop_name,workshop_hash in zip(workshop_names,workshop_hashes,strict=True):
+    workshop_file=local(workshop_root+workshop_name)
+    workshop_raw=workshop_file.read_bytes()
+    assert len(workshop_raw)<6500 and hashlib.sha256(workshop_raw).hexdigest()==workshop_hash
+    assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',workshop_raw,re.I)
+    direct_paths.add(workshop_file)
 door_card=next(a for a in materials if a['id']=='unity-development-7118')
 door_path='courses/unity-development/materials/unity-development-7118/plate-and-door.html'
 door_sample=local(door_path)
