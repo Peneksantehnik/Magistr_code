@@ -58,6 +58,7 @@ function external(m){
     ${m.id==='pc-user-0215'&&m.downloadFiles?.length===2?`<div class="actions">${download(m.downloadFiles[0],'Скачать заготовку ярмарки (.xlsx)')}${download(m.downloadFiles[1],'Скачать пример ярмарки (.xlsx)')}</div>`:''}
     ${m.id==='design-7209'&&m.downloadFiles?.length===2?`<div class="actions">${download(m.downloadFiles[0],'Скачать заготовку Box (.blend)')}${download(m.downloadFiles[1],'Скачать пример Sphere (.blend)')}</div>`:''}
     ${m.id==='game-development-7203'&&m.downloadFiles?.length===2?`<div class="actions">${download(m.downloadFiles[0],'Скачать заготовку отскока (.sb3)')}${download(m.downloadFiles[1],'Скачать пример отскока (.sb3)')}</div>`:''}
+    ${m.id==='web-development-6106'&&m.downloadFiles?.length===1?`<div class="actions">${download(m.downloadFiles[0],'Скачать «Как Tab обходит страницу» (.html)')}</div>`:''}
     ${m.id==='web-development-6205'&&m.downloadFiles?.length===2?`<div class="actions">${download(m.downloadFiles[0],'Скачать заготовку «Свет в мастерской» (.html)')}${download(m.downloadFiles[1],'Скачать пример «Свет в мастерской» (.html)')}</div>`:''}
     ${m.id==='web-development-6206'&&m.downloadFiles?.length===1?`<div class="actions">${download(m.downloadFiles[0],'Скачать тренажёр «Пятая карточка» (.html)')}</div>`:''}
     ${m.id==='unity-development-7114'&&m.downloadFiles?.length===1?`<div class="actions">${download(m.downloadFiles[0],'Скачать «Две карты, одна отметка» (.html)')}</div>`:''}

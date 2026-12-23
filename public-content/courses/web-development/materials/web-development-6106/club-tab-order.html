@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как Tab обходит страницу</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#172c41;background:#eef3f9}
+*{box-sizing:border-box}body{margin:0}
+main{max-width:940px;margin:auto;padding:clamp(14px,4vw,38px)}
+h1{line-height:1.1;margin-top:0}p{line-height:1.55}
+a{color:#1246a0}a:focus-visible,button:focus-visible,[tabindex="-1"]:focus{outline:3px solid #9a3b00;outline-offset:4px}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+article{border:1px solid #b7cbdf;background:white;border-radius:14px;padding:16px;min-width:0}
+article h2{margin:0 0 .5em}button{font:inherit;cursor:pointer;background:#193e6a;color:#fff;border:0;border-radius:6px;padding:.65em .8em}
+.track{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.track a{display:block;padding:.62em;background:#e6f0fa;border:1px solid #a4bed8;border-radius:6px}
+.broken .schedule{order:-1}
+[id$="-details"]{scroll-margin-top:12px;border-top:1px solid #b7cbdf;padding-top:8px}
+output{display:block;min-height:4em;background:#f2f6fb;border-radius:5px;padding:8px}
+</style></head><body><main>
+<h1>Как Tab обходит страницу</h1>
+<p>Перед тобой две версии страницы клуба. В обеих первым визуально идёт «Расписание». Нажми «Начать проверку», затем трижды Tab. Сравни подсвеченные ссылки и запись под каждой версией.</p>
+<div class="panels">
+<article class="broken"><h2>А. Порядок изменён через CSS</h2>
+<button type="button" data-start="broken">Начать проверку А</button>
+<nav class="track" aria-label="Клуб, версия А">
+<a href="#a-details" data-stop="Кружки">Кружки</a>
+<a href="#a-details" class="schedule" data-stop="Расписание">Расписание</a>
+<a href="#a-details" data-stop="Контакты">Контакты</a>
+</nav>
+<h3 id="a-details" tabindex="-1">О клубе</h3><p>У клуба есть еженедельные занятия и открытые встречи.</p>
+<output id="broken" aria-live="polite">Порядок пока не записан.</output>
+</article>
+<article><h2>Б. Порядок исправлен в HTML</h2>
+<button type="button" data-start="fixed">Начать проверку Б</button>
+<nav class="track" aria-label="Клуб, версия Б">
+<a href="#b-details" class="schedule" data-stop="Расписание">Расписание</a>
+<a href="#b-details" data-stop="Кружки">Кружки</a>
+<a href="#b-details" data-stop="Контакты">Контакты</a>
+</nav>
+<h3 id="b-details" tabindex="-1">О клубе</h3><p>У клуба есть еженедельные занятия и открытые встречи.</p>
+<output id="fixed" aria-live="polite">Порядок пока не записан.</output>
+</article>
+</div>
+<h2>Разбор</h2>
+<p>В версии А CSS переместил «Расписание» вверх, но Tab по-прежнему следует за порядком ссылок в HTML. В версии Б порядок совпадает. Попробуй пройти обратно с Shift+Tab. В своём проекте меняй порядок элементов в HTML, а не числа tabindex.</p>
+</main><script>
+for(const start of document.querySelectorAll("[data-start]")){
+  const panel=start.closest("article");
+  const log=panel.querySelector("output");
+  let path=[];
+  start.addEventListener("click",()=>{path=[];log.textContent="Нажми Tab. Порядок появится здесь.";start.focus()});
+  for(const link of panel.querySelectorAll("[data-stop]")){
+    link.addEventListener("focus",()=>{path=[...path,link.dataset.stop].slice(-6);log.textContent=path.join(" → ")});
+  }
+}
+</script></body></html>

@@ -1547,6 +1547,15 @@ assert hashlib.sha256(grid_data).hexdigest()=='35dc149f62ee9974a3dae115cadfbf78b
 assert len(grid_data)<6500 and grid_data.count(b'<script>')==1
 assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',grid_data,re.I)
 direct_paths.add(grid_html)
+tab_order_card=next(a for a in materials if a['id']=='web-development-6106')
+tab_order_path='courses/web-development/materials/web-development-6106/club-tab-order.html'
+tab_order_sample=local(tab_order_path)
+tab_order_raw=tab_order_sample.read_bytes()
+assert tab_order_card['downloadFiles']==[tab_order_path]
+assert tab_order_card['source']['url']==tab_order_card['demo']['url']=='https://fun.alevasquez.dev/tab-order'
+assert len(tab_order_raw)<5500 and hashlib.sha256(tab_order_raw).hexdigest()=='adc257fc935daacdd1b19a11a08b8df33d8ff7f141042b0ba9c35f9380598927'
+assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\bsrc\s*=|href\s*=\s*["\'](?!#)|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',tab_order_raw,re.I)
+direct_paths.add(tab_order_sample)
 fair_card=next(a for a in materials if a['id']=='pc-user-0215')
 fair_root='courses/pc-user/materials/pc-user-0215/'
 fair_names=['school-fair-sort-starter.xlsx','school-fair-sort-example.xlsx']
