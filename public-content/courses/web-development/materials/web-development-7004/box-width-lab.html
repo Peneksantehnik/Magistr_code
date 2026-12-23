@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Карточка в рамке: измерь ширину блока</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142840;background:#f2f6fc;font:1rem/1.45 system-ui,sans-serif}main{max-width:53rem;margin:auto;padding:clamp(.7rem,4vw,2rem)}h1{line-height:1.1}section{background:white;border:1px solid #c4d6e8;border-radius:.75rem;padding:.85rem;margin:.7rem 0}label{display:block;margin:.42rem 0}input,button,select{font:inherit;padding:.26rem .45rem;border:1px solid #68829e;background:#fff;color:#142840;border-radius:.3rem;min-height:2.4rem}input{width:5rem}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #a83b00;outline-offset:2px}.stage{overflow:auto;background:#e6edf6;padding:.35rem;min-height:3.8rem}.wrapper{display:inline-flex;width:max-content;align-items:center}.sample{display:block;box-sizing:content-box;width:200px;padding:8px 16px;border:4px solid #175284;margin:0 20px;background:#fff1b8;overflow-wrap:anywhere}.sample i{font-style:normal;display:block;background:#fbfcff;padding:0;font-size:.8rem}.metrics{margin:.45rem 0;display:grid;gap:.15rem}.metrics span{display:block}code{overflow-wrap:anywhere}details{margin:.6rem 0}.note{color:#355270}
+</style>
+<main>
+<h1>Карточка в рамке</h1>
+<p>Урок 8. Предскажи три ширины и проверь их на настоящем элементе браузера. Интернет не нужен.</p>
+<section aria-label="Настройки">
+<label>Режим <select id="mode"><option>content-box</option><option>border-box</option></select></label>
+<label>Правый внутренний отступ, px <input id="pad" type="number" min="0" max="40" value="16"></label>
+<label>Правое внешнее поле, px <input id="margin" type="number" min="0" max="60" value="20"></label>
+<p class="note">В обоих режимах: CSS width 200 px, левый padding 16 px, левая и правая граница 4 px, левый margin 20 px. Внутри серой полосы можно прокрутить широкий образец.</p>
+<button type="button" id="reset">Сбросить</button>
+</section>
+<section aria-label="Образец и измерение">
+<div class="stage" tabindex="0" aria-label="Прокручиваемый образец"><div class="wrapper" id="outer"><div class="sample" id="sample"><i id="inner">Область текста</i></div></div></div>
+<p class="metrics" aria-live="polite"><span id="content"></span><span id="border"></span><span id="occupied"></span></p>
+<p><code id="css"></code></p>
+</section>
+<section aria-label="Задание">
+<ol><li>Замерь стандартный образец в двух режимах.</li><li>При <code>border-box</code> поставь правый padding 30 px и правый margin 50 px. Предскажи, что изменилось внутри рамки и снаружи.</li><li>Не меняя чисел, верни <code>content-box</code>. Сравни ширину рамки с первым замером.</li></ol>
+<details><summary>Сверить расчёт</summary><p>Стандарт: content-box даёт 200 / 240 / 280 px, border-box — 160 / 200 / 240 px. С правыми значениями 30 и 50 получишь 146 / 200 / 270 px в border-box и 200 / 254 / 324 px в content-box. Margin не входит в измерение ширины рамки.</p></details>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function term(id){const a=$(id);const v=a.valueAsNumber;return Number.isFinite(v)?Math.max(Number(a.min),Math.min(Number(a.max),Math.round(v))):0;}
+function render(){
+ const mode=$('mode').value,pad=term('pad'),margin=term('margin'),s=$('sample');
+ s.style.boxSizing=mode;s.style.paddingRight=pad+'px';s.style.marginRight=margin+'px';
+ const width=id=>Math.round($(id).getBoundingClientRect().width);
+ $('content').textContent='Область содержимого: '+width('inner')+' px';
+ $('border').textContent='Ширина по рамке: '+width('sample')+' px';
+ $('occupied').textContent='С внешними полями: '+width('outer')+' px';
+ $('css').textContent='box-sizing: '+mode+'; width: 200px; padding-right: '+pad+'px; margin-right: '+margin+'px;';
+}
+$('mode').onchange=render;
+for(const id of ['pad','margin']){$(id).oninput=render;$(id).onchange=()=>{$(id).value=term(id);render();};}
+$('reset').onclick=()=>{$('mode').value='content-box';$('pad').value=16;$('margin').value=20;render();};
+render();
+</script>
+</html>

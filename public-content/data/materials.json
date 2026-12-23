@@ -23938,13 +23938,17 @@
     "restrictions": [
       "Английский. В Chromium проверено без аккаунта и установки; из школьной сети не проверялось.",
       "Переключили border-box; изменились измерения диаграммы. CSS Box Model Explorer\nSEE MARGIN, BORDER, PADDING, AND CONTENT\nDark\n\nAdjust content size, padding, border, and margin per side, toggle box-sizing, and watch a live nested diagram update. The tool shows the computed total dimensions and generates copyable CSS. Everything runs in your browser.\n\nDimensions\nCONTENT\nwidth (px)\nheight (px)\nPADDING (PX)\ntop\nright\nbottom\nlef",
-      "Доступ из школьной сети не проверялся."
+      "Доступ из школьной сети не проверялся.",
+      "23.12.2026: оба режима и асимметричные поля проверены в гостевом браузере; видимый CSS обновлялся. Запись в буфер в облачном браузере не подтвердилась."
     ],
     "guide": {
-      "task": "В интерактиве CSS Box Model Explorer переключи box-sizing с content-box на border-box при тех же значениях width, padding и border. Запиши показанные размеры content и border box до и после.",
-      "result": "Измеренный внешний размер и формула объясняют отличие двух режимов.",
-      "hint": "В border-box размер границы уже входит в width: сверяй, внутренний или внешний размер показывает подпись."
-    }
+      "task": "В CSS Box Model Explorer переключи box-sizing с content-box на border-box. Затем скачай «Карточка в рамке»: поставь правый padding 30 px и правый margin 50 px. Сверь три ширины при одинаковых числах в обоих режимах.",
+      "result": "С правыми значениями 30 и 50: содержимое / по рамке / с внешними полями — 200 / 254 / 324 px в content-box и 146 / 200 / 270 px в border-box. Изменение margin само по себе не меняет ширину по рамке.",
+      "hint": "Объясни отличие: в border-box рамка и padding уже входят в width, а margin всегда снаружи. Если Copy в оригинале не сработал, выдели видимый код и скопируй вручную."
+    },
+    "downloadFiles": [
+      "courses/web-development/materials/web-development-7004/box-width-lab.html"
+    ]
   },
   {
     "id": "web-development-7005",

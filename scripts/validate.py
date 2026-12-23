@@ -1569,6 +1569,15 @@ for workshop_name,workshop_hash in zip(workshop_names,workshop_hashes,strict=Tru
     assert len(workshop_raw)<6500 and hashlib.sha256(workshop_raw).hexdigest()==workshop_hash
     assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',workshop_raw,re.I)
     direct_paths.add(workshop_file)
+box_width_card=next(a for a in materials if a['id']=='web-development-7004')
+box_width_path='courses/web-development/materials/web-development-7004/box-width-lab.html'
+assert box_width_card['downloadFiles']==[box_width_path]
+assert box_width_card['source']['url']==box_width_card['demo']['url']=='https://0xelitesystem.github.io/css-box-model-explorer/'
+box_width_file=local(box_width_path)
+box_width_raw=box_width_file.read_bytes()
+assert len(box_width_raw)<10000 and hashlib.sha256(box_width_raw).hexdigest()=='d61a542cb1f81cee3d9f7171fb98d3a50fbfc067d05cd2b448a293eced4f5b78'
+assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',box_width_raw,re.I)
+direct_paths.add(box_width_file)
 word_space_card=next(a for a in materials if a['id']=='pc-user-0208')
 word_space_path='lesson-packs/pc-04/17/word-17-practice.docx'
 assert word_space_card['downloadFiles']==[word_space_path]
