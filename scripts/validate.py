@@ -1569,6 +1569,15 @@ for workshop_name,workshop_hash in zip(workshop_names,workshop_hashes,strict=Tru
     assert len(workshop_raw)<6500 and hashlib.sha256(workshop_raw).hexdigest()==workshop_hash
     assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',workshop_raw,re.I)
     direct_paths.add(workshop_file)
+firefly_card=next(a for a in materials if a['id']=='game-development-7108')
+firefly_path='courses/game-development/materials/game-development-7108/firefly-steps.html'
+assert firefly_card['downloadFiles']==[firefly_path]
+assert firefly_card['source']['url']==firefly_card['demo']['url']=='https://ncase.me/fireflies/'
+firefly_file=local(firefly_path)
+firefly_raw=firefly_file.read_bytes()
+assert len(firefly_raw)<9500 and hashlib.sha256(firefly_raw).hexdigest()=='b474f6d67d95f1396ddb3773c72e3f61aed04ed81478e4da845a4545f8cfd250'
+assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|setInterval|setTimeout|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',firefly_raw,re.I)
+direct_paths.add(firefly_file)
 montage_card=next(a for a in materials if a['id']=='pc-user-0120')
 montage_path='courses/pc-user/materials/pc-user-0120/montage-desk.html'
 assert montage_card['downloadFiles']==[montage_path]
