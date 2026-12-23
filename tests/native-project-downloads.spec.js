@@ -172,7 +172,8 @@ for(const [id,entry] of Object.entries(native)){
       }
       if(id.endsWith('-22')){
         await expect(popup.getByText('10 июня · 16:00',{exact:true})).toBeVisible()
-        await expect(popup.getByText(/от 10 лет/)).toBeVisible()
+        await expect(popup.getByText('С какого возраста можно прийти?',{exact:true})).toBeVisible()
+        await expect(popup.getByText('С какого возраста можно прийти? От 10 лет.',{exact:true})).toBeVisible()
         await expect(popup.getByText(/зал 6/)).toBeVisible()
       }
       if(id.endsWith('-31')){
