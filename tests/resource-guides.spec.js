@@ -39,6 +39,7 @@ test('Python Farmer guide matches both CSV lesson placements and the verified gu
     await row.getByRole('link',{name:'Открыть карточку'}).click()
     await expect(page.getByRole('heading',{level:1})).toHaveText(guides[farm.id].title)
     await expect(page.getByText('при пяти посадках 5/6, при шести 6/6',{exact:false})).toBeVisible()
+    await expect(page.getByText('на 6-й и на 5-й день без изменения кода',{exact:false})).toBeVisible()
     await expect(page.getByRole('link',{name:'Открыть упражнение'})).toHaveAttribute('href',guides[farm.id].correctedSource)
     await page.locator('.resource-hint summary').click()
     await expect(page.getByText('Выключи Auto',{exact:false})).toBeVisible()
@@ -85,4 +86,13 @@ test('Turtle guide separates the guest run and local download from cloud saving'
   await expect(page.getByText('в ZIP будет main.py',{exact:false}).first()).toBeVisible()
   await page.locator('.resource-hint summary').click()
   await expect(page.getByText('полотно пустое',{exact:false})).toBeVisible()
+})
+
+test('Typography game Russian guide distinguishes the two actual controls',async({page})=>{
+ await page.goto('./#/material/design/design-typography-triangle')
+ await expect(page.getByRole('link',{name:'Открыть упражнение',exact:true})).toHaveAttribute('href','https://betterwebtype.com/triangle/')
+ await expect(page.getByText(/перетащи ползунок Line-height.*Next Level.*ползунком Line width/)).toBeVisible()
+ await expect(page.locator('.resource-outcome').getByText(/Четыре снимка: два интерлиньяжа/)).toBeVisible()
+ await page.getByText('Язык и условия доступа',{exact:true}).click()
+ await expect(page.getByText(/Первые два раунда отработали в гостевом браузере/)).toBeVisible()
 })
