@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сигнал по цепочке: три светлячка</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f7fc;color:#162c45;font:1rem/1.55 system-ui,sans-serif}main{margin:auto;max-width:48rem;padding:clamp(1rem,4vw,2rem)}h1{line-height:1.15}section{background:white;border:1px solid #c7d8e8;border-radius:1rem;padding:1rem;margin:.8rem 0}label{display:block;margin-bottom:.8rem}button,select{font:inherit;border:1px solid #4a7190;border-radius:.35rem;padding:.35rem .55rem;color:#142a40;background:#fff;min-height:2.5rem}button{cursor:pointer;margin:.15rem .15rem .15rem 0}button:focus-visible,select:focus-visible{outline:3px solid #b14d00;outline-offset:2px}button:disabled{color:#516070;background:#e8edf4;cursor:default}.primary{background:#194768;color:white}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}.card{padding:.45rem;text-align:center;background:#edf4fa;border-radius:.45rem}.card strong,.card span{display:block}table{width:100%;border-collapse:collapse;text-align:left}td,th{border:1px solid #c7d8e8;padding:.35rem}caption{text-align:left;font-weight:700;margin-bottom:.35rem}.small{font-size:.94rem}
+</style>
+<main>
+<h1>Сигнал по цепочке</h1>
+<p>Пошаговая модель трёх светлячков. Здесь нет автоматических вспышек: смотри, кто подал сигнал, в журнале.</p>
+<section aria-label="Правило">
+<p><strong>Расстояния:</strong> А–Б = 2, Б–В = 2, А–В = 4.</p>
+<p>В каждом шаге часы всех светлячков идут на 1 вперёд. Кто достиг отметки 4, подаёт сигнал и сбрасывает свои часы в 0. Остальные получают по 1 за каждый достаточно близкий сигнал. Если сигнал довёл часы до 4, светлячок ответит только на следующем шаге.</p>
+<p><strong>Задача:</strong> предскажи, на каком шаге впервые подаст сигнал В при дальности 0, 2 и 4. Для каждой дальности сделай три шага и сравни прогноз с журналом.</p>
+</section>
+<section aria-label="Панель опыта">
+<label for="range">Дальность сигнала: <select id="range"><option value="0">0 · без соседей</option><option value="2">2 · только ближайшие</option><option value="4">4 · все трое слышат друг друга</option></select></label>
+<div class="cards" id="cards"></div>
+<p><button class="primary" id="next" type="button">Следующий шаг</button> <button id="reset" type="button">Сначала</button></p>
+<p id="status" role="status"></p>
+<table><caption>Журнал наблюдений</caption><thead><tr><th scope="col">Шаг</th><th scope="col">Кто подал сигнал</th><th scope="col">Часы А, Б, В после шага</th></tr></thead><tbody id="log"></tbody></table>
+</section>
+<details><summary>Сверить прогноз</summary><p>Первый сигнал В: на шаге 3 при дальности 0 и 2, на шаге 2 при дальности 4. При дальности 2 первые сигналы идут по цепочке А → Б → В. При дальности 0 Б и В впервые подают сигнал одновременно, но не влияют друг на друга.</p></details>
+<p class="small">Это учебная модель с условными делениями времени, а не точная копия движения роя.</p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), names=['А','Б','В'], pos=[0,2,4];let phase,t;
+function draw(fired=[]){$('cards').replaceChildren(...names.map((n,i)=>{const d=document.createElement('div'),h=document.createElement('strong'),p=document.createElement('span');d.className='card';h.textContent=n;p.textContent=phase[i]+' / 4'+(fired.includes(i)?' · сигнал':'');d.append(h,p);return d;}));}
+function reset(){phase=[3,1,1];t=0;$('log').replaceChildren();$('status').textContent='Начало: 3, 1, 1. Сделай прогноз.';$('next').disabled=false;draw();}
+function step(){
+ if(t>=3)return;
+ t++;
+ const advance=phase.map(n=>Math.min(4,n+1)), fired=advance.map((v,i)=>v===4?i:-1).filter(i=>i>=0), range=Number($('range').value);
+ phase=advance.map((v,i)=>fired.includes(i)?0:Math.min(4,v+fired.filter(j=>Math.abs(pos[i]-pos[j])<=range).length));
+ const label=fired.length?fired.map(i=>names[i]).join(', '):'Никто', row=document.createElement('tr');
+ for(const v of [t,label,phase.join(', ')]){const cell=document.createElement('td');cell.textContent=v;row.append(cell);}
+ $('log').append(row);$('status').textContent='Шаг '+t+': '+label+'.';$('next').disabled=t===3;draw(fired);
+}
+$('range').onchange=reset;$('reset').onclick=reset;$('next').onclick=step;reset();
+</script>
+</html>
