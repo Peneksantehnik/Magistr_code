@@ -1569,6 +1569,15 @@ for workshop_name,workshop_hash in zip(workshop_names,workshop_hashes,strict=Tru
     assert len(workshop_raw)<6500 and hashlib.sha256(workshop_raw).hexdigest()==workshop_hash
     assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',workshop_raw,re.I)
     direct_paths.add(workshop_file)
+montage_card=next(a for a in materials if a['id']=='pc-user-0120')
+montage_path='courses/pc-user/materials/pc-user-0120/montage-desk.html'
+assert montage_card['downloadFiles']==[montage_path]
+assert montage_card['source']['url']==montage_card['demo']['url']=='https://mentoraforge.com/free-resources/kids-academy/games/video-editing-basics/index.html'
+montage_file=local(montage_path)
+montage_raw=montage_file.read_bytes()
+assert len(montage_raw)<12000 and hashlib.sha256(montage_raw).hexdigest()=='8daa21eb02890cb1daed189bc1e9b03d6aabb15099adaeb1a5f0140d343a41f7'
+assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',montage_raw,re.I)
+direct_paths.add(montage_file)
 door_card=next(a for a in materials if a['id']=='unity-development-7118')
 door_path='courses/unity-development/materials/unity-development-7118/plate-and-door.html'
 door_sample=local(door_path)

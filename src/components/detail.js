@@ -61,6 +61,7 @@ function external(m){
     ${m.id==='game-development-7203'&&m.downloadFiles?.length===2?`<div class="actions">${download(m.downloadFiles[0],'Скачать заготовку отскока (.sb3)')}${download(m.downloadFiles[1],'Скачать пример отскока (.sb3)')}</div>`:''}
     ${m.id==='web-development-6106'&&m.downloadFiles?.length===1?`<div class="actions">${download(m.downloadFiles[0],'Скачать «Как Tab обходит страницу» (.html)')}</div>`:''}
     ${m.id==='web-development-6807'&&m.downloadFiles?.length===2?`<div class="actions">${download(m.downloadFiles[0],'Скачать заготовку «Список мастерской» (.html)')}${download(m.downloadFiles[1],'Скачать пример «Список мастерской» (.html)')}</div>`:''}
+    ${m.id==='pc-user-0120'&&m.downloadFiles?.length===1?`<div class="actions">${download(m.downloadFiles[0],'Скачать «Монтажный стол» (.html)')}</div>`:''}
     ${m.id==='web-development-6205'&&m.downloadFiles?.length===2?`<div class="actions">${download(m.downloadFiles[0],'Скачать заготовку «Свет в мастерской» (.html)')}${download(m.downloadFiles[1],'Скачать пример «Свет в мастерской» (.html)')}</div>`:''}
     ${m.id==='web-development-6206'&&m.downloadFiles?.length===1?`<div class="actions">${download(m.downloadFiles[0],'Скачать тренажёр «Пятая карточка» (.html)')}</div>`:''}
     ${m.id==='unity-development-7106'&&m.downloadFiles?.length===1?`<div class="actions">${download(m.downloadFiles[0],'Скачать «Шарик и одна звезда» (.html)')}</div>`:''}

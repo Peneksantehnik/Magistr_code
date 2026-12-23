@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Монтажный стол: ролик про бумажную птицу</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:1rem/1.55 system-ui,sans-serif;color:#16233c;background:#f0f4fa}main{max-width:55rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}h1{font-size:clamp(1.75rem,5vw,2.6rem);line-height:1.12}h2{font-size:1.17rem}p,ol{margin:.65rem 0}section{background:white;border:1px solid #cbd6e7;border-radius:1rem;padding:1rem;margin:1rem 0}.tag{color:#153b86;font-weight:750}.track{list-style:none;padding:0;display:grid;gap:.55rem}.track li{background:#eef4ff;border-radius:.65rem;padding:.65rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem}.track li small{display:block;color:#495a78}.controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}button,select{color:#1b3060;background:#fff;border:1px solid #627ba8;border-radius:.4rem;font:inherit;padding:.37rem .64rem;min-height:2.5rem}button{cursor:pointer}button:disabled{cursor:default;color:#636b7b;background:#eff1f3}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #be4700;outline-offset:2px}.primary{background:#194594;border-color:#194594;color:white;font-weight:700}label{display:block;margin:.55rem 0}.preview{color:white;background:#182b50;padding:1rem;border-radius:.65rem;min-height:9.3rem}.preview svg{width:3.5rem;height:3.5rem;float:right;clear:right}.preview p{margin:.35rem 0}.sub{background:#fff;color:#142645;padding:.18rem .42rem;border-radius:.3rem;display:inline-block}.sub[hidden]{display:none}.status{margin:.6rem 0 0;min-height:2rem}.ok{color:#135c3a}.warn{color:#963c00}
+</style>
+<template id="fig-paper"><svg aria-hidden="true" viewBox="0 0 64 56"><rect x="14" y="9" width="28" height="37" rx="4" fill="#a5d8ff"/><path d="m38 43 12-24 5 3-12 24-7 4z" fill="#ffe28a"/></svg></template>
+<template id="fig-hands"><svg aria-hidden="true" viewBox="0 0 64 56"><path d="M5 42 31 12 57 44H5z" fill="#a5d8ff"/><path d="m31 12-4 31h30z" fill="#60a9ea"/></svg></template>
+<template id="fig-bird"><svg aria-hidden="true" viewBox="0 0 64 56"><path d="m6 40 13-12-5-13 21 10 10-9 5 8 9 5-13 3-12 14-16-4z" fill="#ffe28a"/><circle cx="46" cy="24" r="2" fill="#182b50"/></svg></template>
+<main>
+<p class="tag">Уверенный пользователь ПК · Видеомонтаж</p>
+<h1>Собери ролик про бумажную птицу</h1>
+<p>Это модель монтажного стола: она показывает порядок сцен, длительность и дорожки, но не экспортирует видео. Файлы, интернет и регистрация не нужны.</p>
+<section aria-labelledby="goal">
+<h2 id="goal">Задание</h2>
+<ol>
+<li>Сначала покажи материалы, затем руки в работе, а готовую птицу оставь на финал.</li>
+<li>В кадре с руками убери последние две секунды, где штатив уже качается. Итоговый ролик должен длиться 9 секунд.</li>
+<li>Добавь субтитр к объяснению и приглуши музыку под голосом. Просмотри все три сцены по порядку и проверь монтаж.</li>
+</ol>
+</section>
+<section aria-labelledby="edit">
+<h2 id="edit">Дорожка видео</h2>
+<ol class="track" id="track"></ol>
+<p id="duration"></p>
+<label>Кадр «Руки в работе»: <select id="trim"><option value="6">Оставить все 6 секунд</option><option value="5">Обрезать 1 секунду в конце</option><option value="4">Обрезать 2 секунды в конце</option></select></label>
+<h2>Текст и звук</h2>
+<label><input type="checkbox" id="caption"> Показать субтитр «Согни угол к середине» в сцене с голосом</label>
+<label><input type="checkbox" id="music"> Приглушить музыку в сцене с голосом</label>
+</section>
+<section aria-labelledby="watch">
+<h2 id="watch">Предпросмотр по сценам</h2>
+<div class="preview" id="preview" aria-live="polite"></div>
+<p class="controls"><button type="button" id="first">С начала</button><button type="button" id="next">Следующая сцена</button></p>
+<p class="controls"><button type="button" id="check" class="primary">Проверить монтаж</button><button type="button" id="reset">Сбросить</button></p>
+<p id="status" class="status" role="status"></p>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const clips={
+ paper:{title:'Материалы',seconds:2,label:'На столе бумага и карандаш.'},
+ hands:{title:'Руки в работе',label:'Руки складывают лист.'},
+ bird:{title:'Готовая птица',seconds:3,label:'Готовая птица видна целиком.'}
+};
+let order, index, seen;
+const sec=id=>id==='hands'?Number($('trim').value):clips[id].seconds;
+const total=()=>order.reduce((n,id)=>n+sec(id),0);
+const msg=(str,cls='')=>{ $('status').className='status '+cls; $('status').textContent=str; };
+function preview() {
+ const id=order[index], clip=clips[id], start=order.slice(0,index).reduce((n,k)=>n+sec(k),0);
+ const words=id==='hands'?(sec(id)>4?' В конце кадр ещё качается.':' Качающийся хвост убран.'):'';
+ const audio=id==='hands'?($('music').checked?'Голос поверх тихой музыки.':'Голос и музыка одинаково громкие.'):'Только фоновая музыка.';
+ const header=document.createElement('p'), heading=document.createElement('strong'), description=document.createElement('p'), soundtrack=document.createElement('p'), sub=document.createElement('span');
+ heading.textContent=clip.title;header.append(heading,' · '+start+'–'+(start+sec(id))+' с');
+ description.textContent=clip.label+words;soundtrack.textContent='Звук (схема): '+audio;
+ sub.className='sub';sub.hidden=id!=='hands'||!$('caption').checked;sub.textContent='Согни угол к середине';
+ $('preview').replaceChildren($('fig-'+id).content.cloneNode(true),header,description,soundtrack,sub);
+ $('next').disabled=index===order.length-1;
+}
+function invalidate(){index=0;seen=new Set();msg();preview();}
+function render(focus) {
+ $('track').replaceChildren(...order.map((id,i)=>{
+   const li=document.createElement('li'), name=document.createElement('div'), b=document.createElement('div');
+   const title=document.createElement('strong'), time=document.createElement('small');
+   title.textContent=clips[id].title;time.textContent=sec(id)+' с';name.append(title,time);
+   b.className='controls';
+   for(const [step,label] of [[-1,'Раньше'],[1,'Позже']]){
+     const move=document.createElement('button');move.type='button';move.textContent=label;
+     move.id=id+(step===-1?'-up':'-down');move.setAttribute('aria-label',clips[id].title+': '+label.toLowerCase());
+     move.disabled=i+step<0||i+step>=order.length;
+     move.onclick=()=>{[order[i],order[i+step]]=[order[i+step],order[i]];invalidate();render(move.id);};
+     b.append(move);
+   }
+   li.append(name,b);return li;
+ }));
+ $('duration').textContent='Длительность ролика: '+total()+' с';
+ if(focus) { const b=$(focus); (b.disabled?b.parentElement.querySelector('button:not(:disabled)'):b).focus(); }
+}
+function reset(){order=['paper','bird','hands'];$('trim').value='6';$('caption').checked=false;$('music').checked=false;invalidate();render();}
+$('trim').onchange=()=>{invalidate();render();};
+$('caption').onchange=invalidate;
+$('music').onchange=invalidate;
+$('first').onclick=()=>{index=0;seen=new Set([0]);preview();msg('Просмотр начат с первой сцены.');};
+$('next').onclick=()=>{if(index===order.length-1)return;index++;if(seen.has(index-1))seen.add(index);preview();msg(index===2&&seen.size===3?'Все три сцены просмотрены.':'');};
+$('check').onclick=()=>{
+ const missing=[];
+ if(order.join()!=='paper,hands,bird')missing.push('поставь процесс до результата');
+ if(sec('hands')!==4)missing.push('убери две секунды в конце кадра с руками');
+ if(!$('caption').checked)missing.push('добавь субтитр');
+ if(!$('music').checked)missing.push('приглуши музыку под голосом');
+ if(seen.size!==3)missing.push('нажми «С начала» и просмотри все сцены по порядку');
+ if(missing.length)msg('Ещё нужно: '+missing.join('; ')+'.','warn');
+ else msg('Готово: 9 секунд, ясный порядок, субтитр и тихая музыка под голосом.','ok');
+};
+$('reset').onclick=reset;
+reset();
+</script>
+</html>
