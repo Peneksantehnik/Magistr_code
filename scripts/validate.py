@@ -1547,6 +1547,15 @@ assert hashlib.sha256(grid_data).hexdigest()=='35dc149f62ee9974a3dae115cadfbf78b
 assert len(grid_data)<6500 and grid_data.count(b'<script>')==1
 assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',grid_data,re.I)
 direct_paths.add(grid_html)
+single_star_card=next(a for a in materials if a['id']=='unity-development-7106')
+single_star_path='courses/unity-development/materials/unity-development-7106/collect-one-star.html'
+single_star_sample=local(single_star_path)
+single_star_raw=single_star_sample.read_bytes()
+assert single_star_card['downloadFiles']==[single_star_path]
+assert single_star_card['source']['url']==single_star_card['demo']['url']=='https://learn.unity.com/course/roll-a-ball?version=6.0'
+assert len(single_star_raw)<6500 and hashlib.sha256(single_star_raw).hexdigest()=='664d6b43f0efb23f605248ad8ff872d918cc79f18d6e57a7a2a22ed80113e471'
+assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',single_star_raw,re.I)
+direct_paths.add(single_star_sample)
 tab_order_card=next(a for a in materials if a['id']=='web-development-6106')
 tab_order_path='courses/web-development/materials/web-development-6106/club-tab-order.html'
 tab_order_sample=local(tab_order_path)

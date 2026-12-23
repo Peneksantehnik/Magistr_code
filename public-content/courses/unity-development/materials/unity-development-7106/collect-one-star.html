@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Шарик и одна звезда</title>
+<style>
+:root{color:#142e47;background:#eaf2f9;font:1rem system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:780px;margin:auto;padding:clamp(12px,4vw,32px)}
+h1{margin:0 0 10px;line-height:1.15}p{line-height:1.5}
+#board{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0;max-width:450px}
+.cell{min-height:70px;display:grid;place-items:center;text-align:center;padding:4px;border:1px solid #98b6d1;border-radius:9px;background:#fff}
+.ball{background:#cfebff;border:2px solid #235782}.star{background:#fff5cc;border:2px solid #896117}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:600;padding:.6rem .8rem;min-width:44px;min-height:44px;color:white;background:#1f4d78;border:0;border-radius:7px;cursor:pointer}
+button:focus-visible,#board:focus-visible{outline:3px solid #983b00;outline-offset:3px}
+.summary{font-weight:bold;background:#fff;border-radius:7px;padding:.65em;margin:.8em 0}
+table{width:100%;border-collapse:collapse;background:white;font-size:.9rem}
+td,th{text-align:left;padding:5px 6px;border-bottom:1px solid #dbe5ef}
+th:nth-child(3),td:nth-child(3){text-align:right}
+</style></head><body><main>
+<h1>Шарик и одна звезда</h1>
+<p>Сначала обойди звезду сверху. Затем опустись на неё, отойди и вернись. Сравни три события: без контакта, первый сбор и повторный вход в пустую клетку.</p>
+<p id="keys">Кнопки двигают шарик на одну клетку. На выделенном поле можно использовать стрелки клавиатуры.</p>
+<div id="board" tabindex="0" role="group" aria-label="Игровое поле: три столбца, две строки" aria-describedby="keys"></div>
+<div class="actions">
+<button type="button" data-move="left" aria-label="Влево">←</button>
+<button type="button" data-move="up" aria-label="Вверх">↑</button>
+<button type="button" data-move="down" aria-label="Вниз">↓</button>
+<button type="button" data-move="right" aria-label="Вправо">→</button>
+<button id="reset" type="button">Начать заново</button>
+</div>
+<p class="summary" id="message" role="status"></p>
+<table><caption>Последние пять ходов</caption>
+<thead><tr><th scope="col">Контакт</th><th scope="col">Звезда</th><th scope="col">Очки</th></tr></thead>
+<tbody id="history"></tbody></table>
+<p>Это браузерная модель, а не сцена Unity. В редакторе отдельно проверь событие контакта, отключение предмета и обновление счётчика.</p>
+</main><script>
+const board=document.querySelector("#board");
+const message=document.querySelector("#message");
+const history=document.querySelector("#history");
+const shifts={left:[-1,0],up:[0,-1],down:[0,1],right:[1,0]};
+const keys={ArrowLeft:"left",ArrowUp:"up",ArrowDown:"down",ArrowRight:"right"};
+let x,y,available,score;
+function draw(event){
+  board.replaceChildren();
+  for(let row=0;row<2;row++) for(let col=0;col<3;col++){
+    const cell=document.createElement("span");
+    cell.className="cell";
+    if(col===x&&row===y){cell.classList.add("ball");cell.textContent="Шарик"}
+    else if(available&&col===2&&row===1){cell.classList.add("star");cell.textContent="Звезда"}
+    else cell.textContent="Пусто";
+    board.append(cell);
+  }
+  message.textContent=event+". Очки: "+score+".";
+}
+function move(which){
+  const [dx,dy]=shifts[which],nx=x+dx,ny=y+dy;
+  if(nx<0||nx>2||ny<0||ny>1){draw("Край поля");return}
+  x=nx;y=ny;
+  let event="Нет контакта";
+  if(x===2&&y===1){
+    if(available){available=false;score++;event="Первый сбор"}
+    else event="Клетка уже пуста";
+  }
+  const tr=document.createElement("tr");
+  for(const value of [event,available?"На поле":"Собрана",score]){
+    const td=document.createElement("td");td.textContent=value;tr.append(td);
+  }
+  history.append(tr);
+  if(history.children.length>5)history.firstElementChild.remove();
+  draw(event);
+}
+function reset(){x=0;y=1;available=true;score=0;history.replaceChildren();draw("Шарик на старте")}
+for(const button of document.querySelectorAll("[data-move]"))
+ button.addEventListener("click",()=>move(button.dataset.move));
+board.addEventListener("keydown",event=>{
+ const dir=keys[event.key];
+ if(dir){event.preventDefault();move(dir)}
+});
+document.querySelector("#reset").addEventListener("click",reset);
+reset();
+</script></body></html>
