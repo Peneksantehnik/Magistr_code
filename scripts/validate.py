@@ -1580,6 +1580,26 @@ for fair_name,fair_sha in zip(fair_names,fair_hashes,strict=True):
         assert b'autoFilter ref="B12:E22"' in z.read('xl/tables/table1.xml')
         assert not any(re.search(r'vba|externalLinks|connections|embeddings', name, re.I) for name in z.namelist())
     direct_paths.add(f)
+reading_card=next(a for a in materials if a['id']=='pc-user-0110')
+reading_root='courses/pc-user/materials/pc-user-0110/'
+reading_names=['reading-table-starter.xlsx','reading-table-example.xlsx']
+reading_hashes=['d9e16cf52502e99a20e9567f5ca515f40d1cf03b27c76b64fd4ab6428ab34598','53261ec93117421ea521303384199ed338814a03cca846a0791dd5f8d633e6ed']
+assert reading_card['downloadFiles']==[reading_root+n for n in reading_names]
+assert reading_card['demo']['url']==reading_card['source']['url']=='https://mentoraforge.com/free-resources/kids-academy/games/data-detective/index.html'
+for i,(reading_name,reading_hash) in enumerate(zip(reading_names,reading_hashes,strict=True)):
+    f=local(reading_root+reading_name)
+    assert f.stat().st_size<10000 and hashlib.sha256(f.read_bytes()).hexdigest()==reading_hash
+    with ZipFile(f) as z:
+        assert z.testzip() is None
+        assert {'[Content_Types].xml','xl/workbook.xml','xl/worksheets/sheet1.xml'}<=set(z.namelist())
+        assert not any(re.search(r'vba|externalLinks|connections|embeddings', name, re.I) for name in z.namelist())
+        ns={'m':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+        root=ET.fromstring(z.read('xl/worksheets/sheet1.xml'))
+        formulas={c.attrib['r']:c.find('m:f',ns).text for c in root.findall('.//m:c',ns) if c.find('m:f',ns) is not None}
+        assert len(formulas)==(9 if i else 0)
+        if i:
+            assert formulas['D19']=='SUM(C8:C13)' and formulas['D22']=='COUNTIFS(C8:C13,">5")'
+    direct_paths.add(f)
 collision_card=next(a for a in materials if a['id']=='design-7209')
 collision_root='courses/design/materials/design-7209/'
 collision_names=['collision-shape-starter.blend', 'collision-shape-example.blend']
