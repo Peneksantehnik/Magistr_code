@@ -1547,6 +1547,30 @@ assert hashlib.sha256(grid_data).hexdigest()=='35dc149f62ee9974a3dae115cadfbf78b
 assert len(grid_data)<6500 and grid_data.count(b'<script>')==1
 assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',grid_data,re.I)
 direct_paths.add(grid_html)
+pong=next(a for a in materials if a['id']=='game-development-7203')
+pong_root='courses/game-development/materials/game-development-7203/'
+pong_names=['paddle-bounce-starter.sb3', 'paddle-bounce-example.sb3']
+pong_hashes=['ecfff1a27b7fe5a00af7d76e604d7f6c07b685fed6f97358271dd4b8fa2249fb', '0afa83319bd0b49a8f04cd90bafea61be71fbdf8be0c14e32832892b9cefdd7b']
+assert pong['downloadFiles']==[pong_root+n for n in pong_names]
+assert pong['source']['url']=='https://scratch.mit.edu/help/studio/tips/howto/pgametip7/'
+assert len(pong['lessonIds'])==4
+for pong_name,pong_sha in zip(pong_names,pong_hashes,strict=True):
+    f=local(pong_root+pong_name)
+    assert f.stat().st_size<8000 and hashlib.sha256(f.read_bytes()).hexdigest()==pong_sha
+    with ZipFile(f) as z:
+        assert len(z.namelist())==3 and z.testzip() is None
+        project=json.loads(z.read('project.json'))
+        assert len(project['targets'])==2 and project['extensions']==[]
+        assert all(not target['sounds'] for target in project['targets'])
+        costumes=[costume['md5ext'] for target in project['targets'] for costume in target['costumes']]
+        assert set(z.namelist())=={'project.json',*costumes}
+        for filename in costumes:
+            raw=z.read(filename)
+            assert hashlib.md5(raw).hexdigest()+'.svg'==filename
+            tree=ET.fromstring(raw)
+            assert tree.tag.endswith('svg')
+            assert all(node.tag.rsplit('}',1)[-1] in ['svg','rect','path','g','text','circle'] for node in tree.iter())
+    direct_paths.add(f)
 event_card=next(a for a in materials if a['id']=='web-development-6205')
 event_root='courses/web-development/materials/web-development-6205/'
 event_names=['workshop-light-starter.html', 'workshop-light-example.html']
