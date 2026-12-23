@@ -1547,6 +1547,19 @@ assert hashlib.sha256(grid_data).hexdigest()=='35dc149f62ee9974a3dae115cadfbf78b
 assert len(grid_data)<6500 and grid_data.count(b'<script>')==1
 assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',grid_data,re.I)
 direct_paths.add(grid_html)
+collision_card=next(a for a in materials if a['id']=='design-7209')
+collision_root='courses/design/materials/design-7209/'
+collision_names=['collision-shape-starter.blend', 'collision-shape-example.blend']
+collision_hashes=['ce0e961a9c9a72951bd8d75e13116d28152ef1ee0f1996b479315d648b2339da', 'a75c7854b6a0870ac3c3b39a2868ed6ef9f203adcd65abe673c6d212c8c1255e']
+assert collision_card['downloadFiles']==[collision_root+n for n in collision_names]
+assert collision_card['source']['url']=='https://docs.blender.org/manual/ru/4.5/physics/rigid_body/properties/collisions.html'
+assert collision_card['lessonIds']==['design-drive-1vecwh2-em9CxDQ51x8iDmRi3zlUC6j-6']
+for collision_name,collision_sha in zip(collision_names,collision_hashes,strict=True):
+    f=local(collision_root+collision_name)
+    raw=f.read_bytes()
+    assert len(raw)<125000 and hashlib.sha256(raw).hexdigest()==collision_sha
+    assert raw[:4]==bytes.fromhex('28b52ffd')
+    direct_paths.add(f)
 pong=next(a for a in materials if a['id']=='game-development-7203')
 pong_root='courses/game-development/materials/game-development-7203/'
 pong_names=['paddle-bounce-starter.sb3', 'paddle-bounce-example.sb3']
