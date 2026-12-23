@@ -63,6 +63,7 @@ function external(m){
     ${m.id==='web-development-6205'&&m.downloadFiles?.length===2?`<div class="actions">${download(m.downloadFiles[0],'Скачать заготовку «Свет в мастерской» (.html)')}${download(m.downloadFiles[1],'Скачать пример «Свет в мастерской» (.html)')}</div>`:''}
     ${m.id==='web-development-6206'&&m.downloadFiles?.length===1?`<div class="actions">${download(m.downloadFiles[0],'Скачать тренажёр «Пятая карточка» (.html)')}</div>`:''}
     ${m.id==='unity-development-7106'&&m.downloadFiles?.length===1?`<div class="actions">${download(m.downloadFiles[0],'Скачать «Шарик и одна звезда» (.html)')}</div>`:''}
+    ${m.id==='unity-development-7118'&&m.downloadFiles?.length===1?`<div class="actions"><a class="btn" href="${esc(m.downloadFiles[0])}" target="_blank" rel="noopener noreferrer">Открыть «Плита и дверь»${icon('ExternalLink')}</a>${download(m.downloadFiles[0],'Скачать «Плита и дверь» (.html)')}</div>`:''}
     ${m.id==='unity-development-7114'&&m.downloadFiles?.length===1?`<div class="actions">${download(m.downloadFiles[0],'Скачать «Две карты, одна отметка» (.html)')}</div>`:''}
     ${m.id==='web-development-6202'&&m.downloadFiles?.length===2?`<div class="actions"><a class="btn" href="${esc(m.downloadFiles[0])}" target="_blank" rel="noopener noreferrer">Открыть «Очередь музея»${icon('ExternalLink')}</a>${download(m.downloadFiles[1],'Скачать офлайн-тренажёр (.zip)')}</div>`:''}
     ${editorLab(m.id)}

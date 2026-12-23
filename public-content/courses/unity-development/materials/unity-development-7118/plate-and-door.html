@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Плита и дверь</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9f1f6;color:#152e46;font:1rem system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:clamp(12px,4vw,32px)}h1{margin:0}
+p{line-height:1.5}button{font:inherit;padding:10px 13px;min-width:44px;min-height:44px;background:#214d71;border:0;border-radius:6px;color:white;cursor:pointer}
+button:focus-visible,#board:focus-visible,input:focus-visible{outline:3px solid #9a3900;outline-offset:3px}
+.options{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.options label{padding:7px 0}
+#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
+.cell{min-height:63px;display:grid;place-items:center;text-align:center;border:1px solid #9ab1c2;background:white;border-radius:6px;padding:3px;overflow-wrap:anywhere}
+.wall{background:#e1e5e9}.plate{background:#fff2cb}.door{background:#f8e6d7}.door.open{background:#dcebe3}.player{outline:3px solid #205d90;outline-offset:-3px;font-weight:bold}
+#status{background:white;padding:9px;border-radius:6px;font-weight:700}
+ul{padding-left:28px}small{font-size:.88rem}
+</style><main>
+<h1>Плита и дверь</h1>
+<p>Попробуй пройти вправо через закрытую дверь. Шагни на плиту над проходом, вернись вниз и проверь тот же маршрут. Повтори опыт без связи «плита → дверь».</p>
+<div class="options"><label><input id="link" type="checkbox" checked> Плита связана с дверью</label><button id="reset" type="button">Начать заново</button></div>
+<p id="keys"><small>На игровом поле работают стрелки; ниже есть кнопки для мыши и сенсорного экрана.</small></p>
+<div id="board" role="group" aria-label="Поле: четыре столбца, две строки" aria-describedby="keys" tabindex="0"></div>
+<div class="options">
+<button type="button" data-dir="ArrowLeft" aria-label="Влево">←</button>
+<button type="button" data-dir="ArrowUp" aria-label="Вверх">↑</button>
+<button type="button" data-dir="ArrowDown" aria-label="Вниз">↓</button>
+<button type="button" data-dir="ArrowRight" aria-label="Вправо">→</button>
+</div>
+<p id="status" role="status"></p>
+<h2>Последние четыре события</h2><ul id="log"></ul>
+<p><small>Это модель событий, а не сцена Unity. Обе версии отличаются только связью: шаг на плиту всё равно происходит, но событие не уходит двери без подключения.</small></p>
+</main>
+<script>
+const board=document.querySelector('#board'), status=document.querySelector('#status'), log=document.querySelector('#log'), link=document.querySelector('#link');
+const steps={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+const names=[['Пол','Плита','Стена','Стена'],['Старт','Пол','Дверь','Выход']];
+let x,y,open,finished;
+function show(event, add=true){
+ board.replaceChildren();
+ for(let r=0;r<2;r++)for(let c=0;c<4;c++){
+  const n=document.createElement('div'), target=names[r][c];
+  n.className='cell';
+  if(target==='Стена')n.classList.add('wall');
+  if(target==='Плита')n.classList.add('plate');
+  if(target==='Дверь')n.classList.add('door',open?'open':'closed');
+  if(c===x&&r===y)n.classList.add('player');
+  n.textContent=(c===x&&r===y?'Фишка: ':'')+(target==='Дверь'?(open?'Открыто':'Закрыто'):target);
+  board.append(n);
+ }
+ status.textContent=event+' Дверь '+(open?'открыта.':'закрыта.');
+ if(add){const li=document.createElement('li');li.textContent=event;log.prepend(li);if(log.children.length>4)log.lastElementChild.remove();}
+}
+function start(){x=0;y=1;open=false;finished=false;log.replaceChildren();show('Фишка на старте.',false);}
+function move(key){
+ if(!steps[key])return;
+ if(finished)return;
+ const [dx,dy]=steps[key], nx=x+dx, ny=y+dy;
+ if(nx<0||nx>3||ny<0||ny>1||names[ny][nx]==='Стена'){show('Преграда.');return;}
+ if(names[ny][nx]==='Дверь'&&!open){show('Проход закрыт.');return;}
+ x=nx;y=ny;
+ if(names[y][x]==='Плита'){
+  if(!link.checked){show('На плите; сигнал не подключён.');return;}
+  if(open){show('На плите повторно; нового открытия нет.');return;}
+  open=true;show('Плита передала сигнал.');return;
+ }
+ if(names[y][x]==='Выход'){finished=true;show('Фишка дошла до выхода.');return;}
+ show('Шаг выполнен.');
+}
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>move(b.dataset.dir)));
+board.addEventListener('keydown',e=>{if(steps[e.key]){e.preventDefault();move(e.key)}});
+document.querySelector('#reset').addEventListener('click',start);
+link.addEventListener('change',start);
+start();
+</script>

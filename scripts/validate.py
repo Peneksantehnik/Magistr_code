@@ -1556,6 +1556,16 @@ assert single_star_card['source']['url']==single_star_card['demo']['url']=='http
 assert len(single_star_raw)<6500 and hashlib.sha256(single_star_raw).hexdigest()=='664d6b43f0efb23f605248ad8ff872d918cc79f18d6e57a7a2a22ed80113e471'
 assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',single_star_raw,re.I)
 direct_paths.add(single_star_sample)
+door_card=next(a for a in materials if a['id']=='unity-development-7118')
+door_path='courses/unity-development/materials/unity-development-7118/plate-and-door.html'
+door_sample=local(door_path)
+door_raw=door_sample.read_bytes()
+assert door_card['downloadFiles']==[door_path]
+assert door_card['source']['url']=='https://learn.unity.com/learn/tutorial/video-2d-game-kit-walkthrough'
+assert door_card['demo']['url']=='https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/monobehaviour/ontriggerenter2d'
+assert len(door_raw)<6500 and hashlib.sha256(door_raw).hexdigest()=='ac6bb6ffb9e682588355245ac108cb0e7708dcbe3d47b4ae4d3688cc7fe2a448'
+assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',door_raw,re.I)
+direct_paths.add(door_sample)
 tab_order_card=next(a for a in materials if a['id']=='web-development-6106')
 tab_order_path='courses/web-development/materials/web-development-6106/club-tab-order.html'
 tab_order_sample=local(tab_order_path)
