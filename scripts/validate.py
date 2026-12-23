@@ -1547,6 +1547,21 @@ assert hashlib.sha256(grid_data).hexdigest()=='35dc149f62ee9974a3dae115cadfbf78b
 assert len(grid_data)<6500 and grid_data.count(b'<script>')==1
 assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',grid_data,re.I)
 direct_paths.add(grid_html)
+fair_card=next(a for a in materials if a['id']=='pc-user-0215')
+fair_root='courses/pc-user/materials/pc-user-0215/'
+fair_names=['school-fair-sort-starter.xlsx','school-fair-sort-example.xlsx']
+fair_hashes=['79bd89e85f9a78ec1d62da6fd724eb7efb2150dd183a3ece484c35e07110e232','5ca2d3bdce4078f94ce46b58ae25e3c8f051cb611fac3412db981f38ad463061']
+assert fair_card['downloadFiles']==[fair_root+n for n in fair_names]
+assert fair_card['demo']['url']==fair_card['source']['url']=='https://witsy.io/practice/sort-filter'
+for fair_name,fair_sha in zip(fair_names,fair_hashes,strict=True):
+    f=local(fair_root+fair_name)
+    assert f.stat().st_size<12000 and hashlib.sha256(f.read_bytes()).hexdigest()==fair_sha
+    with ZipFile(f) as z:
+        assert z.testzip() is None
+        assert {'[Content_Types].xml','xl/workbook.xml','xl/tables/table1.xml'}<=set(z.namelist())
+        assert b'autoFilter ref="B12:E22"' in z.read('xl/tables/table1.xml')
+        assert not any(re.search(r'vba|externalLinks|connections|embeddings', name, re.I) for name in z.namelist())
+    direct_paths.add(f)
 collision_card=next(a for a in materials if a['id']=='design-7209')
 collision_root='courses/design/materials/design-7209/'
 collision_names=['collision-shape-starter.blend', 'collision-shape-example.blend']

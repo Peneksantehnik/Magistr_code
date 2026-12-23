@@ -11340,6 +11340,10 @@
       "status": "source-reviewed",
       "launchMode": "exercise"
     },
+    "downloadFiles": [
+      "courses/pc-user/materials/pc-user-0215/school-fair-sort-starter.xlsx",
+      "courses/pc-user/materials/pc-user-0215/school-fair-sort-example.xlsx"
+    ],
     "license": {
       "mode": "link-only",
       "attribution": "Witsy. В библиотеке опубликованы только ссылка и авторское задание; материалы источника не копируются."
@@ -11355,7 +11359,7 @@
     "guide": {
       "task": "В Sort & filter walkthrough пройди Lesson. Выбери ячейку Total и на вкладке Data нажми Z→A. Отсортируй Region A→Z и включи Filter. В списке Region оставь North, в Rep — Marcus Webb. Проверь один заказ и нажми Clear. В Trial повтори сортировку и оставь Aino Virtanen, затем South.",
       "result": "Первым становится ORD-107 (1490). В North три заказа; после фильтра Marcus Webb остаётся ORD-107. Clear возвращает 10 строк. В Trial для Aino Virtanen + South остаётся ORD-106.",
-      "hint": "Начни сортировку с одной ячейки, чтобы значения двигались вместе со всей строкой. Фильтры пересекаются; Clear показывает все строки."
+      "hint": "Начни сортировку с одной ячейки, чтобы значения двигались вместе со всей строкой. Фильтры пересекаются; Clear показывает все строки. Для практики в Excel скачай заготовку школьной ярмарки: в ней другие данные, инструкция и поля для ответов. Отдельный файл содержит пример для сверки."
     }
   },
   {
