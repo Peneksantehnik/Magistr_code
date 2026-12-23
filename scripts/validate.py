@@ -1569,6 +1569,12 @@ for workshop_name,workshop_hash in zip(workshop_names,workshop_hashes,strict=Tru
     assert len(workshop_raw)<6500 and hashlib.sha256(workshop_raw).hexdigest()==workshop_hash
     assert not re.search(br'<(?:iframe|object|embed|link|base)\b|\b(?:src|href)\s*=|innerHTML|new Function|\beval\s*\(|\bfetch\s*\(|XMLHttpRequest',workshop_raw,re.I)
     direct_paths.add(workshop_file)
+word_space_card=next(a for a in materials if a['id']=='pc-user-0208')
+word_space_path='lesson-packs/pc-04/17/word-17-practice.docx'
+assert word_space_card['downloadFiles']==[word_space_path]
+assert word_space_card['source']['url']==word_space_card['demo']['url']=='https://urokdesk.ru/practice/tekstovye-dokumenty-7-klass/'
+word_space_file=local(word_space_path)
+assert hashlib.sha256(word_space_file.read_bytes()).hexdigest()=='e54742caa2dd59e3326b9113eb3bda2ae0bc113c975454dbb4719463491086b0'
 firefly_card=next(a for a in materials if a['id']=='game-development-7108')
 firefly_path='courses/game-development/materials/game-development-7108/firefly-steps.html'
 assert firefly_card['downloadFiles']==[firefly_path]
