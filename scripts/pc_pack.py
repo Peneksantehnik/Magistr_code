@@ -358,6 +358,22 @@ def validate_pc(manifest,public,pack_file,check_text,counts,archives,program=Non
                 from pc_native_17_30_pack import validate_archive
                 validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
                 return z
+            if manifest.stem=='pc-05' and n==22 and path=='project-solutions.zip':
+                samples={
+                    'Файл на сдачу — заготовка.pptx':'pc-22-starter.pptx',
+                    'Файл на сдачу — готовый пример.pptx':'pc-22-example.pptx',
+                }
+                assert sorted(z.namelist())==sorted({'README.md', *samples})
+                check_text('README.md',z.read('README.md'))
+                for name,sample in samples.items():
+                    data=z.read(name)
+                    assert data==(manifest.parent/'pc-05'/'22'/sample).read_bytes()
+                    with ZipFile(io.BytesIO(data)) as deck:
+                        assert deck.testzip() is None
+                        assert {'[Content_Types].xml','ppt/presentation.xml'} <= set(deck.namelist())
+                        assert all(f'ppt/slides/slide{i}.xml' in deck.namelist() for i in range(1,9))
+                        assert not any(member.endswith('vbaProject.bin') for member in deck.namelist())
+                return z
             if (manifest.stem,n) in (('pc-04',20),('pc-05',23)) and path=='project-solutions.zip':
                 from pc_native_20_23_pack import validate_archive
                 validate_archive(f'{manifest.stem}/{n:02}',z,check_text)
