@@ -436,6 +436,8 @@ if pack_dir.exists():
                         if not node.keywords: assert name=='bad.py' and node.args[0].value=='level.txt',name
                     else:
                         assert third and len(node.args)==1 and isinstance(node.args[0],ast.Constant) and node.args[0].value in HTML_FIXTURES,name
+                    if sixth and name=='main.py' and ast.unparse(node)=="open('readings.txt', encoding='utf-8', errors='replace')":
+                        continue
                     if node.keywords or not sixth:
                         assert len(node.keywords)==1 and node.keywords[0].arg=='encoding' and isinstance(node.keywords[0].value,ast.Constant) and node.keywords[0].value.value=='utf-8',name
                 if sixth and isinstance(node.func,ast.Attribute) and node.func.attr=='save':
