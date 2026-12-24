@@ -163,7 +163,7 @@
           {
             "title": "03. Кадр без искажений",
             "body": "Введите ширину и высоту изображения, затем ширину и высоту области (все положительные). Найдите максимальный масштаб вписывания; выведите целые части новых размеров.\n\nПример: ввод `400; 200; 100; 100` → вывод `100 50`.",
-            "solution": "w=int(input())\nh=int(input())\na=int(input())\nb=int(input())\nk=min(a/w,b/h)\nprint(int(w*k),int(h*k))\n"
+            "solution": "w=int(input())\nh=int(input())\na=int(input())\nb=int(input())\n# Целочисленное деление округляет вниз без погрешности float.\nx = min(a, b * w // h)\ny = min(b, a * h // w)\nprint(x, y)\n"
           },
           {
             "title": "04. Погрешность маршрута",
@@ -177,7 +177,7 @@
         {
           "title": "Планировщик фотопечати",
           "body": "Введите размеры изображения и листа в пикселях (четыре положительных числа). Программа предлагает два варианта размещения: обычный и повёрнутый на 90 градусов. Для каждого найдите размеры вписанного изображения и площадь неиспользованного листа. Доработка: добавьте рамку заданной ширины.\n\nПример: `400; 200; 100; 80` → `Обычный: 100 50 3000 / Поворот: 40 80 4800`.",
-          "solution": "w=int(input())\nh=int(input())\na=int(input())\nb=int(input())\nk=min(a/w,b/h)\nx=int(w*k)\ny=int(h*k)\nprint(\"Обычный:\",x,y,a*b-x*y)\nk=min(a/h,b/w)\nx=int(h*k)\ny=int(w*k)\nprint(\"Поворот:\",x,y,a*b-x*y)\n",
+          "solution": "w = int(input())\nh = int(input())\na = int(input())\nb = int(input())\nif min(w, h, a, b) <= 0:\n    print(\"Ошибка: введите четыре положительных целых числа.\")\nelse:\n    # Считаем в целых пикселях: // округляет вниз без ошибки float.\n    x = min(a, b * w // h)\n    y = min(b, a * h // w)\n    print(\"Обычный:\", x, y, a * b - x * y)\n    x = min(a, b * h // w)\n    y = min(b, a * w // h)\n    print(\"Поворот:\", x, y, a * b - x * y)\n",
           "taskPath": "lesson-packs/block-02/6/project-1.md",
           "projectPath": "lesson-packs/block-02/6/project-1.zip"
         }
